@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>长鑫科技体系全景解析</title>
+<!-- Essential CDN Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+primary: {
+50: 'hsl(20, 90%, 95%)',
+100: 'hsl(20, 90%, 85%)',
+200: 'hsl(20, 90%, 75%)',
+300: 'hsl(20, 90%, 65%)',
+400: 'hsl(20, 90%, 55%)',
+500: 'hsl(20, 90%, 50%)',
+600: 'hsl(20, 90%, 45%)',
+700: 'hsl(20, 90%, 35%)',
+800: 'hsl(20, 90%, 25%)',
+900: 'hsl(20, 90%, 15%)'
+},
+accent: {
+50: 'hsl(30, 85%, 95%)',
+100: 'hsl(30, 85%, 85%)',
+200: 'hsl(30, 85%, 75%)',
+300: 'hsl(30, 85%, 65%)',
+400: 'hsl(30, 85%, 60%)',
+500: 'hsl(30, 85%, 55%)',
+600: 'hsl(30, 85%, 50%)',
+700: 'hsl(30, 85%, 40%)',
+800: 'hsl(30, 85%, 30%)',
+900: 'hsl(30, 85%, 20%)'
+}
+}
+}
+}
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- Micro-interactions & Custom Styles -->
+<style>
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive {
+  transition: all 0.2s ease-out;
+}
+.btn-interactive:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.btn-interactive:active {
+  transform: scale(0.95);
+}
+.card-interactive {
+  transition: all 0.3s ease-out;
+  border: 1px solid transparent;
+  --border-lightness: 40%;
+}
+.dark .card-interactive {
+  --border-lightness: 60%;
+}
+.card-interactive:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  filter: brightness(0.98);
+}
+.card-interactive[class*="primary"]:hover,
+.card-interactive[class*="white"]:hover,
+.card-interactive[class*="gray-"]:hover {
+  border-color: hsl(20, 90%, var(--border-lightness));
+}
+.card-interactive[class*="accent"]:hover {
+  border-color: hsl(30, 85%, var(--border-lightness));
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid hsl(0, 0%, 90%);
+}
+.dark th, .dark td {
+  border-bottom-color: hsl(0, 0%, 30%);
+}
+/* ===== 移动端导航菜单 ===== */
+#mobileMenu {
+  display: none;
+}
+
+#mobileMenu.mobile-menu-open {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  #mobileMenu {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  header .max-w-7xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  header .flex.items-center.justify-between > h1 {
+    font-size: 1rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    margin-right: 0.5rem;
+  }
+
+  #mobileMenu {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid rgba(20, 20, 20, 0.12);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dark #mobileMenu {
+    border-top-color: rgba(255, 255, 255, 0.15);
+  }
+
+  #mobileMenu a {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.5rem;
+    border-radius: 0.5rem;
+  }
+
+  #mobileMenu a:active {
+    background: rgba(20, 20, 20, 0.06);
+  }
+
+  .dark #mobileMenu a:active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* 桌面端导航：明确指定亮色/暗色文字，避免 dark 模式下依赖继承导致不可见 */
+@media (min-width: 768px) {
+  header nav[aria-label="桌面端导航"] a {
+    color: #374151;
+  }
+
+  .dark header nav[aria-label="桌面端导航"] a {
+    color: #e5e7eb;
+  }
+
+  header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 45%);
+  }
+
+  .dark header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 55%);
+  }
+}
+
+/* 防止固定 Header 在展开移动菜单时被内容裁剪 */
+header {
+  overflow: visible;
+}
+</style>
+<script>
+function toggleDarkMode() {
+document.documentElement.classList.toggle('dark');
+const isDark = document.documentElement.classList.contains('dark');
+document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+}
+</script>
+<style>section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}</style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+<!-- Floating Header -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-gray-50/90 dark:bg-gray-900/90 border-b border-primary-500/20 dark:border-primary-600/20">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<h1 class="text-xl font-bold text-primary-700 dark:text-primary-300">长鑫科技体系全景解析</h1>
+    <!-- 桌面端导航 -->
+    <nav class="hidden md:flex space-x-6 flex-shrink-0" aria-label="桌面端导航">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">创始人</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工持股</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+
+    <!-- 右侧按钮 -->
+    <div class="flex items-center space-x-2 flex-shrink-0">
+      <!-- 移动端汉堡菜单 -->
+      <button
+        type="button"
+        onclick="toggleMobileMenu()"
+        class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="打开或关闭导航菜单"
+        aria-controls="mobileMenu"
+        aria-expanded="false"
+        id="mobileMenuButton"
+      >
+        <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+      </button>
+
+      <!-- 暗色模式 -->
+      <button
+        type="button"
+        onclick="toggleDarkMode()"
+        class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="切换暗色模式"
+      >
+        <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none;"></i>
+        <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block;"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- 移动端导航菜单 -->
+  <div id="mobileMenu" aria-hidden="true">
+    <nav class="flex flex-col space-y-1">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">创始人</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工持股</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+  </div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section id="overview" class="py-40 bg-primary-50/50 dark:bg-gray-900" data-aos="fade-up">
+<div class="max-w-5xl mx-auto px-6">
+<h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+长鑫科技体系全景解析
+</h2>
+<p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+本页系统梳理了围绕长鑫科技（688825.SH）的核心议题：创始人朱一明的战略演进与“506项目”破局、科创板最大IPO带来的股本扩张、无实际控制人下的合肥国资与大基金协同架构、与兆易创新等关联企业的业务协同，以及覆盖核心骨干的员工持股与激励机制。通过把公司治理、资本运作、技术突破与组织激励放在同一框架内，帮助你快速理解这家国产DRAM存储龙头的全貌。
+</p>
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="user" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">创始人发展</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          朱一明从兆易创新到长鑫科技的战略迭代与二次创业
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="database" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">股本与股权</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          579亿募资创纪录、无实控人与合肥国资深度绑定
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="pie-chart" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">关联与激励</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          兆易创新协同与第二期员工持股计划深度绑定
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 1: 创始人发展 -->
+<section id="founder" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      创始人朱一明的发展历程与战略重心迁移
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        朱一明的创业路径展现了中国半导体企业家的极致韧性。在成功带领兆易创新成为国内存储芯片设计龙头后，他并未选择安逸，而是毅然启动了代号为“506项目”的长鑫存储，杀入被三星、海力士、美光垄断90%以上份额的DRAM制造领域。[reference:16] 其个人身份也从单一的设计公司实控人，转变为IDM（设计制造一体化）巨头的掌舵者。
+      </p>
+      <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          关键转折：2025年7月，长鑫科技正式启动科创板IPO辅导；2026年7月27日，长鑫科技正式在科创板挂牌上市，创下A股多项纪录，市值一度突破3.66万亿元。[reference:35]
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">早期：破局与IDM模式确立</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2016年启动，合肥产投出资144亿元（占比80%）奠定资金基石[reference:15]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">确立“设计+制造”一体化模式，打破纯Fabless局限</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">朱一明兼任兆易创新与长鑫科技董事长，实现设计与制造的初步协同</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">中期：产能爬坡与扭亏为盈</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2025年全年营收达617.99亿元，同比增长155.62%，实现历史性扭亏为盈[reference:18]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">12英寸月产能达到28-30万片，全球DRAM市占率升至7.67%（Q4 2025）[reference:26]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">毛利率提升至40.99%，超越部分国际巨头同期水平[reference:26]</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          近年：冲刺科创板与高端产品迭代
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          2026年，长鑫科技正式登陆科创板，发行价8.66元/股，募资约579亿元，创下科创板最大IPO纪录。[reference:9] 上市后，公司战略重心迅速转向高端存储产品的持续迭代。2026年10月，公司预计前三季度实现营业收入约2650亿至2700亿元，归母净利润高达1310亿至1325亿元，展现出极强的盈利爆发力。[reference:27] 同时，公司计划投产HBM3E等用于人工智能处理器的先进高带宽内存芯片，进一步拓宽技术护城河。[reference:5]
+        </p>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md mt-6">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">朱一明回归后的管理哲学变化</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>强化市值管理与股东回报。</strong>董事长朱一明同步提出，计划拿出10亿至20亿元回购A股股份，用作员工股权激励，也可用于后续市值管理。[reference:28]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>优先保供中国客户。</strong>在面对国际巨头低价采购压力时，长鑫科技展现出战略定力，拒绝苹果等巨头的低价采购要求，优先保障中国本土客户的供应链安全。[reference:27]</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 2: 股本数量变化 -->
+<section id="capital" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      股本数量变化过程：从初创到科创板最大IPO
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        长鑫科技的股本结构在上市前经历了多轮增资扩股，以支撑其重资产的产能建设需求。2026年7月的科创板IPO是公司股本结构的最重大转折点，不仅大幅扩充了股本基数，也引入了广泛的公众投资者。
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">股本关键节点</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2016-2025年：经历多轮私募融资，合肥国资与大基金持续注资</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2026年7月27日：科创板正式上市，发行价8.66元/股[reference:9]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2026年8月：因超额配售选择权行使，总股本进一步微调[reference:6]</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">IPO及当前股本概览</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">IPO募资总额</span>
+              <span class="text-base font-semibold text-accent-600 dark:text-accent-400">约579亿元</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">发行价格</span>
+              <span class="text-base font-semibold text-accent-600 dark:text-accent-400">8.66元/股</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">当前总市值</span>
+              <span class="text-base font-semibold text-accent-600 dark:text-accent-400">约3.65万亿元</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">上市地位</span>
+              <span class="text-base font-semibold text-accent-600 dark:text-accent-400">科创板市值第一</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+          <i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          市场反应：上市首日早盘涨幅一度超过530%，市值超过3.66万亿元，在A股排名第一，超过美股英特尔。[reference:35] 这反映了市场对国产DRAM龙头稀缺性的极高溢价，但也意味着后续估值消化需要强劲的业绩兑现来支撑。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 3: 股权结构变化 -->
+<section id="equity" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      股权结构变化：无实控人与“国资+产业资本”协同
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        IPO发行前，长鑫科技已形成无控股股东、无实际控制人的股权结构。[reference:18] 这种结构既避免了单一股东决策的局限性，又通过合肥国资、国家大基金与核心管理层的深度绑定，确保了公司战略的长期稳定性。
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">核心股东阵营</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>合肥国资阵营：</strong>第一大股东为合肥清辉集电企业管理合伙企业，直接持有21.67%股份[reference:10]；合肥产投等关联主体总持股比例超35%[reference:34]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>国家大基金：</strong>大基金一期、二期均通过层层穿透持有公司股权，提供国家级战略背书[reference:11]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>产业资本：</strong>阿里巴巴、腾讯、美的、小米等均通过关联主体持有股权，形成下游应用生态绑定[reference:34]</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">控制权稳定性分析</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">虽无单一实控人，但合肥国资作为“压舱石”，确保了公司战略与地方半导体产业规划的高度一致</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">朱一明作为创始人兼董事长，通过员工持股平台及一致行动安排，保持了对公司日常经营与技术路线的核心影响力</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          股权结构演变时间线
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          2016年，长鑫存储一期总投资180亿元，合肥产投出资144亿元，占比80%，确立了合肥国资的主导地位。[reference:15] 此后十年间，国家大基金及多家产业资本陆续入股，股权逐渐多元化。2025年7月，公司启动IPO辅导，进一步梳理股权架构，清理了部分代持与不规范持股。[reference:12] 2026年7月上市后，公众股东持股比例显著上升，公司治理透明度达到上市公司最高标准。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 4: 关联上市公司关系 -->
+<section id="companies" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      关联企业与生态协同：兆易创新与上下游矩阵
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        长鑫科技虽为独立运营主体，但与国内半导体产业链上下游企业保持着深度的股权与业务协同。其中，最核心的关联上市公司为兆易创新（603986.SH）。
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">兆易创新 (603986.SH)</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">国内存储芯片设计龙头，长鑫科技重要关联方</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>• 直接持有长鑫科技 0.9527% 股权[reference:17]</li>
+            <li>• 实控人朱一明同时担任长鑫科技董事长[reference:17]</li>
+            <li>• 存在长期的晶圆代工采购与产品联合研发协同</li>
+            <li>• 2025-2026年，双方联合推出多款基于长鑫DRAM的定制化模组产品</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="link" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">上下游生态企业</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">设备、材料与终端应用协同</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>• <strong>设备端：</strong>优先验证并采购北方华创、中微公司等国产半导体设备，推动供应链自主可控</li>
+            <li>• <strong>材料端：</strong>与安集科技、沪硅产业等建立联合实验室，加速光刻胶、硅片等材料的导入</li>
+            <li>• <strong>应用端：</strong>小米、美的等战略股东优先在智能终端与家电产品中采用长鑫DRAM颗粒</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          关联交易分析与业务协同风险
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          长鑫科技与兆易创新之间的关联交易遵循市场化定价原则。这种“设计+制造”的协同模式，使得兆易创新能够获得稳定、优先的产能保障，而长鑫科技则在产品定义阶段就能获得来自顶尖设计公司的反馈，加速产品迭代。[reference:17]
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          <strong>潜在风险提示：</strong>随着长鑫科技自身设计能力的增强，未来可能会推出更多自有品牌的存储模组产品，这可能在某些细分领域与兆易创新等下游客户产生潜在的竞争关系。如何在“赋能生态”与“自有品牌扩张”之间保持平衡，是公司治理层面需要持续关注的课题。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 5: 员工持股与激励 -->
+<section id="employee" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      员工持股与激励机制：从“利益共享”到“命运共同体”
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        半导体制造是典型的技术与人才密集型行业。长鑫科技深知，要在国际巨头的围剿中突围，必须建立极具吸引力的激励机制，将核心技术人员与公司长期发展深度绑定。
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">核心骨干：第二期员工持股计划</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2025年7月，董事会批准第二期员工持股计划，授予15.36亿股[reference:21]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">覆盖朱一明、曹堪宇等共计35名核心技术与管理人员[reference:22]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">设置严格的业绩考核指标（如营收增长率、良率爬坡目标），未达标则不予解锁</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">全员激励：薪酬与项目奖金</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">提供高于行业平均水平的基薪，吸引海外及国内顶尖半导体人才回流</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">设立“重大技术突破专项奖”，对攻克良率瓶颈、缩短研发周期的团队给予即时现金重奖</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">完善的住房补贴、子女教育支持等福利体系，解决核心技术人才的后顾之忧</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          激励效果与潜在矛盾
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          长鑫科技的上市直接催生了巨大的“造富效应”。据报道，上市首日即有13名核心成员身家过亿，237名员工身价破千万。[reference:21] 这种强烈的财富示范效应，极大稳定了核心团队，降低了被竞争对手挖角的风险。
+        </p>
+        <div class="pl-4 pr-3 py-3 border-l-4 border-amber-500 bg-amber-50/40 dark:bg-amber-900/30 rounded-r-lg">
+          <p class="text-sm font-medium text-amber-900 dark:text-amber-100 leading-relaxed">
+            <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            <strong>潜在矛盾：</strong>上市后，早期未参与持股计划的中基层员工可能面临心理落差。此外，若未来行业周期下行导致股价长期低迷，限制性股票的激励效果将大打折扣，甚至可能引发核心人才的流失。公司需持续优化激励覆盖面，并探索虚拟股权等补充工具。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 6: 综合研判 -->
+<section id="summary" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      综合研判与关键结论
+    </h2>
+    <div class="space-y-6">
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          1. 组织与战略进入“全球竞争”新阶段
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          长鑫科技已成功跨越“生存期”，进入与三星、海力士、美光正面交锋的“全球竞争期”。战略重心从单纯的产能扩张，转向高端产品（如HBM3E）的迭代与良率的极致打磨。朱一明拒绝国际巨头低价采购、优先保供中国客户的决策，彰显了其作为国产供应链“压舱石”的战略定力。
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          2. 财务表现：盈利爆发与高资本开支并存
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          2025年扭亏为盈，2026年前三季度预计净利润超1300亿元，展现出极强的盈利爆发力与规模效应。[reference:27] 然而，半导体制造是典型的“吞金兽”，未来在先进制程研发和新产线建设上仍需维持千亿级别的资本开支，对公司的现金流管理提出了极高要求。
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          3. 股权架构与员工激励是“双稳定器”
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          “无实控人”下的合肥国资+大基金架构，确保了公司不会因短期市场波动而偏离国家战略轨道。同时，覆盖35名核心骨干的第二期员工持股计划及高额项目奖金，成功将个人利益与公司长期发展深度绑定，构成了抵御外部挖角的核心壁垒。
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          4. 风险提示
+        </h3>
+        <div class="space-y-4">
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>地缘政治与供应链制裁风险。</strong>作为国产DRAM的希望，长鑫科技始终是外部制裁的重点关注对象。关键设备（如光刻机）和材料的断供风险，仍是悬在公司头顶的最大不确定性。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>行业周期波动风险。</strong>存储芯片具有强烈的周期性特征。若全球宏观经济复苏不及预期，导致DRAM价格大幅下跌，公司的高毛利状态可能难以维持，进而影响利润表现。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>估值消化与解禁压力。</strong>上市初期超3.6万亿的市值包含了极高的预期溢价。未来随着首发原股东限售股份解禁，若业绩增速无法匹配高估值，可能面临较大的股价回调压力。
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="trending-up" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          一句话总结：长鑫科技已不仅仅是一家企业，而是中国突破存储芯片“卡脖子”困境的战略级资产。其未来的成败，将取决于能否在保持高强度研发投入的同时，持续优化良率并成功打入高端AI存储市场，最终实现从“中国龙头”向“全球巨头”的跨越。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+<div class="max-w-5xl mx-auto px-6">
+<div class="grid md:grid-cols-3 gap-8">
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本页面</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页综合公司公告、市场公开数据与本研究分析，系统梳理长鑫科技的创始人历程、股本与股权变化、关联企业关系与员工激励机制。
+</p>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">研究范围</h3>
+<ul class="space-y-2 text-sm text-gray-400">
+<li>• 创始人战略演进</li>
+<li>• 股本数量变化</li>
+<li>• 股权结构与控制权</li>
+<li>• 关联上市公司关系</li>
+<li>• 员工持股与激励</li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页面仅供教育与信息参考，不构成投资建议。数据基于公开信息整理，分析观点仅供参考。
+</p>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+<p>© 2026 长鑫科技体系全景研究。保留所有权利。</p>
+</div>
+</div>
+</footer>
+<!-- Scripts -->
+<script>
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+
+  if (!menu) return;
+
+  const isOpen = menu.classList.toggle('mobile-menu-open');
+
+  menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+
+  if (button) {
+    button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  if (icon) {
+    icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+    lucide.createIcons();
+  }
+}
+
+function closeMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+
+  if (!menu) return;
+
+  menu.classList.remove('mobile-menu-open');
+  menu.setAttribute('aria-hidden', 'true');
+
+  if (button) {
+    button.setAttribute('aria-expanded', 'false');
+  }
+
+  if (icon) {
+    icon.setAttribute('data-lucide', 'menu');
+    lucide.createIcons();
+  }
+}
+
+// Progress Bar
+window.addEventListener('scroll', () => {
+const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+const scrolled = (winScroll / height) * 100;
+document.getElementById('progressBar').style.width = scrolled + '%';
+});
+// Initialize AOS & Lucide
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  AOS.init({ duration: 800, once: true });
+
+  // 点击移动端导航后自动收起菜单
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => {
+      closeMobileMenu();
+    });
+  });
+
+  // Citation System
+  let i = 1, map = new Map();
+  document.querySelectorAll('[data-ref]').forEach(el => {
+    if (el.dataset.citationProcessed) return;
+    const raw = (el.getAttribute('data-ref')||'').trim();
+    if (!raw) return;
+    const parts = raw.split('|');
+    const url = parts[0].trim();
+    const idx = (parts[1]||'').trim() || map.get(raw) || (map.set(raw, String(i)), String(i++));
+    if (!el.textContent || !el.textContent.trim()) { el.dataset.citationProcessed = 'true'; return; }
+    const btn = document.createElement('sup'); btn.textContent = String(idx);
+    Object.assign(btn.style, { fontSize:'8px', color:'#fff', cursor:'pointer', top: '1px', fontWeight:'bold', backgroundColor:'#0284c7', borderRadius:'50%', transition:'all .15s', userSelect:'none', minWidth:'19px', height:'19px', marginLeft:'6px', display:'inline-flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 3px rgba(0,0,0,.2)', lineHeight:'1'});
+    btn.addEventListener('mouseenter', ()=> Object.assign(btn.style, { backgroundColor:'#0369a1', transform:'scale(1.12)' }));
+    btn.addEventListener('mouseleave', ()=> Object.assign(btn.style, { backgroundColor:'#0284c7', transform:'scale(1)' }));
+    btn.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); window.open(url, '_blank'); });
+    el.appendChild(btn); el.dataset.citationProcessed = 'true';
+  });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>

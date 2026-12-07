@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北方华创体系全景解析</title>
+<!-- Essential CDN Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+primary: {
+50: 'hsl(20, 90%, 95%)',
+100: 'hsl(20, 90%, 85%)',
+200: 'hsl(20, 90%, 75%)',
+300: 'hsl(20, 90%, 65%)',
+400: 'hsl(20, 90%, 55%)',
+500: 'hsl(20, 90%, 50%)',
+600: 'hsl(20, 90%, 45%)',
+700: 'hsl(20, 90%, 35%)',
+800: 'hsl(20, 90%, 25%)',
+900: 'hsl(20, 90%, 15%)'
+},
+accent: {
+50: 'hsl(30, 85%, 95%)',
+100: 'hsl(30, 85%, 85%)',
+200: 'hsl(30, 85%, 75%)',
+300: 'hsl(30, 85%, 65%)',
+400: 'hsl(30, 85%, 60%)',
+500: 'hsl(30, 85%, 55%)',
+600: 'hsl(30, 85%, 50%)',
+700: 'hsl(30, 85%, 40%)',
+800: 'hsl(30, 85%, 30%)',
+900: 'hsl(30, 85%, 20%)'
+}
+}
+}
+}
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- Micro-interactions & Custom Styles -->
+<style>
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive {
+  transition: all 0.2s ease-out;
+}
+.btn-interactive:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.btn-interactive:active {
+  transform: scale(0.95);
+}
+.card-interactive {
+  transition: all 0.3s ease-out;
+  border: 1px solid transparent;
+  --border-lightness: 40%;
+}
+.dark .card-interactive {
+  --border-lightness: 60%;
+}
+.card-interactive:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  filter: brightness(0.98);
+}
+.card-interactive[class*="primary"]:hover,
+.card-interactive[class*="white"]:hover,
+.card-interactive[class*="gray-"]:hover {
+  border-color: hsl(20, 90%, var(--border-lightness));
+}
+.card-interactive[class*="accent"]:hover {
+  border-color: hsl(30, 85%, var(--border-lightness));
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid hsl(0, 0%, 90%);
+}
+.dark th, .dark td {
+  border-bottom-color: hsl(0, 0%, 30%);
+}
+/* ===== moat-bar 评分条 ===== */
+.moat-bar {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: hsl(0, 0%, 88%);
+  overflow: hidden;
+}
+.dark .moat-bar {
+  background: hsl(0, 0%, 25%);
+}
+.moat-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, hsl(20, 90%, 55%), hsl(30, 85%, 55%));
+}
+/* ===== 移动端导航菜单 ===== */
+#mobileMenu {
+  display: none;
+}
+
+#mobileMenu.mobile-menu-open {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  #mobileMenu {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  header .max-w-7xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  header .flex.items-center.justify-between > h1 {
+    font-size: 1rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    margin-right: 0.5rem;
+  }
+
+  #mobileMenu {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid rgba(20, 20, 20, 0.12);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dark #mobileMenu {
+    border-top-color: rgba(255, 255, 255, 0.15);
+  }
+
+  #mobileMenu a {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.5rem;
+    border-radius: 0.5rem;
+  }
+
+  #mobileMenu a:active {
+    background: rgba(20, 20, 20, 0.06);
+  }
+
+  .dark #mobileMenu a:active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* 桌面端导航：明确指定亮色/暗色文字，避免 dark 模式下依赖继承导致不可见 */
+@media (min-width: 768px) {
+  header nav[aria-label="桌面端导航"] a {
+    color: #374151;
+  }
+
+  .dark header nav[aria-label="桌面端导航"] a {
+    color: #e5e7eb;
+  }
+
+  header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 45%);
+  }
+
+  .dark header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 55%);
+  }
+}
+
+/* 防止固定 Header 在展开移动菜单时被内容裁剪 */
+header {
+  overflow: visible;
+}
+</style>
+<script>
+function toggleDarkMode() {
+document.documentElement.classList.toggle('dark');
+const isDark = document.documentElement.classList.contains('dark');
+document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+}
+</script>
+<base target="_blank">
+<style>section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}</style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+<!-- Floating Header -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-gray-50/90 dark:bg-gray-900/90 border-b border-primary-500/20 dark:border-primary-600/20">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<h1 class="text-xl font-bold text-primary-700 dark:text-primary-300">北方华创体系全景解析</h1>
+    <!-- 桌面端导航 -->
+    <nav class="hidden md:flex space-x-6 flex-shrink-0" aria-label="桌面端导航">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+
+    <!-- 右侧按钮 -->
+    <div class="flex items-center space-x-2 flex-shrink-0">
+      <!-- 移动端汉堡菜单 -->
+      <button
+        type="button"
+        onclick="toggleMobileMenu()"
+        class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="打开或关闭导航菜单"
+        aria-controls="mobileMenu"
+        aria-expanded="false"
+        id="mobileMenuButton"
+      >
+        <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+      </button>
+
+      <!-- 暗色模式 -->
+      <button
+        type="button"
+        onclick="toggleDarkMode()"
+        class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="切换暗色模式"
+      >
+        <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none;"></i>
+        <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block;"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- 移动端导航菜单 -->
+  <div id="mobileMenu" aria-hidden="true">
+    <nav class="flex flex-col space-y-1">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+  </div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section id="overview" class="py-40 bg-primary-50/50 dark:bg-gray-900" data-aos="fade-up">
+<div class="max-w-5xl mx-auto px-6">
+<h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+北方华创体系全景解析
+</h2>
+<p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+本页系统梳理北方华创（002371.SZ）的核心议题：从七星电子与北方微电子重组而来的管理层与战略演进、股本数量变化、股权结构与国资控制架构、以芯源微为代表的并购整合与关联企业关系，以及覆盖数千人的股权激励与员工持股体系。通过把公司治理、资本运作、经营表现与人才机制放在同一框架内，帮助你快速理解这家国产半导体设备平台型龙头的全貌。
+</p>
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="user" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">管理层发展</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          赵晋荣主导的重组、平台化战略与2026年换届接棒
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="database" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">股本与股权</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          定增、转增与期权行权下的股本扩张及国资控制权安排
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="pie-chart" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">并购与激励</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          芯源微整合、北京电控体系协同与中长期激励绑定
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 1: 创始人/核心管理层发展 -->
+<section id="founder" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      核心管理层的发展历程与战略重心迁移
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        与多数民企不同，北方华创没有单一创始人。公司前身是2001年成立的北京七星华创电子股份有限公司（七星电子），2010年在深交所主板上市；2016年，七星电子与承担国家"02专项"的北京北方微电子基地设备工艺研究中心战略重组，2017年更名为"北方华创"。这场重组的操盘手，正是今天公司的灵魂人物——董事长赵晋荣。因此，理解北方华创的管理层，本质上是理解一条从"元器件老厂"到"半导体装备平台"的国企改革与产业化路线。
+      </p>
+      <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          关键转折：2026年5月11日，公司完成第九届董事会换届，62岁的赵晋荣连任董事长，43岁的董博宇接棒出任总裁，公司首次设立"执行委员会"治理架构——这被视为平台化龙头交接班与组织升级的标志性节点。
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">早期：重组与聚焦</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2016年七星电子与北方微电子战略重组，整合"元器件+装备"两大基因</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2017年更名北方华创，形成微电子、真空、新能源、元器件四大事业群</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2018年收购美国Akrion清洗业务、2020年收购北广科技射频资产，开启外延扩张</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">中期：平台化冲刺</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2019年、2021年两次定增合计募资约105亿元，加码高端装备研发</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2024年以收入计跻身全球第六大半导体设备公司，为唯一进入全球前十的中国厂商</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2025年SEMICON起密集推出离子注入机、混合键合、电镀等新品，品类边界快速外扩</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          灵魂人物：赵晋荣与其"平台化"哲学
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          赵晋荣1964年出生，教授级高级工程师，曾任北京建中机器厂总工程师、常务副厂长，北京七星华创电子股份有限公司总经理，北京北方微电子基地设备工艺研究中心总设计师、总经理，是国内半导体装备产业化的亲历者与推动者。他先后获得国务院政府特殊津贴、"北京学者"、北京市劳动模范、北京市科学技术奖突出贡献中关村奖，2025年又被评为"全国劳动模范"。截至2026年5月换届，其个人持股市值超过7,700万元，是公司任职时间最长的掌门人。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          其战略哲学清晰而坚定：对标国际巨头应用材料（AMAT）1997-2011年间通过12次并购完善全制程布局的路径，坚持"内生研发+外延并购"双轮驱动，把北方华创从单一设备商打造为覆盖刻蚀、薄膜沉积、清洗、热处理、离子注入、涂胶显影、键合、电镀的全工艺平台。2025年主导收购芯源微，正是这一哲学的集中体现。
+        </p>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md mt-6">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">2026年换届：治理架构的"券商化"升级</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>赵晋荣</strong>连任董事长，出任战略委员会主任委员及执行委员会主席；<strong>陶海虹</strong>卸任总裁，转任副董事长，继续担任党委书记，完成从经营一线到战略辅佐的角色切换。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>董博宇</strong>（43岁，2024年12月起任副总经理）升任执行委员会副主席兼总裁，接过经营指挥棒；纪安宽任执委会副主席，唐飞任执委会委员兼高级副总裁，李延辉任执委会委员兼首席财务官，王晓宁、郑炜、夏威任执委会委员兼副总裁。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">董事会由7名非独立董事与4名独立董事组成，并设立审计、提名、薪酬与考核等专门委员会，治理结构进一步向市场化、专业化靠拢。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          近期战略重点
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          一是稳住平台化基本盘，持续提升刻蚀、薄膜沉积等主力产品在存储与逻辑客户的市占率；二是消化芯源微整合，实现湿法全流程工艺覆盖度超97%的协同兑现；三是围绕AI算力催生的先进工艺与先进封装需求，攻坚离子注入、混合键合、电镀等新品类；四是推进中后台与精益化管理，以对冲"增收不增利"阶段的盈利压力。管理层的考核机制也在同步变化：弱化短期利润指标，强化研发投入、新品验证与长期激励绑定，与"以价值创造者为本"的价值观保持一致。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 2: 股本数量变化 -->
+<section id="capital" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      股本数量变化：IPO、定增、转增与期权行权
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        北方华创（前身七星电子）2010年登陆深交所，此后通过多次再融资与股权激励持续扩张股本：2019年、2021年两次定增合计净募资约104.33亿元；2025年实施资本公积转增股本；叠加2022-2026年多期股票期权行权，总股本由2021年定增后的约5.30亿股增至2026年10月的约7.28亿股（724,832,616股）。
+      </p>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md overflow-x-auto">
+        <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">股本变动关键节点</h3>
+        <table class="text-sm">
+          <thead>
+            <tr>
+              <th class="text-primary-700 dark:text-primary-300">时间</th>
+              <th class="text-primary-700 dark:text-primary-300">事项</th>
+              <th class="text-primary-700 dark:text-primary-300">规模/影响</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-700 dark:text-gray-300">
+            <tr>
+              <td>2010年</td>
+              <td>七星电子IPO（深交所主板）</td>
+              <td>首发募资约5.46亿元</td>
+            </tr>
+            <tr>
+              <td>2019年12月</td>
+              <td>向特定对象发行股票</td>
+              <td>募资总额约20.00亿元（净额19.81亿元），投向高端集成电路装备等研发</td>
+            </tr>
+            <tr>
+              <td>2021年11月</td>
+              <td>向特定对象发行股票</td>
+              <td>募资总额约85.00亿元（净额84.52亿元），截至2025年末已使用87.01%</td>
+            </tr>
+            <tr>
+              <td>2022-2026年</td>
+              <td>2022/2024/2025年股票期权激励行权</td>
+              <td>行权新增股份1,497.74万股，北京电控持股比例被动稀释0.90%</td>
+            </tr>
+            <tr>
+              <td>2025年</td>
+              <td>2024年度权益分派（资本公积转增股本）</td>
+              <td>每10股转增约3.5股，总股本由约5.37亿股增至约7.25亿股</td>
+            </tr>
+            <tr>
+              <td>2026年10月</td>
+              <td>期权自主行权持续推进</td>
+              <td>总股本约7.28亿股，全部为流通A股（少量限售高管股）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">大股东增减持记录</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2022年2月：北京电控完成减持后，直接及通过七星集团合计持股43.39%</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2025年12月15日：北京电控以每股426.39元向国新投资协议转让1,448.18万股（占总股本2.00%），总价款61.75亿元，较当日收盘价449元折价约5.04%</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2026年2月10日：上述股份完成过户，北京电控合计持股降至40.49%</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2024年11月：唐飞等六位副总经理因缴纳股权激励行权税款等个人资金需求，计划合计减持不超过8万股（占总股本0.015%）</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">当前总股本与市值（2026-12-03）</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">总股本</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">7.28亿股</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">收盘价</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">549.00元</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">总市值</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">3,996.47亿元</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">PE（TTM）</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">69.10倍</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">年内涨幅</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">约+25%（截至12月初）</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+          <i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          解读：北方华创的股本扩张始终服务于研发投入——两次定增约105亿元均投向高端装备与元器件研发，转增与期权行权则摊薄了大股东持股（北京电控从43.39%被动+主动降至40.49%），但属于国资体系内的结构性优化，不改变控制本质。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 3: 股权结构变化 -->
+<section id="equity" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      股权结构变化：北京市国资委控制下的集中与优化
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        北方华创是典型的国有控股上市公司：实际控制人为北京电子控股有限责任公司（北京电控），其由北京市国资委体系全资持有。与民营企业不同，公司不存在家族信托安排，其"控制平台"即北京电控——通过直接持股与全资子公司北京七星华电科技集团（七星集团）间接持股实现双层控制。
+      </p>
+      <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md overflow-x-auto">
+        <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">股权控制链条</h3>
+        <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3 text-sm text-gray-700 dark:text-gray-300">
+          <div class="px-4 py-3 bg-white dark:bg-gray-800 rounded-lg shadow text-center flex-1">
+            <div class="font-semibold text-accent-700 dark:text-accent-300">北京市国资委</div>
+            <div class="text-xs mt-1 text-gray-500">（经北京国有资本经营管理中心全资持有）</div>
+          </div>
+          <i data-lucide="arrow-right" class="w-5 h-5 mx-auto md:mx-0 text-accent-500 rotate-90 md:rotate-0"></i>
+          <div class="px-4 py-3 bg-white dark:bg-gray-800 rounded-lg shadow text-center flex-1">
+            <div class="font-semibold text-accent-700 dark:text-accent-300">北京电子控股</div>
+            <div class="text-xs mt-1 text-gray-500">直接持股 7.31%</div>
+          </div>
+          <i data-lucide="arrow-right" class="w-5 h-5 mx-auto md:mx-0 text-accent-500 rotate-90 md:rotate-0"></i>
+          <div class="px-4 py-3 bg-white dark:bg-gray-800 rounded-lg shadow text-center flex-1">
+            <div class="font-semibold text-accent-700 dark:text-accent-300">七星集团（全资子公司）</div>
+            <div class="text-xs mt-1 text-gray-500">间接持股 33.19%</div>
+          </div>
+          <i data-lucide="arrow-right" class="w-5 h-5 mx-auto md:mx-0 text-accent-500 rotate-90 md:rotate-0"></i>
+          <div class="px-4 py-3 bg-white dark:bg-gray-800 rounded-lg shadow text-center flex-1 border-2 border-accent-300 dark:border-accent-700">
+            <div class="font-semibold text-accent-700 dark:text-accent-300">北方华创 002371.SZ</div>
+            <div class="text-xs mt-1 text-gray-500">北京电控合计控制 40.49%</div>
+          </div>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">主要股东持股（2026年2月过户后）</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="building-2" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>七星集团</strong>：240,537,223股，占33.19%（第一大股东）</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="landmark" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>北京电控</strong>：52,954,564股，占7.31%（直接持股，合计控制40.49%）</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="globe" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>香港中央结算（北向资金）</strong>：约7,488万股（截至2026年9月30日），为第二大流通股东，但较上期减少约1,946万股</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="briefcase" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>国新投资</strong>：受让2.00%股份后成为重要股东；此前自2024年末进入前十大股东后持续增持，为央企中国国新旗下平台</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="cpu" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>国家集成电路产业投资基金（大基金）</strong>：一期、二期合计曾持股约6.32%（2025年初披露口径），为产业资本背书型股东</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">控制权稳定性分析</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="shield-check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">北京电控合计持股40.49%，远高于第二大股东及任何单一机构股东，控制权高度稳固</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="shield-check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2026年2月向国新投资的协议转让属于央企国资之间的股权优化（受让方为中国国新系），实际控制人仍为北京电控，未发生控制权变更</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="shield-check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">大基金、国新投资等国家队持股属战略性财务/产业投资，与北京市"芯屏"产业战略同向</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="shield-check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">股权激励带来的持股比例被动稀释（0.90%）幅度温和，且行权资金沉淀于公司，长期反而强化绑定</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          股权结构演变时间线
+        </h3>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+          <ul class="space-y-4 text-sm text-gray-700 dark:text-gray-300">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="circle-dot" class="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5"></i>
+              <span><strong>2016-2017年</strong>：七星电子与北方微电子重组，控股股东为七星集团，实际控制人北京电控，形成"双层持股"雏形</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="circle-dot" class="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5"></i>
+              <span><strong>2022年2月</strong>：北京电控减持实施完毕，直接+间接合计持股43.39%</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="circle-dot" class="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5"></i>
+              <span><strong>2022-2026年</strong>：三期股票期权激励行权，总股本增加1,497.74万股，北京电控持股比例被动稀释0.90%</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="circle-dot" class="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5"></i>
+              <span><strong>2025年12月-2026年2月</strong>：协议转让2.00%股份给国新投资（61.75亿元），北京电控持股降至40.49%，仍为实际控制人</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="circle-dot" class="w-5 h-5 text-accent-500 flex-shrink-0 mt-0.5"></i>
+              <span><strong>未来观察点</strong>：2026年12月14日临时股东会将审议变更会计师事务所议案——虽属常规治理事项，但市场普遍关注换届后审计与内控口径的连续性</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 4: 关联上市公司/企业关系 -->
+<section id="companies" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      关联企业关系：北京电控体系与芯源微整合
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        北方华创是北京电控体系内唯一的半导体装备上市平台。北京电控作为北京市国资委旗下电子信息产业集团，体系内还拥有京东方、电子城、新相微等上市公司，构成"芯屏"产业生态。对北方华创而言，最重要的关联动作发生在2025年——通过"A吃A"方式取得科创板上市公司芯源微（688037.SH）的控制权，这是中国半导体设备行业整合的标志性事件。
+      </p>
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">北方华创（母公司）</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">半导体装备平台型龙头</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>2025年营收393.53亿元，同比+30.85%</li>
+            <li>归母净利润55.22亿元，同比-1.77%</li>
+            <li>2026H1营收201.61亿元，同比+24.90%</li>
+            <li>全球第六大半导体设备公司（2024年收入计）</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="wrench" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">芯源微 688037.SH（控股）</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">涂胶显影（Track）与清洗设备</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>2025年6月完成控制权收购，持股17.87%</li>
+            <li>两次受让合计耗资31.35亿元（88.48元/股与85.71元/股）</li>
+            <li>2026H1营收8.97亿元，同比+26.47%</li>
+            <li>归母净利润806.22万元，同比-49.37%，扣非亏损4,513.64万元</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="network" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">北京电控体系</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">北京市国资委"芯屏"产业生态</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>实控人北京电控：总资产逾3,500亿元的国有特大型高科技集团</li>
+            <li>体系内另有京东方、电子城、新相微等上市平台</li>
+            <li>北方华创参股电控产投17.68%（2025年4月各出资4亿元增资）</li>
+            <li>联合设立北京集成电路装备产业投资并购二期基金</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          并购协同与关联交易分析
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          芯源微是国内唯一具备前道涂胶显影设备量产能力的厂商。北方华创入主后，双方合计实现湿法全流程工艺覆盖度超97%，补齐了北方华创在光刻工序的短板，客户可由"单台采购"转向"全套采购"。对标应用材料通过持续并购完善全制程布局的历史路径，这次收购的战略意义在于：以31.35亿元的相对温和代价，获得Track这一国产替代速度最慢、壁垒最高的核心资产控制权。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          但整合的财务代价已在报表中显现：芯源微2026年上半年归母净利润同比下滑49.37%、扣非后出现亏损，研发与并表费用对北方华创短期利润形成拖累；同时2025年北方华创财务费用同比激增264.78%，系为匹配订单增长、研发投入及并购整合新增借款所致。体系内交易方面，北方华创与北京电控及其关联方存在增资电控产投、参与装备创新中心等关联交易，均履行了回避表决与披露程序，方向上是围绕集成电路装备产业链的协同布局。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          风险维度需要同时看到两面：一面是协同兑现（供应链共享、客户资源互通、零部件本地化采购比例提升带来的成本改善）；另一面是整合执行风险——两家企业文化、研发体系与销售体系的融合需要时间，若芯源微盈利修复不及预期，将直接拖累合并报表利润率，这也是2025年北方华创"增收不增利"的结构性原因之一。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 5: 员工持股与激励机制 -->
+<section id="employee" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      员工持股与激励机制：三期期权+员工持股的长效绑定
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        作为一家技术和人才密集型的装备企业，北方华创的激励逻辑是"以价值创造者为本"：通过2024-2027年中长期激励机制框架，把核心技术骨干、市场化竞争核心人才与公司长期发展深度绑定。截至2025年末，公司员工总数21,101人，其中研发人员6,511人、占比30.86%（同比提升2.84个百分点）。
+      </p>
+      <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md overflow-x-auto">
+        <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">三期股票期权激励计划一览</h3>
+        <table class="text-sm">
+          <thead>
+            <tr>
+              <th class="text-primary-700 dark:text-primary-300">计划</th>
+              <th class="text-primary-700 dark:text-primary-300">行权价格（2026年7月调整后）</th>
+              <th class="text-primary-700 dark:text-primary-300">要点</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-700 dark:text-gray-300">
+            <tr>
+              <td>2022年股票期权（首次授予）</td>
+              <td>116.23元/份</td>
+              <td>2022年第一次临时股东大会授权实施</td>
+            </tr>
+            <tr>
+              <td>2022年股票期权（预留授予）</td>
+              <td>114.21元/份</td>
+              <td>面向后续纳入的核心骨干</td>
+            </tr>
+            <tr>
+              <td>2024年股票期权</td>
+              <td>139.63元/份</td>
+              <td>2024年第一次临时股东大会授权实施</td>
+            </tr>
+            <tr>
+              <td>2025年股票期权</td>
+              <td>234.98元/份</td>
+              <td>2026年1月9日完成授予登记（"北方JLC6"，代码037949）；激励对象2,293人，授予1,040.305万份</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">注：2025年度利润分配实施后，行权价格由235.74元/份调整为234.98元/份；历次调整均属董事会授权范围内事项。</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">激励工具箱</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>股票期权（主力工具）</strong>：三期并行，覆盖人数逐期扩大，2025年期权单次覆盖2,293人，核心技术人才占比保持高位</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>员工持股计划</strong>：2025年草案设立，资金总额不超过1,435万元，按2025年末收盘价459.08元/股测算可持有标的股票不超过3.13万股；另设有早期员工持股试点，聚焦市场化竞争核心人才与高端引进人才</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>薪酬体系</strong>：2023年董事长赵晋荣年薪427.13万元居高管之首，多数副总年薪在200万-320万元区间，对标市场化科技企业水平</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>考核制度</strong>：配套考核管理制度与中长期激励框架（2024-2027）落地，行权条件与公司业绩、个人绩效双挂钩</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">人才队伍基本盘（2025年末）</h3>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-gray-700 dark:text-gray-300">员工总数</span>
+                <span class="font-semibold text-accent-600 dark:text-accent-400">21,101人（全年新增4,747人）</span>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-gray-700 dark:text-gray-300">研发人员占比</span>
+                <span class="font-semibold text-accent-600 dark:text-accent-400">30.86%（6,511人，+42.07%）</span>
+              </div>
+              <div class="moat-bar mt-2"><span style="width: 62%;"></span></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-gray-700 dark:text-gray-300">研发投入强度（研发/营收）</span>
+                <span class="font-semibold text-accent-600 dark:text-accent-400">约18.5%（72.77亿元）</span>
+              </div>
+              <div class="moat-bar mt-2"><span style="width: 74%;"></span></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-gray-700 dark:text-gray-300">员工培训投入</span>
+                <span class="font-semibold text-accent-600 dark:text-accent-400">1,426万元 / 91,109人次</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          激励效果与潜在矛盾
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          正面效果已经可验证：2025年公司核心技术团队保持稳定，新增研发人员1,928人，研发人员总数同比大增42.07%，为新品类（离子注入、键合、电镀）的快速推出提供了人力底座；多轮激励使核心团队与股东利益深度绑定，也是公司在"增收不增利"阶段仍能维持组织战斗力的关键。
+        </p>
+        <div class="grid md:grid-cols-2 gap-6 mt-4">
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>费用摊矛盾</strong>：2025年股权激励费用较2024年增加2.74亿元，直接侵蚀当期利润——激励力度越大，短期报表压力越明显，形成"激励-利润"的跷跷板。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>行权价与减持扰动</strong>：2025年期权行权价235.74元（现234.98元）与当前549元的市价相比虽已具备较大空间，但高管为缴税仍需减持（2024年11月六位副总合计减持不超8万股）；激励解锁带来的潜在减持供给，是股价阶段性波动的来源之一。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 6: 综合研判 -->
+<section id="summary" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      综合研判与关键结论
+    </h2>
+    <div class="space-y-6">
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          1. 组织与战略阶段判断：平台化进入"收获前夜"
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          北方华创已完成从单一设备商到全工艺平台的关键跃迁：2025年刻蚀设备收入超107亿元、薄膜沉积设备收入超158亿元，主力品类营收双双破百亿；新品类（离子注入、混合键合、电镀）与芯源微并表进一步拓宽边界。2026年5月的换届与执行委员会架构，标志组织从"创始人驱动"转向"制度化平台驱动"。
+        </p>
+        <div class="mt-4 space-y-3">
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">管理层能力与战略执行力</span><span class="font-semibold text-accent-600">9.0 / 10</span></div>
+            <div class="moat-bar"><span style="width: 90%;"></span></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">产品平台广度（护城河）</span><span class="font-semibold text-accent-600">8.5 / 10</span></div>
+            <div class="moat-bar"><span style="width: 85%;"></span></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">短期盈利韧性</span><span class="font-semibold text-accent-600">5.5 / 10</span></div>
+            <div class="moat-bar"><span style="width: 55%;"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          2. 财务核心矛盾：战略性投入期的"增收不增利"
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          2025年公司营收393.53亿元（+30.85%）创历史新高，但归母净利润55.22亿元（-1.77%），为2016年以来首次年度下滑；2026年上半年营收201.61亿元（+24.90%），归母净利润仅33.70亿元（+5.05%）。矛盾的结构清晰：毛利率由42.93%降至40.10%（新品验证期零部件迭代成本+存储大客户采购折扣）、研发费用54.35亿元（+46.96%）、全年新增人员4,747人、股权激励费用+2.74亿元、并购并表费用与借款利息（财务费用+264.78%）共同挤压利润。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          积极信号是2025Q4经营现金流47.0亿元、2026H1现金流转正，合同负债回升至53.2亿元，在手订单规模行业断层第一——利润表承压，现金流量表与订单簿依然强劲。若加回72.8亿元研发投入，2025年调整后利润口径同比增长约16%，"利润换市场"的战略取向清晰可见。
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          3. 关联整合与员工激励是"稳定器"
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          芯源微并表补齐了湿法与Track版图，北京电控体系在资金、客户、产业链上的背书降低了平台扩张的外部摩擦；三期期权+员工持股+2024-2027中长期激励框架，则把21,101名员工中的核心层与公司长期价值深度绑定，使公司在高强度投入期维持住了研发人员42%的扩张速度。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          未来需要验证的是：芯源微能否在2026-2027年实现盈利修复与协同兑现；期权激励覆盖的2,293名骨干能否支撑新品类从验证走向放量——这两点决定"稳定器"能否转化为"增长引擎"。
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          4. 风险提示
+        </h3>
+        <div class="space-y-4">
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>下游资本开支节奏风险。</strong>券商一致预期2026-2027年营收502亿/622亿元，但若晶圆厂（尤其存储大厂）资本开支不及预期，收入确认节奏将直接冲击业绩；2025年末合同负债同比-30.9%已提示订单波动的敏感性。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>整合与费用风险。</strong>芯源微扣非亏损、管理费用率抬升（2025年+1.6pct）、财务费用激增，若并购整合费用化压力延续，"增收不增利"可能贯穿2026-2027年；芯源微 goodwill/整合进度需逐季跟踪。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>供应链与竞争风险。</strong>海外上游零部件断供风险仍存（尽管核心零部件本地化采购比例已大幅提升）；国内同行（中微、拓荆等）与价格战可能进一步压缩毛利率；当前约69倍PE（TTM）的估值对业绩兑现要求苛刻，任何低于预期的季度都可能引发估值回撤。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>管理层传承风险。</strong>赵晋荣已62岁，本届为连任；董博宇接棒总裁后能否在保持战略定力的同时改善盈利质量，是下一个三年的关键观察变量。
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="trending-up" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          一句话总结：北方华创正处于"用利润换平台、用投入换未来"的战略投入期——短期利润表承压，但订单、现金流、品类广度与人才梯队四个维度都在加固护城河，其长期价值取决于平台化协同与新品放量的兑现速度，而非单季利润的高低。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+<div class="max-w-5xl mx-auto px-6">
+<div class="grid md:grid-cols-3 gap-8">
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本页面</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页综合公司年报/半年报、交易所公告、券商研报及市场公开数据（截至2026-12-03），系统梳理北方华创的管理层与战略演进、股本与股权变化、关联企业整合与员工激励机制。
+</p>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">研究范围</h3>
+<ul class="space-y-2 text-sm text-gray-400">
+<li>• 管理层发展与战略演进</li>
+<li>• 股本数量变化</li>
+<li>• 股权结构与控制权</li>
+<li>• 关联企业与并购整合</li>
+<li>• 员工持股与激励</li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页面仅供教育与信息参考，不构成投资建议。数据基于公开信息整理，分析观点仅供参考。市场有风险，投资需谨慎。
+</p>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+<p>© 2026 北方华创体系全景研究。数据来源：公司公告、巨潮资讯网、东方财富、财新、华尔街见闻及券商研报。保留所有权利。</p>
+</div>
+</div>
+</footer>
+<!-- Scripts -->
+<script>
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+
+  if (!menu) return;
+
+  const isOpen = menu.classList.toggle('mobile-menu-open');
+
+  menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+
+  if (button) {
+    button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  if (icon) {
+    icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+    lucide.createIcons();
+  }
+}
+
+function closeMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+
+  if (!menu) return;
+
+  menu.classList.remove('mobile-menu-open');
+  menu.setAttribute('aria-hidden', 'true');
+
+  if (button) {
+    button.setAttribute('aria-expanded', 'false');
+  }
+
+  if (icon) {
+    icon.setAttribute('data-lucide', 'menu');
+    lucide.createIcons();
+  }
+}
+
+// Progress Bar
+window.addEventListener('scroll', () => {
+const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+const scrolled = (winScroll / height) * 100;
+document.getElementById('progressBar').style.width = scrolled + '%';
+});
+// Initialize AOS & Lucide
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  AOS.init({ duration: 800, once: true });
+
+  // 点击移动端导航后自动收起菜单
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => {
+      closeMobileMenu();
+    });
+  });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>

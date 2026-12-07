@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宇树科技-W（688836）最新动态全景追踪 · 截至 2026-12-04</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: 'hsl(20, 90%, 95%)', 100: 'hsl(20, 90%, 85%)', 200: 'hsl(20, 90%, 75%)',
+          300: 'hsl(20, 90%, 65%)', 400: 'hsl(20, 90%, 55%)', 500: 'hsl(20, 90%, 50%)',
+          600: 'hsl(20, 90%, 45%)', 700: 'hsl(20, 90%, 35%)', 800: 'hsl(20, 90%, 25%)', 900: 'hsl(20, 90%, 15%)', 950: 'hsl(20, 90%, 10%)'
+        },
+        accent: {
+          50: 'hsl(30, 85%, 95%)', 100: 'hsl(30, 85%, 85%)', 200: 'hsl(30, 85%, 75%)',
+          300: 'hsl(30, 85%, 65%)', 400: 'hsl(30, 85%, 60%)', 500: 'hsl(30, 85%, 55%)',
+          600: 'hsl(30, 85%, 50%)', 700: 'hsl(30, 85%, 40%)', 800: 'hsl(30, 85%, 30%)', 900: 'hsl(30, 85%, 20%)', 950: 'hsl(30, 85%, 10%)'
+        }
+      }
+    }
+  }
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>
+html { scroll-behavior: smooth; }
+section[id], article[id], div[id^="card-"] { scroll-margin-top: 84px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive { transition: all 0.2s ease-out; }
+.btn-interactive:hover { transform: scale(1.05); }
+.btn-interactive:active { transform: scale(0.95); }
+.card-interactive { transition: all 0.28s ease-out; }
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.14);
+}
+.dark .card-interactive:hover {
+  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.48);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.75rem 0.85rem; border-bottom: 1px solid hsl(0, 0%, 90%); }
+.dark th, .dark td { border-bottom-color: rgba(255, 255, 255, 0.12); }
+.dark th { color: hsl(0, 0%, 88%); }
+.dark td { color: hsl(0, 0%, 82%); }
+.impact-bar { height: 8px; border-radius: 999px; background: hsl(0, 0%, 90%); overflow: hidden; }
+.dark .impact-bar { background: rgba(255, 255, 255, 0.14); }
+.impact-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, hsl(20, 90%, 55%), hsl(30, 85%, 55%));
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#mobileMenu { display: none; }
+@media (min-width: 768px) { #mobileMenu { display: none !important; } }
+@media (max-width: 767px) { #mobileMenu.mobile-menu-open { display: block !important; } }
+</style>
+<script>
+(function initTheme() {
+  const inIframe = window.self !== window.top;
+  if (inIframe || window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+})();
+
+function syncThemeIcons() {
+  const isDark = document.documentElement.classList.contains('dark');
+  const sun = document.getElementById('sunIcon');
+  const moon = document.getElementById('moonIcon');
+  if (sun) sun.style.display = isDark ? 'block' : 'none';
+  if (moon) moon.style.display = isDark ? 'none' : 'block';
+}
+
+function toggleDarkMode() {
+  document.documentElement.classList.toggle('dark');
+  syncThemeIcons();
+}
+
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  if (menu) menu.classList.toggle('mobile-menu-open');
+}
+</script>
+<style>section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}</style>
+</head>
+<body class="bg-gray-50 dark:bg-[#0f1419] text-gray-900 dark:text-gray-100 min-h-screen transition-colors duration-200">
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+
+<!-- Header -->
+<header class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur-md bg-white/90 dark:bg-[#111827]/90 border-b border-primary-500/20 dark:border-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-primary-500 shrink-0"></span>
+        <h1 class="text-sm sm:text-lg font-bold text-primary-700 dark:text-primary-300 truncate">宇树科技-W · 最新动态</h1>
+      </div>
+      <nav class="hidden md:flex items-center space-x-6">
+        <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+        <a href="#company" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">公司Top3</a>
+        <a href="#industry" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业Top3</a>
+        <a href="#macro" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">宏观政策Top3</a>
+        <a href="#matrix" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">催化矩阵</a>
+      </nav>
+      <div class="flex items-center space-x-2">
+        <button onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="菜单">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+        <button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="切换暗色模式">
+          <i data-lucide="sun" id="sunIcon" class="w-4 h-4" style="display:none"></i>
+          <i data-lucide="moon" id="moonIcon" class="w-4 h-4" style="display:block"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-800 max-h-[calc(100vh-80px)] overflow-y-auto">
+      <nav class="flex flex-col space-y-2.5">
+        <a href="#overview" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">总览</a>
+        <a href="#company" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">公司Top3</a>
+        <a href="#industry" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">行业Top3</a>
+        <a href="#macro" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">宏观政策Top3</a>
+        <a href="#matrix" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">催化矩阵</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="pt-20 sm:pt-24 pb-16">
+
+<!-- ========== HERO / OVERVIEW ========== -->
+<section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-10 shadow-sm border border-primary-100 dark:border-gray-800">
+    <div class="flex flex-wrap items-center gap-2.5 mb-4">
+      <span class="px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-xs font-semibold font-mono">688836.SH</span>
+      <span class="px-3 py-1 rounded-full bg-accent-100 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300 text-xs font-semibold">人形机器人 · 具身智能整机</span>
+      <span class="px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-semibold flex items-center gap-1 border border-transparent dark:border-gray-700">
+        <i data-lucide="calendar" class="w-3 h-3"></i> 近30日 · 截至 2026-12-04
+      </span>
+    </div>
+
+    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">宇树科技-W（具身智能第一股）</h2>
+    <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-6 max-w-4xl">
+      近30日消息面呈<strong class="text-primary-600 dark:text-primary-400">“基本面向上、估值定价权激烈争夺”</strong>格局：高盛首覆“卖出”目标价347.1元与摩根大通“增持”1060元相差三倍，Counterpoint确认Q3全球出货份额26.1%被智元反超；流通盘仅7.44%放大波动，股价月内两度20cm涨停又数度深跌；美联储12月加息预期构成估值逆风。短期方向取决于商业化兑现速度与估值锚的再平衡。
+    </p>
+
+    <!-- KPI 速览条 -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">2026前三季度营收</div>
+        <div class="text-lg sm:text-xl font-bold font-mono text-gray-900 dark:text-white">18.17亿 <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">+55.71%</span></div>
+      </div>
+      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">前三季度归母净利</div>
+        <div class="text-lg sm:text-xl font-bold font-mono text-primary-600 dark:text-primary-400">3.87亿 <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">+270.54%</span></div>
+      </div>
+      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">Q3全球人形机器人份额</div>
+        <div class="text-lg sm:text-xl font-bold font-mono text-amber-600 dark:text-amber-400">26.1% <span class="text-xs font-normal text-gray-500 dark:text-gray-400">行业第二</span></div>
+      </div>
+      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">最新股价 / 总市值</div>
+        <div class="text-lg sm:text-xl font-bold font-mono text-cyan-600 dark:text-cyan-400">727.50元 <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">≈2940亿元</span></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-gray-50 dark:bg-gray-800/70 rounded-xl p-5 border border-gray-200 dark:border-gray-700 card-interactive">
+        <div class="flex items-center gap-2 mb-2.5">
+          <i data-lucide="gauge" class="w-4 h-4 text-primary-500"></i>
+          <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">消息面总体基调</span>
+        </div>
+        <p class="text-xl font-bold text-primary-600 dark:text-primary-300">中性 · 多空极端分化</p>
+        <p class="text-xs text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">行业总量高增与政策暖风提供支撑，但份额易主、估值争议与解禁阴影压制风险偏好</p>
+      </div>
+      <div class="bg-emerald-50/70 dark:bg-emerald-950/30 rounded-xl p-5 border border-emerald-200 dark:border-emerald-800/60 card-interactive">
+        <div class="flex items-center gap-2 mb-2.5">
+          <i data-lucide="zap" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+          <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide">本月最强单一催化剂</span>
+        </div>
+        <p class="text-sm font-bold text-emerald-800 dark:text-emerald-200 leading-snug">摩根大通11-24上调目标价至1060元（维持“增持”），叠加机器人板块涨停潮，宇树11-23、11-27两度封死20cm涨停、市值重返3200亿元上方</p>
+        <p class="text-xs text-emerald-700/70 dark:text-emerald-400/80 mt-2">2026-11-24 摩根大通研报 / 2026-11-23、11-27 交易所行情</p>
+      </div>
+      <div class="bg-rose-50/70 dark:bg-rose-950/30 rounded-xl p-5 border border-rose-200 dark:border-rose-800/60 card-interactive">
+        <div class="flex items-center gap-2 mb-2.5">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-500"></i>
+          <span class="text-xs font-semibold text-rose-700 dark:text-rose-300 uppercase tracking-wide">本月最需警惕信号</span>
+        </div>
+        <p class="text-sm font-bold text-rose-800 dark:text-rose-200 leading-snug">高盛11-26首覆“卖出”目标价347.1元（隐含48%下行空间），叠加Q3份额被智元反超、2027-08巨额解禁（56.56%）进入定价视野</p>
+        <p class="text-xs text-rose-700/70 dark:text-rose-400/80 mt-2">2026-11-26 高盛研报 / 2026-12-03 Counterpoint / 2026-11-30 36氪</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== COMPANY TOP 3 ========== -->
+<section id="company" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-2">
+    <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+      <i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i>
+    </div>
+    <h2 class="text-xl sm:text-2xl font-bold">一、公司最近一个月 Top 3 核心动态</h2>
+  </div>
+  <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-6 pl-13">主窗口 2026-11-04 至 2026-12-04。背景延伸素材（2026-10-28三季报、10-21 H2-X发布、10-22世界物理AI大会）属45天延伸窗口，均标注实际发生日期。</p>
+
+  <!-- 延伸背景框 -->
+  <div class="bg-accent-50/60 dark:bg-accent-900/25 rounded-xl p-4 mb-6 border border-accent-200/70 dark:border-accent-700/40">
+    <div class="flex items-start gap-2.5">
+      <i data-lucide="history" class="w-4 h-4 text-accent-600 dark:text-accent-300 mt-0.5 shrink-0"></i>
+      <p class="text-xs text-gray-700 dark:text-gray-200 leading-relaxed">
+        <strong class="text-accent-700 dark:text-accent-300">延伸背景（45天窗口，实际日期标注）：</strong>2026-10-28公司披露上市后首份三季报——前三季度营收18.17亿元（+55.71%）、归母净利润3.87亿元（+270.54%）；但Q3单季营收6.65亿元（+69.93%）的同时净利润同比-17.42%、环比-49%，扣非口径同比约-18.78%（东方财富10-28、同花顺11-01/11-03）。前三季度研发费用2.63亿元（+191.48%，单季1.27亿元）、经营现金流净额1.94亿元（-54.69%）、毛利率同比降约5.73个百分点（华尔街见闻10-28、同花顺11-03）——“高营收增长+利润与现金流承压”是本轮估值争议的基本面底色。另：10-21发布H2-X“功夫传奇·守护”人形机器人（站立续航约8小时，安保/应急场景，ITHome 10-21）；10-22世界物理AI大会上王兴兴称物理AI最快1—2年被“击穿”、G1累计下线已达万台级（21财经10-22、eyoubot 10-26）。
+      </p>
+    </div>
+  </div>
+
+  <!-- TOP 1 -->
+  <article id="card-company-1" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-primary-500 card-interactive" data-aos="fade-up">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 1</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-24 ~ 11-26</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性 · 多空分歧剧烈</span>
+      </div>
+      <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 9.5 / 10</span>
+    </div>
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">顶级投行估值对决：高盛“卖出”347.1元 vs 摩根大通“增持”1060元，目标价相差三倍</h3>
+
+    <!-- 机构观点对比网格 -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-4 text-xs">
+      <div class="rounded-lg p-3 bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/50">
+        <div class="font-bold text-emerald-700 dark:text-emerald-300">摩根大通 · 增持</div>
+        <div class="text-gray-600 dark:text-gray-300 mt-1">11-24目标价995→1060元（约50%上行空间）；10-25曾因王兴兴“物理AI 1—2年突破”由低配300元连升两级</div>
+      </div>
+      <div class="rounded-lg p-3 bg-rose-50/70 dark:bg-rose-950/25 border border-rose-200 dark:border-rose-800/50">
+        <div class="font-bold text-rose-700 dark:text-rose-300">高盛 · 卖出（首覆）</div>
+        <div class="text-gray-600 dark:text-gray-300 mt-1">11-26目标价347.1元，对当日666元收盘价隐含约48%下行空间；称宇树为“机器人实验室里的iPhone”但估值透支</div>
+      </div>
+      <div class="rounded-lg p-3 bg-sky-50/70 dark:bg-sky-950/25 border border-sky-200 dark:border-sky-800/50">
+        <div class="font-bold text-sky-700 dark:text-sky-300">摩根士丹利 · 行业观点</div>
+        <div class="text-gray-600 dark:text-gray-300 mt-1">11-09《拐点还是虚假曙光？》：“涨的是预期不是兑现”，宇树3个月+62% vs 中国价值链YTD -23.6%</div>
+      </div>
+      <div class="rounded-lg p-3 bg-gray-50/70 dark:bg-gray-800/70 border border-gray-200 dark:border-gray-700">
+        <div class="font-bold text-gray-700 dark:text-gray-300">其他外资 · 分布于两端</div>
+        <div class="text-gray-600 dark:text-gray-300 mt-1">野村8-19买入370元；美银10月跑输大市350元；各家目标价分布于300—1060元区间</div>
+      </div>
+    </div>
+
+    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+      11月24日摩根大通维持“增持”并把目标价由995元上调至<strong>1060元</strong>，同时将优必选评级升至增持（格隆汇11-25、同花顺11-25）；两天后高盛首次覆盖即给“卖出”、目标价<strong>347.1元</strong>（36氪/深水财经社11-30、每日经济新闻11-30）。高盛的三层逻辑：①估值提前透支——基准情景下宇树2035年全球市占率仅6%、跻身前三概率40%；②均价下移——人形机器人均价13.3万元（2026）→9万元（2035）、年均约-4%，2026H1全球已推出91款新品；③DCF——收入28亿元（2026）→478亿元（2035，CAGR 37%）、净利7亿→78亿元，按2035年50倍PE、12%股权成本折现仍只值347.1元，敏感性测算显示须同时达成<strong>&gt;15%市占率与&gt;25%营业利润率</strong>才能撑住当前估值。
+    </p>
+
+    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-700/60">
+      <div class="flex items-start gap-2.5">
+        <i data-lucide="scale" class="w-4 h-4 text-primary-500 mt-0.5 shrink-0"></i>
+        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+          <strong>影响深度：</strong>多空分歧的本质是估值框架之争——乐观方（小摩11-23：“宇树上市重塑人形机器人估值锚，投资逻辑转向商业化兑现”）以赛道远期空间与平台稀缺性定价；悲观方以“预期先行、兑现滞后”与市占率下滑定价。目标价差三倍意味着卖方一致预期失效，<strong>股价定价权从基本面转移到边际资金与消息面</strong>，任何商业化订单/出货数据的正负扰动都会被放大。这也是本月股价巨震（TOP 2）的直接推手。
+        </p>
+      </div>
+    </div>
+    <div class="impact-bar"><div class="impact-fill" style="width: 95%;"></div></div>
+  </article>
+
+  <!-- TOP 2 -->
+  <article id="card-company-2" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-amber-500 card-interactive" data-aos="fade-up" data-aos-delay="80">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 2</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-17 ~ 12-04</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性 · 高波动（筹码驱动）</span>
+      </div>
+      <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 8.5 / 10</span>
+    </div>
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">股价月内巨震：一天重挫11%破630元，又两度封死20cm涨停——7.44%流通盘“小盘拉大车”</h3>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4 text-xs">
+      <div class="bg-rose-50/70 dark:bg-rose-950/25 rounded-lg px-3 py-2 border border-rose-200/70 dark:border-rose-800/40">
+        <span class="text-gray-500 dark:text-gray-400 block">11-17 单日</span>
+        <span class="font-bold font-mono text-sm text-rose-600 dark:text-rose-400">-11%以上 / 625.11元</span>
+      </div>
+      <div class="bg-emerald-50/70 dark:bg-emerald-950/25 rounded-lg px-3 py-2 border border-emerald-200/70 dark:border-emerald-800/40">
+        <span class="text-gray-500 dark:text-gray-400 block">11-23 / 11-27</span>
+        <span class="font-bold font-mono text-sm text-emerald-600 dark:text-emerald-400">两度20cm涨停</span>
+      </div>
+      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+        <span class="text-gray-500 dark:text-gray-400 block">11-27 峰值</span>
+        <span class="font-bold font-mono text-sm text-gray-900 dark:text-white">798.7元 / 3230亿</span>
+      </div>
+      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+        <span class="text-gray-500 dark:text-gray-400 block">流通盘占比</span>
+        <span class="font-bold font-mono text-sm text-amber-600 dark:text-amber-400">仅7.44%（3008.77万股）</span>
+      </div>
+    </div>
+
+    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+      11月17日早盘宇树大跌超11%、跌破630元（收625.11元，总市值2528亿元，中新经纬/21经济网11-17）——同日王兴兴在2026年APEC工商领导人峰会称“机器人通用模型很快迎来突破，但算力、量产仍有挑战”（财新11-17）。11月23日人形机器人板块掀涨停潮，宇树13:45前后封上20%涨停板，收708元、总市值2863.61亿元，重新站上700元关口、跻身A股股价前三，一个半月反弹75%（东方财富11-23、中国基金报11-23）。11-26高盛“卖出”当日收666元，次日（11-27）再度封死20%涨停、收798.7元、市值3230亿元（36氪11-30）。12月4日快照回落至727.50元（-2.35%，总市值约2940亿元，新浪财经）。
+    </p>
+
+    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-700/60">
+      <div class="flex items-start gap-2.5">
+        <i data-lucide="activity" class="w-4 h-4 text-primary-500 mt-0.5 shrink-0"></i>
+        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+          <strong>影响深度：</strong>上市初期流通股仅3008.77万股（占总股本7.44%），以798.7元计流通市值仅约240亿元却撬动3230亿元总市值——典型的“小盘拉大车”筹码结构（36氪11-30）。极小流通盘+极高关注度+卖方一致预期失效，使股价对边际消息（大行评级、行业事件、政策）呈<strong>非线性反应</strong>：利空（高盛卖出）反而触发空头回补式涨停。对事件驱动策略而言，这意味着动量与反转信号频繁交替，仓位与止损纪律重于方向判断。
+        </p>
+      </div>
+    </div>
+    <div class="impact-bar"><div class="impact-fill" style="width: 85%;"></div></div>
+  </article>
+
+  <!-- TOP 3 -->
+  <article id="card-company-3" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-rose-500 card-interactive" data-aos="fade-up" data-aos-delay="120">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 3</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-30（媒体梳理）</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-bold">中期承压 · 远期供给洪峰</span>
+      </div>
+      <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 7.5 / 10</span>
+    </div>
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">2027-08巨额解禁进入定价视野：2.287亿股（56.56%）待解，长鑫科技外资减持前车之鉴</h3>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4 text-xs">
+      <div class="bg-rose-50/70 dark:bg-rose-950/25 rounded-lg px-3 py-2 border border-rose-200/70 dark:border-rose-800/40">
+        <span class="text-gray-500 dark:text-gray-400 block">解禁日 / 规模</span>
+        <span class="font-bold font-mono text-sm text-rose-600 dark:text-rose-400">2027-08-19 / 2.287亿股</span>
+      </div>
+      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+        <span class="text-gray-500 dark:text-gray-400 block">占总股本 / 现流通倍数</span>
+        <span class="font-bold font-mono text-sm text-gray-900 dark:text-white">56.56% / 7.6倍</span>
+      </div>
+      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+        <span class="text-gray-500 dark:text-gray-400 block">按798.7元解禁市值</span>
+        <span class="font-bold font-mono text-sm text-amber-600 dark:text-amber-400">约1827亿元</span>
+      </div>
+      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+        <span class="text-gray-500 dark:text-gray-400 block">长鑫科技案例</span>
+        <span class="font-bold font-mono text-sm text-rose-600 dark:text-rose-400">50天QFII套现&gt;84亿元</span>
+      </div>
+    </div>
+
+    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+      据36氪（2026-11-30）梳理：宇树8-19上市，IPO前股东与战投股份锁定12个月，<strong>2027-08-19解禁2.287亿股、占总股本56.56%</strong>，是当前流通股的7.6倍；实控人王兴兴（21.44%）与员工平台宇翼企管（9.85%）锁定36个月至2029-08。外资财务股东中Astrend IV (HK) Alpha（顺为资本美元基金）持1610.6万股/3.98%、Vertex祥峰投资（淡马锡旗下）持658.3万股/1.81%，红杉中国5.59%、美团汉海6.85%亦在列。同期长鑫科技上演反面案例：上市后50天内6家QFII退出前十大流通股东、合计减持至少2.33亿股、套现超84亿元，且“研报唱多与实际减持并行”（36氪11-30）。
+    </p>
+
+    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-700/60">
+      <div class="flex items-start gap-2.5">
+        <i data-lucide="unlock" class="w-4 h-4 text-primary-500 mt-0.5 shrink-0"></i>
+        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+          <strong>影响深度：</strong>锁定期虽未至，但解禁洪峰的“远期供给”会提前进入估值折现——市场将逐步要求更高的成长确定性溢价来对冲2027-08的筹码冲击，与高盛“卖出”逻辑形成呼应。对事件驱动资金而言，未来两个季度的关键验证点是：<strong>商业化订单与出货份额能否重新扩大</strong>（用成长消化筹码），否则解禁前估值中枢易下移。目前尚无任何外资股东减持公开信息（锁定期限制），但长鑫案例已显著放大市场对该风险的敏感度。
+        </p>
+      </div>
+    </div>
+    <div class="impact-bar"><div class="impact-fill" style="width: 75%;"></div></div>
+  </article>
+</section>
+
+<!-- ========== INDUSTRY TOP 3 ========== -->
+<section id="industry" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-2">
+    <div class="w-10 h-10 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center">
+      <i data-lucide="layers" class="w-5 h-5 text-accent-600 dark:text-accent-300"></i>
+    </div>
+    <h2 class="text-xl sm:text-2xl font-bold">二、所属行业最近一个月 Top 3 关键动态</h2>
+  </div>
+  <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-6 pl-13">细分赛道界定：<strong>人形机器人 / 具身智能整机（含四足机器人）</strong>，竞争坐标系为全球出货量份额与商业化落地进度。</p>
+
+  <div class="space-y-5 mb-8">
+    <div id="card-industry-1" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 1</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-12-03</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-bold">竞争格局转弱（对宇树偏空）</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-2">Counterpoint：Q3全球人形机器人出货破1.6万台，智元28.8%反超宇树26.1%，行业“一超”格局终结</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+        Counterpoint Research（2026-12-03，北京）：2026Q3全球人形机器人出货量超1.6万台，全年累计突破3.8万台；份额排名<strong>智元28.8% &gt; 宇树26.1% &gt; 优必选19.8% &gt; 博强5.3% &gt; 银河通用5.0%</strong>，CR5约85%。服务场景（零售、主题公园、公共交通）成为主要增长引擎：智元长隆主题公园部署年底扩至约1000台、G系列联手朗华/均胜切入工业装卸组装；优必选凭U1仿生系列（接待/引导/展览）升至第三并<strong>上调2026出货指引至5000台</strong>；银河通用无人零售与美团智慧药房转入日常门店运营。报告同时指出：宇树G1系列仍是出货主力，在科研教育与开发者社区保有先发优势，但<strong>商业服务客户布局小于同行，需求基础仍偏娱乐/科研小规模机队</strong>。高盛口径（36氪11-30）：2026H1智元出货约8400台（44%）已反超宇树约5900台（31%），Q3宇树份额进一步降至27%（Counterpoint口径26.1%）。
+      </p>
+      <div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40">
+        <p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>行业总量高增（高盛预计全球出货2026年7.5万台→2035年650万台、市场规模1380亿美元）是长期贝塔，但宇树正在经历<strong>“份额第一易主 + 需求结构迁移”双重挤压</strong>：其优势的科研教育市场正是高盛预计萎缩最快的方向（占全球出货26%→2%），而增量最快的服务与工业场景已被智元、优必选抢先卡位。宇树需尽快在商用服务/工业客户上证明复制能力，否则“出货份额×单价”双降的剪刀差将直接打击收入预期。</p>
+      </div>
+    </div>
+
+    <div id="card-industry-2" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 2</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-12-01 ~ 12-02</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性 · 双刃剑（β抬升 vs 竞争加剧）</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-2">圣马特奥人形机器人峰会：特斯拉第三代Optimus现场演示，弗里蒙特早期量产爬坡</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+        12月1—2日美国加州圣马特奥举办2026人形机器人峰会，特斯拉为重要合作伙伴，<strong>第三代Optimus计划现场演示</strong>——搭载37个关节与全新灵巧手（21财经11-29、财联社12-01、格隆汇11-29）。此前报道显示，Optimus Gen-3自2026Q3起在特斯拉弗里蒙特工厂启动早期量产，单台初始成本约3万美元（证券市场周刊11-11、界面新闻11月）；11-04上海进博会特斯拉展台已展出Optimus（财新周刊11-07）；特斯拉2026年年度股东大会亦临近（格隆汇11-28，当日特斯拉涨超3%）。产业链层面，特斯拉此前已下发Optimus零件采购指引，德银与摩根士丹利均上调2026年全球出货预测至近5万台（21财经，2026-07）。
+      </p>
+      <div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40">
+        <p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>属“双刃”传导。正面：全球量产标杆落地持续抬升人形机器人板块估值锚与产业链景气（A股机器人板块11-23、12-01两度集体拉升即是映射），宇树作为“具身智能第一股”享受贝塔；负面：特斯拉以约3万美元成本+汽车级工程化能力切入，正是高盛所指“工厂采购看灵巧操作、可靠性与部署经济性”的工业主战场——宇树在该场景的相对优势尚未被验证。短期跟踪峰会演示效果与订单信号。</p>
+      </div>
+    </div>
+
+    <div id="card-industry-3" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 3</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-26 / 12-03</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">结构承压 · 价格战与需求迁移</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-2">价格战开打与应用结构迁移：2026H1全球91款新品，均价趋降，服务场景成增长主引擎</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+        高盛首次覆盖报告（2026-11-26）测算：2026年上半年全球即推出<strong>91款人形机器人新品</strong>，宇树人形机器人均价将从2026年的13.3万元降至2035年的9万元（年均约-4%），“抢市场就得降价”；需求结构上，科研教育占全球出货比重将由2026年的26%萎缩至2035年的2%，工业应用由26%跃升至39%（36氪11-30）。Counterpoint（12-03）印证应用侧迁移：服务类部署（面向客户的零售、主题公园、公共交通）贡献了Q3大部分增量，智能制造与仓储物流仍以概念验证项目为主，<strong>预计2027年上半年物流、消费电子、汽车供应链将出现更明显放量</strong>。
+      </p>
+      <div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40">
+        <p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>宇树以低价（R1智能伙伴3.99万元起、Go2四足9997元起的定价基因）+科研教育基本盘起家，价格战对其是<strong>“武器也是压力”</strong>——低价利于出货量与份额防御，但毛利率与均价中枢受压（其Q3毛利率已同比降约5.73pct）；叠加需求向服务/工业迁移，宇树须完成“从极客爆款到商用平台”的转身，否则量增难抵价减。行业扩容（2027H1物流/汽车链放量）则是潜在期权。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 行业对比表 -->
+  <div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-800">
+    <h3 class="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2 text-sm sm:text-base"><i data-lucide="table-2" class="w-4 h-4 text-accent-500"></i> 行业动态对标影响对比表</h3>
+    <div class="overflow-x-auto">
+      <table class="text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-gray-50 dark:bg-gray-800/80">
+            <th class="font-semibold text-gray-700 dark:text-gray-300">行业事件</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">涉及主体</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">对宇树科技-W利弊传导</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300 whitespace-nowrap">影响周期</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-600 dark:text-gray-300">
+          <tr>
+            <td class="font-medium text-gray-900 dark:text-gray-100">Q3全球出货1.6万台，智元28.8%反超宇树26.1%</td>
+            <td>智元、优必选、银河通用</td>
+            <td><span class="text-rose-600 dark:text-rose-400 font-semibold">弊大于利。</span>份额第一易主，商用服务客户被同行抢先卡位，收入预期下修风险。</td>
+            <td class="whitespace-nowrap font-mono">2026Q4—2027</td>
+          </tr>
+          <tr>
+            <td class="font-medium text-gray-900 dark:text-gray-100">特斯拉Optimus Gen-3演示与早期量产爬坡</td>
+            <td>特斯拉及产业链（三花、拓普等）</td>
+            <td><span class="text-amber-600 dark:text-amber-400 font-semibold">双刃剑。</span>板块估值锚上移的贝塔利好，远期工业场景竞争加剧。</td>
+            <td class="whitespace-nowrap">短期—中期</td>
+          </tr>
+          <tr>
+            <td class="font-medium text-gray-900 dark:text-gray-100">91款新品/均价年降约4%，价格战开打</td>
+            <td>全行业整机厂</td>
+            <td><span class="text-amber-600 dark:text-amber-400 font-semibold">承压为主。</span>低价出货是防御武器，但均价与毛利率中枢受压。</td>
+            <td class="whitespace-nowrap font-mono">2026—2035</td>
+          </tr>
+          <tr>
+            <td class="font-medium text-gray-900 dark:text-gray-100">服务场景爆发，优必选上调指引至5000台</td>
+            <td>优必选、智元、银河通用</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold">中性偏多。</span>行业扩容利好整体估值，但宇树需补齐服务场景短板方可受益。</td>
+            <td class="whitespace-nowrap font-mono">2027H1起</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MACRO TOP 3 ========== -->
+<section id="macro" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+      <i data-lucide="globe" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i>
+    </div>
+    <h2 class="text-xl sm:text-2xl font-bold">三、强相关国内与国际宏观政策/态势 Top 3</h2>
+  </div>
+
+  <div class="space-y-5">
+    <!-- MACRO 1 -->
+    <div id="card-macro-1" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-rose-500 card-interactive">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3 py-1 rounded-lg bg-rose-500 text-white text-xs font-bold">国际 · 货币政策/流动性</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-04 ~ 11-06（12月议息窗口）</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-bold">利空（分母端估值）</span>
+        </div>
+        <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 8.5 / 10</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-3">美联储12月加息预期升至约80%：全球流动性收紧周期直击高估值成长股分母端</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">1. 态势要点（CME FedWatch / 非农）</strong>
+          芝商所FedWatch工具显示交易员对美联储<strong>12月加息概率约80%</strong>（Trading Economics 11-05）；11-06美国非农数据大超预期后加息预期进一步巩固、黄金跳水（中国基金报11-06）。此前9月非农仅+2.9万人（10-02）一度推高宽松预期，现已被逆转；汇通网（12月）称“12月加息已无悬念”，且特朗普施压降息与加息预期相撞。美元高位博弈（CME Group 11-04），欧英日央行亦处加息通道。
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（分母 vs 分子）</strong>
+          分母端：加息推高美元与美债收益率，压制A股高估值成长/题材板块风险偏好——宇树数百倍市盈率、DCF高度依赖远期现金流（高盛模型收入2035年才达478亿元），对利率折现率极其敏感，是本轮估值争议的宏观放大器。分子端：美元高位影响出口价格竞争力，但宇树海外收入以科研教育为主、价格弹性相对有限，冲击小于纯出口制造企业。
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>
+          直接敞口在<strong>估值端而非经营端</strong>：11-17宇树单日大跌超11%的时点与全球流动性预期恶化、成长股集体回调同步。若12月加息落地，存在“靴子落地”式阶段性利空出尽窗口；但点阵图对2027年的指引若偏鹰，高估值标的估值中枢仍难系统性抬升。策略上应把美联储议息作为本月第一宏观风控节点。
+        </div>
+      </div>
+    </div>
+
+    <!-- MACRO 2 -->
+    <div id="card-macro-2" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500 card-interactive">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">国内 · 产业政策与标准</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-11 / 12-02</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">利好（中长期）</span>
+        </div>
+        <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 7.5 / 10</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-3">具身智能政策与标准密集落地：北京三年行动方案 + 工信部伦理设计要求征求意见</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">1. 政策要点（日期与机构）</strong>
+          ①北京市经信局2026-11-11印发《北京市具身智能机器人产业高质量发展行动方案（2026—2028年）》：支持全国机器人标准化技委会人形机器人分技委（SAC/TC591），率先建成覆盖多元真实场景的<strong>国家级具身智能机器人数据基础设施</strong>。②工信部2026-12-02公示《人形机器人伦理设计要求》国家标准征求意见（新华社/第一财经）。③背景（窗口外，明确标注）：首批人形机器人国标GB/T 48317系列6项已于2026-09-28发布、2027-04-01实施。
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（分子 + 分母双改善）</strong>
+          分子端：场景开放（公园、街道、公共服务）与数据基建直接创造采购与实训需求，标准统一利好合规头部整机厂、压缩“作坊式”玩家空间；分母端：政策确定性强化“具身智能”国家战略叙事，抬升板块估值中枢与一级/二级联动热度。伦理与安全标准的出台也意味着监管从“鼓励”走向“规范”，行业出清加速。
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>
+          宇树总部位于杭州，正处长三角具身智能政策带（延伸背景：《杭州市具身智能机器人“强链补链”行动方案（2026-2027年）》2026年2月起实施），场景与供应链红利直接；H2-X主打安保/应急场景与北京行动方案的城市服务方向契合。需跟踪两点：地方采购落地节奏，以及伦理/安全合规带来的边际成本。
+        </div>
+      </div>
+    </div>
+
+    <!-- MACRO 3 -->
+    <div id="card-macro-3" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-amber-500 card-interactive">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold">国内 · 政府需求端催化</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-05 / 11-16 / 11-30</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">利好（需求端，含金量待验证）</span>
+        </div>
+        <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 6.5 / 10</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-3">虹桥论坛人形机器人分论坛 + 实景实训专项：政府/实训采购订单进入落地窗口</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">1. 政策/活动要点</strong>
+          ①2026-11-05第九届进博会虹桥论坛举办“人形机器人与具身智能产业创新发展合作”分论坛，由<strong>工信部、商务部共同主办</strong>、中国电子学会承办（进博会官网11-13）。②两部门2026年度人形机器人与具身智能实景实训专项已部署，各省11-30前报送（国家科技创新中心6-09公告，考核节点落在本窗口）。③中国电子学会11-16发布实景实训挑战赛传播策划采购公告，合同履行期2026-11-24至12-31。
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（分子端订单）</strong>
+          分子端：部委级活动背书+实训专项直接催生Q4至2027H1的政府采购与数据采集类招标——此类订单历来是宇树重要收入来源（延伸背景：钛媒体2026-08梳理宇树IPO背后的302份招标书）。分母端：国家级平台持续曝光强化“具身智能第一股”叙事，与11-04乌镇世界互联网大会王兴兴发言（“人类最大价值是给AI打分和定目标”，东方财富11-04）形成共振。
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>
+          需理性拆解订单含金量：实训/数据采集类采购多为中小批量、科研属性，单价与毛利结构偏中低，对营收是有效增量、对利润率改善有限。真正的观察点是<strong>订单能否从“实训展示”走向“产线/服务运营”复购</strong>——这正是Counterpoint所指2027H1物流、消费电子、汽车供应链放量的前奏。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MATRIX & CALENDAR ========== -->
+<section id="matrix" class="max-w-7xl mx-auto px-4 sm:px-6 mb-10" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+      <i data-lucide="grid-3x3" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i>
+    </div>
+    <h2 class="text-xl sm:text-2xl font-bold">四、九大动态催化矩阵与未来 30 天跟踪日历</h2>
+  </div>
+
+  <div x-data="{ filter: 'all' }" class="bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800 mb-8">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <h3 class="font-bold text-gray-900 dark:text-white flex items-center gap-2 text-sm sm:text-base">
+        <i data-lucide="list" class="w-4 h-4 text-primary-500"></i> 九大动态催化矩阵（点击行可跳转详情）
+      </h3>
+      <div class="flex flex-wrap gap-1.5 text-xs">
+        <button @click="filter = 'all'" :class="filter === 'all' ? 'bg-primary-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">全部 (9)</button>
+        <button @click="filter = 'company'" :class="filter === 'company' ? 'bg-primary-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">公司 (3)</button>
+        <button @click="filter = 'industry'" :class="filter === 'industry' ? 'bg-accent-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">行业 (3)</button>
+        <button @click="filter = 'macro'" :class="filter === 'macro' ? 'bg-rose-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">宏观 (3)</button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-gray-50 dark:bg-gray-800/80">
+            <th class="font-semibold text-gray-700 dark:text-gray-300">类别</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">日期</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">核心事件</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">影响方向</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">强度</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">核心投资含义</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-600 dark:text-gray-300">
+          <tr x-show="filter === 'all' || filter === 'company'" onclick="(document.getElementById('card-company-1') && document.getElementById('card-company-1').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-24 / 11-26</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">高盛“卖出”347.1元 vs 摩根大通“增持”1060元，目标价差三倍</td>
+            <td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">多空分歧</span></td>
+            <td class="font-bold font-mono">9.5</td>
+            <td>卖方一致预期失效，定价权转向边际资金与消息面</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'company'" onclick="(document.getElementById('card-company-2') && document.getElementById('card-company-2').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-17 ~ 12-04</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">股价巨震：单日-11%破630元，又两度20cm涨停至798.7元</td>
+            <td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">高波动</span></td>
+            <td class="font-bold font-mono">8.5</td>
+            <td>流通盘仅7.44%的“小盘拉大车”，事件驱动波动极端放大</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'industry'" onclick="(document.getElementById('card-industry-1') && document.getElementById('card-industry-1').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td>
+            <td class="whitespace-nowrap font-mono">2026-12-03</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">Counterpoint：Q3全球出货1.6万台，智元28.8%反超宇树26.1%</td>
+            <td><span class="text-rose-600 dark:text-rose-400 font-semibold whitespace-nowrap">竞争转弱</span></td>
+            <td class="font-bold font-mono">8.5</td>
+            <td>份额第一易主+需求向服务迁移，收入预期面临下修风险</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'macro'" onclick="(document.getElementById('card-macro-1') && document.getElementById('card-macro-1').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-05 / 11-06</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">美联储12月加息预期约80%，非农大超预期、美元高位</td>
+            <td><span class="text-rose-600 dark:text-rose-400 font-semibold whitespace-nowrap">利空（分母）</span></td>
+            <td class="font-bold font-mono">8.5</td>
+            <td>高估值成长股系统性估值逆风，折现率敏感度极高</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'industry'" onclick="(document.getElementById('card-industry-2') && document.getElementById('card-industry-2').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td>
+            <td class="whitespace-nowrap font-mono">2026-12-01 ~ 12-02</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">圣马特奥峰会：特斯拉Optimus Gen-3现场演示、量产爬坡</td>
+            <td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">双刃剑</span></td>
+            <td class="font-bold font-mono">8.0</td>
+            <td>板块估值锚上移 vs 工业场景远期竞争加剧</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'company'" onclick="(document.getElementById('card-company-3') && document.getElementById('card-company-3').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-30</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">2027-08解禁2.287亿股（56.56%）进入定价视野，长鑫减持警示</td>
+            <td><span class="text-rose-600 dark:text-rose-400 font-semibold whitespace-nowrap">中期承压</span></td>
+            <td class="font-bold font-mono">7.5</td>
+            <td>解禁洪峰前估值锚不稳，需更高成长溢价消化筹码</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'macro'" onclick="(document.getElementById('card-macro-2') && document.getElementById('card-macro-2').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-11 / 12-02</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">北京具身智能三年行动方案 + 工信部伦理设计要求征求意见</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">中长期利好</span></td>
+            <td class="font-bold font-mono">7.5</td>
+            <td>场景开放+标准规范，头部合规整机厂份额集中</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'industry'" onclick="(document.getElementById('card-industry-3') && document.getElementById('card-industry-3').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-26 / 12-03</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">价格战开打：H1全球91款新品、均价年降约4%、服务场景成主引擎</td>
+            <td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">结构承压</span></td>
+            <td class="font-bold font-mono">7.0</td>
+            <td>低价防御有效但均价/毛利受压，需求迁移考验转型</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'macro'" onclick="(document.getElementById('card-macro-3') && document.getElementById('card-macro-3').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-05 / 11-30</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">虹桥论坛人形机器人分论坛 + 实景实训专项各省报送截止</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">利好（需求端）</span></td>
+            <td class="font-bold font-mono">6.5</td>
+            <td>政府/实训采购订单落地窗口，警惕含金量与复购验证</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Forward calendar -->
+  <h3 class="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2 text-sm sm:text-base"><i data-lucide="telescope" class="w-4 h-4 text-primary-500"></i> 未来 30 天前瞻观察清单（2026-12-04 → 2027-01-03）</h3>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" data-aos="fade-up" data-aos-delay="80">
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex items-center gap-2 mb-2.5">
+        <i data-lucide="landmark" class="w-4 h-4 text-rose-500"></i>
+        <span class="text-xs font-bold text-rose-600 dark:text-rose-400 font-mono">2026年12月上中旬</span>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">美联储FOMC议息：加息落地与点阵图</h4>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">12月加息已被市场定价约80%，关键看2027年点阵图指引。落地或成高估值标的“利空出尽”窗口，偏鹰则估值逆风延续。</p>
+    </div>
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex items-center gap-2 mb-2.5">
+        <i data-lucide="bot" class="w-4 h-4 text-accent-500"></i>
+        <span class="text-xs font-bold text-accent-600 dark:text-accent-300">12月 · 持续跟踪</span>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">Optimus量产爬坡数据 + 特斯拉年度股东大会</h4>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">跟踪圣马特奥峰会演示反馈、弗里蒙特周产量与三代BOM成本，直接决定全球人形机器人出货预期与板块估值锚。</p>
+    </div>
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex items-center gap-2 mb-2.5">
+        <i data-lucide="bar-chart-3" class="w-4 h-4 text-primary-500"></i>
+        <span class="text-xs font-bold text-primary-600 dark:text-primary-300 font-mono">2027年1月</span>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">宇树Q4/年度业绩验证 + 份额数据更新</h4>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">关注Q4营收增速、毛利率与费用率能否止住恶化（Q3扣非-18.78%、毛利率-5.73pct），以及Counterpoint等口径下份额是否止跌回升。</p>
+    </div>
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex items-center gap-2 mb-2.5">
+        <i data-lucide="file-text" class="w-4 h-4 text-emerald-500"></i>
+        <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 font-mono">12月中下旬 / 12-31</span>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">中央经济工作会议定调 + 增资实缴截止</h4>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">中央经济工作会议（会期以官方公告为准）定调2027年产业政策；12-31为宇树控股子公司向参股公司增资实缴出资截止日（10-29公告），可跟踪落地情况。</p>
+    </div>
+  </div>
+  <p class="text-xs text-gray-400 dark:text-gray-500 mt-4">注：近30日内宇树科技-W无新增限售解禁。最近的解禁洪峰为 <strong class="text-gray-600 dark:text-gray-300">2027-08-19</strong>（IPO前股东2.287亿股，占总股本56.56%），当前不在跟踪窗口内但已开始被市场定价（见公司TOP 3）。</p>
+</section>
+
+</main>
+
+<footer class="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0b0f15] py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+      <div>
+        <h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">数据来源</h4>
+        <ul class="text-xs text-gray-500 dark:text-gray-400 space-y-1.5 leading-relaxed">
+          <li>Counterpoint Research《2026Q3全球人形机器人出货量》（2026-12-03）</li>
+          <li>宇树科技2026年第三季度报告（2026-10-28）及上交所/公司公告（10-26异动、10-29增资）</li>
+          <li>高盛首次覆盖研报（2026-11-26）、摩根大通研报（2026-11-24）、摩根士丹利行业报告（2026-11-09）</li>
+          <li>36氪/深水财经社（11-30）、每日经济新闻（11-30）、东方财富（11-23）、中国基金报（11-06/11-23）、财新（11-17）、21财经/中新经纬（11-17/11-29）、格隆汇（11-25/11-28）、同花顺（11-01/11-03/11-25）、财联社（11-23/12-01/12-04）</li>
+          <li>北京市经信局《具身智能机器人产业高质量发展行动方案（2026—2028年）》（11-11）、工信部《人形机器人伦理设计要求》征求意见（12-02）、进博会虹桥论坛（11-05/11-13）、中国电子学会采购公告（11-16）</li>
+          <li>CME FedWatch / Trading Economics（11-05）、汇通网（12月）、CME Group（11-04）、新浪财经行情快照（12-04）</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">覆盖时间区间</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">主窗口为 <strong class="text-gray-600 dark:text-gray-300">2026-11-04 至 2026-12-04</strong>（30个自然日）。延伸背景素材均标注实际发生日期并明确注明窗口外：2026-09-28（首批人形机器人国标发布）、10-21（H2-X发布）、10-22（世界物理AI大会）、10-28（三季报）、10-29（增资公告）等属45天延伸或更早背景，仅作基本面参照。</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mt-2">文件命名：宇树科技-W最新动态_2026-12-04.html</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">免责声明</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">本报告基于公开信息整理，仅供研究参考，不构成任何投资建议。人形机器人行业处于商业化早期，受技术路线迭代、竞争格局演变、估值大幅波动与全球流动性多重影响，相关标的股价波动极端，请独立判断并承担风险。文中引用的券商观点仅为对应机构立场。</p>
+      </div>
+    </div>
+    <div class="border-t border-gray-100 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-gray-400 dark:text-gray-500">宇树科技-W（688836.SH）· 最新动态全景追踪 · 截至 2026-12-04</p>
+      <p class="text-xs text-gray-400 dark:text-gray-500">Generated for event-driven research purposes</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('progressBar').style.width = (height > 0 ? (winScroll / height) * 100 : 0) + '%';
+});
+document.addEventListener('DOMContentLoaded', () => {
+  syncThemeIcons();
+  if (window.lucide) lucide.createIcons();
+  if (window.AOS) AOS.init({ duration: 450, offset: 30, once: true });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>

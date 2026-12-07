@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>摩尔线程-U体系解析_2026-12-03</title>
+<!-- Essential CDN Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: 'hsl(210, 90%, 95%)',
+          100: 'hsl(210, 90%, 85%)',
+          200: 'hsl(210, 90%, 75%)',
+          300: 'hsl(210, 90%, 65%)',
+          400: 'hsl(210, 90%, 55%)',
+          500: 'hsl(210, 90%, 50%)',
+          600: 'hsl(210, 90%, 45%)',
+          700: 'hsl(210, 90%, 35%)',
+          800: 'hsl(210, 90%, 25%)',
+          900: 'hsl(210, 90%, 15%)'
+        },
+        accent: {
+          50: 'hsl(190, 90%, 95%)',
+          100: 'hsl(190, 90%, 85%)',
+          200: 'hsl(190, 90%, 75%)',
+          300: 'hsl(190, 90%, 65%)',
+          400: 'hsl(190, 90%, 60%)',
+          500: 'hsl(190, 90%, 55%)',
+          600: 'hsl(190, 90%, 50%)',
+          700: 'hsl(190, 90%, 40%)',
+          800: 'hsl(190, 90%, 30%)',
+          900: 'hsl(190, 90%, 20%)'
+        }
+      }
+    }
+  }
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- Micro-interactions & Custom Styles -->
+<style>
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive {
+  transition: all 0.2s ease-out;
+}
+.btn-interactive:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.btn-interactive:active {
+  transform: scale(0.95);
+}
+.card-interactive {
+  transition: all 0.3s ease-out;
+  border: 1px solid transparent;
+  --border-lightness: 40%;
+}
+.dark .card-interactive {
+  --border-lightness: 60%;
+}
+.card-interactive:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  filter: brightness(0.98);
+}
+.card-interactive[class*="primary"]:hover,
+.card-interactive[class*="white"]:hover,
+.card-interactive[class*="gray-"]:hover {
+  border-color: hsl(210, 90%, var(--border-lightness));
+}
+.card-interactive[class*="accent"]:hover {
+  border-color: hsl(190, 90%, var(--border-lightness));
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid hsl(0, 0%, 90%);
+}
+.dark th, .dark td {
+  border-bottom-color: hsl(0, 0%, 30%);
+}
+/* ===== 移动端导航菜单 ===== */
+#mobileMenu {
+  display: none;
+}
+#mobileMenu.mobile-menu-open {
+  display: block;
+}
+@media (min-width: 768px) {
+  #mobileMenu {
+    display: none !important;
+  }
+}
+@media (max-width: 767px) {
+  header .max-w-7xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  header .flex.items-center.justify-between > h1 {
+    font-size: 1rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    margin-right: 0.5rem;
+  }
+  #mobileMenu {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid rgba(20, 20, 20, 0.12);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dark #mobileMenu {
+    border-top-color: rgba(255, 255, 255, 0.15);
+  }
+  #mobileMenu a {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.5rem;
+    border-radius: 0.5rem;
+  }
+  #mobileMenu a:active {
+    background: rgba(20, 20, 20, 0.06);
+  }
+  .dark #mobileMenu a:active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+/* 桌面端导航：明确指定亮色/暗色文字，避免 dark 模式下依赖继承导致不可见 */
+@media (min-width: 768px) {
+  header nav[aria-label="桌面端导航"] a {
+    color: #374151;
+  }
+  .dark header nav[aria-label="桌面端导航"] a {
+    color: #e5e7eb;
+  }
+  header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(210, 90%, 45%);
+  }
+  .dark header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(210, 90%, 55%);
+  }
+}
+/* 防止固定 Header 在展开移动菜单时被内容裁剪 */
+header {
+  overflow: visible;
+}
+</style>
+<script>
+function toggleDarkMode() {
+  document.documentElement.classList.toggle('dark');
+  const isDark = document.documentElement.classList.contains('dark');
+  document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+  document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+}
+</script>
+<style>section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}</style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+<!-- Floating Header -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-gray-50/90 dark:bg-gray-900/90 border-b border-primary-500/20 dark:border-primary-600/20">
+  <div class="max-w-7xl mx-auto px-6 py-4">
+    <div class="flex items-center justify-between">
+      <h1 class="text-xl font-bold text-primary-700 dark:text-primary-300">摩尔线程-U体系解析</h1>
+      <!-- 桌面端导航 -->
+      <nav class="hidden md:flex space-x-6 flex-shrink-0" aria-label="桌面端导航">
+        <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+        <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+        <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+        <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+        <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+        <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+        <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+      </nav>
+      <!-- 右侧按钮 -->
+      <div class="flex items-center space-x-2 flex-shrink-0">
+        <!-- 移动端汉堡菜单 -->
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+          aria-label="打开或关闭导航菜单"
+          aria-controls="mobileMenu"
+          aria-expanded="false"
+          id="mobileMenuButton"
+        >
+          <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+        </button>
+        <!-- 暗色模式 -->
+        <button
+          type="button"
+          onclick="toggleDarkMode()"
+          class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+          aria-label="切换暗色模式"
+        >
+          <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none;"></i>
+          <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block;"></i>
+        </button>
+      </div>
+    </div>
+    <!-- 移动端导航菜单 -->
+    <div id="mobileMenu" aria-hidden="true">
+      <nav class="flex flex-col space-y-1">
+        <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+        <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+        <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+        <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+        <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+        <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+        <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<!-- Main Content -->
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section id="overview" class="py-40 bg-primary-50/50 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+      摩尔线程-U体系全景解析
+    </h2>
+    <p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+      本页系统梳理了围绕国产全功能GPU领军企业“摩尔线程-U（688795）”的核心议题：创始人张建中的战略演进、公司股本与回购动态、股权结构与控制权安排、产业链关联协同，以及大规模员工持股与激励机制。通过把公司治理、资本运作、财务表现与组织文化放在同一框架内，帮助你快速理解这家硬科技企业的全貌。[reference:1]
+    </p>
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="user" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">核心管理层</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          张建中从国际巨头高管到本土GPU领军者的战略迭代与生态构建
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="database" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">股本与股权</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          IPO后股本结构、实控人一致行动人安排与10亿元级回购计划
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="pie-chart" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">关联与激励</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          战略投资者协同、超千人限制性股票激励与研发铁军绑定
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 1: 创始人/核心管理层发展 -->
+<section id="founder" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      创始人张建中的发展历程与战略重心迁移
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        张建中（前NVIDIA全球副总裁、中国区总经理）于2020年10月创立摩尔线程。[reference:2] 其战略路径清晰：以自主研发的全功能GPU为核心，率先实现单芯片架构同时支持AI计算加速、图形渲染、物理仿真和科学计算。[reference:3] 公司管理风格兼具国际视野与本土落地执行力，强调“技术攻坚与生态建设”并重。
+      </p>
+      <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          关键转折：2025年12月发布“花港”架构，支持十万卡以上规模智算；2026年持续推进基于该架构的全功能GPU产品落地，标志着公司从“单点技术突破”迈向“万卡级大规模智算集群商业化”。[reference:4]
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">早期：技术突围与全功能定位</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">确立“全功能GPU”差异化路线，避开单一AI算力红海</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">快速推出MTT S系列等早期产品，建立基础软硬件生态（MUSA）</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">中期至当下：生态构建与规模化落地</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2025年科创板成功上市，打通资本市场融资渠道</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">推进“千行百业”赋能，万卡级智算集群加速落地</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">启动H股发行筹备，构建“A+H”双资本平台</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: 股本数量变化 -->
+<section id="capital" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      股本数量变化过程：从IPO到大规模回购
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        摩尔线程自2025年科创板上市（发行价114.28元）以来，总股本保持相对稳定，约4.7亿股。[reference:5] 近期的核心资本动作并非扩张股本，而是通过真金白银的股份回购来稳定市场预期并储备激励筹码。
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">股本关键节点</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2025年：科创板IPO，确立约4.7亿股总股本基准</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2026年11月30日：约1.86亿股限售股（含战略配售）上市流通</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2026年11月：实控人提议5亿—10亿元股份回购计划</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">2026年11月回购计划概览</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">回购金额</span>
+              <span class="text-base font-semibold text-accent-600 dark:text-accent-400">5.00亿 - 10.00亿元</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">回购价格上限</span>
+              <span class="text-base font-semibold text-accent-600 dark:text-accent-400">511.00元/股</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">预计回购数量</span>
+              <span class="text-base font-semibold text-accent-600 dark:text-accent-400">97.85万 - 195.69万股</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">资金用途</span>
+              <span class="text-base font-semibold text-accent-600 dark:text-accent-400">员工持股计划或股权激励</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+          <i data-lucide="trending-up" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          市场信号：在限售股解禁期附近推出高额回购计划，且明确用于员工激励，展现了实控人对公司长期价值的信心，有效对冲了短期流动性压力。[reference:6]
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: 股权结构变化 -->
+<section id="equity" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      股权结构变化：实控人稳固控制，平台化持股
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        摩尔线程的股权结构设计体现了典型的硬科技初创企业特征：创始人通过直接持股与员工持股平台（有限合伙企业）相结合，在保持绝对控制权的同时，实现了核心团队的利益绑定。
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">实际控制人及一致行动人</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>张建中</strong>：直接持股约9.41%（约4424万股），为公司法定代表人、董事长兼总经理。[reference:7]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>南京神傲</strong>：管理咨询合伙企业（有限合伙），持股约12.38%，为实控人一致行动人及核心员工持股平台。[reference:8]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>杭州华傲等</strong>：其他一致行动企业，共同巩固控制权。</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">控制权稳定性分析</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="shield" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">张建中通过直接和间接方式，合计控制公司约31%至36.36%的股份及表决权。[reference:9]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="shield" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">上市前后，核心管理团队签署了一致行动协议及股份锁定承诺，确保战略执行的连续性。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          股权结构演变时间线
+        </h3>
+        <div class="relative pl-6 border-l-2 border-primary-300 dark:border-primary-700 space-y-6">
+          <div class="relative">
+            <div class="absolute -left-[31px] w-4 h-4 rounded-full bg-primary-500"></div>
+            <h4 class="text-sm font-semibold text-primary-700 dark:text-primary-300">2020年 - 公司创立</h4>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">张建中联合创始团队设立公司，初期股权集中于创始团队及早期天使投资。</p>
+          </div>
+          <div class="relative">
+            <div class="absolute -left-[31px] w-4 h-4 rounded-full bg-accent-500"></div>
+            <h4 class="text-sm font-semibold text-accent-700 dark:text-accent-300">2022-2024年 - 多轮融资与平台搭建</h4>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">引入多家战略投资者，同时设立南京神傲等有限合伙企业作为员工持股平台，完成股权架构规范化。</p>
+          </div>
+          <div class="relative">
+            <div class="absolute -left-[31px] w-4 h-4 rounded-full bg-primary-500"></div>
+            <h4 class="text-sm font-semibold text-primary-700 dark:text-primary-300">2025年 - 科创板IPO</h4>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">公开发行新股，公众持股比例提升，但张建中及其一致行动人仍保持绝对控制地位。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: 关联上市公司/企业关系 -->
+<section id="companies" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      关联企业与产业链协同关系
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        作为国产GPU龙头，摩尔线程虽无直接分拆上市的子公司矩阵，但其股东结构中包含了重要的产业资本，且与下游算力基础设施提供商形成了深度的业务协同与规范的关联交易。
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">战略投资者协同</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">电信运营商及大型国资背景基金</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>• 中国电信等下属子公司通过权益工具投资持有公司股权。[reference:10]</li>
+            <li>• 带来不仅是资金，更是智算中心建设、云服务采购等下游订单的潜在协同。</li>
+            <li>• 增强了公司在政企市场（To G / To B）的信用背书。</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="link" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">关联交易与业务规范</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">制度化、透明化的合作机制</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>• 公司制定严格的《关联交易管理办法》，确保交易公允。[reference:11]</li>
+            <li>• 2026年度日常关联交易预计额度公告，规范与关联方的软硬件采购及服务合作。</li>
+            <li>• 募集资金管理严格，部分用于子公司实施募投项目，提升资金使用效率。[reference:12]</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          业务协同洞察：摩尔线程的“全功能GPU”定位使其能够无缝对接传统图形工作站与新兴AI智算中心。与电信运营商等战投的绑定，为其“万卡级大规模智算集群”的落地提供了关键的场景验证与采购通道。[reference:13]
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: 员工持股与激励机制 -->
+<section id="employee" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      员工持股与激励机制：打造千人“研发铁军”
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        GPU行业是典型的人才密集型行业。摩尔线程通过“高薪酬+广覆盖的限制性股票激励+实控人回购兜底”的组合拳，将核心技术骨干的利益与公司长期价值深度绑定，构建了稳固的“事业共同体”。
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">2026年限制性股票激励计划</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="award" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>覆盖广泛：</strong>2026年5月19日，向1,042名激励对象首次授予60.7451万股。[reference:14]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="award" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>授予价格：</strong>320.40元/股，相较于市价具有一定折扣，体现激励属性。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="award" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>考核目标：</strong>与公司营收增长率、研发里程碑（如新一代架构流片、万卡集群交付）挂钩。</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">薪酬体系与高管绑定</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="users" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">核心高管（如张建中）年度薪酬（如720万元）与业绩目标紧密挂钩。[reference:15]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="users" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">实控人提议5-10亿元回购，明确用于员工持股计划，彰显“与员工共担共享”的决心。[reference:16]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="users" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">建立完善的研发职级晋升通道，技术专家可享受等同于管理层的激励待遇。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          激励效果与潜在矛盾
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          <strong>正向效果：</strong>超千人的激励覆盖面在A股半导体公司中名列前茅，极大稳定了研发基本盘，降低了核心人才被竞争对手挖角的风险。高研发占比（2025年研发占比超80%）得以维持，正是得益于这支稳定的铁军。[reference:17]
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          <strong>潜在矛盾：</strong>限制性股票的归属条件通常与短期财务指标（如营收增速）挂钩。在外部供应链受限或宏观需求波动时，若业绩未达预期，可能导致激励对象无法归属，进而引发核心员工士气波动。此外，高额的股份支付费用在短期内会对公司账面净利润造成一定摊销压力。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: 综合研判与关键结论 -->
+<section id="summary" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      综合研判与关键结论
+    </h2>
+    <div class="space-y-6">
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          1. 组织与战略阶段：从“技术突围”迈向“生态主导”
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          摩尔线程已成功跨越“有无”问题，当前正处于“花港”架构引领下的万卡级智算集群规模化商业落地期。公司战略重心从单一芯片研发，转向“芯片+系统+软件生态”的全栈能力输出，并积极筹备H股上市以拓宽国际融资渠道。[reference:18]
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          2. 财务表现：营收狂飙，跨越盈亏平衡临界点
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          财务数据验证了商业化进程：2025年营收达15.05亿元，同比增长243.37%。[reference:19] 2026年上半年营收17.36亿元，同比增长147%，归母净利润亏损大幅收窄至1156万元。[reference:20] 更值得注意的是，2026年第三季度单季实现营收15.52亿元，净利润约3769万元，标志着公司单季度盈利正式转正，跨越了硬科技企业最危险的“生死线”。[reference:21]
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          3. 治理与激励的“稳定器”作用
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          实控人张建中稳固的控制权（超30%）保证了战略定力，避免了短期资本干扰。同时，5-10亿元的回购计划与超千人的限制性股票激励，构成了强大的内部稳定器，确保在行业高强度竞争下，核心研发团队的凝聚力。
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          4. 核心风险提示
+        </h3>
+        <div class="space-y-4">
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>客户集中度风险。</strong> 财报显示公司客户集中度曾高达99%，虽然与大型政企/运营商合作能保障基础营收，但过度依赖少数大客户可能削弱议价能力，且存在单一客户订单波动的风险。[reference:22]
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>供应链与地缘政治风险。</strong> 作为GPU企业，先进制程代工、HBM内存等上游供应链的稳定性至关重要。外部出口管制政策的变动可能对产能交付造成直接冲击。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>研发高投入的持续压力。</strong> 尽管单季盈利转正，但全年维持超80%的研发营收占比意味着公司仍需持续“输血”。若后续产品迭代不及预期，可能再次陷入亏损扩大的泥潭。
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="trending-up" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          <strong>一句话总结：</strong>摩尔线程正处于国产全功能GPU商业化的破晓时刻，高研发投入与快速收窄的亏损预示着其正跨越生死线，实控人的稳固控制与千人激励计划为其向“生态主导者”迈进提供了坚实的组织保障。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本页面</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          本页综合摩尔线程-U（688795）公司公告、市场公开数据与本研究分析，系统梳理其管理层战略、股本与股权变化、关联企业关系与员工激励机制。
+        </p>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">研究范围</h3>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li>• 创始人战略演进与管理哲学</li>
+          <li>• 股本数量变化与回购动态</li>
+          <li>• 股权结构与控制权稳定性</li>
+          <li>• 关联企业协同与交易规范</li>
+          <li>• 员工持股与长效激励机制</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          本页面仅供教育与信息参考，不构成任何投资建议。数据基于公开信息整理，分析观点仅供参考，股市有风险，投资需谨慎。
+        </p>
+      </div>
+    </div>
+    <div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+      <p>© 2026 摩尔线程-U体系全景研究。保留所有权利。</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script>
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+
+  if (!menu) return;
+
+  const isOpen = menu.classList.toggle('mobile-menu-open');
+
+  menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+
+  if (button) {
+    button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  if (icon) {
+    icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+    lucide.createIcons();
+  }
+}
+
+function closeMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+
+  if (!menu) return;
+
+  menu.classList.remove('mobile-menu-open');
+  menu.setAttribute('aria-hidden', 'true');
+
+  if (button) {
+    button.setAttribute('aria-expanded', 'false');
+  }
+
+  if (icon) {
+    icon.setAttribute('data-lucide', 'menu');
+    lucide.createIcons();
+  }
+}
+
+// Progress Bar
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const scrolled = (winScroll / height) * 100;
+  document.getElementById('progressBar').style.width = scrolled + '%';
+});
+
+// Initialize AOS & Lucide
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  AOS.init({ duration: 800, once: true });
+
+  // 点击移动端导航后自动收起菜单
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => {
+      closeMobileMenu();
+    });
+  });
+
+  // Citation System
+  let i = 1, map = new Map();
+  document.querySelectorAll('[data-ref]').forEach(el => {
+    if (el.dataset.citationProcessed) return;
+    const raw = (el.getAttribute('data-ref')||'').trim();
+    if (!raw) return;
+    const parts = raw.split('|');
+    const url = parts[0].trim();
+    const idx = (parts[1]||'').trim() || map.get(raw) || (map.set(raw, String(i)), String(i++));
+    if (!el.textContent || !el.textContent.trim()) { el.dataset.citationProcessed = 'true'; return; }
+    const btn = document.createElement('sup'); btn.textContent = String(idx);
+    Object.assign(btn.style, { fontSize:'8px', color:'#fff', cursor:'pointer', top: '1px', fontWeight:'bold', backgroundColor:'#0284c7', borderRadius:'50%', transition:'all .15s', userSelect:'none', minWidth:'19px', height:'19px', marginLeft:'6px', display:'inline-flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 3px rgba(0,0,0,.2)', lineHeight:'1'});
+    btn.addEventListener('mouseenter', ()=> Object.assign(btn.style, { backgroundColor:'#0369a1', transform:'scale(1.12)' }));
+    btn.addEventListener('mouseleave', ()=> Object.assign(btn.style, { backgroundColor:'#0284c7', transform:'scale(1)' }));
+    btn.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); window.open(url, '_blank'); });
+    el.appendChild(btn); el.dataset.citationProcessed = 'true';
+  });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>

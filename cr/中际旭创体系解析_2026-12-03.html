@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中际旭创体系全景解析</title>
+<!-- Essential CDN Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+primary: {
+50: 'hsl(20, 90%, 95%)',
+100: 'hsl(20, 90%, 85%)',
+200: 'hsl(20, 90%, 75%)',
+300: 'hsl(20, 90%, 65%)',
+400: 'hsl(20, 90%, 55%)',
+500: 'hsl(20, 90%, 50%)',
+600: 'hsl(20, 90%, 45%)',
+700: 'hsl(20, 90%, 35%)',
+800: 'hsl(20, 90%, 25%)',
+900: 'hsl(20, 90%, 15%)'
+},
+accent: {
+50: 'hsl(30, 85%, 95%)',
+100: 'hsl(30, 85%, 85%)',
+200: 'hsl(30, 85%, 75%)',
+300: 'hsl(30, 85%, 65%)',
+400: 'hsl(30, 85%, 60%)',
+500: 'hsl(30, 85%, 55%)',
+600: 'hsl(30, 85%, 50%)',
+700: 'hsl(30, 85%, 40%)',
+800: 'hsl(30, 85%, 30%)',
+900: 'hsl(30, 85%, 20%)'
+}
+}
+}
+}
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<!-- Micro-interactions & Custom Styles -->
+<style>
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+body {
+  font-family: 'Noto Sans SC', ui-sans-serif, sans-serif;
+}
+h1, h2, h3, h4 {
+  font-family: 'Noto Serif SC', 'Noto Sans SC', serif;
+}
+.btn-interactive {
+  transition: all 0.2s ease-out;
+}
+.btn-interactive:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.btn-interactive:active {
+  transform: scale(0.95);
+}
+.card-interactive {
+  transition: all 0.3s ease-out;
+  border: 1px solid transparent;
+  --border-lightness: 40%;
+}
+.dark .card-interactive {
+  --border-lightness: 60%;
+}
+.card-interactive:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  filter: brightness(0.98);
+}
+.card-interactive[class*="primary"]:hover,
+.card-interactive[class*="white"]:hover,
+.card-interactive[class*="gray-"]:hover {
+  border-color: hsl(20, 90%, var(--border-lightness));
+}
+.card-interactive[class*="accent"]:hover {
+  border-color: hsl(30, 85%, var(--border-lightness));
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid hsl(0, 0%, 90%);
+}
+.dark th, .dark td {
+  border-bottom-color: hsl(0, 0%, 30%);
+}
+/* ===== moat-bar 评分条 ===== */
+.moat-bar {
+  height: 10px;
+  width: 100%;
+  background: hsl(0, 0%, 91%);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.dark .moat-bar {
+  background: hsl(0, 0%, 24%);
+}
+.moat-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, hsl(20, 90%, 50%), hsl(30, 85%, 55%));
+}
+.dark .moat-fill {
+  background: linear-gradient(90deg, hsl(20, 90%, 55%), hsl(30, 85%, 60%));
+}
+/* ===== 移动端导航菜单 ===== */
+#mobileMenu {
+  display: none;
+}
+
+#mobileMenu.mobile-menu-open {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  #mobileMenu {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  header .max-w-7xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  header .flex.items-center.justify-between > h1 {
+    font-size: 1rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    margin-right: 0.5rem;
+  }
+
+  #mobileMenu {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid rgba(20, 20, 20, 0.12);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dark #mobileMenu {
+    border-top-color: rgba(255, 255, 255, 0.15);
+  }
+
+  #mobileMenu a {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.5rem;
+    border-radius: 0.5rem;
+  }
+
+  #mobileMenu a:active {
+    background: rgba(20, 20, 20, 0.06);
+  }
+
+  .dark #mobileMenu a:active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* 桌面端导航：明确指定亮色/暗色文字，避免 dark 模式下依赖继承导致不可见 */
+@media (min-width: 768px) {
+  header nav[aria-label="桌面端导航"] a {
+    color: #374151;
+  }
+
+  .dark header nav[aria-label="桌面端导航"] a {
+    color: #e5e7eb;
+  }
+
+  header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 45%);
+  }
+
+  .dark header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 55%);
+  }
+}
+
+/* 防止固定 Header 在展开移动菜单时被内容裁剪 */
+header {
+  overflow: visible;
+}
+</style>
+<script>
+function toggleDarkMode() {
+document.documentElement.classList.toggle('dark');
+const isDark = document.documentElement.classList.contains('dark');
+document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+}
+</script>
+<style>section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}</style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+<!-- Floating Header -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-gray-50/90 dark:bg-gray-900/90 border-b border-primary-500/20 dark:border-primary-600/20">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<h1 class="text-xl font-bold text-primary-700 dark:text-primary-300">中际旭创体系全景解析</h1>
+    <!-- 桌面端导航 -->
+    <nav class="hidden md:flex space-x-6 flex-shrink-0" aria-label="桌面端导航">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+
+    <!-- 右侧按钮 -->
+    <div class="flex items-center space-x-2 flex-shrink-0">
+      <!-- 移动端汉堡菜单 -->
+      <button
+        type="button"
+        onclick="toggleMobileMenu()"
+        class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="打开或关闭导航菜单"
+        aria-controls="mobileMenu"
+        aria-expanded="false"
+        id="mobileMenuButton"
+      >
+        <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+      </button>
+
+      <!-- 暗色模式 -->
+      <button
+        type="button"
+        onclick="toggleDarkMode()"
+        class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="切换暗色模式"
+      >
+        <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none;"></i>
+        <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block;"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- 移动端导航菜单 -->
+  <div id="mobileMenu" aria-hidden="true">
+    <nav class="flex flex-col space-y-1">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+  </div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section id="overview" class="py-40 bg-primary-50/50 dark:bg-gray-900" data-aos="fade-up">
+<div class="max-w-5xl mx-auto px-6">
+<h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+中际旭创（300308）体系全景解析
+</h2>
+<p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+本页系统梳理了围绕中际旭创的核心议题：核心管理层刘圣的成长与战略演进、公司股本数量变化与百亿级回购分红、"实控人家族 + 产业创始人"的双元股权结构、子公司与关联资本运作（TeraHop 引战、产业基金），以及四期限制性股票激励与员工持股计划。通过把公司治理、资本运作、经营表现与人才机制放在同一框架内，帮助你快速理解这家"光模块之王"的全貌。
+</p>
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="user" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">管理层发展</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          刘圣从清华学子、朗讯工程师到 2026 年执掌董事长的战略迭代
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="database" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">股本与股权</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          A+H 双平台、双元股权结构与 50 亿 + 40 亿回购注销
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="pie-chart" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">关联与激励</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          TeraHop 引入淡马锡、四期股权激励与员工持股深度绑定
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 1: 创始人/核心管理层发展 -->
+<section id="founder" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      核心管理层：刘圣的创业历程与战略重心迁移
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        <span data-ref="https://www.tsinghua.org.cn/info/1014/42443.htm">刘圣，1971 年 7 月出生，清华大学 1989 级校友，后赴美深造获博士学位，曾任美国朗讯公司研发工程师、Pine Photonics Communications 中国研发中心负责人</span>。他的路径并非线性，而是在"技术创业—资本化—绑定全球大客户—全球化产能—国际化资本运作"之间逐级跃迁。2008 年他回国创业，在苏州工业园区创办苏州旭创科技（Innolight），以高速光模块为唯一主航道；2017 年借壳中际装备登陆 A 股；<span data-ref="https://www.jwview.com/jingwei/html/m/06-12/674839.shtml">2026 年 6 月 12 日，公司董事会选举刘圣为董事长（此前长期担任董事、总裁），任期三年</span>，标志着这位产业创始人正式全面执掌这家 A+H 双平台公司。
+      </p>
+      <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          关键转折：2026 年 6 月刘圣升任董事长，同年 7 月 30 日公司 H 股在香港联交所主板挂牌，完成"A+H"双重上市，<span data-ref="https://www.lexology.com/library/detail.aspx?g=a636a3dc-3513-4e40-9026-8315878fea42">基础发行募集资金总额约 534.1 亿港元，为近七年来港股最大募资项目</span>。公司由此进入"产业创始人全面掌舵 + 全球化资本市场运作"的新阶段。
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">早期：技术创业与产品卡位</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2008 年创办苏州旭创，聚焦 10G→40G→100G 高速光模块，以"技术+快节奏迭代"切入北美供应链</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="https://www.jiemian.com/article/1549793.html">2016 年 9 月中际装备披露并购方案：发行 206,642,054 股（13.55 元/股）作价 28.00 亿元收购苏州旭创 100% 股权，并配套融资约 4.9 亿元</span>，2017 年 7 月完成证券化并更名中际旭创</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">扩张逻辑：先绑定大客户与技术代际，再用资本平台放大产能</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">中期：扩产与大客户绑定</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2019—2022 年完成 400G/800G 卡位，深度绑定北美云厂商与英伟达等算力龙头，<span data-ref="https://indices.cnfin.com/jrzs/wenzixiangqingye/detail/20251128/4342273_1.html">八成营收来自海外，产品嵌入全球超 90% 顶级通信设备商供应链</span></span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2021 年向特定对象发行股票，募投铜陵旭创高端光模块产业园三期等项目，2025 年全部实施完毕</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">产能出海：国内（苏州、铜陵、上海）+ 泰国沙拉武里基地 + 新加坡 + 北美多点布局</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          近期：1.6T 放量元年与"A+H"国际化
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          2025 年，AI 算力基建进入训练与推理并行时代，800G、1.6T 高端光模块需求爆发。公司全年营业收入 382.40 亿元、同比增长 60.25%，归母净利润 107.97 亿元、同比翻倍（+108.78%），其中光模块业务收入 374.57 亿元，独挑大梁。2026 年上半年营收 417.78 亿元、同比 +182.49%，归母净利润 136.51 亿元、同比 +241.70%，光模块销量同比翻倍；<span data-ref="https://www.zj-innolight.com/cn/newsinfo/233.html">2026 年前三季度营收 695.47 亿元、同比 +178.13%，归母净利润 222.38 亿元、同比 +211.81%</span>。2025 年 11 月公司启动 H 股筹备，2026 年 7 月 30 日 H 股正式挂牌，<span data-ref="https://m.zhidx.com/p/580378.html">发行价 980 港元/股，基础发行 5,450 万股，募资总额约 534 亿港元</span>，H 股其后获纳入 MSCI 中国指数。
+        </p>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md mt-6">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">刘圣的管理哲学与近期战略重点</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>研发与技术代际优先。</strong>2026 年前三季度研发费用 18.63 亿元、同比 +97.04%；公司在 2026 年 4 月投资者交流中明确，2026 年 1.6T 与 800G 都将有较大规模需求和出货，<span data-ref="http://pdf.dfcfw.com/pdf/H2_AN202604241821557866_1.PDF">并正积极准备 6.4T NPO、12.8T XPO 等新产品的研发与送测</span>。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>全球化人才与治理。</strong>股权激励覆盖泰国、菲律宾、马来西亚、新加坡、美国及中国台湾等地的核心技术与业务人员；<span data-ref="http://static.cninfo.com.cn/finalpage/2026-03-31/1225056491.PDF">非独立董事及高管薪酬由基本薪酬和绩效薪酬组成，绩效薪酬占比不低于 50%</span>，2025 年刘圣薪酬 418.34 万元，为"易中天"三家公司董事长中最高。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>资本运作组合拳。</strong>H 股募资到账后，公司连续实施"回购 + 注销 + 大额中期分红"：年内先完成约 50 亿元回购并全部注销，再推 20 亿—40 亿元第二轮回购；2026 年中期每 10 股派 12 元、合计派现 14.07 亿元。同时以 LP 身份参与设立<span data-ref="https://www.21jingji.com/article/20251010/herald/cb8a37d9475c00f74eb5fde2ba5f1a88.html">国泰海通中际旭创科技股权投资基金（昆山）</span>，向产业链上下游延伸。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          <strong>治理语境提示：</strong>公司为"实控人家族控股 + 产业创始人主导经营"的双元结构。控股股东为山东中际投资控股有限公司，实际控制人为王伟修、王晓东；刘圣则以董事长、总裁及第二大股东集团核心的身份主导经营。2026 年 6 月刘圣升任董事长，被市场解读为经营话语权进一步向产业团队集中，但双元结构的协调成本仍是长期治理观察点。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 2: 股本数量变化 -->
+<section id="capital" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      股本数量变化：从借壳增发到 H 股扩容与回购注销
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        与"股本长期不动"的公司不同，中际旭创的股本史是一部"外延注入 + 转增 + 激励行权 + H 股扩容 + 回购注销"的连续剧本。2017 年发行股份购买资产奠定主体，2019 年实施资本公积转增，2021 年定增扩产，2023 年以来多期股权激励行权持续小幅摊薄，2026 年 7 月 H 股发行使总股本升至约 11.78 亿股，随后约 50 亿元回购股份全部注销，总股本回落至约 11.72 亿股。
+      </p>
+      <div class="overflow-x-auto mt-8">
+        <table class="bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md overflow-hidden">
+          <thead>
+            <tr class="bg-primary-100/70 dark:bg-primary-900/40">
+              <th class="text-primary-800 dark:text-primary-200 font-semibold">时间</th>
+              <th class="text-primary-800 dark:text-primary-200 font-semibold">事项</th>
+              <th class="text-primary-800 dark:text-primary-200 font-semibold">对总股本的影响</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">2017 年 8 月</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="http://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=300308&id=3299501">发行股份购买资产收购苏州旭创 100% 股权（作价 28.00 亿元，发行 206,642,054 股、13.55 元/股），并配套融资约 4.9 亿元</span></td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">+2.07 亿股（另含配套融资新增），公司更名中际旭创</td>
+            </tr>
+            <tr>
+              <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">2019 年 6 月</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=300308&id=9049092">2018 年度权益分派：资本公积转增股本 203,933,537 股</span></td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">总股本增至 713,767,381 股（约 7.14 亿股）</td>
+            </tr>
+            <tr>
+              <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">2021 年 11 月</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="https://vip.stock.finance.sina.com.cn/corp/view/vISSUE_MarketBulletinDetail.php?stockid=300308&id=7639263">向特定对象发行 A 股新增股份上市，募投铜陵旭创高端光模块产业园三期及补充流动资金（2025 年项目全部实施完毕）</span></td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">股本增至 7.9 亿股量级</td>
+            </tr>
+            <tr>
+              <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">2023—2026 年</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">第二、三、四期限制性股票激励计划授予与归属、员工持股计划实施，股份来源为公司增发</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">逐年小幅增加（如 2025 年 6 月 103 人归属 200.06 万股、2026 年 3 月 99 人归属 248.22 万股）</td>
+            </tr>
+            <tr>
+              <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">2026 年 7 月 30 日</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="https://wap.eastmoney.com/a/202607303826987971.html">H 股在香港联交所主板挂牌：发行 5,450 万股 H 股（发行价 980 港元/股），净募资 528.91 亿港元；超额配售权 817.5 万股全额行使后合计 6,267.5 万股，总募资约 614 亿港元</span></td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">总股本增至约 11.78 亿股（A+H）</td>
+            </tr>
+            <tr>
+              <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">2026 年 8—10 月</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="https://www.cls.cn/detail/2506081">约 50 亿元回购完成后，拟将回购股份全部注销并减少注册资本（原拟用于股权激励或员工持股计划）</span></td>
+              <td class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="https://www.cls.cn/detail/2538121">注销完成后总股本由 11.78 亿股减少至 11.72 亿股</span></td>
+            </tr>
+            <tr>
+              <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">2026 年 11 月 18 日</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">第二轮回购 20 亿—40 亿元，回购价格上限为交易均价的 150%，明确"护盘 + 激励储备"双重用途</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">进行中</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">当前股本与市值快照（2026-12-03）</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">总股本</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">约 11.78 亿股（注销后约 11.72 亿股）</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">A 股收盘价（12 月 2 日）</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">483.92 元/股</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">总市值（约）</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">5,670 亿元</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">股东户数（2026-10-30）</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">237,107 户（户均约 4,968 股）</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">2026 年前三季度每股收益</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">19.78 元/股</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">分红与回购：真金白银的股东回报</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="https://finance.cnr.cn/ycbd/20260422/t20260422_527595480.shtml">2025 年度分红：每 10 股派 10 元（含税），不送股、不转增，股权登记日 2026 年 4 月 29 日</span></span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-10-23/164b4f4b-4300-4847-b351-815ae6c9ad5c.pdf">2025 年中期每 10 股派 4 元（合计 4.44 亿元）；2026 年中期每 10 股派 12 元（合计 14.07 亿元，除权除息日 2026 年 10 月 12 日）</span></span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">回购：2026 年 8 月 31 日通过回购方案，9 月完成约 50 亿元回购，10 月变更为全部注销；11 月启动 20 亿—40 亿元第二轮回购，年内两度回购金额已超 50 亿元</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">大股东增减持记录</h3>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">产业创始人阵营（刘圣及一致行动人）</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">2021 年 10 月：刘圣披露简式权益变动报告书，减持公司股份</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="https://m.cnfin.com/gs-lb//zixun/20250918/4305510_1.html">2025 年 9 月：益兴福及一致行动人减持 463.41 万股（占总股本 0.4171%），合计持股比例由 9.417% 降至 8.9999%，套现超 10 亿元；近三年累计套现超 40 亿元</span></span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">2026 年：益兴福单一主体持股降至 4,662.72 万股（约 3.96%），仍列前十大股东</span>
+              </li>
+            </ul>
+          </div>
+          <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">控股股东阵营（中际控股、王伟修、王晓东）</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="https://www.jiemian.com/article/14856063.html">2026 年 7 月 29—30 日：因 H 股上市稀释、股权激励行权及二级市场减持 621 万股 A 股（套现超 53 亿元），合计持股比例下降 1.46%</span></span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="https://www.cls.cn/detail/2472250">质押率低：截至 2026 年 9 月 1 日，王伟修及一致行动人累计质押 667.8 万股，仅占其合计持股的 3.45%、总股本的 0.57%</span></span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">知名个人股东章建平 2026 年二季度末曾列第九大股东，9 月已退出前十大股东名单，显示高位筹码换手剧烈</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+          <i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          市场反应：2026 年 6 月 18 日公司股价收报 1,367.88 元、市值 1.5 万亿元、超越贵州茅台，从万亿市值升至 1.5 万亿仅用 56 天；7 月 28 日单日大跌 15.69% 至 908 元后公司连夜推出大额回购；<span data-ref="http://www.cb.com.cn/index/show/zj/cv/cv135404781268">至 11 月股价较 6 月高点最大回撤超 70%，公司以"连续回购 + 下一代技术卡位 + 被动指数资金扩容"的组合拳稳定预期</span>。减持与回购并存，是理解本轮股本与信心博弈的关键。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 3: 股权结构变化 -->
+<section id="equity" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      股权结构变化：双元格局下的控制权与公众化
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        中际旭创的股权结构在中国科技制造业中颇为独特：它并非"创始人一言堂"，而是"实控人家族控股 + 产业创始人主导经营"的双元格局。控股股东为山东中际投资控股有限公司（简称"中际控股"），实际控制人为王伟修、王晓东——来自原中际电工装备体系；而公司真正的产业灵魂刘圣，则通过苏州益兴福、苏州云昌锦等持股平台持有重要股权，并以董事长、总裁身份掌舵经营。2026 年 H 股发行与大股东减持使持股进一步分散、公众化程度提升，但两大阵营的合作格局延续至今。
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">控股股东与实控人</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="https://static.cninfo.com.cn/finalpage/2023-07-18/1217323736.PDF">2023 年 7 月权益变动后，中际控股、王伟修、王晓东合计持股 17.75%</span>；2026 年 7 月末 H 股发行与减持后进一步降至约 16.5%</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2026 年 9 月 30 日前十大股东中，<span data-ref="https://wallstreetcn.com/articles/3784772">中际控股持股 10.31%、王伟修持股 5.92%、香港中央结算有限公司持股 5.39%</span>，王晓东持少量股份</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">王伟修、王晓东为父子（家族）关系，长期担任董事，王晓东现为执行董事</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">刘圣及一致行动人</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="http://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=300308&id=7639266">苏州益兴福、苏州云昌锦的普通合伙人及执行事务合伙人均为苏州工业园区天庭阙企业管理有限公司，天庭阙由刘圣 100% 持股</span>，构成一致行动关系</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2025 年 9 月减持后益兴福及一致行动人合计持股 8.9999%；2026 年益兴福单一主体持股 4,662.72 万股（约 3.96%）</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">刘圣 2026 年 6 月升任董事长，实现"经营权 + 话语权"同步上台阶</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          股权结构演变时间线
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md overflow-hidden">
+            <thead>
+              <tr class="bg-accent-100/70 dark:bg-accent-900/40">
+                <th class="text-accent-800 dark:text-accent-200 font-semibold">时点</th>
+                <th class="text-accent-800 dark:text-accent-200 font-semibold">股权格局</th>
+                <th class="text-accent-800 dark:text-accent-200 font-semibold">治理含义</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">2017 年重组后</td>
+                <td class="text-sm text-gray-700 dark:text-gray-300">中际控股（王伟修家族）保持控股股东地位，刘圣及益兴福等成为重要股东，双方签署持股比例承诺</td>
+                <td class="text-sm text-gray-700 dark:text-gray-300">"控股家族 + 创始团队"双元结构成型</td>
+              </tr>
+              <tr>
+                <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">2021 年 10—11 月</td>
+                <td class="text-sm text-gray-700 dark:text-gray-300">刘圣披露权益变动（减持）；向特定对象发行完成，机构股东进入</td>
+                <td class="text-sm text-gray-700 dark:text-gray-300">股权开始分散化、机构化</td>
+              </tr>
+              <tr>
+                <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">2023 年 7 月</td>
+                <td class="text-sm text-gray-700 dark:text-gray-300">中际控股、王伟修、王晓东合计持股 17.75%</td>
+                <td class="text-sm text-gray-700 dark:text-gray-300">控制权比例不高，但一致行动安排稳定</td>
+              </tr>
+              <tr>
+                <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">2025 年 9 月</td>
+                <td class="text-sm text-gray-700 dark:text-gray-300">益兴福及一致行动人减持至 8.9999%</td>
+                <td class="text-sm text-gray-700 dark:text-gray-300">创始团队阶段性兑现，市场关注度高</td>
+              </tr>
+              <tr>
+                <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">2026 年 7—9 月</td>
+                <td class="text-sm text-gray-700 dark:text-gray-300">H 股发行 6,267.5 万股（约 5.3%），控股股东方持股比例下降 1.46%；HKSCC Nominees 成为重要登记股东</td>
+                <td class="text-sm text-gray-700 dark:text-gray-300">A+H 结构确立，国际投资者进入股东名册</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          控制权稳定性分析
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          从静态比例看，实控人合计约 16.5%、刘圣方约 4%—6%、H 股与北向通道（HKSCC Nominees、香港中央结算）合计超 10%，公司没有任何一方拥有绝对控制力。但动态上，两大阵营自 2017 年以来持续合作、分工清晰——王伟修家族提供资本平台与控股地位，刘圣团队提供产业能力与全球客户资源——控制权实质稳定。低质押率（占总股本 0.57%）进一步降低了被动平仓风险。
+        </p>
+        <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+          <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+            <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            <strong>合规历史提示：</strong><span data-ref="https://www.csrc.gov.cn/shandong/c104218/c1616656/content.shtml">山东证监局曾对中际控股、王伟修、王晓东出具警示函，涉及 2017 年重组中"未质押部分持股比例较刘圣及其一致行动人高出 5%"的承诺履行，以及 2017—2018 年间的股份变动行为</span>。这一历史瑕疵提示：双元股权结构下，承诺管理与信息披露合规是长期治理的必修课。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 4: 关联上市公司/企业关系 -->
+<section id="companies" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      关联企业矩阵：子公司、TeraHop 引战与产业生态
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        中际旭创没有"A 股系"分拆上市公司，其关联体系由"核心制造子公司 + 海外资本平台 + 产业基金 + 全球客户生态"四层构成。核心是苏州旭创（光模块主体）与铜陵旭创（高端光模块产业园），海外则通过苏州智达泰跃持有的新加坡平台 TeraHop Pte. Ltd. 引入淡马锡、阿布扎比投资局等国际资本，为全球化交付与地缘风险管理提供架构支撑。
+      </p>
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">苏州旭创 / 铜陵旭创</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">核心制造与研发主体</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>产品覆盖 10G 至 1.6T 全系列，400G/800G/1.6T 全球领先</li>
+            <li>铜陵高端光模块产业园三期 2025 年实施完毕</li>
+            <li>2025 年光模块业务收入 374.57 亿元</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="globe" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">TeraHop Pte. Ltd.（新加坡）</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">海外资本与经营平台（控股孙公司）</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li><span data-ref="https://m.dzplus.dzng.com/share/general/0/NEWS2918628XPCVTZEHCUQDF">2025 年 11 月获淡马锡、阿布扎比投资局相关主体合计出资 5.17 亿美元增资</span></li>
+            <li>2026 年 1 月发行管理层认股权证（约占增资后股本 5%），构成关联交易</li>
+            <li>2026 年 3 月调整增资交割方案，仍保持控股</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="cpu" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">储翰科技 / 君歌电子 / 智驰领驭</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">光组件与汽车光电子第二曲线</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>储翰科技：光器件/光组件</li>
+            <li><span data-ref="http://pdf.dfcfw.com/pdf/H2_AN202504201659436130_1.PDF">君歌电子（2024 年并表）、苏州智驰领驭：汽车光电子与智能驾驶相关</span></li>
+            <li>与光模块主业形成"速率升级 + 车载"双轮</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          TeraHop 增资与关联交易：引战背后的战略意图
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          <span data-ref="http://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=300308&id=11627586">2025 年 11 月，公司公告全资孙公司 VINCREST 与新股东 Platinum Orchid、Daxue Investments（淡马锡间接持股）、True Light 等合计出资 5.17 亿美元认购 TeraHop 16,089,272 股普通股，增资后中际旭创通过苏州智达泰跃保持控股</span>。2026 年 1 月，控股孙公司向管理层发行占增资后股本 5% 的认股权证，构成关联交易；该等安排一方面优化了海外平台的资产负债结构、绑定核心管理团队，另一方面在上市公司报表中形成了回购义务——2026 年三季度末长期应付款达 50.63 亿元、同比增长 462.44%，主要即"子公司增资事项涉及的回购义务增加"。
+        </p>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">业务协同</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">客户协同：产品嵌入全球超 90% 顶级通信设备商供应链，深度绑定北美云厂商与英伟达等算力龙头，八成营收来自海外</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">产能协同：中国境内、新加坡、泰国三地经营，泰国沙拉武里基地已实现量产，有效对冲关税与地缘风险</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">资本协同：国泰海通中际旭创科技股权投资基金（昆山）以 LP 身份布局产业链上游</span>
+              </li>
+            </ul>
+          </div>
+          <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">同业格局："易中天"三巨头</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="http://dianzibao.cb.com.cn/html/2026-11/09/content_342000.htm?div=-1">新易盛、中际旭创、天孚通信（"易中天"）2026 年前三季度归母净利润合计约 350 亿元，其中中际旭创 222.38 亿元居首</span></span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">2026 年一季度三家公司合计营收近 292 亿元、归母净利润合计超 90 亿元，中际旭创单季营收约 195 亿元</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">2026 年 9 月下旬以来三家股价均自高点接近"腰斩"，行业估值与 AI 资本开支预期高度共振</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+          <i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          风险提示：TeraHop 增资附带的回购义务与认股权证，使少数股东权益、关联交易定价公允性、表外安排透明度成为持续治理议题；同时，公司八成收入来自海外、大客户高度集中，任何 AI 资本开支节奏、技术路线（CPO/硅光）或贸易政策的变化，都会通过这条生态链迅速传导至报表。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 5: 员工持股与激励 -->
+<section id="employee" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      员工持股与激励机制：全球化的"第二类限制性股票"体系
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        中际旭创的激励逻辑是"以增量业绩换增量股权"：通过四期限制性股票激励计划（第二类限制性股票，向激励对象增发 A 股）覆盖境内外核心管理、技术与业务人员，配合员工持股计划、大额现金分红与回购注销，把核心团队利益与公司成长深度绑定。2025 年公司营收、净利双双翻倍式增长，激励考核目标被大幅超额完成，机制有效性得到实证。
+      </p>
+      <div class="overflow-x-auto mt-8">
+        <table class="bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md overflow-hidden">
+          <thead>
+            <tr class="bg-primary-100/70 dark:bg-primary-900/40">
+              <th class="text-primary-800 dark:text-primary-200 font-semibold">计划</th>
+              <th class="text-primary-800 dark:text-primary-200 font-semibold">关键节点</th>
+              <th class="text-primary-800 dark:text-primary-200 font-semibold">规模与对象</th>
+              <th class="text-primary-800 dark:text-primary-200 font-semibold">归属与考核</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">第二期限制性股票</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">2022—2024 年分批归属</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">中层管理及核心技术（业务）人员</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">以苏州旭创净利等为考核线（如 2023 年度净利不低于 11.81 亿元）</td>
+            </tr>
+            <tr>
+              <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">第三期限制性股票</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="https://pdf.dfcfw.com/pdf/H2_AN202603301820868457_1.pdf">2023 年 11 月 24 日首次授予；2025 年 6 月第一个归属期 103 人归属 200.06 万股；2026 年 3 月第二个归属期 99 人归属 248.22 万股</span></td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">首次授予 798.6 万股 + 预留 112 万股（合计约 1.1% 总股本）；刘圣获授 32 万股，王晓丽 25 万股、王军 22 万股、莫兆熊 28 万股、郑学哲 22 万股，并覆盖泰国、菲律宾、马来西亚、新加坡、美国及中国台湾籍核心人员</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">授予价 52.33 元（调整后 36.16 元）；按 20%/25%/25%/30% 四期归属；公司层面考核 2024 年营收≥147 亿元或归母净利≥26.60 亿元、2025 年累计≥330 亿元或≥56.60 亿元、2026 年累计更高目标；个人绩效需达 A/B/C</td>
+            </tr>
+            <tr>
+              <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">第四期限制性股票</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">2025 年 3 月披露草案，2026 年 5 月推进首次授予部分归属</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">中层管理及核心技术（业务）人员为主</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">分三期按 30%：30%：40% 归属；公司业绩考核不达标则当年计划归属股票全部取消归属并作废失效</td>
+            </tr>
+            <tr>
+              <td class="text-sm text-gray-700 dark:text-gray-300 font-medium">第三期员工持股计划</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">2023 年 3 月 20 日成立</td>
+              <td class="text-sm text-gray-700 dark:text-gray-300"><span data-ref="https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=300308&id=11379776">符合条件的员工 250 人持有 800.89 万股（0.72%）；至 2026 年 9 月末持股 1,050.57 万股（0.95%），仍列前十大流通股东</span></td>
+              <td class="text-sm text-gray-700 dark:text-gray-300">员工自筹 + 合法薪酬等来源，按市价持有并长期锁定</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">考核目标 vs 实际达成</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2024 年考核线：营收 147 亿元或归母净利 26.60 亿元 → 实际营收约 238.62 亿元、归母净利约 51.71 亿元，大幅超额</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2025 年累计考核线：营收 330 亿元或归母净利 56.60 亿元 → 2024—2025 累计营收约 621 亿元、累计归母净利约 159.7 亿元</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">考核口径为"不扣除存续股权激励及员工持股计划当期成本摊销的扣非归母净利润"，兼顾了激励成本对报表的扰动</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">薪酬、分红与特色机制</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">薪酬结构：非独立董事及高管 = 基本薪酬 + 绩效薪酬，绩效占比不低于 50%；刘圣 2025 年薪酬 418.34 万元</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">现金共享：2026 年中期每 10 股派 12 元、合计 14.07 亿元，叠加 2025 年度每 10 股派 10 元，分红节奏显著加快</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">全球化激励：外籍核心人员获授限制性股票；TeraHop 层面发行管理层认股权证（约 5%），以境外平台绑定国际化团队</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">人才梯队：2025 年当期领取薪酬员工 11,625 人，公司持续开展全球校园招聘并提供行业有竞争力的薪酬与福利体系</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          激励效果与潜在矛盾
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          正面看，激励体系与业绩增长形成了正循环：考核目标被大幅超额完成，员工持股计划按 2026 年 12 月初股价对应市值约 50 亿元，核心团队分享了公司从百亿到七百亿营收的跃迁；回购股份原计划注入激励池、后转为注销，客观上提升了每股含金量。
+        </p>
+        <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+          <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+            <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            <strong>矛盾一：股价大幅回撤侵蚀激励价值。</strong>2026 年 6 月高点至 12 月初，股价回撤超 60%（盘中高点计最大回撤超 70%），限制性股票与员工持股计划的账面浮盈大幅缩水，若市场长期低迷，可能影响激励的"留人"效果。
+          </p>
+        </div>
+        <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg mt-4">
+          <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+            <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            <strong>矛盾二：减持与护盘的信号张力。</strong>2025—2026 年创始团队与控股股东方持续减持（益兴福系近三年套现超 40 亿元、控股股东方减持 621 万股套现超 53 亿元），与公司层面"50 亿注销 + 40 亿再回购"形成对冲信号。如何在"个人财富管理"与"公司信心管理"之间取得平衡，是双元治理结构下的长期课题。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 6: 综合研判 -->
+<section id="summary" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      综合研判与关键结论
+    </h2>
+    <div class="space-y-6">
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          1. 组织与战略进入"全球化平台"新阶段
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          中际旭创已完成从"借壳而来的技术公司"到"A+H 双平台全球化龙头"的蜕变：2026 年既是 1.6T 放量元年，也是国际化资本运作元年——H 股募资净额 528.91 亿港元到账、纳入 MSCI 中国指数、刘圣升任董事长。公司主要经营位于中国境内、新加坡与泰国，八成营收来自海外，组织形态更接近"跨国科技制造企业"而非传统 A 股公司。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          但双元股权结构意味着，战略执行需要实控人家族与产业团队的高度协同；刘圣全面掌舵后，治理效率能否进一步提升，是组织层面的核心观察点。
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          2. 财务表现：高增长确定，但扰动项在累积
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          2025 年营收 382.40 亿元（+60.25%）、归母净利润 107.97 亿元（+108.78%）；2026 年前三季度营收 695.47 亿元（+178.13%）、归母净利润 222.38 亿元（+211.81%），加权平均净资产收益率高达 44.26%，经营活动现金流净额 80.08 亿元（+46.81%），业绩含金量较高。毛利率亦随高端产品占比提升而改善。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          扰动项同样明显：H 股募资以港币到账叠加美元、港币汇率走弱，2026 年前三季度财务费用达 11.36 亿元（同比 +2,516.09%），第三季度募集资金事项合计形成净损失约 2.54 亿元、公允价值变动损失约 5.90 亿元；应收账款 173.09 亿元、存货 238.78 亿元随订单高增，营运资金与减值管理的压力在上升。
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          3. 关联资本运作与员工激励是"稳定器"
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          TeraHop 引入淡马锡、阿布扎比投资局等国际资本，为海外产能与全球交付提供了架构与信用背书；四期股权激励 + 员工持股 + 大额分红 + 回购注销，把核心团队与公众股东利益拉到同一侧。在行业估值剧烈波动期，这种"内外协同"是公司穿越周期的缓冲垫。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          未来需重点观察：6.4T NPO / 12.8T XPO 能否按时工程化、H 股募资能否转化为下一代产能与研发优势，以及激励机制在股价大幅波动后的持续有效性。
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          4. 多维度竞争力评分
+        </h3>
+        <div class="space-y-5">
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-sm font-medium text-gray-700 dark:text-gray-300">管理层能力与战略执行力</span>
+              <span class="text-sm font-semibold text-primary-600 dark:text-primary-400">92 / 100</span>
+            </div>
+            <div class="moat-bar"><div class="moat-fill" style="width: 92%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-sm font-medium text-gray-700 dark:text-gray-300">技术护城河（1.6T→12.8T 储备）</span>
+              <span class="text-sm font-semibold text-primary-600 dark:text-primary-400">88 / 100</span>
+            </div>
+            <div class="moat-bar"><div class="moat-fill" style="width: 88%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-sm font-medium text-gray-700 dark:text-gray-300">客户绑定与全球交付能力</span>
+              <span class="text-sm font-semibold text-primary-600 dark:text-primary-400">90 / 100</span>
+            </div>
+            <div class="moat-bar"><div class="moat-fill" style="width: 90%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-sm font-medium text-gray-700 dark:text-gray-300">财务质量（现金流、ROE）</span>
+              <span class="text-sm font-semibold text-primary-600 dark:text-primary-400">85 / 100</span>
+            </div>
+            <div class="moat-bar"><div class="moat-fill" style="width: 85%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-sm font-medium text-gray-700 dark:text-gray-300">激励机制与人才绑定</span>
+              <span class="text-sm font-semibold text-primary-600 dark:text-primary-400">86 / 100</span>
+            </div>
+            <div class="moat-bar"><div class="moat-fill" style="width: 86%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-sm font-medium text-gray-700 dark:text-gray-300">治理结构确定性（双元股权、减持扰动）</span>
+              <span class="text-sm font-semibold text-accent-600 dark:text-accent-400">68 / 100</span>
+            </div>
+            <div class="moat-bar"><div class="moat-fill" style="width: 68%;"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          5. 风险提示
+        </h3>
+        <div class="space-y-4">
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>AI 资本开支周期与大客户集中。</strong>公司业绩与北美云厂商、英伟达等算力投资高度共振，2026 年 9 月下旬以来"易中天"三家股价均接近腰斩，反映市场对 AI 基建节奏的分歧。一旦重点客户资本开支增速放缓，收入与估值可能双重承压。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>技术路线迭代（CPO/硅光/NPO）。</strong>光模块行业技术代际更替快，6.4T NPO、12.8T XPO 等新产品尚处研发送测阶段，若 CPO 等方案加速渗透而公司跟进滞后，现有 800G/1.6T 产品线的高毛利窗口可能收窄。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>地缘、汇率与海外经营。</strong>八成收入来自海外、产能分布于泰国、新加坡等地，2026 年前三季度汇兑相关财务费用高达 11.36 亿元；关税、出口管制与汇率波动将持续影响利润表与供应链布局。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>治理与减持扰动。</strong>实控人持股仅约 16.5%、双元结构协调成本存在，且 2025—2026 年两大股东阵营均有减持记录（历史承诺履行亦曾被出具警示函）。尽管回购注销与大额分红形成对冲，投资者仍需持续跟踪股东行为与关联交易（TeraHop 回购义务、认股权证）的透明度。
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="trending-up" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          一句话总结：中际旭创已经证明了"技术代际 + 大客户绑定 + 全球化产能"的胜利，下一程的关键不在需求端，而在技术领先能否持续兑现、全球化架构能否对冲地缘风险、以及双元治理能否把减持与护盘的张力转化为长期主义——这三点，决定它能否守住"光模块之王"的王座。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+<div class="max-w-5xl mx-auto px-6">
+<div class="grid md:grid-cols-3 gap-8">
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本页面</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页综合公司公告（2025 年年度报告、2026 年半年度报告及三季度报告、股权激励与回购公告、H 股上市文件）、监管公开信息与市场数据，系统梳理中际旭创的管理层历程、股本与股权变化、关联资本运作与员工激励机制。
+</p>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">研究范围</h3>
+<ul class="space-y-2 text-sm text-gray-400">
+<li>• 核心管理层战略演进</li>
+<li>• 股本数量变化与回购分红</li>
+<li>• 股权结构与控制权稳定性</li>
+<li>• 关联企业与产业生态</li>
+<li>• 员工持股与股权激励</li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页面仅供教育与信息参考，不构成投资建议。数据基于公开信息整理（截至 2026 年 12 月 3 日），财务数字四舍五入保留两位小数，分析观点仅供参考。
+</p>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+<p>© 2026 中际旭创体系全景研究。保留所有权利。</p>
+</div>
+</div>
+</footer>
+<!-- Scripts -->
+<script>
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+
+  if (!menu) return;
+
+  const isOpen = menu.classList.toggle('mobile-menu-open');
+
+  menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+
+  if (button) {
+    button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  if (icon) {
+    icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+    lucide.createIcons();
+  }
+}
+
+function closeMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+
+  if (!menu) return;
+
+  menu.classList.remove('mobile-menu-open');
+  menu.setAttribute('aria-hidden', 'true');
+
+  if (button) {
+    button.setAttribute('aria-expanded', 'false');
+  }
+
+  if (icon) {
+    icon.setAttribute('data-lucide', 'menu');
+    lucide.createIcons();
+  }
+}
+
+// Progress Bar
+window.addEventListener('scroll', () => {
+const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+const scrolled = (winScroll / height) * 100;
+document.getElementById('progressBar').style.width = scrolled + '%';
+});
+// Initialize AOS & Lucide
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  AOS.init({ duration: 800, once: true });
+
+  // 点击移动端导航后自动收起菜单
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => {
+      closeMobileMenu();
+    });
+  });
+
+  // Citation System
+  let i = 1, map = new Map();
+  document.querySelectorAll('[data-ref]').forEach(el => {
+    if (el.dataset.citationProcessed) return;
+    const raw = (el.getAttribute('data-ref')||'').trim();
+    if (!raw) return;
+    const parts = raw.split('|');
+    const url = parts[0].trim();
+    const idx = (parts[1]||'').trim() || map.get(raw) || (map.set(raw, String(i)), String(i++));
+    if (!el.textContent || !el.textContent.trim()) { el.dataset.citationProcessed = 'true'; return; }
+    const btn = document.createElement('sup'); btn.textContent = String(idx);
+    Object.assign(btn.style, { fontSize:'8px', color:'#fff', cursor:'pointer', top: '1px', fontWeight:'bold', backgroundColor:'#0284c7', borderRadius:'50%', transition:'all .15s', userSelect:'none', minWidth:'19px', height:'19px', marginLeft:'6px', display:'inline-flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 3px rgba(0,0,0,.2)', lineHeight:'1'});
+    btn.addEventListener('mouseenter', ()=> Object.assign(btn.style, { backgroundColor:'#0369a1', transform:'scale(1.12)' }));
+    btn.addEventListener('mouseleave', ()=> Object.assign(btn.style, { backgroundColor:'#0284c7', transform:'scale(1)' }));
+    btn.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); window.open(url, '_blank'); });
+    el.appendChild(btn); el.dataset.citationProcessed = 'true';
+  });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>

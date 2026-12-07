@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天数智芯体系全景解析</title>
+<!-- Essential CDN Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+primary: {
+50: 'hsl(20, 90%, 95%)',
+100: 'hsl(20, 90%, 85%)',
+200: 'hsl(20, 90%, 75%)',
+300: 'hsl(20, 90%, 65%)',
+400: 'hsl(20, 90%, 55%)',
+500: 'hsl(20, 90%, 50%)',
+600: 'hsl(20, 90%, 45%)',
+700: 'hsl(20, 90%, 35%)',
+800: 'hsl(20, 90%, 25%)',
+900: 'hsl(20, 90%, 15%)'
+},
+accent: {
+50: 'hsl(30, 85%, 95%)',
+100: 'hsl(30, 85%, 85%)',
+200: 'hsl(30, 85%, 75%)',
+300: 'hsl(30, 85%, 65%)',
+400: 'hsl(30, 85%, 60%)',
+500: 'hsl(30, 85%, 55%)',
+600: 'hsl(30, 85%, 50%)',
+700: 'hsl(30, 85%, 40%)',
+800: 'hsl(30, 85%, 30%)',
+900: 'hsl(30, 85%, 20%)'
+}
+}
+}
+}
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- Micro-interactions & Custom Styles -->
+<style>
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 0.01ms !important;
+}
+html { scroll-behavior: auto; }
+}
+.btn-interactive { transition: all 0.2s ease-out; }
+.btn-interactive:hover {
+transform: scale(1.05);
+box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.btn-interactive:active { transform: scale(0.95); }
+.card-interactive {
+transition: all 0.3s ease-out;
+border: 1px solid transparent;
+--border-lightness: 40%;
+}
+.dark .card-interactive { --border-lightness: 60%; }
+.card-interactive:hover {
+box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+filter: brightness(0.98);
+}
+.card-interactive[class*="primary"]:hover,
+.card-interactive[class*="white"]:hover,
+.card-interactive[class*="gray-"]:hover {
+border-color: hsl(20, 90%, var(--border-lightness));
+}
+.card-interactive[class*="accent"]:hover {
+border-color: hsl(30, 85%, var(--border-lightness));
+}
+table { width: 100%; border-collapse: collapse; }
+th, td {
+text-align: left;
+padding: 0.75rem;
+border-bottom: 1px solid hsl(0, 0%, 90%);
+}
+.dark th, .dark td { border-bottom-color: hsl(0, 0%, 30%); }
+/* ===== 评分条 moat-bar ===== */
+.moat-bar { height: 0.55rem; border-radius: 9999px; background: hsl(20, 25%, 90%); overflow: hidden; }
+.dark .moat-bar { background: hsl(20, 12%, 26%); }
+.moat-bar-fill {
+height: 100%; border-radius: 9999px;
+background: linear-gradient(90deg, hsl(20, 90%, 55%), hsl(30, 85%, 55%));
+transition: width 1.1s ease-out;
+}
+/* ===== 时间线 ===== */
+.timeline { position: relative; padding-left: 1.6rem; }
+.timeline::before {
+content: ""; position: absolute; left: 0.42rem; top: 0.3rem; bottom: 0.3rem;
+width: 2px; background: hsl(20, 90%, 70%);
+}
+.dark .timeline::before { background: hsl(20, 60%, 40%); }
+.timeline-item { position: relative; padding-bottom: 1.1rem; }
+.timeline-item::before {
+content: ""; position: absolute; left: -1.6rem; top: 0.28rem;
+width: 0.85rem; height: 0.85rem; border-radius: 9999px;
+background: hsl(20, 90%, 50%); border: 2px solid hsl(20, 90%, 95%);
+}
+.dark .timeline-item::before { border-color: hsl(20, 20%, 15%); }
+/* ===== 移动端导航菜单 ===== */
+#mobileMenu { display: none; }
+#mobileMenu.mobile-menu-open { display: block; }
+@media (min-width: 768px) { #mobileMenu { display: none !important; } }
+@media (max-width: 767px) {
+header .max-w-7xl { padding-left: 1rem; padding-right: 1rem; }
+header .flex.items-center.justify-between > h1 {
+font-size: 1rem; line-height: 1.25rem; white-space: nowrap; margin-right: 0.5rem;
+}
+#mobileMenu {
+margin-top: 1rem; padding-top: 1rem; padding-bottom: 0.5rem;
+border-top: 1px solid rgba(20, 20, 20, 0.12);
+max-height: calc(100vh - 90px); overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+.dark #mobileMenu { border-top-color: rgba(255, 255, 255, 0.15); }
+#mobileMenu a { display: block; width: 100%; padding: 0.7rem 0.5rem; border-radius: 0.5rem; }
+#mobileMenu a:active { background: rgba(20, 20, 20, 0.06); }
+.dark #mobileMenu a:active { background: rgba(255, 255, 255, 0.08); }
+}
+@media (min-width: 768px) {
+header nav[aria-label="桌面端导航"] a { color: #374151; }
+.dark header nav[aria-label="桌面端导航"] a { color: #e5e7eb; }
+header nav[aria-label="桌面端导航"] a:hover { color: hsl(20, 90%, 45%); }
+.dark header nav[aria-label="桌面端导航"] a:hover { color: hsl(20, 90%, 55%); }
+}
+header { overflow: visible; }
+</style>
+<script>
+function toggleDarkMode() {
+document.documentElement.classList.toggle('dark');
+const isDark = document.documentElement.classList.contains('dark');
+document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+}
+</script>
+<style>section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}</style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+<!-- Floating Header -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-gray-50/90 dark:bg-gray-900/90 border-b border-primary-500/20 dark:border-primary-600/20">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<h1 class="text-xl font-bold text-primary-700 dark:text-primary-300">天数智芯体系全景解析</h1>
+<!-- 桌面端导航 -->
+<nav class="hidden md:flex space-x-6 flex-shrink-0" aria-label="桌面端导航">
+<a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+<a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">创始人</a>
+<a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+<a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+<a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+<a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工持股</a>
+<a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+</nav>
+<!-- 右侧按钮 -->
+<div class="flex items-center space-x-2 flex-shrink-0">
+<button type="button" onclick="toggleMobileMenu()"
+class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+aria-label="打开或关闭导航菜单" aria-controls="mobileMenu" aria-expanded="false" id="mobileMenuButton">
+<i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+</button>
+<button type="button" onclick="toggleDarkMode()"
+class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+aria-label="切换暗色模式">
+<i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none;"></i>
+<i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block;"></i>
+</button>
+</div>
+</div>
+<!-- 移动端导航菜单 -->
+<div id="mobileMenu" aria-hidden="true">
+<nav class="flex flex-col space-y-1">
+<a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+<a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">创始人</a>
+<a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+<a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+<a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+<a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工持股</a>
+<a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+</nav>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section id="overview" class="py-40 bg-primary-50/50 dark:bg-gray-900" data-aos="fade-up">
+<div class="max-w-5xl mx-auto px-6">
+<h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+天数智芯体系全景解析
+</h2>
+<p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+本页系统梳理围绕天数智芯（09903.HK）的核心议题：创始人出走与两次换帅的组织演进、IPO—配售—资本化发行的密集股本运作、"无控股股东、员工平台+财务投资人共治"的独特股权结构、关联上市公司（盛合晶微投资、华胜天成/富森美参股）与产业链协同，以及员工持股与激励机制。通过把公司治理、资本运作、经营表现与组织文化放在同一框架内，帮助你快速理解这家"国产GPU四小龙中最老资历老兵"的全貌。数据截至2026年12月2日，主要依据公司招股章程、2025年年报、2026年中期业绩公告及公开报道。
+</p>
+<div class="grid md:grid-cols-3 gap-6 mt-12">
+<div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+<div class="flex items-center space-x-4 mb-4">
+<div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+<i data-lucide="user" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+</div>
+<h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">创始人发展</h3>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300">
+李云鹏→刁石京→盖鲁江：三任掌舵与战略纠偏
+</p>
+</div>
+<div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+<div class="flex items-center space-x-4 mb-4">
+<div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+<i data-lucide="database" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+</div>
+<h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">股本与股权</h3>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300">
+IPO、配售、1拆3资本化发行与无控股股东共治
+</p>
+</div>
+<div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+<div class="flex items-center space-x-4 mb-4">
+<div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+<i data-lucide="pie-chart" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+</div>
+<h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">关联与激励</h3>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300">
+盛合晶微投资浮盈与员工平台利益绑定
+</p>
+</div>
+</div>
+<!-- 关键数据速览 -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
+<div class="card-interactive p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-sm text-center">
+<p class="text-xs text-gray-500 dark:text-gray-400 mb-1">港股上市日</p>
+<p class="text-lg font-bold text-primary-700 dark:text-primary-300">2026-01-08</p>
+</div>
+<div class="card-interactive p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-sm text-center">
+<p class="text-xs text-gray-500 dark:text-gray-400 mb-1">发行价</p>
+<p class="text-lg font-bold text-primary-700 dark:text-primary-300">144.60港元</p>
+</div>
+<div class="card-interactive p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-sm text-center">
+<p class="text-xs text-gray-500 dark:text-gray-400 mb-1">2026H1营收</p>
+<p class="text-lg font-bold text-accent-700 dark:text-accent-300">9.46亿元</p>
+</div>
+<div class="card-interactive p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-sm text-center">
+<p class="text-xs text-gray-500 dark:text-gray-400 mb-1">总股本（资本化后）</p>
+<p class="text-lg font-bold text-accent-700 dark:text-accent-300">约8.08亿股</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 1: 创始人发展 -->
+<section id="founder" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+<div class="max-w-5xl mx-auto px-6">
+<h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+创始人出走与两次换帅：从技术情怀到资本护航
+</h2>
+<div class="space-y-6">
+<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+与摩尔线程、沐曦、壁仞等"创始人主导"的同行不同，天数智芯是"国产GPU四小龙"中资历最深、却行路最曲折的一家。公司2015年12月由前甲骨文高管李云鹏创立，十年间经历了创始人出走、两次换帅、战略重心调整的戏剧性剧本，如今已演变为一家由财务投资人与职业经理人共治的企业。招股书直言："与典型的创始人主导公司不同，自往绩记录期间开始以来，本公司所有权一直由我们的雇员通过多个特殊目的实体以及多元化的被动财务投资者持有。"<span data-ref="https://wallstreetcn.com/articles/3762560|1"></span>
+</p>
+<div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+<p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+<i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+关键转折：2026年1月8日，天数智芯以"9903"为代码登陆港交所，成为"国产GPU四小龙"中最后一家上市公司，也是港股第二家通用GPU企业。资本型董事长盖鲁江（大钲资本代表）+技术型总裁孙怡乐（AMD老兵）的"二元结构"由此走向台前。<span data-ref="https://m.cyzone.cn/article/821099.html|8"></span>
+</p>
+</div>
+<!-- 三任掌舵表格 -->
+<div class="mt-8">
+<h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">三任掌舵人与战略重心迁移</h3>
+<div class="card-interactive p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md overflow-x-auto">
+<table class="text-sm">
+<thead>
+<tr class="text-primary-700 dark:text-primary-300">
+<th>掌舵人</th><th>任期</th><th>背景</th><th>战略重心</th>
+</tr>
+</thead>
+<tbody class="text-gray-700 dark:text-gray-300">
+<tr><td class="font-medium">李云鹏（创始人）</td><td>2015–2020/21</td><td>前甲骨文高管，AI计算愿景</td><td>边缘端AI推理芯片"Iluvatar CoreX I"（2019），侧重终端应用</td></tr>
+<tr><td class="font-medium">刁石京</td><td>2021–2022</td><td>原工信部电子信息司司长</td><td>强势转向通用GPU：天垓Gen1（2021，国内首款训练GPGPU）、智铠Gen1/1X（2022）</td></tr>
+<tr><td class="font-medium">盖鲁江（现任）</td><td>2023至今</td><td>中央财经大学、普华永道/德勤背景，大钲资本代表</td><td>资本护航+商业化落地，"训练+推理"双线，IPO与配售融资</td></tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-2">注：2021年5月工商变更，法定代表人由李云鹏变更为刁石京；2022年刁石京因与紫光集团调查相关的个人原因退出管理层，董事会调整由盖鲁江接任董事长兼CEO。现任副董事长为刁石京。<span data-ref="https://m.cyzone.cn/article/821099.html|8"></span><span data-ref="https://wallstreetcn.com/articles/3762560|1"></span></p>
+</div>
+<div class="grid md:grid-cols-2 gap-6 mt-8">
+<div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+<h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">"资本+技术"二元治理</h3>
+<ul class="space-y-3">
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300"><strong>盖鲁江</strong>：董事长兼CEO，财务/资本运作背景，负责战略与融资，是大钲资本的投资方代表</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300"><strong>孙怡乐</strong>：总裁/副总裁，清华本硕，AMD任职14年高级经理，20余年芯片经验，主导GPU研发</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">执行董事还包括刘峥、杨磊等，形成"资本型董事长+AMD/英伟达技术背景高管"组合</span></li>
+</ul>
+</div>
+<div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+<h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">滚动研发与近期战略</h3>
+<ul class="space-y-3">
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">"量产一代、设计一代、预研一代"滚动研发，2018年启动GPGPU设计</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">天垓（训练）+智铠（推理）+彤央（边端）三线，四代架构天枢/天璇/天玑/天权（2025–2027）</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">2026年WAIC发布新一代旗舰天垓300（SIMT架构），天垓Gen4计划2026Q2、Gen5计划2027Q2</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">通过战略配售盛合晶微加强先进封装产业协同<span data-ref="https://zhuanlan.zhihu.com/p/2070219595311589067|2"></span></span></li>
+</ul>
+</div>
+</div>
+<!-- 管理层评分 -->
+<div class="card-interactive p-6 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md mt-8">
+<h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">管理层能力评分（主观研判）</h3>
+<div class="space-y-4">
+<div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">资本运作与融资能力</span><span class="font-semibold text-primary-600 dark:text-primary-400">88 / 100</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:88%"></div></div></div>
+<div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">技术判断与产品迭代</span><span class="font-semibold text-primary-600 dark:text-primary-400">76 / 100</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:76%"></div></div></div>
+<div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">组织稳定与战略连续性</span><span class="font-semibold text-primary-600 dark:text-primary-400">62 / 100</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:62%"></div></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: 股本数量变化 -->
+<section id="capital" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+<div class="max-w-5xl mx-auto px-6">
+<h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+股本数量变化：IPO、配售与"1拆3"资本化发行
+</h2>
+<div class="space-y-6">
+<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+天数智芯2026年的股本运作密集而典型：1月IPO、7月折价配售、9月"1拆3"资本化发行（以股份储备转增股本，每1股获配2股新股）。总股本由IPO后约2.45亿股增至约8.08亿股，年内IPO+配售累计募资净额约105.43亿港元。与壁仞科技"两次配售"不同，天数智芯仅进行一次配售，且未进行股份回购。<span data-ref="https://www.caiwennews.com/article/1602438.shtml|9"></span><span data-ref="https://zhuanlan.zhihu.com/p/2070219595311589067|2"></span>
+</p>
+<!-- 股本演变表 -->
+<div class="card-interactive p-4 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md overflow-x-auto mt-8">
+<h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">股本关键节点</h3>
+<table class="text-sm">
+<thead>
+<tr class="text-primary-700 dark:text-primary-300">
+<th>时间</th><th>事件</th><th>新增/变动股数</th><th>总股本（约）</th><th>价格 / 募资</th>
+</tr>
+</thead>
+<tbody class="text-gray-700 dark:text-gray-300">
+<tr><td>2026-01-08</td><td>港股IPO</td><td>2543.18万股H股</td><td>2.45亿股</td><td>144.60港元；总额约36.8亿港元</td></tr>
+<tr><td>2026-07-09</td><td>H股配售</td><td>1485.70万股新H股</td><td>2.69亿股</td><td>476.00港元；净额70.34亿港元</td></tr>
+<tr><td>2026-09-15</td><td>资本化发行（1拆3）</td><td>每1股获配2股新股</td><td>8.08亿股</td><td>股份储备转增，不募资</td></tr>
+</tbody>
+</table>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-2">注：资本化发行决议案2026年9月10日经临时股东会审议通过，9月15日除权，全体股东无需支付资金即获新增股份，旨在激活交易流动性。IPO市值约354.42亿港元。<span data-ref="https://www.caiwennews.com/article/1602438.shtml|9"></span><span data-ref="https://m.ofweek.com/ai/2026-01/ART-201700-12003-30678080.html|3"></span></p>
+</div>
+<div class="grid md:grid-cols-2 gap-6 mt-8">
+<div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+<h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">IPO概览（2026-01-08）</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">发行价</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400">144.60港元</span></div>
+<div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">首日开盘价</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400">190.20港元（+31.5%）</span></div>
+<div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">IPO市值</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400">约354.42亿港元</span></div>
+<div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">全球发售</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400">2543.18万股H股</span></div>
+<div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">IPO前最后一轮估值</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400">约120亿元人民币</span></div>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-3">IPO前估值低于摩尔线程、沐曦（均超200亿元），反映十年波折的估值折价。<span data-ref="https://wallstreetcn.com/articles/3762560|1"></span></p>
+</div>
+<div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+<h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">当前股本与市值（2026-12-01）</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">总股本</span><span class="text-base font-semibold text-accent-600 dark:text-accent-400">约8.08亿股</span></div>
+<div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">其中H股</span><span class="text-base font-semibold text-accent-600 dark:text-accent-400">约7.80亿股</span></div>
+<div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">收盘价</span><span class="text-base font-semibold text-accent-600 dark:text-accent-400">54.85港元（-6.24%）</span></div>
+<div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">总市值</span><span class="text-base font-semibold text-accent-600 dark:text-accent-400">约442.93亿港元</span></div>
+<div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">年内累计募资净额</span><span class="text-base font-semibold text-accent-600 dark:text-accent-400">约105.43亿港元</span></div>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-3">行情为公开快照口径（约合376亿元人民币）。11月25日曾因BIS新规单日跌18.51%至42.66港元创上市新低，11月27日反弹26.30%。<span data-ref="https://www.moomoo.com/hans/stock/09903-HK|6"></span></p>
+</div>
+</div>
+<!-- 配售 -->
+<div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md mt-8">
+<h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">7月配售：上市半年再募70亿</h3>
+<ul class="space-y-3">
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">2026年7月9日公告，按476.00港元/股配售1485.70万股新H股，募资总额约70.72亿港元、净额70.34亿港元</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">配售价较最后交易日收盘590.70港元折让约19.42%；约60%用于关键材料、零部件的战略性供应链韧性及采购规划</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">市场曾担忧其像壁仞一样二次配售，但截至2026年12月公司仅完成一次配售<span data-ref="https://www.sohu.com/a/1088272339_430392|10"></span><span data-ref="https://finance.sina.com.cn/tech/csj/2026-07-09/doc-inihfihx8576357.shtml|11"></span></span></li>
+</ul>
+</div>
+<div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+<p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+<i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+市场反应：股价7月曾冲高至约593港元（资本化发行前），9月"1拆3"后价格相应除权；11月25日BIS代工新规引发恐慌、单日跌18.51%至42.66港元创上市新低。以当前54.85港元计，7月配售参与者（除权后成本约158.67港元）浮亏约65%，而IPO投资者（除权后成本约48.20港元）仍浮盈约14%。高波动与配售摊薄是短期股价的重要压制因素。<span data-ref="https://www.sohu.com/a/1088272339_430392|10"></span>
+</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: 股权结构变化 -->
+<section id="equity" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+<div class="max-w-5xl mx-auto px-6">
+<h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+股权结构：无控股股东，"员工平台+财务投资人"共治
+</h2>
+<div class="space-y-6">
+<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+天数智芯没有控股股东，也非创始人主导，这与海底捞"家族信托集中控制"、甚至壁仞"创始人+员工平台一致行动"都不同。公司所有权由雇员通过多个特殊目的实体（员工持股平台）及多元化被动财务投资者持有，整体管理委托给一个12人管理委员会集体决策。董事长盖鲁江通过控制员工持股平台的普通合伙人"上海数麒"，成为连接资本与员工的关键枢纽。<span data-ref="https://zhuanlan.zhihu.com/p/2070219595311589067|2"></span><span data-ref="https://wallstreetcn.com/articles/3762560|1"></span>
+</p>
+<div class="grid md:grid-cols-2 gap-6 mt-8">
+<div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+<h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">控制权结构</h3>
+<ul class="space-y-3">
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">无控股股东；管理委员会12人（4名执行董事+8名高管），简单多数、一人一票，无单一否决权</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">上海数麒为7个员工持股平台的普通合伙人，代表行使表决权，须按管理委员会决策行事</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">盖鲁江为上海数麒的唯一股东及唯一董事，是资本与员工平台的连接点</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">大钲资本（黎辉）为最大财务投资人，IPO前估值约120亿元</span></li>
+</ul>
+</div>
+<div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+<h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">持股平台架构</h3>
+<ul class="space-y-3">
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">7个员工持股平台：上海曦识、溢识、溯识、纳识、悦识、源识、琼羽</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">普通合伙人：上海数麒（盖鲁江100%控制）</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">非家族信托模式，而是"员工SPV+被动财务投资人+集体管理委员会"的共治架构</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">其他投资者包括红杉等知名机构<span data-ref="https://wallstreetcn.com/articles/3762560|1"></span></span></li>
+</ul>
+</div>
+</div>
+<!-- 主要股东表 -->
+<div class="mt-8">
+<h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">主要股东持股比例（2025年年报口径）</h3>
+<div class="card-interactive p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md overflow-x-auto">
+<table class="text-sm">
+<thead>
+<tr class="text-accent-700 dark:text-accent-300"><th>股东</th><th>性质</th><th>持股（股）</th><th>占比</th></tr>
+</thead>
+<tbody class="text-gray-700 dark:text-gray-300">
+<tr><td class="font-medium">黎辉（大钲资本）</td><td>财务投资人（受控法团权益）</td><td>61,352,943</td><td>约24.12%</td></tr>
+<tr><td class="font-medium">上海数麒（员工平台GP）</td><td>员工持股平台（受控法团权益）</td><td>54,034,125</td><td>约21.25%</td></tr>
+<tr><td class="font-medium">其中：员工经济权益</td><td>512名承授人</td><td>约33,675,471</td><td>约13.24%</td></tr>
+</tbody>
+</table>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-2">注：以2025年年报日期已发行股份254,317,736股为基数。上海数麒平台合计持股21.25%，但员工实际经济权益约13.24%，差额部分由管理层等持有。36氪2026年7月口径大钲资本持股约20.62%（不同基金主体/时点）。IPO前上海数麒曾为第一大股东（约23.61%）。<span data-ref="https://zhuanlan.zhihu.com/p/2070219595311589067|2"></span><span data-ref="https://m.36kr.com/p/3630894836859912|7"></span></p>
+</div>
+</div>
+<!-- 时间线 -->
+<div class="mt-8">
+<h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">股权与治理演变时间线</h3>
+<div class="card-interactive p-6 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md">
+<div class="timeline">
+<div class="timeline-item"><p class="text-sm font-semibold text-accent-700 dark:text-accent-300">2015年12月</p><p class="text-sm text-gray-700 dark:text-gray-300">李云鹏创立，早期由创始人主导，侧重边缘AI芯片</p></div>
+<div class="timeline-item"><p class="text-sm font-semibold text-accent-700 dark:text-accent-300">2021年5月</p><p class="text-sm text-gray-700 dark:text-gray-300">刁石京接任董事长兼总经理，创始人李云鹏退出管理层，转向通用GPU</p></div>
+<div class="timeline-item"><p class="text-sm font-semibold text-accent-700 dark:text-accent-300">2022年</p><p class="text-sm text-gray-700 dark:text-gray-300">刁石京因个人原因退出，投资方代表盖鲁江走向台前</p></div>
+<div class="timeline-item"><p class="text-sm font-semibold text-accent-700 dark:text-accent-300">2023年</p><p class="text-sm text-gray-700 dark:text-gray-300">盖鲁江出任董事长兼CEO，形成"资本+技术"二元治理；大钲资本持续加注</p></div>
+<div class="timeline-item"><p class="text-sm font-semibold text-accent-700 dark:text-accent-300">2025年</p><p class="text-sm text-gray-700 dark:text-gray-300">完成D轮融资，IPO前估值约120亿元；员工平台+财务投资人结构固化</p></div>
+<div class="timeline-item"><p class="text-sm font-semibold text-accent-700 dark:text-accent-300">2026年1–9月</p><p class="text-sm text-gray-700 dark:text-gray-300">港股IPO、7月配售、9月"1拆3"资本化发行，股本扩张至约8.08亿股</p></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+<p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+<i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+控制权稳定性研判：无单一控股股东、集体管理委员会决策，避免了"一言堂"，但也意味着缺乏稳定的控制权锚。盖鲁江通过上海数麒连接大钲资本与员工平台，是事实上的核心枢纽；其个人地位与大钲资本的支持深度绑定。这种"财务投资人+职业经理人共治"模式在战略连续性上弱于创始人主导公司，历史上两次换帅即是明证。<span data-ref="https://zhuanlan.zhihu.com/p/2070219595311589067|2"></span>
+</p>
+</div>
+<div class="card-interactive p-6 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md mt-6">
+<h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">控制权稳定性评分（主观研判）</h3>
+<div class="space-y-4">
+<div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">集体决策制衡</span><span class="font-semibold text-accent-600 dark:text-accent-400">78 / 100</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:78%"></div></div></div>
+<div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">控制权锚定强度</span><span class="font-semibold text-accent-600 dark:text-accent-400">58 / 100</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:58%"></div></div></div>
+<div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">战略连续性</span><span class="font-semibold text-accent-600 dark:text-accent-400">60 / 100</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:60%"></div></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: 关联上市公司关系 -->
+<section id="companies" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+<div class="max-w-6xl mx-auto px-6">
+<h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+关联上市公司与企业关系：投资浮盈、影子股与产业链
+</h2>
+<div class="space-y-6">
+<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+天数智芯并无分拆上市矩阵，其本身即"国产GPU四小龙"之一。本节从三个维度刻画其"体系"：一是同业上市对照，二是与A股上市公司的股权/投资关联（盛合晶微、华胜天成、富森美），三是产业链协同。最值得关注的，是公司对盛合晶微的战略投资——这笔约1亿元的投资，成为2026年上半年"扭亏"的最大功臣。<span data-ref="https://m.21jingji.com/article/20260901/herald/f3beee49cf66a9051c4d11e6f4d8fffc.html|12"></span>
+</p>
+<!-- 同业对比 -->
+<div class="card-interactive p-4 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md overflow-x-auto mt-8">
+<h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">国产GPU上市矩阵对照</h3>
+<table class="text-sm">
+<thead>
+<tr class="text-accent-700 dark:text-accent-300"><th>公司</th><th>代码 / 市场</th><th>2025营收</th><th>2026H1营收</th><th>定位</th></tr>
+</thead>
+<tbody class="text-gray-700 dark:text-gray-300">
+<tr><td class="font-medium">天数智芯</td><td>09903.HK</td><td>10.34亿元</td><td>9.46亿元</td><td>通用GPGPU，训推双线</td></tr>
+<tr><td class="font-medium">壁仞科技</td><td>06082.HK</td><td>10.35亿元</td><td>12.36亿元</td><td>通用GPGPU，全栈自研</td></tr>
+<tr><td class="font-medium">摩尔线程</td><td>688795.SH</td><td>约14.9亿元</td><td>17.36亿元</td><td>全功能GPU</td></tr>
+<tr><td class="font-medium">沐曦股份</td><td>688802.SH</td><td>16.44亿元</td><td>13.24亿元</td><td>AI计算GPU</td></tr>
+<tr><td class="font-medium">燧原科技</td><td>688801.SH</td><td>9.90亿元</td><td>11.20亿元</td><td>AI加速卡（非GPU）</td></tr>
+<tr><td class="font-medium">寒武纪</td><td>688256.SH</td><td>—</td><td>59.96亿元</td><td>AI专用芯片龙头</td></tr>
+</tbody>
+</table>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-2">注：天数智芯2026H1营收9.46亿元、同比+191.6%，但体量在四小龙中偏小；寒武纪已规模盈利。<span data-ref="https://www.eet-china.com/news/202608319335.html|21"></span></p>
+</div>
+<!-- 关联上市公司卡片 -->
+<div class="grid md:grid-cols-3 gap-6 mt-8">
+<div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+<div class="flex items-center space-x-3 mb-4">
+<div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center"><i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i></div>
+<h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">盛合晶微 (688820.SH)</h3>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 mb-2">晶圆级先进封测，天数智芯战略配售投资</p>
+<ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+<li>投资成本约1.00亿元，持508.13万股（约0.27%）</li>
+<li>2026-04-21科创板上市，发行价19.68元，首日开盘+406.71%</li>
+<li>6月底公允价值8.56亿元，未实现收益约7.56亿元</li>
+<li>9月初公允价值回落至约5.49亿元，66天缩水约3.07亿元</li>
+</ul>
+</div>
+<div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+<div class="flex items-center space-x-3 mb-4">
+<div class="flex-shrink-0 w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center"><i data-lucide="trending-down" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i></div>
+<h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">华胜天成 (600410.SH)</h3>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 mb-2">A股IT服务商，子公司参股天数智芯</p>
+<ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+<li>子公司持有上海天数智芯股权</li>
+<li>2026年8月公告拟出售所持天数智芯股份</li>
+<li>反映部分早期股东在上市后选择兑现</li>
+</ul>
+</div>
+<div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+<div class="flex items-center space-x-3 mb-4">
+<div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center"><i data-lucide="landmark" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i></div>
+<h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">富森美 (002818.SZ)</h3>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 mb-2">A股家居卖场，跨界财务投资</p>
+<ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+<li>通过鼎寅芯间接参股</li>
+<li>投资4100万元，认购注册资本91.57万元，持股约0.54%</li>
+<li>属"影子股"性质，比例较小</li>
+</ul>
+</div>
+</div>
+<!-- 关联交易分析 -->
+<div class="mt-8">
+<h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">关联交易与产业链协同</h3>
+<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+盛合晶微投资是天数智芯最重要的"关联"安排：一方面加强先进封装产业协同（盛合晶微为晶圆级先进封测龙头），另一方面其上市后股价上涨带来巨额公允价值收益。2026年上半年公司"其他收入及收益"达8.73亿元（去年同期仅0.395亿元），其中约7.60亿元来自盛合晶微公允价值变动——这正是公司账面"扭亏"的核心来源，而非GPU主业经营改善。<span data-ref="https://m.21jingji.com/article/20260901/herald/f3beee49cf66a9051c4d11e6f4d8fffc.html|12"></span><span data-ref="https://m.10jqka.com.cn/20260910/c679785467.shtml|13"></span>
+</p>
+<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+产业链上游，公司具备中国台湾流片经验，并通过战略配售盛合晶微加强先进封装协同；下游客户覆盖互联网大厂及金融、医疗、交通等行业，截至2025年末服务客户超340名、落地项目超1,000个，截至2025年6月底已向超290名客户交付超52,000片通用GPU。<span data-ref="https://zhuanlan.zhihu.com/p/2070219595311589067|2"></span>
+</p>
+<div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+<p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+<i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+风险：投资浮盈高度波动——盛合晶微股价5月见顶后回落，天数智芯所持股份公允价值66天缩水约3.07亿元，意味着账面利润不可持续、不可作为主业盈利能力的证据。此外客户集中度偏高、供应链受地缘管制扰动，均需警惕。<span data-ref="https://finance.sina.cn/stock/ssgs/2026-09-04/detail-iniqskun4049795.d.html|14"></span>
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: 员工持股与激励 -->
+<section id="employee" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+<div class="max-w-5xl mx-auto px-6">
+<h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+员工持股与激励机制：512名承授人的"事业共同体"
+</h2>
+<div class="space-y-6">
+<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+天数智芯的股权激励覆盖广泛，是其"员工平台+财务投资人共治"结构的基石。公司通过7个员工持股平台（上海曦识、溢识、溯识、纳识、悦识、源识、琼羽）绑定核心人才，普通合伙人上海数麒由董事长盖鲁江100%控制。截至2025年年报日期，512名承授人持有合伙权益，对应约33,675,471股的经济权益，约占当时已发行股本的13.24%。<span data-ref="https://zhuanlan.zhihu.com/p/2070219595311589067|2"></span>
+</p>
+<div class="grid md:grid-cols-2 gap-6 mt-8">
+<div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+<h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">核心与骨干层</h3>
+<ul class="space-y-3">
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">7个员工持股平台，512名承授人，经济权益约13.24%</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">平台合计持股约21.25%，差额由管理层等持有</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">上市后H股股权激励计划草案：激励股份总数不超过采纳日已发行股份的5%，服务供应商分项限额1%</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">研发团队超530人（2025年末），超1/3具10年以上经验，超70%硕士及以上<span data-ref="https://www.itiger.com/hant/news/1153272800|20"></span></span></li>
+</ul>
+</div>
+<div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+<h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">薪酬、绩效与权益保障</h3>
+<ul class="space-y-3">
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">市场化薪酬+股权绑定，吸引AMD、英伟达等头部企业人才</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">2025年进一步优化人才发展体系，围绕引进、储备、培养构建全链条</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">证监会备案曾要求说明员工持股平台工商变更进展、离职员工份额转让是否存在纠纷</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">股份支付费用是经调整亏损的主要加回项之一<span data-ref="https://www.hkexnews.hk/listedco/listconews/sehk/2026/0427/2026042701285_c.pdf|3"></span></span></li>
+</ul>
+</div>
+</div>
+<div class="mt-8">
+<h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">激励效果与潜在矛盾</h3>
+<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+广泛的员工持股把核心技术团队与公司长期利益绑定，是天数智芯在创始人出走、两次换帅的动荡中仍能维持研发连续性的关键。512名承授人、13.24%的经济权益覆盖，体现了"事业共同体"的设计意图。
+</p>
+<div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md mt-6">
+<h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">潜在矛盾</h3>
+<ul class="space-y-3">
+<li class="flex items-start space-x-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300"><strong>治理动荡的余波：</strong>创始人出走、两次换帅可能影响部分早期员工的归属感与战略认同。</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300"><strong>股价高波动：</strong>11月25日单日-18.51%、7月配售者浮亏约65%，激励账面价值缩水可能影响核心员工积极性。</span></li>
+<li class="flex items-start space-x-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300"><strong>离职份额与解禁：</strong>证监会关注离职员工份额转让纠纷；上市满一周年的首发前股东解禁（2027年1月）构成供给压力。</span></li>
+</ul>
+</div>
+</div>
+<div class="card-interactive p-6 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md mt-8">
+<h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">激励绑定强度评分（主观研判）</h3>
+<div class="space-y-4">
+<div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">覆盖广度</span><span class="font-semibold text-primary-600 dark:text-primary-400">85 / 100</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:85%"></div></div></div>
+<div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">长期绑定与治理稳定</span><span class="font-semibold text-primary-600 dark:text-primary-400">70 / 100</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:70%"></div></div></div>
+<div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">当前账面激励获得感</span><span class="font-semibold text-primary-600 dark:text-primary-400">60 / 100</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:60%"></div></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 6: 综合研判 -->
+<section id="summary" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+<div class="max-w-5xl mx-auto px-6">
+<h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+综合研判与关键结论
+</h2>
+<div class="space-y-6">
+<div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+<h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">1. 组织与战略：从"创始人主导"到"资本+职业经理人共治"</h3>
+<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+天数智芯是四小龙中唯一经历创始人出走、两次换帅的公司，如今由财务投资人（大钲资本）与职业经理人（盖鲁江+孙怡乐）共治。"训练+推理"双线正迈入规模放量期，2026年上半年营收9.46亿元、同比+191.6%。但这种治理结构的战略连续性弱于创始人主导公司，历史上的路线摇摆是估值折价的根源之一。<span data-ref="https://wallstreetcn.com/articles/3762560|1"></span>
+</p>
+</div>
+<div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+<h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">2. 财务核心矛盾："扭亏"靠投资浮盈，主业仍失血</h3>
+<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+2026年上半年公司账面净利1.06亿元、经调整净利2.46亿元，看似"扭亏"，但其中约7.60亿元来自盛合晶微公允价值变动收益——剔除后GPU主业实际亏损约6.54亿元。更值得警惕的是毛利率由去年同期50.1%骤降至17.2%，主因组件业务战略性让利及推理产品价格战。2025年全年净亏损10.04亿元、经调整净亏损4.38亿元（同比收窄32.1%），研发开支9.74亿元相当于收入的94.2%。<span data-ref="https://m.21jingji.com/article/20260901/herald/f3beee49cf66a9051c4d11e6f4d8fffc.html|12"></span><span data-ref="https://hk.finance.yahoo.com/news/7%E5%84%84%E5%B8%B3%E9%9D%A2%E6%94%B6%E7%9B%8A%E6%92%90%E8%B5%B7%E6%89%AD%E8%99%A7-%E5%A4%A9%E6%95%B8%E6%99%BA%E8%8A%AFgpu%E4%B8%BB%E6%A5%AD%E4%BB%8D%E5%BE%85-%E8%BD%89%E6%AD%A3-233000811.html|16"></span><span data-ref="https://thebambooworks.com/cn/tag/%E5%A4%A9%E6%95%B0%E6%99%BA%E8%8A%AF/|17"></span>
+</p>
+<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+现金流方面，2026H1经营活动现金流净额-27.86亿元（去年同期-7.16亿元），存货增至19.68亿元，战略囤货吞噬现金；公司靠IPO+配售约105.43亿港元净额输血。"自我造血"能力尚未建立。
+</p>
+</div>
+<div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+<h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">3. 关联公司与员工激励的"稳定器"作用</h3>
+<p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+盛合晶微投资既提供先进封装产业协同，又带来账面浮盈；512名承授人、13.24%经济权益的员工平台绑定核心团队；大钲资本提供资本支持。在治理动荡与行业波动期，这种"内外协同"有助于降低不确定性。
+</p>
+<p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+但需清醒认识：投资浮盈不可持续（盛合晶微股价66天缩水3.07亿元），员工激励价值受股价高波动侵蚀。真正的"稳定器"只能是主业盈利能力的建立。
+</p>
+</div>
+<div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+<h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">4. 风险提示</h3>
+<div class="space-y-4">
+<div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+<p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+<i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+<strong>主业盈利与毛利率风险。</strong>毛利率从50.1%骤降至17.2%，组件业务"面粉贵过面包"、推理产品价格战激烈。若毛利率无法修复，收入高增长难以转化为利润，"扭亏"只是账面幻觉。<span data-ref="https://www.eet-china.com/mp/a522152.html|22"></span>
+</p>
+</div>
+<div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+<p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+<i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+<strong>投资浮盈波动与供应链风险。</strong>盛合晶微股价回落令浮盈缩水；美BIS 2026年11月新规收紧代工/封测核查，11月25日股价单日-18.51%。Fabless模式下流片能见度与HBM供应是业绩兑现的关键变量。<span data-ref="https://finance.sina.cn/stock/ssgs/2026-09-04/detail-iniqskun4049795.d.html|14"></span>
+</p>
+</div>
+<div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+<p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+<i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+<strong>治理与供给风险。</strong>无控股股东、集体决策，战略连续性依赖盖鲁江与大钲资本的绑定；2027年1月上市满一周年首发前股东解禁，叠加7月配售者深度浮亏，构成供给与情绪压力。部分早期股东（如华胜天成子公司）已选择出售兑现。<span data-ref="https://www.caiwennews.com/article/1541143.shtml|18"></span>
+</p>
+</div>
+</div>
+</div>
+<!-- 综合护城河评分 -->
+<div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+<h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">综合护城河评分（主观研判，满分100）</h3>
+<div class="space-y-4">
+<div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">技术护城河（训推双线+四代架构+自研软件栈）</span><span class="font-semibold text-accent-600 dark:text-accent-400">76</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:76%"></div></div></div>
+<div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">商业化与生态（客户340+、项目1000+）</span><span class="font-semibold text-accent-600 dark:text-accent-400">70</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:70%"></div></div></div>
+<div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">资本与融资能力（年内募资105亿港元）</span><span class="font-semibold text-accent-600 dark:text-accent-400">85</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:85%"></div></div></div>
+<div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">财务健康（主业亏损、现金流为负）</span><span class="font-semibold text-accent-600 dark:text-accent-400">55</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:55%"></div></div></div>
+<div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">公司治理（无控股股东、两次换帅）</span><span class="font-semibold text-accent-600 dark:text-accent-400">60</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:60%"></div></div></div>
+</div>
+</div>
+<div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+<p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+<i data-lucide="trending-up" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+一句话总结：天数智芯是国产GPU四小龙中"最老资历的老兵"，历经创始人出走与两次换帅才走到IPO；但它的"扭亏"靠的是投资浮盈而非卖芯片——能否真正穿越周期，取决于训推主业能否在价格战与供应链约束中跑出规模化盈利。
+</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+<div class="max-w-5xl mx-auto px-6">
+<div class="grid md:grid-cols-3 gap-8">
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本页面</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页综合天数智芯招股章程、2025年年报、2026年中期业绩公告、券商研报与公开报道，系统梳理其创始人历程、股本与股权变化、关联企业关系与员工激励机制。数据截至2026年12月2日。
+</p>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">研究范围</h3>
+<ul class="space-y-2 text-sm text-gray-400">
+<li>• 创始人与核心管理层演进</li>
+<li>• 股本数量变化与募资</li>
+<li>• 股权结构与控制权</li>
+<li>• 关联上市公司与产业链</li>
+<li>• 员工持股与激励</li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页面仅供教育与信息参考，不构成投资建议。数据基于公开信息整理，部分股本与比例为测算口径，分析观点仅供参考，请以公司正式公告为准。
+</p>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+<p>© 2026 天数智芯体系全景研究。保留所有权利。</p>
+</div>
+</div>
+</footer>
+<!-- Scripts -->
+<script>
+function toggleMobileMenu() {
+const menu = document.getElementById('mobileMenu');
+const button = document.getElementById('mobileMenuButton');
+const icon = document.getElementById('mobileMenuIcon');
+if (!menu) return;
+const isOpen = menu.classList.toggle('mobile-menu-open');
+menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+if (button) button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+if (icon) { icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu'); lucide.createIcons(); }
+}
+function closeMobileMenu() {
+const menu = document.getElementById('mobileMenu');
+const button = document.getElementById('mobileMenuButton');
+const icon = document.getElementById('mobileMenuIcon');
+if (!menu) return;
+menu.classList.remove('mobile-menu-open');
+menu.setAttribute('aria-hidden', 'true');
+if (button) button.setAttribute('aria-expanded', 'false');
+if (icon) { icon.setAttribute('data-lucide', 'menu'); lucide.createIcons(); }
+}
+// Progress Bar
+window.addEventListener('scroll', () => {
+const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+const scrolled = (winScroll / height) * 100;
+document.getElementById('progressBar').style.width = scrolled + '%';
+});
+// Initialize AOS & Lucide
+document.addEventListener('DOMContentLoaded', function() {
+lucide.createIcons();
+AOS.init({ duration: 800, once: true });
+document.querySelectorAll('#mobileMenu a').forEach(link => {
+link.addEventListener('click', () => { closeMobileMenu(); });
+});
+// Citation System
+let i = 1, map = new Map();
+document.querySelectorAll('[data-ref]').forEach(el => {
+if (el.dataset.citationProcessed) return;
+const raw = (el.getAttribute('data-ref')||'').trim();
+if (!raw) return;
+const parts = raw.split('|');
+const url = parts[0].trim();
+const idx = (parts[1]||'').trim() || map.get(raw) || (map.set(raw, String(i)), String(i++));
+if (!el.textContent || !el.textContent.trim()) { el.dataset.citationProcessed = 'true'; return; }
+const btn = document.createElement('sup'); btn.textContent = String(idx);
+Object.assign(btn.style, { fontSize:'8px', color:'#fff', cursor:'pointer', top: '1px', fontWeight:'bold', backgroundColor:'#0284c7', borderRadius:'50%', transition:'all .15s', userSelect:'none', minWidth:'19px', height:'19px', marginLeft:'6px', display:'inline-flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 3px rgba(0,0,0,.2)', lineHeight:'1'});
+btn.addEventListener('mouseenter', ()=> Object.assign(btn.style, { backgroundColor:'#0369a1', transform:'scale(1.12)' }));
+btn.addEventListener('mouseleave', ()=> Object.assign(btn.style, { backgroundColor:'#0284c7', transform:'scale(1)' }));
+btn.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); window.open(url, '_blank'); });
+el.appendChild(btn); el.dataset.citationProcessed = 'true';
+});
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>

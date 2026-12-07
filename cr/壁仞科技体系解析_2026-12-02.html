@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>壁仞科技体系全景解析</title>
+<!-- Essential CDN Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+primary: {
+50: 'hsl(20, 90%, 95%)',
+100: 'hsl(20, 90%, 85%)',
+200: 'hsl(20, 90%, 75%)',
+300: 'hsl(20, 90%, 65%)',
+400: 'hsl(20, 90%, 55%)',
+500: 'hsl(20, 90%, 50%)',
+600: 'hsl(20, 90%, 45%)',
+700: 'hsl(20, 90%, 35%)',
+800: 'hsl(20, 90%, 25%)',
+900: 'hsl(20, 90%, 15%)'
+},
+accent: {
+50: 'hsl(30, 85%, 95%)',
+100: 'hsl(30, 85%, 85%)',
+200: 'hsl(30, 85%, 75%)',
+300: 'hsl(30, 85%, 65%)',
+400: 'hsl(30, 85%, 60%)',
+500: 'hsl(30, 85%, 55%)',
+600: 'hsl(30, 85%, 50%)',
+700: 'hsl(30, 85%, 40%)',
+800: 'hsl(30, 85%, 30%)',
+900: 'hsl(30, 85%, 20%)'
+}
+}
+}
+}
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- Micro-interactions & Custom Styles -->
+<style>
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive { transition: all 0.2s ease-out; }
+.btn-interactive:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.btn-interactive:active { transform: scale(0.95); }
+.card-interactive {
+  transition: all 0.3s ease-out;
+  border: 1px solid transparent;
+  --border-lightness: 40%;
+}
+.dark .card-interactive { --border-lightness: 60%; }
+.card-interactive:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  filter: brightness(0.98);
+}
+.card-interactive[class*="primary"]:hover,
+.card-interactive[class*="white"]:hover,
+.card-interactive[class*="gray-"]:hover {
+  border-color: hsl(20, 90%, var(--border-lightness));
+}
+.card-interactive[class*="accent"]:hover {
+  border-color: hsl(30, 85%, var(--border-lightness));
+}
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid hsl(0, 0%, 90%);
+}
+.dark th, .dark td { border-bottom-color: hsl(0, 0%, 30%); }
+/* ===== 评分条 moat-bar ===== */
+.moat-bar {
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: hsl(20, 25%, 90%);
+  overflow: hidden;
+}
+.dark .moat-bar { background: hsl(20, 12%, 26%); }
+.moat-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, hsl(20, 90%, 55%), hsl(30, 85%, 55%));
+  transition: width 1.1s ease-out;
+}
+/* ===== 时间线 ===== */
+.timeline { position: relative; padding-left: 1.6rem; }
+.timeline::before {
+  content: ""; position: absolute; left: 0.42rem; top: 0.3rem; bottom: 0.3rem;
+  width: 2px; background: hsl(20, 90%, 70%);
+}
+.dark .timeline::before { background: hsl(20, 60%, 40%); }
+.timeline-item { position: relative; padding-bottom: 1.1rem; }
+.timeline-item::before {
+  content: ""; position: absolute; left: -1.6rem; top: 0.28rem;
+  width: 0.85rem; height: 0.85rem; border-radius: 9999px;
+  background: hsl(20, 90%, 50%); border: 2px solid hsl(20, 90%, 95%);
+}
+.dark .timeline-item::before { border-color: hsl(20, 20%, 15%); }
+/* ===== 移动端导航菜单 ===== */
+#mobileMenu { display: none; }
+#mobileMenu.mobile-menu-open { display: block; }
+@media (min-width: 768px) { #mobileMenu { display: none !important; } }
+@media (max-width: 767px) {
+  header .max-w-7xl { padding-left: 1rem; padding-right: 1rem; }
+  header .flex.items-center.justify-between > h1 {
+    font-size: 1rem; line-height: 1.25rem; white-space: nowrap; margin-right: 0.5rem;
+  }
+  #mobileMenu {
+    margin-top: 1rem; padding-top: 1rem; padding-bottom: 0.5rem;
+    border-top: 1px solid rgba(20, 20, 20, 0.12);
+    max-height: calc(100vh - 90px); overflow-y: auto; -webkit-overflow-scrolling: touch;
+  }
+  .dark #mobileMenu { border-top-color: rgba(255, 255, 255, 0.15); }
+  #mobileMenu a { display: block; width: 100%; padding: 0.7rem 0.5rem; border-radius: 0.5rem; }
+  #mobileMenu a:active { background: rgba(20, 20, 20, 0.06); }
+  .dark #mobileMenu a:active { background: rgba(255, 255, 255, 0.08); }
+}
+@media (min-width: 768px) {
+  header nav[aria-label="桌面端导航"] a { color: #374151; }
+  .dark header nav[aria-label="桌面端导航"] a { color: #e5e7eb; }
+  header nav[aria-label="桌面端导航"] a:hover { color: hsl(20, 90%, 45%); }
+  .dark header nav[aria-label="桌面端导航"] a:hover { color: hsl(20, 90%, 55%); }
+}
+header { overflow: visible; }
+</style>
+<script>
+function toggleDarkMode() {
+document.documentElement.classList.toggle('dark');
+const isDark = document.documentElement.classList.contains('dark');
+document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+}
+</script>
+<style>section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}</style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+<!-- Floating Header -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-gray-50/90 dark:bg-gray-900/90 border-b border-primary-500/20 dark:border-primary-600/20">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<h1 class="text-xl font-bold text-primary-700 dark:text-primary-300">壁仞科技体系全景解析</h1>
+    <!-- 桌面端导航 -->
+    <nav class="hidden md:flex space-x-6 flex-shrink-0" aria-label="桌面端导航">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">创始人</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工持股</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+    <!-- 右侧按钮 -->
+    <div class="flex items-center space-x-2 flex-shrink-0">
+      <button type="button" onclick="toggleMobileMenu()"
+        class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="打开或关闭导航菜单" aria-controls="mobileMenu" aria-expanded="false" id="mobileMenuButton">
+        <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+      </button>
+      <button type="button" onclick="toggleDarkMode()"
+        class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="切换暗色模式">
+        <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none;"></i>
+        <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block;"></i>
+      </button>
+    </div>
+  </div>
+  <!-- 移动端导航菜单 -->
+  <div id="mobileMenu" aria-hidden="true">
+    <nav class="flex flex-col space-y-1">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">创始人</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工持股</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+  </div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section id="overview" class="py-40 bg-primary-50/50 dark:bg-gray-900" data-aos="fade-up">
+<div class="max-w-5xl mx-auto px-6">
+<h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+壁仞科技体系全景解析
+</h2>
+<p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+本页系统梳理围绕壁仞科技（06082.HK）的核心议题：创始人张文与“国产GPU梦之队”的组织演进、港股IPO与年内两次配售的股本变化、股权结构与控制权安排、关联上市公司与产业链协同，以及员工持股与激励机制。通过把公司治理、资本运作、经营表现与组织文化放在同一框架内，帮助你快速理解这家“港股GPU第一股”的全貌。数据截至2026年12月2日，主要依据公司招股章程、2025年年报、2026年中期业绩公告及公开报道。
+</p>
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="user" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">创始人发展</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          张文从华尔街律师到“芯片攒局人”的战略迭代
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="database" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">股本与股权</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          IPO、两次配售、全流通与创始人控制权
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="pie-chart" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">关联与激励</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          股东矩阵、产业链协同与员工利益绑定
+        </p>
+      </div>
+    </div>
+    <!-- 关键数据速览 -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
+      <div class="card-interactive p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-sm text-center">
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">港股上市日</p>
+        <p class="text-lg font-bold text-primary-700 dark:text-primary-300">2026-01-02</p>
+      </div>
+      <div class="card-interactive p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-sm text-center">
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">发行价</p>
+        <p class="text-lg font-bold text-primary-700 dark:text-primary-300">19.60港元</p>
+      </div>
+      <div class="card-interactive p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-sm text-center">
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">2026H1营收</p>
+        <p class="text-lg font-bold text-accent-700 dark:text-accent-300">12.36亿元</p>
+      </div>
+      <div class="card-interactive p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-sm text-center">
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">总股本（配售后）</p>
+        <p class="text-lg font-bold text-accent-700 dark:text-accent-300">约27.22亿股</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 1: 创始人发展 -->
+<section id="founder" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      创始人张文与核心管理层：从“攒局”到“交付”
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        与摩尔线程张建中、沐曦陈伟良等“技术型”创始人不同，壁仞科技创始人张文是典型的“资源整合型”掌舵人。他拥有哈佛大学法学博士与哥伦比亚大学MBA学位、纽约州执业律师资格，曾在华尔街知名律所Kirkland &amp; Ellis执业，参与总额超150亿美元的大型并购；其后受“中芯国际之父”张汝京邀请出任映瑞光电CEO，又联合上海临港集团、国家开发银行等创立私募基金鼎域恒睿，2018年起担任商汤科技总裁，主导商汤总部落地上海并一年连融三轮。2019年9月，张文在上海创立壁仞科技，公司名取自武夷山摩崖石刻“壁立万仞”，寓意意志坚定、坚若磐石。<span data-ref="https://m.cyzone.cn/article/820524.html|4"></span><span data-ref="https://stockn.xueqiu.com/06082/20260422123248.pdf|2"></span>
+      </p>
+      <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          关键转折：2026年1月2日，壁仞科技以港交所第18C章“特专科技公司”身份登陆港股，成为“港股GPU第一股”；公司由此从“技术验证”阶段跨入“规模商业交付”阶段，市场也开始追问——上市之后，壁仞更需要“猎头张文”，还是“技术张文”？<span data-ref="https://www.tmtpost.com/7955633.html|6"></span>
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">早期：找人与找钱（2019–2022）</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">通过哈佛校友拿到全球GPU技术大牛名单，自称“中国第一猎头”，110%完成首批人才招募</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">拍板做“大芯片”而非“小芯片”，18个月融资超47亿元，创国内芯片创业融资纪录</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2022年8月发布首款自主架构通用GPU BR100，采用Chiplet、PCIe 5.0、CXL，刷新全球算力纪录</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">中期：制裁与转向（2023–2025）</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2023年10月被美国列入实体清单，海外代工受阻，BR100无法规模量产，转向国产供应链</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2023–2024年未融资，BR106/BR166系列量产交付，2025年营收突破10亿元</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2024年9月启动A股辅导，2025年上半年转战港股，获上海国投先导等国资加持</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- 核心团队表格 -->
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">核心管理层与“梦之队”</h3>
+        <div class="card-interactive p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md overflow-x-auto">
+          <table class="text-sm">
+            <thead>
+              <tr class="text-primary-700 dark:text-primary-300">
+                <th>姓名</th><th>现任职务</th><th>背景与分工</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-700 dark:text-gray-300">
+              <tr><td class="font-medium">张文</td><td>董事长兼CEO（执行董事）</td><td>哈佛法学博士、哥大MBA、纽约州律师；前商汤总裁；战略、资本与组织</td></tr>
+              <tr><td class="font-medium">洪洲</td><td>执行董事兼CTO</td><td>近30年GPU经验；前华为Futurewei首席架构师、前英伟达主架构师；技术路线</td></tr>
+              <tr><td class="font-medium">张凌岚</td><td>执行董事兼COO</td><td>前AMD GPU SoC架构师、前三星美国研发、前海光Austin深度运算副总裁；运营</td></tr>
+              <tr><td class="font-medium">肖冰</td><td>执行董事兼集团总经理</td><td>前商汤业务发展副总裁、前Oracle/IBM/Teradata中国区高管；销售与运营</td></tr>
+              <tr><td class="font-medium">潘路婷</td><td>执行董事、授权代表</td><td>财务与公司治理（兼授权代表）</td></tr>
+              <tr><td class="font-medium">李新荣</td><td>联席CEO（2021年8月加入）</td><td>前AMD全球副总裁、大中华区负责人，35年芯片从业经验</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">注：早期联合创始人焦国方（图形GPU产品线，前高通GPU团队负责人）于2023年3月离职，徐凌杰（销售/BD，曾任职英伟达、阿里云）于2024年1月离职；梁晓峣为上海交通大学教授、创始股东之一。非执行董事刘经国，独立非执行董事林兆荣、刘瑾、虞志益（2026年中期口径）。<span data-ref="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800454_c.pdf|3"></span><span data-ref="https://zhuanlan.zhihu.com/p/679909949|23"></span></p>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">管理哲学与近期战略重点</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          治理层面，壁仞并未区分董事会主席与首席执行官，两职均由张文担任，公司在中期报告中明确披露了对企业管治守则第C.2.1条的偏离，认为这有利于领导一致与决策效率。董事会5名执行董事中，张文、洪洲、张凌岚、肖冰均为员工激励对象，其持有的上海壁立仞合伙权益受禁售约束。战略上，公司提出“国芯、国设、国造、国用”使命，并强调“建立AI驱动的组织”——将大模型与智能体技术融入代码生成、芯片设计与流程优化。<span data-ref="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800454_c.pdf|3"></span><span data-ref="https://stockn.xueqiu.com/06082/20260422123248.pdf|2"></span>
+        </p>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md mt-6">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">2026年的四条主线</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="cpu" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>下一代旗舰BR20X商业化。</strong>2026年10月新一代产品成功点亮，11月已向头部客户送测，开箱性能达英伟达H200水平，批量生产推进中。<span data-ref="https://finance.ifeng.com/c/8yMK652E9bY|16"></span></span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="network" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>超节点与光互连。</strong>2026年7月WAIC发布基于BLink 2.0的三级超节点矩阵（16卡/128卡/1024卡），率先完成从电互连到NPO近封装光学的演进。<span data-ref="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800454_c.pdf|3"></span></span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="globe" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>互联网大客户导入。</strong>已完成互联网大客户供应商引入认证并批量交付，打开收入放量空间。<span data-ref="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800454_c.pdf|3"></span></span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="shield" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>供应链产能锁定。</strong>张文在2026年9月路演中直言：国产GPU公司500亿元营收是起点，做到2000亿元才有供应链话语权；2027年行业最大问题是HBM供应不足。<span data-ref="https://www.sohu.com/a/1103139162_114984|17"></span></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- 管理层评分 -->
+      <div class="card-interactive p-6 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md mt-8">
+        <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">管理层能力评分（主观研判）</h3>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">资源整合与融资能力</span><span class="font-semibold text-primary-600 dark:text-primary-400">92 / 100</span></div>
+            <div class="moat-bar"><div class="moat-bar-fill" style="width:92%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">技术判断与路线定力</span><span class="font-semibold text-primary-600 dark:text-primary-400">74 / 100</span></div>
+            <div class="moat-bar"><div class="moat-bar-fill" style="width:74%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">组织稳定与人才留存</span><span class="font-semibold text-primary-600 dark:text-primary-400">70 / 100</span></div>
+            <div class="moat-bar"><div class="moat-bar-fill" style="width:70%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 2: 股本数量变化 -->
+<section id="capital" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      股本数量变化：IPO、两次配售与全流通
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        与海底捞上市后股本长期稳定不同，壁仞科技2026年的股本扩张十分密集：1月IPO、2月超额配股权行使、7月与10月两次折价配售，叠加6月启动的H股全流通，总股本由IPO前约21.11亿股增至约27.22亿股，年内累计募资总额超170亿港元，居国产GPU上市公司之首。公司上市以来未进行任何股份回购。<span data-ref="https://finance.sina.com.cn/stock/s/2026-11-25/doc-inizyefz1762080.shtml|10"></span><span data-ref="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800454_c.pdf|3"></span>
+      </p>
+      <!-- 股本演变表 -->
+      <div class="card-interactive p-4 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md overflow-x-auto mt-8">
+        <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">股本关键节点</h3>
+        <table class="text-sm">
+          <thead>
+            <tr class="text-primary-700 dark:text-primary-300">
+              <th>时间</th><th>事件</th><th>新增股数</th><th>总股本（约）</th><th>价格 / 募资</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-700 dark:text-gray-300">
+            <tr><td>2026-01-02</td><td>港股IPO（18C）</td><td>2.85亿股</td><td>24.39亿股</td><td>19.60港元；净额53.75亿港元</td></tr>
+            <tr><td>2026-02-02</td><td>超额配股权悉数行使</td><td>0.43亿股</td><td>24.39亿股</td><td>19.60港元；累计净额62.04亿港元</td></tr>
+            <tr><td>2026-06-05</td><td>申请H股全流通</td><td>8.68亿股内资股转H股</td><td>不变</td><td>不新增股本，扩大流通盘</td></tr>
+            <tr><td>2026-07-08</td><td>第一次配售</td><td>1.53亿股</td><td>25.92亿股</td><td>46.20港元；净额70.38亿港元</td></tr>
+            <tr><td>2026-10-12</td><td>第二次配售</td><td>1.30亿股</td><td>27.22亿股</td><td>31.08港元；净额约40.20亿港元</td></tr>
+          </tbody>
+        </table>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">注：IPO基础发售2.4769亿股，行使发售量调整权后为2.8485亿股；超额配股权4272.68万股于2月2日发行，IPO累计发行3.2757亿股H股、募资总额64.20亿港元。股本按每股面值0.02元及公告数据推算。<span data-ref="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800454_c.pdf|3"></span></p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">IPO概览（2026-01-02）</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">发行价（顶格）</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400">19.60港元</span></div>
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">首日收盘价</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400">34.46港元（+75.82%）</span></div>
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">首日收盘市值</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400">约826亿港元</span></div>
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">公开发售超额认购</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400">逾2300倍</span></div>
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">基石投资者</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400">23家 / 约28.99亿港元</span></div>
+          </div>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">18C章实施以来募资规模最大的IPO；盘中最高42.88港元，市值一度突破千亿港元。<span data-ref="https://m.36kr.com/p/3624950976770564|7"></span><span data-ref="https://www.cs.com.cn/gppd/ggzx/202602/t20260205_6536952.html|12"></span></p>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">当前股本与市值（2026-12-01）</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">总股本</span><span class="text-base font-semibold text-accent-600 dark:text-accent-400">约27.22亿股</span></div>
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">收盘价</span><span class="text-base font-semibold text-accent-600 dark:text-accent-400">约17.86港元</span></div>
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">总市值</span><span class="text-base font-semibold text-accent-600 dark:text-accent-400">约486亿港元</span></div>
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">52周区间</span><span class="text-base font-semibold text-accent-600 dark:text-accent-400">12.91 – 70.75港元</span></div>
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">纳入港股通</span><span class="text-base font-semibold text-accent-600 dark:text-accent-400">2026-06-08</span></div>
+          </div>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">行情为公开快照口径，较6月高点回撤约75%，较发行价折让约9%。<span data-ref="https://cn.investing.com/equities/shanghai-biren-tech|22"></span></p>
+        </div>
+      </div>
+      <!-- 两次配售 -->
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">7月配售：高位融资</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">46.20港元/股配售1.53亿股，净额70.38亿港元，较前5日均价56.02港元折让17.53%</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">用途：60%下一代产品商业化及生产、20%尖端技术研发、10%战略投资并购、10%营运资金</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">配售代理：中金公司、中信里昂<span data-ref="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800454_c.pdf|3"></span></span></li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">10月配售：折价融资</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">31.08港元/股配售1.30亿股，净额约40.20亿港元，较10月7日收盘34.44港元折让9.76%</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">约70%用于新一代芯片量产；公告当日股价大跌11.85%至30.36港元</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">新股占扩大后总股本约5.00%，两轮配售承配人后续均现浮亏<span data-ref="https://m.36kr.com/p/4019292365868934|14"></span><span data-ref="https://caifuhao.eastmoney.com/news/20261011215246649432640|15"></span></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+          <i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          市场反应：6月8日纳入港股通后，内地资金借道南下，却接连遭遇两次折价配售与股价阴跌；11月25日单日暴跌24.71%至13.04港元、市值跌破360亿港元。叠加8.68亿股全流通使H股占比由约13%升至约54%，流通盘显著扩大，短期供给压力成为股价的重要压制因素。<span data-ref="https://finance.sina.com.cn/stock/s/2026-11-25/doc-inizyefz1762080.shtml|10"></span><span data-ref="https://finance.sina.com.cn/stock/zqgd/2026-06-05/doc-iniaiyys8446206.shtml|18"></span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 3: 股权结构变化 -->
+<section id="equity" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      股权结构变化：无控股股东下的“创始人+员工平台”一致行动
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        壁仞科技股权较为分散，按港交所口径并无控股股东，也未采用同股不同权架构。创始人张文通过直接持股并与员工持股平台上海壁立仞订立一致行动协议（2025年6月26日），实现对公司股东大会决策与经营管理的控制——上海壁立仞须按张文的指示行事。这与海底捞“家族信托+BVI平台”的集中控制模式形成鲜明对比：壁仞的控制权更多建立在“创始人+员工利益共同体”的契约绑定之上。<span data-ref="https://pdf.dfcfw.com/pdf/H3_AP202606231823766194_1.pdf|19"></span><span data-ref="https://feng.ifeng.com/c/8xAQaKlum8l|24"></span>
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">控制权结构</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">张文直接持股7.51% + 上海壁立仞7.84%，IPO后合计15.35%</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">2025年6月26日一致行动协议，壁立仞按张文指示行事</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">两次配售摊薄后，合计控制比例降至约13.8%（测算），控制权相对薄弱</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">张文2025年曾将部分个人股权转让予上海壁立仞（年报披露）</span></li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">持股平台架构</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">核心平台“上海壁立仞企业管理咨询合伙企业（有限合伙）”</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">其下搭建31个有限合伙企业作为LP，实现激励权益分层落地</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">4名执行董事持有壁立仞合伙权益，受18C禁售期约束</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">非家族信托模式，而是“创始人控制+员工共享”的合伙架构<span data-ref="https://www.lingdongweilai.com/content/2026022701.html|8"></span></span></li>
+          </ul>
+        </div>
+      </div>
+      <!-- 主要股东表 -->
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">主要股东持股比例（IPO后口径）</h3>
+        <div class="card-interactive p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md overflow-x-auto">
+          <table class="text-sm">
+            <thead>
+              <tr class="text-accent-700 dark:text-accent-300"><th>股东</th><th>性质</th><th>IPO后持股</th><th>备注</th></tr>
+            </thead>
+            <tbody class="text-gray-700 dark:text-gray-300">
+              <tr><td class="font-medium">张文</td><td>创始人</td><td>7.51%</td><td>董事长兼CEO，实际控制人</td></tr>
+              <tr><td class="font-medium">上海壁立仞</td><td>员工持股平台</td><td>7.84%</td><td>与张文一致行动</td></tr>
+              <tr><td class="font-medium">启明创投</td><td>财务投资</td><td>3.89%</td><td>Pre-A入局，基石追加3500万美元</td></tr>
+              <tr><td class="font-medium">碧桂园创投</td><td>产业资本</td><td>2.82%</td><td>B轮起累计约3.5亿元，回报近6倍</td></tr>
+              <tr><td class="font-medium">华登国际</td><td>财务投资</td><td>2.64%</td><td>早期半导体专业基金</td></tr>
+              <tr><td class="font-medium">云九资本</td><td>财务投资</td><td>2.34%</td><td>Pre-B联合领投，累计约4亿元</td></tr>
+              <tr><td class="font-medium">珠海格力</td><td>产业资本</td><td>1.95%</td><td>格力集团系，累计约1.4亿元，回报超10倍</td></tr>
+              <tr><td class="font-medium">松禾资本</td><td>财务投资</td><td>1.69%</td><td>累计约1.4亿元，回报约9倍</td></tr>
+            </tbody>
+          </table>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">注：2024年A股辅导备案时口径为壁立仞12.65%、张文12.48%、QM120（启明）5.58%、梁晓峣5.25%；IPO及配售后比例相应摊薄。国资股东还包括上海国投先导AI母基金、上海人工智能产业投资基金、广州产投、知识城集团、无锡梁溪科创母基金等。<span data-ref="https://m.36kr.com/p/3624950976770564|7"></span><span data-ref="https://finance.cnr.cn/zt/ipoguancha/ipoguancha1/20240913/t20240913_526902250.shtml|25"></span></p>
+        </div>
+      </div>
+      <!-- 时间线 -->
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">股权结构演变时间线</h3>
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md">
+          <div class="timeline">
+            <div class="timeline-item"><p class="text-sm font-semibold text-accent-700 dark:text-accent-300">2019年9月</p><p class="text-sm text-gray-700 dark:text-gray-300">公司成立，启明创投、杭州独角兽天使轮入局，投后估值约9亿元</p></div>
+            <div class="timeline-item"><p class="text-sm font-semibold text-accent-700 dark:text-accent-300">2020–2021年</p><p class="text-sm text-gray-700 dark:text-gray-300">IDG、华登、云九、高瓴等密集进入，18个月融资超47亿元，B+轮投后估值超130亿元</p></div>
+            <div class="timeline-item"><p class="text-sm font-semibold text-accent-700 dark:text-accent-300">2023年9月</p><p class="text-sm text-gray-700 dark:text-gray-300">改制为股份有限公司，启动A股上市筹备</p></div>
+            <div class="timeline-item"><p class="text-sm font-semibold text-accent-700 dark:text-accent-300">2025年6月</p><p class="text-sm text-gray-700 dark:text-gray-300">张文与上海壁立仞签一致行动协议；获上海国投先导等近24亿元战略融资及20亿元Pre-IPO轮</p></div>
+            <div class="timeline-item"><p class="text-sm font-semibold text-accent-700 dark:text-accent-300">2025年12月</p><p class="text-sm text-gray-700 dark:text-gray-300">证监会境外发行上市备案通过，57名股东合计约8.73亿股内资股拟转境外上市</p></div>
+            <div class="timeline-item"><p class="text-sm font-semibold text-accent-700 dark:text-accent-300">2026年1–10月</p><p class="text-sm text-gray-700 dark:text-gray-300">港股上市、超额配股、全流通申请、两次配售，创始人控制比例由15.35%摊薄至约13.8%</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          控制权稳定性研判：持股低于30%、无同股不同权、董事长兼CEO一肩挑，使壁仞的控制权基础弱于典型家族控股公司；其稳定性高度依赖一致行动协议与员工平台的绑定。公司在招股书中表示未来将在适当时间推进A股发行上市（A+H），证监会亦曾就部分情况要求补充说明，治理与股权安排仍处动态完善中。<span data-ref="https://m.36kr.com/p/3624950976770564|7"></span><span data-ref="https://www.21jingji.com/article/20251231/herald/ef8a53b4a1d4b7920d568a69b50ebfc5.html|26"></span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 4: 关联上市公司关系 -->
+<section id="companies" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      关联上市公司与企业关系：股东矩阵、产业链与子公司
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        壁仞科技并无分拆上市矩阵，其本身即“国产GPU四小龙”之一。因此本节从三个维度刻画其“体系”：一是同业上市对照，二是股东端的关联上市公司（影子股），三是产业链协同与境内子公司。公司收入几乎全部来自中国市场，仅一个可呈报分部，无重大经常性关联交易。<span data-ref="https://stockn.xueqiu.com/06082/20260422123248.pdf|2"></span>
+      </p>
+      <!-- 同业对比 -->
+      <div class="card-interactive p-4 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md overflow-x-auto mt-8">
+        <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">国产GPU上市矩阵对照</h3>
+        <table class="text-sm">
+          <thead>
+            <tr class="text-accent-700 dark:text-accent-300"><th>公司</th><th>代码 / 市场</th><th>2025营收</th><th>2026H1营收</th><th>定位</th></tr>
+          </thead>
+          <tbody class="text-gray-700 dark:text-gray-300">
+            <tr><td class="font-medium">壁仞科技</td><td>06082.HK</td><td>10.35亿元</td><td>12.36亿元</td><td>通用GPGPU，全栈自研</td></tr>
+            <tr><td class="font-medium">摩尔线程</td><td>688795.SH</td><td>约14.9亿元</td><td>17.36亿元</td><td>全功能GPU（图形+AI）</td></tr>
+            <tr><td class="font-medium">沐曦股份</td><td>688802.SH</td><td>16.44亿元</td><td>13.24亿元</td><td>AI计算GPU</td></tr>
+            <tr><td class="font-medium">天数智芯</td><td>09903.HK</td><td>10.34亿元</td><td>9.46亿元</td><td>通用GPU训练/推理</td></tr>
+            <tr><td class="font-medium">燧原科技</td><td>688801.SH</td><td>9.90亿元</td><td>—</td><td>AI加速卡（非GPU）</td></tr>
+            <tr><td class="font-medium">寒武纪</td><td>688256.SH</td><td>—</td><td>59.96亿元</td><td>AI专用芯片龙头</td></tr>
+          </tbody>
+        </table>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">注：2026H1国内AI芯片出货200.8万卡，英伟达份额降至34%；非GPU加速器出货首次超过GPU，行业呈“量增价减”特征。<span data-ref="https://www.eet-china.com/mp/a523898.html|27"></span><span data-ref="https://www.yicai.com/news/103454246.html|9"></span></p>
+      </div>
+      <!-- 股东端关联上市公司 -->
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center"><i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i></div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">产业资本股东</h3>
+          </div>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>格力集团（珠海格力）持股约1.95%，推动珠海壁仞落户横琴</li>
+            <li>碧桂园创投持股2.82%，累计投资约3.5亿元</li>
+            <li>中兴通讯系产业投资，同时为重要客户</li>
+            <li>中芯聚源（中芯国际系）入局，代工协同</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center"><i data-lucide="landmark" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i></div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">金融与国资股东</h3>
+          </div>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>平安人寿基石认购1.17亿港元，平安集团早期投资</li>
+            <li>招商银行系（招银国际）参与融资</li>
+            <li>上海国投先导AI母基金2025年领投战略轮</li>
+            <li>广州产投、知识城集团、无锡梁溪科创母基金等</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center"><i data-lucide="trending-up" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i></div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">A股“影子股”</h3>
+          </div>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>香农芯创：通过子公司间接参股约0.52%</li>
+            <li>上海临港：通过产业基金间接参股（口径约1.9%–3.8%）</li>
+            <li>光环新网等：通过基金间接关联</li>
+            <li>注：多为间接持股，需以公司公告为准</li>
+          </ul>
+        </div>
+      </div>
+      <!-- 产业链与子公司 -->
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">产业链协同与境内子公司</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          产业链上游，壁仞为Fabless设计企业，先进制程依赖外部代工，已构建覆盖全链条的国产化供应链，中芯国际、华虹等为潜在代工承接方；2026年11月美国BIS临时最终规则将管制延伸至代工与封测核查，叠加海外晶圆厂收紧审查的传闻，成为板块股价重挫的导火索。下游客户涵盖三大运营商、中兴通讯、国家电网、商汤科技、国家级智算中心及互联网大厂；公司与阶跃星辰、上海仪电智算服务共建“国产AI联合实验室”，推进“芯—模—云”一体化。<span data-ref="https://www.yicai.com/news/103454246.html|9"></span><span data-ref="https://stockn.xueqiu.com/06082/20260422123248.pdf|2"></span>
+        </p>
+        <div class="card-interactive p-4 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md overflow-x-auto">
+          <table class="text-sm">
+            <thead><tr class="text-accent-700 dark:text-accent-300"><th>子公司 / 关联实体</th><th>角色</th></tr></thead>
+            <tbody class="text-gray-700 dark:text-gray-300">
+              <tr><td class="font-medium">珠海壁仞集成电路有限公司</td><td>横琴布局，格力集团推动落户</td></tr>
+              <tr><td class="font-medium">北京壁仞科技开发有限公司</td><td>区域研发</td></tr>
+              <tr><td class="font-medium">杭州壁仞科技开发有限公司</td><td>区域研发</td></tr>
+              <tr><td class="font-medium">上海遨岩科技有限公司</td><td>体系内关联实体</td></tr>
+              <tr><td class="font-medium">上海壁仞信息科技有限公司</td><td>体系内关联实体</td></tr>
+            </tbody>
+          </table>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">注：肖冰担任上述多家子公司董事；2025年及2026H1均无附属公司、联营及合营企业的重大收购或出售。<span data-ref="https://stockn.xueqiu.com/06082/20260422123248.pdf|2"></span></p>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+          <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          关联交易与集中度风险：公司无重大经常性关联交易，但客户集中度偏高——2024年第一大客户占收入54.5%，2025年前五大客户合计约71.3%（较2024年趋于分散）。2025年6月曾向第三方投资者转让约15%激励池股份、变现约2.3亿元并全额支付给管理层及雇员，属激励相关的特殊安排。按收入计，2024年公司在国内智能计算芯片与GPGPU市场份额仅0.16%与0.20%，仍处商业化早期。<span data-ref="https://stockn.xueqiu.com/06082/20260422123248.pdf|2"></span><span data-ref="https://www.lingdongweilai.com/content/2026022701.html|8"></span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 5: 员工持股与激励 -->
+<section id="employee" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      员工持股与激励机制：95%覆盖的“金手铐”
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        壁仞科技并非“全员持股”，但通过高比例、长周期的股权激励，把核心技术人才与公司深度绑定。其激励设计随上市地切换而演进：2020年率先实施期权计划，2023年A股辅导阶段加速行权，2024年转战港股后将未归属期权1:1转换为限制性股权，并于2024年4月24日董事会审议通过Pre-IPO员工激励计划（含购股权与受限制股份单位），向752名承授人（4名董事+748名员工）授出对应约1.91亿股、占总股本约9%的权益。<span data-ref="https://www.lingdongweilai.com/content/2026022701.html|8"></span><span data-ref="https://www.edigest.hk/%E5%93%81%E7%89%8C%E6%95%85%E4%BA%8B/%E9%AB%98%E6%80%A7%E8%83%BD-gpu-%E5%A3%81%E4%BB%9E%E7%A7%91%E6%8A%80-%E5%BC%B5%E6%96%87%E6%88%90-1979186/|5"></span>
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">核心与骨干层</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">上海壁立仞+31个有限合伙LP分层持股，激励覆盖率高达95%</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">阶梯式归属：1年等待期，期权最长5年、限制性股权2024–2030最长6年</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">个人年度绩效≥B+级+持续服务作为核心归属条件</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">2026年6月15日股东特别大会批准上市后H股购股权计划+H股股份激励计划（10年期）</span></li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">薪酬、绩效与福利</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">“基本薪酬+浮动薪酬”结构，按岗位、经验、绩效与市场定位核定</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">自然年度考核、半年回顾，从目标、能力、价值观多维评估，5个工作日可申诉</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">五险一金、补充公积金、带薪年假/育儿假、年度体检、慰问金、商业保险</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300">2026H1员工910人，技术人才占比83%、销售仅4.3%，员工成本4.45亿元</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">特色机制：市场化流动性与成本平滑</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          壁仞借鉴美国科技企业做法，为激励对象提供市场化退出通道：激励计划实施5年后，允许按外部估值价格的80%转让部分已生效期权。2025年6月，公司通过向第三方投资者转让约15%激励池股份，实现约2.3亿元现金对价并全额支付给管理层及雇员，既保障流动性，又通过比例限制保留上市后的持续激励效果。上市前采用BS估值模型评估公允价格，平均每年摊销成本约8000万元；2025年以股份为基础的薪酬开支为1.06亿元，2026年上半年为0.40亿元。<span data-ref="https://www.lingdongweilai.com/content/2026022701.html|8"></span><span data-ref="https://stockn.xueqiu.com/06082/20260422123248.pdf|2"></span><span data-ref="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800454_c.pdf|3"></span>
+        </p>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md mt-6">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">激励效果与潜在矛盾</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="award" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300"><strong>正面：</strong>高覆盖、长归属把“梦之队”利益与公司绑定，支撑了制裁期的组织稳定与研发连续性。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300"><strong>矛盾一：</strong>早期联创焦国方、徐凌杰先后出走，提示技术路线分歧与人才留存压力仍存。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="alert-triangle" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i><span class="text-sm text-gray-700 dark:text-gray-300"><strong>矛盾二：</strong>股价破发、两次折价配售与全流通扩大供给，令激励账面价值缩水，18C禁售期又限制兑现，可能影响核心员工积极性。</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md mt-8">
+        <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">激励绑定强度评分（主观研判）</h3>
+        <div class="space-y-4">
+          <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">覆盖广度</span><span class="font-semibold text-primary-600 dark:text-primary-400">95 / 100</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:95%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">长期绑定与考核刚性</span><span class="font-semibold text-primary-600 dark:text-primary-400">85 / 100</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:85%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">当前账面激励获得感</span><span class="font-semibold text-primary-600 dark:text-primary-400">55 / 100</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:55%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Section 6: 综合研判 -->
+<section id="summary" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      综合研判与关键结论
+    </h2>
+    <div class="space-y-6">
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">1. 组织与战略：从“造得出”到“交得出、赚得到”</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          壁仞已完成从技术验证向规模商业交付的关键跨越：2026年上半年营收12.36亿元，同比增长1997.6%，半年收入即超过2025年全年（10.35亿元）。公司战略重心从“单卡峰值性能”转向“系统级全栈效率”，以超节点、光互连与软件生态构筑差异化。与此同时，市场也在审视非技术背景创始人能否在技术无人区持续做出正确判断——这是IPO后壁仞必须跨越的治理考题。<span data-ref="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800454_c.pdf|3"></span><span data-ref="https://www.tmtpost.com/7955633.html|6"></span>
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">2. 财务核心矛盾：增收仍亏损，毛利率结构性承压</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          2025年公司年内亏损高达164.93亿元，其中约154.71亿元为授予投资者赎回权的赎回负债公允价值变动（一次性、非现金），上市后已转入权益，实际经营亏损约10.42亿元、经调整亏损8.74亿元。2026年上半年期内亏损收窄76.4%至3.77亿元、经调整亏损3.37亿元，但仍未盈利；毛利率42.7%虽同比大增1080个基点，却低于2025全年的53.8%，反映推理与入门级产品占比上升、行业“量增价减”。研发开支8.04亿元（+40.7%）持续高投入，应收11.17亿元、存货12.15亿元、预付15.34亿元占用大量资金。<span data-ref="https://stockn.xueqiu.com/06082/20260422123248.pdf|2"></span><span data-ref="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800454_c.pdf|3"></span>
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          积极的一面是弹药充足：2026年6月末流动资金61.47亿元，年内IPO加两次配售累计募资超170亿港元；赎回负债285.25亿元上市后清零，资产负债率由502.9%骤降至11.1%，财务结构显著修复。
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">3. 关联公司与员工激励的“稳定器”作用</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          国资与产业资本股东（上海国投先导、格力、中兴、中芯聚源等）提供了供应链协同与“耐心底盘”；员工平台一致行动与95%覆盖的股权激励则保障了组织稳定。在制裁与行业波动期，这种“内外协同”有助于降低经营不确定性。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          未来投资者需重点观察：BR20X能否如期规模量产并兑现H200级性能、互联网大客户放量能否持续、以及国产HBM与先进制程产能能否支撑2027年的供给。
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">4. 风险提示</h3>
+        <div class="space-y-4">
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>供应链与流片风险。</strong>2026年11月BIS临时最终规则将管制延伸至代工/封测核查，叠加海外晶圆厂收紧审查传闻，11月25日GPU四小龙集体重挫、壁仞单日跌24.71%。Fabless模式下，先进制程流片能见度与HBM供应成为业绩兑现的关键变量。<span data-ref="https://www.yicai.com/news/103454246.html|9"></span>
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>治理与供给风险。</strong>控制权薄弱（约13.8%）、董事长兼CEO、无同股不同权；两次折价配售与8.68亿股全流通扩大流通盘，港股通投资者承压，股价较6月高点回撤约75%。<span data-ref="https://finance.sina.com.cn/stock/s/2026-11-25/doc-inizyefz1762080.shtml|10"></span>
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>竞争与盈利兑现风险。</strong>非GPU阵营（华为昇腾、寒武纪、昆仑芯、平头哥）在AI加速卡市场份额领先，壁仞2024年GPGPU市占率仅0.20%；客户集中度高、毛利率承压，盈利拐点与估值重估仍需业绩验证。<span data-ref="https://www.tmtpost.com/7955633.html|6"></span><span data-ref="https://m.36kr.com/p/3624950976770564|7"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- 综合护城河评分 -->
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">综合护城河评分（主观研判，满分100）</h3>
+        <div class="space-y-4">
+          <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">技术护城河（全栈架构+BIRENSUPA+超节点）</span><span class="font-semibold text-accent-600 dark:text-accent-400">82</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:82%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">商业化与生态（客户导入+Day0适配）</span><span class="font-semibold text-accent-600 dark:text-accent-400">75</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:75%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">供应链韧性（国产产能锁定）</span><span class="font-semibold text-accent-600 dark:text-accent-400">70</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:70%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">财务健康（现金充裕但仍亏损）</span><span class="font-semibold text-accent-600 dark:text-accent-400">68</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:68%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">公司治理（控制权+供给压力）</span><span class="font-semibold text-accent-600 dark:text-accent-400">65</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:65%"></div></div></div>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="trending-up" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          一句话总结：壁仞的故事已从“能不能造出芯片”进入“能不能规模交付并赚钱”的下半场——技术叙事兑现为产能与利润的速度，将决定它能否穿越国产算力的洗牌周期。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+<div class="max-w-5xl mx-auto px-6">
+<div class="grid md:grid-cols-3 gap-8">
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本页面</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页综合壁仞科技招股章程、2025年年报、2026年中期业绩公告、券商研报与公开报道，系统梳理其创始人历程、股本与股权变化、关联企业关系与员工激励机制。数据截至2026年12月2日。
+</p>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">研究范围</h3>
+<ul class="space-y-2 text-sm text-gray-400">
+<li>• 创始人与核心管理层演进</li>
+<li>• 股本数量变化与募资</li>
+<li>• 股权结构与控制权</li>
+<li>• 关联上市公司与产业链</li>
+<li>• 员工持股与激励</li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页面仅供教育与信息参考，不构成投资建议。数据基于公开信息整理，部分股本与控制比例为测算口径，分析观点仅供参考，请以公司正式公告为准。
+</p>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+<p>© 2026 壁仞科技体系全景研究。保留所有权利。</p>
+</div>
+</div>
+</footer>
+<!-- Scripts -->
+<script>
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+  if (!menu) return;
+  const isOpen = menu.classList.toggle('mobile-menu-open');
+  menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+  if (button) button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  if (icon) { icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu'); lucide.createIcons(); }
+}
+function closeMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+  if (!menu) return;
+  menu.classList.remove('mobile-menu-open');
+  menu.setAttribute('aria-hidden', 'true');
+  if (button) button.setAttribute('aria-expanded', 'false');
+  if (icon) { icon.setAttribute('data-lucide', 'menu'); lucide.createIcons(); }
+}
+// Progress Bar
+window.addEventListener('scroll', () => {
+const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+const scrolled = (winScroll / height) * 100;
+document.getElementById('progressBar').style.width = scrolled + '%';
+});
+// Initialize AOS & Lucide
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  AOS.init({ duration: 800, once: true });
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => { closeMobileMenu(); });
+  });
+  // Citation System
+  let i = 1, map = new Map();
+  document.querySelectorAll('[data-ref]').forEach(el => {
+    if (el.dataset.citationProcessed) return;
+    const raw = (el.getAttribute('data-ref')||'').trim();
+    if (!raw) return;
+    const parts = raw.split('|');
+    const url = parts[0].trim();
+    const idx = (parts[1]||'').trim() || map.get(raw) || (map.set(raw, String(i)), String(i++));
+    if (!el.textContent || !el.textContent.trim()) { el.dataset.citationProcessed = 'true'; return; }
+    const btn = document.createElement('sup'); btn.textContent = String(idx);
+    Object.assign(btn.style, { fontSize:'8px', color:'#fff', cursor:'pointer', top: '1px', fontWeight:'bold', backgroundColor:'#0284c7', borderRadius:'50%', transition:'all .15s', userSelect:'none', minWidth:'19px', height:'19px', marginLeft:'6px', display:'inline-flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 3px rgba(0,0,0,.2)', lineHeight:'1'});
+    btn.addEventListener('mouseenter', ()=> Object.assign(btn.style, { backgroundColor:'#0369a1', transform:'scale(1.12)' }));
+    btn.addEventListener('mouseleave', ()=> Object.assign(btn.style, { backgroundColor:'#0284c7', transform:'scale(1)' }));
+    btn.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); window.open(url, '_blank'); });
+    el.appendChild(btn); el.dataset.citationProcessed = 'true';
+  });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寒武纪（688256）最新动态全景追踪 · 截至 2026-12-03</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { 50: 'hsl(20, 90%, 95%)', 100: 'hsl(20, 90%, 85%)', 200: 'hsl(20, 90%, 75%)', 300: 'hsl(20, 90%, 65%)', 400: 'hsl(20, 90%, 55%)', 500: 'hsl(20, 90%, 50%)', 600: 'hsl(20, 90%, 45%)', 700: 'hsl(20, 90%, 35%)', 800: 'hsl(20, 90%, 25%)', 900: 'hsl(20, 90%, 15%)', 950: 'hsl(20, 90%, 10%)' }, accent: { 50: 'hsl(30, 85%, 95%)', 100: 'hsl(30, 85%, 85%)', 200: 'hsl(30, 85%, 75%)', 300: 'hsl(30, 85%, 65%)', 400: 'hsl(30, 85%, 60%)', 500: 'hsl(30, 85%, 55%)', 600: 'hsl(30, 85%, 50%)', 700: 'hsl(30, 85%, 40%)', 800: 'hsl(30, 85%, 30%)', 900: 'hsl(30, 85%, 20%)', 950: 'hsl(30, 85%, 10%)' } } } } }
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>
+html { scroll-behavior: smooth; }
+section[id], article[id], div[id^="card-"] { scroll-margin-top: 84px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } html { scroll-behavior: auto; } }
+.btn-interactive { transition: all 0.2s ease-out; }
+.btn-interactive:hover { transform: scale(1.05); }
+.btn-interactive:active { transform: scale(0.95); }
+.card-interactive { transition: all 0.28s ease-out; }
+.card-interactive:hover { transform: translateY(-2px); box-shadow: 0 18px 28px -8px rgba(0,0,0,0.14); }
+.dark .card-interactive:hover { box-shadow: 0 18px 28px -8px rgba(0,0,0,0.48); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.75rem 0.85rem; border-bottom: 1px solid hsl(0,0%,90%); }
+.dark th, .dark td { border-bottom-color: rgba(255,255,255,0.08); }
+.impact-bar { height: 8px; border-radius: 999px; background: hsl(0,0%,90%); overflow: hidden; }
+.dark .impact-bar { background: rgba(255,255,255,0.12); }
+.impact-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, hsl(20,90%,55%), hsl(30,85%,55%)); transition: width 0.8s cubic-bezier(0.22,1,0.36,1); }
+#mobileMenu { display: none; }
+@media (min-width: 768px) { #mobileMenu { display: none !important; } }
+@media (max-width: 767px) { #mobileMenu.mobile-menu-open { display: block !important; } }
+</style>
+<script>
+(function initTheme() { const inIframe = window.self !== window.top; if (inIframe || window.matchMedia('(prefers-color-scheme: dark)').matches) { document.documentElement.classList.add('dark'); } })();
+function syncThemeIcons() { const isDark = document.documentElement.classList.contains('dark'); const sun = document.getElementById('sunIcon'); const moon = document.getElementById('moonIcon'); if (sun) sun.style.display = isDark ? 'block' : 'none'; if (moon) moon.style.display = isDark ? 'none' : 'block'; }
+function toggleDarkMode() { document.documentElement.classList.toggle('dark'); syncThemeIcons(); }
+function toggleMobileMenu() { const m = document.getElementById('mobileMenu'); if (m) m.classList.toggle('mobile-menu-open'); }
+</script>
+<style>section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}</style>
+</head>
+<body class="bg-gray-50 dark:bg-[#0f1419] text-gray-900 dark:text-gray-100 min-h-screen transition-colors duration-200">
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width:0%"></div>
+<header class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur-md bg-white/90 dark:bg-[#111827]/90 border-b border-primary-500/20 dark:border-gray-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-500 shrink-0"></span>
+<h1 class="text-sm sm:text-lg font-bold text-primary-700 dark:text-primary-300 truncate">寒武纪 · 最新动态</h1>
+</div>
+<nav class="hidden md:flex items-center space-x-6">
+<a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600">总览</a>
+<a href="#company" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600">公司Top3</a>
+<a href="#industry" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600">行业Top3</a>
+<a href="#macro" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600">宏观政策Top3</a>
+<a href="#matrix" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600">催化矩阵</a>
+</nav>
+<div class="flex items-center space-x-2">
+<button onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700"><i data-lucide="menu" class="w-4 h-4"></i></button>
+<button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700"><i data-lucide="sun" id="sunIcon" class="w-4 h-4" style="display:none"></i><i data-lucide="moon" id="moonIcon" class="w-4 h-4" style="display:block"></i></button>
+</div>
+</div>
+<div id="mobileMenu" class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-800">
+<nav class="flex flex-col space-y-2.5">
+<a href="#overview" onclick="toggleMobileMenu()" class="text-sm py-1">总览</a>
+<a href="#company" onclick="toggleMobileMenu()" class="text-sm py-1">公司Top3</a>
+<a href="#industry" onclick="toggleMobileMenu()" class="text-sm py-1">行业Top3</a>
+<a href="#macro" onclick="toggleMobileMenu()" class="text-sm py-1">宏观政策Top3</a>
+<a href="#matrix" onclick="toggleMobileMenu()" class="text-sm py-1">催化矩阵</a>
+</nav>
+</div>
+</div>
+</header>
+<main class="pt-20 sm:pt-24 pb-16">
+<!-- HERO -->
+<section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+<div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-10 shadow-sm border border-primary-100 dark:border-gray-800">
+<div class="flex flex-wrap items-center gap-2.5 mb-4">
+<span class="px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-xs font-semibold font-mono">688256.SH</span>
+<span class="px-3 py-1 rounded-full bg-accent-100 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300 text-xs font-semibold">科创板 · 云端AI芯片 · 国产算力</span>
+<span class="px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-semibold flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> 近30日 · 截至 2026-12-03</span>
+</div>
+<h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">中科寒武纪科技股份有限公司</h2>
+<p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-6 max-w-4xl">近30日消息面呈<strong class="text-primary-600 dark:text-primary-400">"业绩加速兑现、外部管制强化国产替代逻辑、估值高位博弈"</strong>格局。三季报营收/净利翻倍增长，思元690于2026年初量产、千卡智算集群落地，头部大模型厂商Day 0适配持续落地；但美国BIS 11月16日新规堵截远程算力通道，叠加云巨头自研芯片排期明确，公司股价在约900–1100元区间宽幅震荡，多空分歧聚焦于高估值与国产替代确定性的角力。</p>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+<div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80"><div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">2026前三季营收</div><div class="text-lg sm:text-xl font-bold font-mono text-gray-900 dark:text-white">95.26亿 <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">+106.8%</span></div></div>
+<div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80"><div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">前三季归母净利</div><div class="text-lg sm:text-xl font-bold font-mono text-primary-600 dark:text-primary-400">37.15亿 <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">+131.5%</span></div></div>
+<div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80"><div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">2026-12-02收盘/市值</div><div class="text-lg sm:text-xl font-bold font-mono text-amber-600 dark:text-amber-400">约1090元 / 6855亿</div></div>
+<div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80"><div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">PE（TTM）</div><div class="text-lg sm:text-xl font-bold font-mono text-cyan-600 dark:text-cyan-400">约140–165x</div></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-gray-50 dark:bg-gray-800/70 rounded-xl p-5 border border-gray-200 dark:border-gray-700 card-interactive"><div class="flex items-center gap-2 mb-2.5"><i data-lucide="gauge" class="w-4 h-4 text-primary-500"></i><span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">消息面总体基调</span></div><p class="text-xl font-bold text-primary-600 dark:text-primary-300">中性偏多</p><p class="text-xs text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">业绩与国产替代逻辑双强支撑，但估值极高、云厂自研化与BIS新规的间接扰动约束上行斜率</p></div>
+<div class="bg-emerald-50/70 dark:bg-emerald-950/30 rounded-xl p-5 border border-emerald-200 dark:border-emerald-800/60 card-interactive"><div class="flex items-center gap-2 mb-2.5"><i data-lucide="zap" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i><span class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide">本月最强单一催化剂</span></div><p class="text-sm font-bold text-emerald-800 dark:text-emerald-200 leading-snug">Q3单季营收35.31亿（+104.5%）、净利14.04亿（+147.7%）再创新高，思元690规模量产+千卡集群落地获官方背书，国产化率升至64%</p><p class="text-xs text-emerald-700/70 dark:text-emerald-400/80 mt-2">2026-10-24 三季报 / 2026-11-23 新浪财经"企业家之夜"官方介绍</p></div>
+<div class="bg-rose-50/70 dark:bg-rose-950/30 rounded-xl p-5 border border-rose-200 dark:border-rose-800/60 card-interactive"><div class="flex items-center gap-2 mb-2.5"><i data-lucide="alert-triangle" class="w-4 h-4 text-rose-500"></i><span class="text-xs font-semibold text-rose-700 dark:text-rose-300 uppercase tracking-wide">本月最需警惕信号</span></div><p class="text-sm font-bold text-rose-800 dark:text-rose-200 leading-snug">云巨头自研排期明确——阿里"2027-28年新增芯片绝大多数来自自研平头哥"，独立芯片厂商在头部互联网客户的份额面临结构性侵蚀</p><p class="text-xs text-rose-700/70 dark:text-rose-400/80 mt-2">2026-11-10~11 阿里FY2027Q2财报电话会 / 虎嗅</p></div>
+</div>
+</div>
+</section>
+<!-- COMPANY TOP 3 -->
+<section id="company" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center"><i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i></div>
+<h2 class="text-xl sm:text-2xl font-bold">一、公司最近一个月 Top 3 核心动态</h2>
+</div>
+<article id="card-company-1" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500 card-interactive" data-aos="fade-up">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+<div class="flex flex-wrap items-center gap-2.5"><span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 1</span><span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-10-24</span><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">重大利好</span></div>
+<span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 9.5 / 10</span>
+</div>
+<h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">三季报：前三季营收95.26亿（+106.8%）、净利37.15亿（+131.5%），Q3单季再创新高</h3>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4 text-xs">
+<div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70"><span class="text-gray-500 dark:text-gray-400 block">前三季营收</span><span class="font-bold font-mono text-sm text-emerald-600 dark:text-emerald-400">95.26亿 (+106.76%)</span></div>
+<div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70"><span class="text-gray-500 dark:text-gray-400 block">前三季归母净利</span><span class="font-bold font-mono text-sm text-emerald-600 dark:text-emerald-400">37.15亿 (+131.49%)</span></div>
+<div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70"><span class="text-gray-500 dark:text-gray-400 block">Q3单季营收</span><span class="font-bold font-mono text-sm text-gray-900 dark:text-white">35.31亿 (+104.47%, 环比+13.5%)</span></div>
+<div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70"><span class="text-gray-500 dark:text-gray-400 block">前三季研发投入</span><span class="font-bold font-mono text-sm text-primary-600 dark:text-primary-400">12.25亿 (+45.35%)</span></div>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">2026年前三季度归母净利润较2025年全年增长80.38%，盈利加速兑现。公司在11月3日通过中国基金报回应称"对A股长期稳定发展趋势抱有信心，当前人工智能算力市场需求持续旺盛，能够支撑业务稳步增长，毛利率维持在较高水平且保持稳定"（信源：公司表态/中国基金报，2026-11-03）。这是决定全年业绩底板的最核心事件。</p>
+<div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-700/60"><div class="flex items-start gap-2.5"><i data-lucide="trending-up" class="w-4 h-4 text-primary-500 mt-0.5 shrink-0"></i><p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed"><strong>影响深度：</strong>研发费用率从2024年91%骤降至约13%，规模效应驱动经营杠杆全面释放；净利率升至约39%。业绩底板的上移使公司成为科创板盈利增长的核心引擎（科创板整体净利+474.6%，其中AI算力链为主要贡献），但盈利高增也使市场对四季度40亿量级营收的兑现要求更加苛刻。</p></div></div>
+<div class="impact-bar"><div class="impact-fill" style="width:95%"></div></div>
+</article>
+<article id="card-company-2" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500 card-interactive" data-aos="fade-up" data-aos-delay="80">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+<div class="flex flex-wrap items-center gap-2.5"><span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 2</span><span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-17 / 11-23</span><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">重大利好（生态+官方背书）</span></div>
+<span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 8.0 / 10</span>
+</div>
+<h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">商汤日日新SenseNova Loop-9B完成Day 0适配；思元690规模量产+千卡智算集群落地获权威介绍</h3>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">11月17日，寒武纪宣布完成对商汤新发布模型<strong>日日新SenseNova Loop-9B的Day 0适配</strong>（信源：每日经济新闻，2026-11-24）。此前11月23日新浪财经"企业家之夜"官方介绍确认：<strong>2026年陈天石带领思元690旗舰AI芯片规模量产、千卡智算集群落地、营收大幅攀升，持续迭代统一软件栈、深度适配国内主流大模型</strong>。另据银河证券11月30日研报，思元690 FP16算力超700 TFLOPS、配备196GB HBM3。"Day 0适配"意味着国产模型与国产芯片的协同周期已从数月压缩至以天计，软件生态短板加速补齐。</p>
+<div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-700/60"><div class="flex items-start gap-2.5"><i data-lucide="git-merge" class="w-4 h-4 text-primary-500 mt-0.5 shrink-0"></i><p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed"><strong>影响深度：</strong>软件生态是寒武纪护城河最薄弱的一环，Day 0适配模式若成常态，将实质性降低客户迁移成本、提高生态粘性；思元690量产与千卡集群落地则验证了公司从"单卡供应商"向"集群系统方案商"的能力升级，直接支撑2026年Q4冲量与2027年1000亿累计营收目标的可信度。</p></div></div>
+<div class="impact-bar"><div class="impact-fill" style="width:80%"></div></div>
+</article>
+<article id="card-company-3" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-sky-500 card-interactive" data-aos="fade-up" data-aos-delay="120">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+<div class="flex flex-wrap items-center gap-2.5"><span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 3</span><span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-16 / 11-27</span><span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 text-xs font-bold">中性（资金博弈加剧）</span></div>
+<span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 6.5 / 10</span>
+</div>
+<h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">股价高位震荡：11-16单日跌8.27%现大宗折价成交，11-27算力行情中单日成交185亿居两市第五</h3>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">11月16日，寒武纪收盘897.97元、单日下跌8.27%，成交128.22亿元、主力净流出7.38亿元，同日出现3笔大宗交易（合计1.43万股、1284万元，均平价成交，卖方为中金北京建国门外大街营业部）（信源：证券时报·数据宝，2026-11-16）。11月27日A股算力行情全面爆发（创业板+11.61%），寒武纪单日成交185亿元、位居两市成交额第五，成为AI算力板块资金最聚焦的标的之一（信源：东方财富，2026-11-27）。近30日股价在约897–1100元区间宽幅震荡，两融余额约128.69亿元高位运行。</p>
+<div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-700/60"><div class="flex items-start gap-2.5"><i data-lucide="scale" class="w-4 h-4 text-primary-500 mt-0.5 shrink-0"></i><p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed"><strong>影响深度：</strong>资金面呈"高波动+高换手"特征，反映市场对140–165倍PE TTM的估值分歧——基本面多头与估值空头在同一标的上激烈换手。大宗交易平价成交显示机构间筹码交换而非恐慌出逃，但筹码松动迹象值得跟踪；量价结构决定短期方向比基本面更快。</p></div></div>
+<div class="impact-bar"><div class="impact-fill" style="width:65%"></div></div>
+</article>
+</section>
+<!-- INDUSTRY TOP 3 -->
+<section id="industry" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center"><i data-lucide="layers" class="w-5 h-5 text-accent-600 dark:text-accent-300"></i></div>
+<h2 class="text-xl sm:text-2xl font-bold">二、所属行业最近一个月 Top 3 关键动态</h2>
+</div>
+<p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-6">细分赛道界定：<strong>国产云端AI加速芯片（训练/推理），独立第三方设计厂商</strong>，与华为昇腾、海光信息、摩尔线程、云厂商自研芯片（平头哥/昆仑芯）同业竞争。</p>
+<div class="space-y-5 mb-8">
+<div id="card-industry-1" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+<div class="flex flex-wrap items-center gap-2.5 mb-3"><span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 1</span><span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-10 ~ 11-30</span><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">结构性利好 + 潜在竞争压力</span></div>
+<h3 class="font-bold text-gray-900 dark:text-white mb-2">云巨头集体"交底"国产芯片排期：国产化率升至64%，但阿里明确自研优先</h3>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">阿里CEO吴泳铭在FY2027Q2财报电话会（11月10日前后）公布平头哥三代芯片路线图（真武M890上线、V900明年Q1量产、J900 2028年量产），明确<strong>"2027-28年新增AI芯片供应绝大多数来自自研平头哥，推理侧则广泛采购其他国产芯片品牌"</strong>；腾讯确认模型推理已在国产芯片稳定运行（Q3资本开支814.3亿元）；百度昆仑芯M300定档2027年；华为11月22日披露Atlas 950超节点（互联8192颗NPU）。2026年上半年AI芯片国产化率从46%跃升至64%，英伟达份额从95%滑落至55%。（信源：虎嗅/半导体产业纵横，2026-11-10~14；银河证券研报，11-30）</p>
+<div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40"><p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>国产算力规模化部署周期开启是最强行业贝塔，寒武纪2025年出货约11.6万卡与昆仑芯并列国产第三、摩根士丹利预测2026年国产份额约14%，直接受益于采购预算国产占比从30%升至46%。但阿里"训练自研、推理外采"的表态划定了寒武纪在头部客户中的天花板——推理市场空间仍在，但需在更多元客户（运营商、金融、政企）中证明不可替代性。</p></div>
+</div>
+<div id="card-industry-2" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+<div class="flex flex-wrap items-center gap-2.5 mb-3"><span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 2</span><span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-30</span><span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性（中期瓶颈确认）</span></div>
+<h3 class="font-bold text-gray-900 dark:text-white mb-2">国产AI加速器供需缺口测算：2026年供需比39%、2028年达104%，瓶颈在产能而非订单</h3>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">Bernstein Research测算（银河证券11月30日研报援引）：2026年国产AI加速器需求500亿美元、供给仅190亿美元（供需比39%），2027年升至57%，2028年达104%（供给超越需求）。同期国产芯片前三季度收入集体高增：海光149.55亿（+58%）、寒武纪95.26亿（+107%）、摩尔线程32.89亿（+319%，扭亏）。SEMI预测2026年全球半导体设备销售额1659亿美元（+23.2%）创新高。</p>
+<div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40"><p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>2026–2027年"供不应求"意味着寒武纪的出货量上限由晶圆产能、HBM配额与先进封装决定而非订单——这解释了公司存货破百亿、预付款激增的激进备货行为；但2028年供需逆转的预警意味着当前的高毛利与高增长有明确的时间窗口，估值定价必须内嵌"2028年后竞争回归"的假设。</p></div>
+</div>
+<div id="card-industry-3" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+<div class="flex flex-wrap items-center gap-2.5 mb-3"><span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 3</span><span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-07</span><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">利好（生态飞轮）</span></div>
+<h3 class="font-bold text-gray-900 dark:text-white mb-2">"国模国芯"自主生态加速：大模型Day 0适配成常态，国产闭环形成</h3>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">新华财经11月7日报道：寒武纪、沐曦等在DeepSeek、智谱最新模型发布当日完成"Day 0"适配，模型与芯片协同周期由数月压缩至以天计；智谱GLM-5.3 Flash日均Token消耗突破20万亿、年末ARR指引上调25%至30亿美元；AI芯片已形成从设计、代工到行业客户的境内闭环，预计2028年前国产AI芯片处于供不应求状态。专家预计到2028年国产AI芯片持续供不应求（新华财经，2026-11-07）。</p>
+<div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40"><p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>"国模国芯"飞轮是寒武纪软件生态追赶昇腾的最佳路径——绑定国产大模型客户的原生适配可绕开与CUDA的正面对比；智谱等大模型客户的放量将直接转化为寒武纪推理卡与集群订单，商业化扩散速度成为跟踪核心。</p></div>
+</div>
+</div>
+<div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-800">
+<h3 class="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2 text-sm sm:text-base"><i data-lucide="table-2" class="w-4 h-4 text-accent-500"></i> 行业动态对标影响对比表</h3>
+<div class="overflow-x-auto">
+<table class="text-xs sm:text-sm">
+<thead><tr class="bg-gray-50 dark:bg-gray-800/80"><th class="font-semibold text-gray-700 dark:text-gray-300">行业事件</th><th class="font-semibold text-gray-700 dark:text-gray-300">涉及主体</th><th class="font-semibold text-gray-700 dark:text-gray-300">对寒武纪利弊传导</th><th class="font-semibold text-gray-700 dark:text-gray-300 whitespace-nowrap">影响周期</th></tr></thead>
+<tbody class="text-gray-600 dark:text-gray-300">
+<tr><td class="font-medium text-gray-900 dark:text-gray-100">云巨头公布国产芯片排期、国产化率升至64%</td><td>阿里平头哥、腾讯、百度、华为昇腾</td><td><span class="text-emerald-600 dark:text-emerald-400 font-semibold">利大于弊。</span>推理外采打开空间，但训练市场向自研集中，份额上限被划定。</td><td class="whitespace-nowrap font-mono">2026H2—2028</td></tr>
+<tr><td class="font-medium text-gray-900 dark:text-gray-100">国产AI加速器供需比39%（2026）→104%（2028）</td><td>全行业</td><td><span class="text-amber-600 dark:text-amber-400 font-semibold">中性。</span>短期产能是硬约束利好在手产能者，2028年后供需逆转将触发价格与份额竞争。</td><td class="whitespace-nowrap font-mono">2026—2028</td></tr>
+<tr><td class="font-medium text-gray-900 dark:text-gray-100">"国模国芯"Day 0适配生态成型</td><td>寒武纪、沐曦、DeepSeek、智谱、商汤</td><td><span class="text-emerald-600 dark:text-emerald-400 font-semibold">偏利好。</span>绕开CUDA正面竞争，生态粘性从数月级压缩至天级。</td><td class="whitespace-nowrap">中期持续</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- MACRO TOP 3 -->
+<section id="macro" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center"><i data-lucide="globe" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i></div>
+<h2 class="text-xl sm:text-2xl font-bold">三、强相关国内与国际宏观政策/态势 Top 3</h2>
+</div>
+<div class="space-y-5">
+<div id="card-macro-1" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-rose-500 card-interactive">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<div class="flex flex-wrap items-center gap-2.5"><span class="px-3 py-1 rounded-lg bg-rose-500 text-white text-xs font-bold">国际 · 出口管制</span><span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-16 / 11-19</span><span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-bold">利空（海外训练）/ 利好（国产替代强化）</span></div>
+<span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 9.0 / 10</span>
+</div>
+<h3 class="font-bold text-gray-900 dark:text-white mb-3">美国BIS发布《限制远程获取先进半导体》临时最终规则，封堵第三国远程算力</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+<div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60"><strong class="text-gray-900 dark:text-white block mb-1.5">1. 政策要点（美国商务部BIS）</strong>11月16日发布、11月19日《联邦公报》刊登当日生效：限制中国大陆等D:5地区企业通过海外数据中心远程获取超1200万TPP算力（约760颗H100）；将印尼、马来西亚、新加坡、泰国、巴西纳入许可范围；收紧先进制程芯片代工/封测审查（压缩"Approved IC Designer"之外的第三方流片路径）；正式撤销《AI扩散规则》。中国商务部11月17日回应"强烈不满、坚决反对，将采取反制措施"。</div>
+<div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60"><strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（分子 vs 分母）</strong>分子端：BIS新规压缩中国AI企业"外训内推"路径，倒逼训练与推理算力需求加速转向国产芯片，花旗认为中国晶圆代工、设备与AI芯片供应商将受益（信源：南方都市报，2026-11-18）。分母端：管制升级强化地缘不确定性，对高度依赖外部代工/HBM的寒武纪供应链构成尾部风险，压制外资给予的估值倍数。</div>
+<div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60"><strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>寒武纪本身在实体清单内，需求端反而受益于"买不到就国产造"的替代加速（11月17日中芯国际、华虹、壁仞等产业链股价上涨）；但供给端先进制程流片与HBM获取的合规审查趋严，公司激进备货（存货破百亿）既是订单信号也是供应链脆弱性的对冲动作。中信建投11月23日认为"半导体国产化进程有望提速"。</div>
+</div>
+</div>
+<div id="card-macro-2" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500 card-interactive">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<div class="flex flex-wrap items-center gap-2.5"><span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">国内 · 产业政策</span><span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-07 / 11-27</span><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">利好（中长期）</span></div>
+<span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 7.0 / 10</span>
+</div>
+<h3 class="font-bold text-gray-900 dark:text-white mb-3">大基金三期3440亿元持续落地+国常会明确"国家队"稳市，国产算力获政策资金双支撑</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+<div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60"><strong class="text-gray-900 dark:text-white block mb-1.5">1. 政策要点</strong>新华财经11月7日：大基金三期（注册资本3440亿元）已投资10余家科创板公司，覆盖中芯南方（代工产能）、概伦电子（EDA）、拓荆键科（混合键合设备）等，直接强化寒武纪上游产能与工具链保障。11月27日国常会明确加力发挥"国家队"稳市作用、优化中央汇金类"平准基金"功能（信源：东方财富，2026-11-27）。</div>
+<div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60"><strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（分子+分母双改善）</strong>分子端：大基金三期投向设备/材料/代工产能，中长期缓解寒武纪最大瓶颈（晶圆产能与HBM）；分母端：平准基金功能优化直接托底科创板流动性与风险偏好，11月27日科创综指单日+14.21%、寒武纪成交185亿元即为政策+业绩共振的直接体现。</div>
+<div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60"><strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>寒武纪的AI芯片境内闭环（设计—代工—客户）已形成（新华财经口径），政策资金加速补齐设备材料短板后，公司2027—2028年出货量的物理上限有望抬升；同时"国家队"资金偏好硬科技龙头，寒武纪作为科创板旗舰标的受益于流动性溢价。</div>
+</div>
+</div>
+<div id="card-macro-3" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-amber-500 card-interactive">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+<div class="flex flex-wrap items-center gap-2.5"><span class="px-3 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold">全球 · AI景气度</span><span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-24</span><span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性偏多（需求强劲/循环融资隐忧）</span></div>
+<span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 6.5 / 10</span>
+</div>
+<h3 class="font-bold text-gray-900 dark:text-white mb-3">英伟达FY2027Q3营收1158.4亿美元同比翻倍；Anthropic上市后连跌暴露AI"循环融资"疑虑</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+<div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60"><strong class="text-gray-900 dark:text-white block mb-1.5">1. 态势要点</strong>英伟达FY2027Q3营收1158.4亿美元、净利653亿美元，同比均增超100%（中信建投，2026-11-23），全球AI算力需求强劲获得硬数据验证。但11月19日Anthropic登陆纳斯达克（发行价83美元、估值1.5万亿美元、募资约935亿美元创纪录）后股价连续两日下跌，市场对AI产业链巨额资本开支、相互投资形成的"循环交易"模式担忧加剧（腾讯新闻科创要闻，2026-11-24）。</div>
+<div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60"><strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（需求β vs 情绪β）</strong>分子端：全球AI资本开支上行周期为国产算力需求提供最外层的景气度支撑，中国智能算力规模截至9月底达2592 EFLOPS（同比+146%，工信部口径），国内需求独立性较强。分母端：Anthropic股价走弱显示海外AI资产估值锚松动，A股算力板块的高估值（含寒武纪140–165x PE）易受海外AI情绪传染，形成波动放大机制。</div>
+<div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60"><strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>寒武纪收入基本来自境内客户，受海外AI信用链波及有限；真正敏感的是估值端——当海外AI叙事出现裂缝时，A股高估值算力标的往往先行调整（11月16日单日-8.27%即为缩影）。跟踪英伟达指引与海外AI巨头资本开支，实质是在跟踪寒武纪的估值分母。</div>
+</div>
+</div>
+</div>
+</section>
+<!-- MATRIX -->
+<section id="matrix" class="max-w-7xl mx-auto px-4 sm:px-6 mb-10" data-aos="fade-up">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center"><i data-lucide="grid-3x3" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i></div>
+<h2 class="text-xl sm:text-2xl font-bold">四、九大动态催化矩阵与未来 30 天跟踪日历</h2>
+</div>
+<div x-data="{ filter: 'all' }" class="bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800 mb-8">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+<h3 class="font-bold text-gray-900 dark:text-white flex items-center gap-2 text-sm sm:text-base"><i data-lucide="list" class="w-4 h-4 text-primary-500"></i> 九大动态催化矩阵（点击行可跳转详情）</h3>
+<div class="flex flex-wrap gap-1.5 text-xs">
+<button @click="filter='all'" :class="filter==='all' ? 'bg-primary-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">全部 (9)</button>
+<button @click="filter='company'" :class="filter==='company' ? 'bg-primary-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">公司 (3)</button>
+<button @click="filter='industry'" :class="filter==='industry' ? 'bg-accent-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">行业 (3)</button>
+<button @click="filter='macro'" :class="filter==='macro' ? 'bg-rose-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">宏观 (3)</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="text-xs sm:text-sm">
+<thead><tr class="bg-gray-50 dark:bg-gray-800/80"><th class="font-semibold text-gray-700 dark:text-gray-300">类别</th><th class="font-semibold text-gray-700 dark:text-gray-300">日期</th><th class="font-semibold text-gray-700 dark:text-gray-300">核心事件</th><th class="font-semibold text-gray-700 dark:text-gray-300">影响方向</th><th class="font-semibold text-gray-700 dark:text-gray-300">强度</th><th class="font-semibold text-gray-700 dark:text-gray-300">核心投资含义</th></tr></thead>
+<tbody class="text-gray-600 dark:text-gray-300">
+<tr x-show="filter==='all'||filter==='company'" onclick="(document.getElementById('card-company-1') && document.getElementById('card-company-1').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors"><td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td><td class="whitespace-nowrap font-mono">2026-10-24</td><td class="font-medium text-gray-900 dark:text-gray-100">三季报营收95.26亿/净利37.15亿双翻倍，Q3单季新高</td><td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">重大利好</span></td><td class="font-bold font-mono">9.5</td><td>经营杠杆释放，全年业绩底板上移，Q4冲量验证在即</td></tr>
+<tr x-show="filter==='all'||filter==='macro'" onclick="(document.getElementById('card-macro-1') && document.getElementById('card-macro-1').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors"><td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td><td class="whitespace-nowrap font-mono">2026-11-16</td><td class="font-medium text-gray-900 dark:text-gray-100">美国BIS新规封堵第三国远程算力、收紧代工封测审查</td><td><span class="text-rose-600 dark:text-rose-400 font-semibold whitespace-nowrap">压估值/强替代</span></td><td class="font-bold font-mono">9.0</td><td>需求加速国产化，但供应链合规风险与估值地缘折价并存</td></tr>
+<tr x-show="filter==='all'||filter==='industry'" onclick="(document.getElementById('card-industry-1') && document.getElementById('card-industry-1').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors"><td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td><td class="whitespace-nowrap font-mono">2026-11-10~14</td><td class="font-medium text-gray-900 dark:text-gray-100">云巨头交底：阿里自研优先、腾讯/百度/华为推进国产排期</td><td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">利好+竞争</span></td><td class="font-bold font-mono">8.5</td><td>推理外采是寒武纪空间，训练市场向自研集中</td></tr>
+<tr x-show="filter==='all'||filter==='company'" onclick="(document.getElementById('card-company-2') && document.getElementById('card-company-2').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors"><td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td><td class="whitespace-nowrap font-mono">2026-11-17/23</td><td class="font-medium text-gray-900 dark:text-gray-100">商汤Loop-9B Day 0适配；思元690规模量产+千卡集群获官方介绍</td><td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">重大利好</span></td><td class="font-bold font-mono">8.0</td><td>生态追赶提速，产品代际与集群能力获权威背书</td></tr>
+<tr x-show="filter==='all'||filter==='industry'" onclick="(document.getElementById('card-industry-2') && document.getElementById('card-industry-2').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors"><td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td><td class="whitespace-nowrap font-mono">2026-11-30</td><td class="font-medium text-gray-900 dark:text-gray-100">Bernstein测算国产AI加速器2026供需比39%、2028达104%</td><td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">中性（窗口期）</span></td><td class="font-bold font-mono">7.5</td><td>2026-27供不应求利好在手产能，2028年供需逆转需警惕</td></tr>
+<tr x-show="filter==='all'||filter==='macro'" onclick="(document.getElementById('card-macro-2') && document.getElementById('card-macro-2').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors"><td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td><td class="whitespace-nowrap font-mono">2026-11-07/27</td><td class="font-medium text-gray-900 dark:text-gray-100">大基金三期落地+国常会"国家队"稳市，政策资金双支撑</td><td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">中长期利好</span></td><td class="font-bold font-mono">7.0</td><td>缓解产能瓶颈+托底科创板流动性，强化估值韧性</td></tr>
+<tr x-show="filter==='all'||filter==='industry'" onclick="(document.getElementById('card-industry-3') && document.getElementById('card-industry-3').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors"><td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td><td class="whitespace-nowrap font-mono">2026-11-07</td><td class="font-medium text-gray-900 dark:text-gray-100">"国模国芯"Day 0适配成常态，国产AI闭环形成</td><td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">生态利好</span></td><td class="font-bold font-mono">6.5</td><td>绕开CUDA竞争，国产大模型放量直接转化为订单</td></tr>
+<tr x-show="filter==='all'||filter==='company'" onclick="(document.getElementById('card-company-3') && document.getElementById('card-company-3').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors"><td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td><td class="whitespace-nowrap font-mono">2026-11-16/27</td><td class="font-medium text-gray-900 dark:text-gray-100">股价高位宽幅震荡：单日-8.27%与185亿天量成交交替</td><td><span class="text-sky-600 dark:text-sky-400 font-semibold whitespace-nowrap">中性分歧</span></td><td class="font-bold font-mono">6.5</td><td>估值多空激烈换手，量价结构主导短期方向</td></tr>
+<tr x-show="filter==='all'||filter==='macro'" onclick="(document.getElementById('card-macro-3') && document.getElementById('card-macro-3').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors"><td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td><td class="whitespace-nowrap font-mono">2026-11-19~24</td><td class="font-medium text-gray-900 dark:text-gray-100">英伟达营收翻倍验证AI景气；Anthropic上市连跌暴露循环融资隐忧</td><td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">需求强/情绪扰动</span></td><td class="font-bold font-mono">6.0</td><td>全球β支撑需求，海外AI估值锚松动或传染A股算力板块</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4" data-aos="fade-up" data-aos-delay="80">
+<div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+<div class="flex items-center gap-2 mb-2.5"><i data-lucide="file-text" class="w-4 h-4 text-primary-500"></i><span class="text-xs font-bold text-primary-600 dark:text-primary-300 font-mono">2026年1月下旬</span></div>
+<h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">2026年报预告/业绩快报窗口</h4>
+<p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">股权激励考核2026年营收不低于135亿元，Q4需完成约40亿元营收。关注年报预告确认冲量兑现度、思元690出货规模及毛利率走向。</p>
+</div>
+<div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+<div class="flex items-center gap-2 mb-2.5"><i data-lucide="wrench" class="w-4 h-4 text-accent-500"></i><span class="text-xs font-bold text-accent-600 dark:text-accent-300">未来30日持续跟踪</span></div>
+<h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">BIS新规90日过渡期与中国反制落地</h4>
+<p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">11月16日新规生效后90日内海外数据中心须补办许可；中国商务部已预告"反制措施"，追踪是否有稀土/关键材料反制清单及对管制节奏的反作用。</p>
+</div>
+<div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+<div class="flex items-center gap-2 mb-2.5"><i data-lucide="shield-alert" class="w-4 h-4 text-rose-500"></i><span class="text-xs font-bold text-rose-600 dark:text-rose-400">未来30日持续跟踪</span></div>
+<h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">平头哥港股IPO进展与云厂Q4资本开支</h4>
+<p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">平头哥预计明年挂牌、募资20–30亿美元，其上市后产能扩张节奏直接影响2027年推理外采规模；同时跟踪腾讯/阿里/百度Q4资本开支对国产算力的分配比例。</p>
+</div>
+</div>
+<p class="text-xs text-gray-400 dark:text-gray-500 mt-4">注：近30日内无寒武纪限售解禁事件；11月16日大宗交易为机构间筹码交换（平价成交），非股东减持性折价出货。</p>
+</section>
+</main>
+<footer class="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0b0f15] py-10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+<div><h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">数据来源</h4><ul class="text-xs text-gray-500 dark:text-gray-400 space-y-1.5 leading-relaxed"><li>寒武纪2026年三季报（2026-10-24）及公司回应（中国基金报，2026-11-03）</li><li>每日经济新闻/凤凰网：商汤Loop-9B Day 0适配（2026-11-24）</li><li>新浪财经"企业家之夜2026"陈天石官方介绍（2026-11-23）</li><li>虎嗅/半导体产业纵横：云巨头国产芯片排期（2026-11-10~14）</li><li>腾讯新闻科创要闻/南方都市报：BIS新规（2026-11-18/24）</li><li>银河证券、华西证券、中信建投、东北证券研报（2026-11-23~12-01）</li><li>证券时报·数据宝大宗交易统计（2026-11-16）；东方财富行情（2026-11-27）</li></ul></div>
+<div><h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">覆盖时间区间</h4><p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">主窗口为 2026-11-03 至 2026-12-03（30个自然日）；其中三季报（2026-10-24）与"国模国芯"报道（2026-11-07）处于45日延伸窗口内，所有实际发生日期均已明确标注。</p></div>
+<div><h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">免责声明</h4><p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">本报告基于公开信息整理，仅供研究参考，不构成任何投资建议。寒武纪估值处于历史高位，受地缘政治、供应链管制与行业竞争多重影响，波动剧烈，请独立判断并承担风险。</p></div>
+</div>
+<div class="border-t border-gray-100 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+<p class="text-xs text-gray-400 dark:text-gray-500">寒武纪（688256.SH）· 最新动态全景追踪 · 截至 2026-12-03</p>
+<p class="text-xs text-gray-400 dark:text-gray-500">Generated for event-driven research purposes</p>
+</div>
+</div>
+</footer>
+<script>
+window.addEventListener('scroll', () => { const w = document.body.scrollTop || document.documentElement.scrollTop; const h = document.documentElement.scrollHeight - document.documentElement.clientHeight; document.getElementById('progressBar').style.width = (h > 0 ? (w / h) * 100 : 0) + '%'; });
+document.addEventListener('DOMContentLoaded', () => { syncThemeIcons(); if (window.lucide) lucide.createIcons(); if (window.AOS) AOS.init({ duration: 450, offset: 30, once: true }); });
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>

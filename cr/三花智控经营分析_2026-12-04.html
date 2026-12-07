@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>三花智控（002050.SZ）经营分析报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "hsl(20, 90%, 95%)",
+                100: "hsl(20, 90%, 85%)",
+                200: "hsl(20, 90%, 75%)",
+                300: "hsl(20, 90%, 65%)",
+                400: "hsl(20, 90%, 55%)",
+                500: "hsl(20, 90%, 50%)",
+                600: "hsl(20, 90%, 45%)",
+                700: "hsl(20, 90%, 35%)",
+                800: "hsl(20, 90%, 25%)",
+                900: "hsl(20, 90%, 15%)",
+              },
+              accent: {
+                50: "hsl(30, 85%, 95%)",
+                100: "hsl(30, 85%, 85%)",
+                200: "hsl(30, 85%, 75%)",
+                300: "hsl(30, 85%, 65%)",
+                400: "hsl(30, 85%, 60%)",
+                500: "hsl(30, 85%, 55%)",
+                600: "hsl(30, 85%, 50%)",
+                700: "hsl(30, 85%, 40%)",
+                800: "hsl(30, 85%, 30%)",
+                900: "hsl(30, 85%, 20%)",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        html { scroll-behavior: auto; }
+      }
+      .btn-interactive { transition: all 0.2s ease-out; }
+      .btn-interactive:hover { transform: scale(1.05); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+      .btn-interactive:active { transform: scale(0.95); }
+      .card-interactive { transition: all 0.3s ease-out; border: 1px solid transparent; --border-lightness: 40%; }
+      .dark .card-interactive { --border-lightness: 60%; }
+      .card-interactive:hover { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); filter: brightness(0.98); }
+      .card-interactive[class*="primary"]:hover, .card-interactive[class*="white"]:hover, .card-interactive[class*="gray-"]:hover { border-color: hsl(20, 90%, var(--border-lightness)); }
+      .card-interactive[class*="accent"]:hover { border-color: hsl(30, 85%, var(--border-lightness)); }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid hsl(0, 0%, 90%); }
+      .dark th, .dark td { border-bottom-color: hsl(0, 0%, 30%); }
+      .moat-bar { height: 10px; border-radius: 5px; background: hsl(0, 0%, 90%); overflow: hidden; }
+      .dark .moat-bar { background: hsl(0, 0%, 30%); }
+      .moat-fill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, hsl(20, 90%, 55%), hsl(30, 85%, 55%)); transition: width 1.2s ease-out; }
+      .risk-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; border-radius: 8px; font-weight: 700; font-size: 13px; }
+      .dark body { color: #f3f4f6; }
+      .dark header nav a { color: #e5e7eb !important; }
+      .dark header nav a:hover { color: hsl(20, 90%, 65%) !important; }
+      .dark .text-gray-400, .dark .text-gray-500 { color: #9ca3af !important; }
+      .dark table th { color: #f3f4f6; }
+      .dark table td { color: #e5e7eb; }
+      .dark .text-gray-600 { color: #d1d5db !important; }
+      .dark .text-gray-700 { color: #e5e7eb !important; }
+      #mobileMenu { display: none; }
+      @media (min-width: 768px) { #mobileMenu { display: none !important; } }
+      @media (max-width: 767px) { #mobileMenu.mobile-menu-open { display: block !important; } }
+    </style>
+    <script>
+      function toggleDarkMode() {
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        document.getElementById("sunIcon").style.display = isDark ? "block" : "none";
+        document.getElementById("moonIcon").style.display = isDark ? "none" : "block";
+      }
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobileMenu");
+        if (!menu) return;
+        menu.classList.toggle("mobile-menu-open");
+      }
+    </script>
+  <style>section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}</style>
+</head>
+  <body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+    <!-- Progress Bar -->
+    <div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%"></div>
+
+    <!-- Floating Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur bg-gray-50/90 dark:bg-gray-950/95 border-b border-primary-500/20 dark:border-primary-600/30 text-gray-900 dark:text-gray-100">
+      <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <h1 class="text-base sm:text-xl font-bold text-primary-700 dark:text-primary-300 whitespace-nowrap">三花智控 002050.SZ 经营分析</h1>
+          <nav class="hidden md:flex space-x-5">
+            <a href="#model" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">商业模式</a>
+            <a href="#moat" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">护城河</a>
+            <a href="#industry" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业趋势</a>
+            <a href="#financial" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">财务状况</a>
+            <a href="#valuation" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">估值</a>
+            <a href="#outlook" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">展望</a>
+            <a href="#risk" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">风险</a>
+            <a href="#longshort" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">多空</a>
+          </nav>
+          <div class="flex items-center space-x-2">
+            <button onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300" aria-label="菜单">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all">
+              <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none"></i>
+              <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block"></i>
+            </button>
+          </div>
+        </div>
+        <div id="mobileMenu" class="mobile-menu mt-4 pt-4 border-t border-gray-200 dark:border-gray-700 max-h-[calc(100vh-80px)] overflow-y-auto">
+          <nav class="flex flex-col space-y-3">
+            <a href="#model" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">商业模式</a>
+            <a href="#moat" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">护城河</a>
+            <a href="#industry" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业趋势</a>
+            <a href="#financial" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">财务状况</a>
+            <a href="#valuation" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">估值</a>
+            <a href="#outlook" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">展望</a>
+            <a href="#risk" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">风险</a>
+            <a href="#longshort" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">多空</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="min-h-screen">
+      <!-- Hero -->
+      <section class="py-36 bg-gradient-to-br from-primary-50/60 via-white to-accent-50/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300">A股 · 通用设备 · 热管理</span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-accent-100 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300">002050.SZ</span>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+            浙江三花智能控制股份有限公司<br />
+            <span class="text-2xl md:text-3xl text-gray-600 dark:text-gray-400 font-medium">经营分析报告</span>
+          </h2>
+          <p class="text-lg text-gray-700 dark:text-gray-300 mb-10 leading-relaxed max-w-3xl">
+            三花智控是全球制冷控制元器件与汽车热管理领域的绝对龙头。公司正从传统家电零部件供应商，成功跨越至新能源汽车热管理系统集成商，并前瞻布局人形机器人机电执行器与数据中心液冷业务。本报告从八个维度系统评估其投资价值与长期成长逻辑。
+          </p>
+          <div class="grid md:grid-cols-4 gap-4">
+            <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+              <div class="text-2xl font-bold text-primary-600 dark:text-primary-400">310.1亿</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">2025年营收（人民币）</div>
+            </div>
+            <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+              <div class="text-2xl font-bold text-accent-600 dark:text-accent-400">33.5亿</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">2025年归母净利润</div>
+            </div>
+            <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+              <div class="text-2xl font-bold text-primary-600 dark:text-primary-400">28.1%</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">2025年H1综合毛利率</div>
+            </div>
+            <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+              <div class="text-2xl font-bold text-accent-600 dark:text-accent-400">15.5%</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">2025年净资产收益率(ROE)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 一、商业模式 -->
+      <section id="model" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+              <i data-lucide="store" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">一、商业模式</h2>
+          </div>
+          <div class="space-y-6">
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+              三花智控的核心商业模式可概括为<strong>"核心零部件单品突破 → 系统集成化升级 → 全球化产能配套"</strong>。公司早期以四通换向阀、电子膨胀阀等制冷元器件单品打破外资垄断，确立全球龙头地位；随后顺势切入新能源汽车热管理赛道，从单一阀件供应商升级为提供热管理集成组件（如集成模块、热泵系统）的系统级供应商；当前正将热管理与电机控制技术复用至人形机器人机电执行器及数据中心液冷领域，打造第三增长曲线。
+            </p>
+            <div class="grid md:grid-cols-3 gap-5">
+              <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+                <div class="flex items-center gap-2 mb-3">
+                  <i data-lucide="cpu" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+                  <h3 class="font-semibold text-primary-700 dark:text-primary-300">技术同源与跨界延展</h3>
+                </div>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  底层技术均围绕"热管理"与"流体控制"。从家电到汽车，再到机器人关节执行器，核心工艺（如精密机加工、微通道换热、电机控制）高度复用，研发边际成本递减。
+                </p>
+              </div>
+              <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+                <div class="flex items-center gap-2 mb-3">
+                  <i data-lucide="globe" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+                  <h3 class="font-semibold text-accent-700 dark:text-accent-300">"中国研发+全球制造"</h3>
+                </div>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  为应对地缘政治与关税风险，公司在墨西哥、波兰、越南等地建立海外生产基地，实现"就近配套"，有效对冲单一市场贸易壁垒，深度绑定特斯拉等全球头部客户。
+                </p>
+              </div>
+              <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+                <div class="flex items-center gap-2 mb-3">
+                  <i data-lucide="layers" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+                  <h3 class="font-semibold text-primary-700 dark:text-primary-300">垂直整合与规模效应</h3>
+                </div>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  向上游延伸至微通道换热器、电机等核心子部件的自研自产，向下游提供模块化总成。庞大的出货量带来极强的供应链议价能力，构筑显著的成本护城河。
+                </p>
+              </div>
+            </div>
+            <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg mt-6">
+              <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+                <i data-lucide="lightbulb" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                三花智控的商业模式本质是"依托底层技术同源性，在具备爆发潜力的新赛道（新能源车、机器人）中，利用规模与成本优势快速抢占全球头部客户份额"。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、竞争优势（护城河） -->
+      <section id="moat" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center">
+              <i data-lucide="shield" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">二、竞争优势：护城河评估</h2>
+          </div>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+            护城河是公司抵御竞争、维持超额回报的结构性优势。以下从五个维度对三花智控进行打分（1–10分），并与主要竞争对手进行对比。
+          </p>
+
+          <div class="space-y-6">
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">成本优势</h3>
+                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">9<span class="text-sm font-normal text-gray-400">/10</span></span>
+              </div>
+              <div class="moat-bar mb-3"><div class="moat-fill" style="width: 90%"></div></div>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                三花智控的综合毛利率长期维持在27%-28%区间，显著高于拓普集团（约18%）、盾安环境（约21%）和银轮股份（约17%）[[11]]。这得益于其极高的零部件自制率、规模效应带来的采购议价权，以及卓越的精益制造管理能力。
+              </p>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">专利或自有技术</h3>
+                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">8<span class="text-sm font-normal text-gray-400">/10</span></span>
+              </div>
+              <div class="moat-bar mb-3"><div class="moat-fill" style="width: 80%"></div></div>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                公司在电子膨胀阀、微通道换热器等核心产品上拥有大量底层专利。更重要的是，其具备将阀、泵、换热器集成为"热管理集成模块"的系统级设计与控制算法能力，技术壁垒从单一硬件向软硬件结合升级。
+              </p>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">转换成本</h3>
+                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">7<span class="text-sm font-normal text-gray-400">/10</span></span>
+              </div>
+              <div class="moat-bar mb-3"><div class="moat-fill" style="width: 70%"></div></div>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                汽车零部件具有严格的验证周期（通常需1-2年）。一旦三花的产品进入特斯拉、比亚迪等头部车企的供应链并实现规模化量产，客户更换供应商将面临极高的重新验证成本、时间成本及潜在的整车质量风险，客户粘性极强。
+              </p>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">品牌实力</h3>
+                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">8<span class="text-sm font-normal text-gray-400">/10</span></span>
+              </div>
+              <div class="moat-bar mb-3"><div class="moat-fill" style="width: 80%"></div></div>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                在B端市场，"三花"即是制冷与热管理可靠性的代名词。其在全球制冷控制元器件市场的占有率稳居第一，这种行业声誉为其跨界拓展汽车及机器人业务提供了强大的信用背书。
+              </p>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">网络效应</h3>
+                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">4<span class="text-sm font-normal text-gray-400">/10</span></span>
+              </div>
+              <div class="moat-bar mb-3"><div class="moat-fill" style="width: 40%"></div></div>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                作为制造业企业，三花智控不具备典型的互联网平台网络效应。其优势主要来源于规模经济而非用户网络，因此该维度得分相对较低。
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-10">
+            <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-5">与主要竞争对手的护城河对比</h3>
+            <div class="w-full max-w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
+              <table class="bg-white/90 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+                <thead class="bg-primary-50 dark:bg-primary-900/30">
+                  <tr>
+                    <th class="font-semibold text-primary-700 dark:text-primary-300">维度</th>
+                    <th class="font-semibold text-primary-700 dark:text-primary-300">三花智控</th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">拓普集团</th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">银轮股份</th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">盾安环境</th>
+                  </tr>
+                </thead>
+                <tbody class="text-sm">
+                  <tr>
+                    <td class="font-medium">核心优势领域</td>
+                    <td class="text-primary-600 dark:text-primary-400 font-semibold">热管理集成与阀件</td>
+                    <td>底盘系统与内饰集成</td>
+                    <td>商用车及乘用车热交换器</td>
+                    <td>制冷元器件及新能源热管理</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">毛利率水平</td>
+                    <td class="text-primary-600 dark:text-primary-400 font-semibold">~28%</td>
+                    <td>~18-20%</td>
+                    <td>~17-19%</td>
+                    <td>~21%</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">客户绑定深度</td>
+                    <td class="text-primary-600 dark:text-primary-400 font-semibold">极深（全球头部车企）</td>
+                    <td>深（特斯拉核心供应商）</td>
+                    <td>较深（商用车龙头，乘用车拓展中）</td>
+                    <td>较深（格力控股，加速拓展汽零）</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">机器人业务布局</td>
+                    <td class="text-primary-600 dark:text-primary-400 font-semibold">机电执行器（进度领先）</td>
+                    <td>旋转执行器（积极布局）</td>
+                    <td>暂未大规模涉足</td>
+                    <td>暂未大规模涉足</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-gray-400 dark:text-gray-500 mt-3">数据来源：公司年报、券商研报及公开财务数据整理。</p>
+          </div>
+
+          <div class="mt-6 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="award" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              综合护城河评分：<strong>7.2/10</strong>。三花智控的护城河并非单一技术壁垒，而是"底层技术复用 + 极致成本控制 + 深度客户绑定 + 全球化产能布局"的组合拳，使其在面临行业价格战时具备更强的抗风险能力。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、行业趋势 -->
+      <section id="industry" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+              <i data-lucide="trending-up" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">三、行业趋势</h2>
+          </div>
+          <div class="space-y-6">
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+              三花智控所处的赛道正经历从"传统制造"向"高端智能装备"的深刻变革，主要呈现三大结构性趋势：
+            </p>
+            <div class="grid md:grid-cols-3 gap-5">
+              <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+                <h3 class="font-semibold text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                  <i data-lucide="zap" class="w-5 h-5"></i>汽车热管理集成化与高压化
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>• 800V高压快充平台普及，对热管理系统提出更高要求</li>
+                  <li>• 从分散式零部件向高度集成的热管理模块（如八通阀）演进</li>
+                  <li>• 单车热管理价值量从传统车的2000元提升至新能源车的6000-8000元</li>
+                </ul>
+              </div>
+              <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+                <h3 class="font-semibold text-accent-700 dark:text-accent-300 mb-3 flex items-center gap-2">
+                  <i data-lucide="server" class="w-5 h-5"></i>AI算力驱动液冷市场爆发
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>• 高功率密度AI芯片（如GPU）散热需求激增，风冷逼近物理极限</li>
+                  <li>• 数据中心液冷（冷板式、浸没式）渗透率加速提升</li>
+                  <li>• 具备流体控制和换热技术积累的企业具备天然跨界优势</li>
+                </ul>
+              </div>
+              <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+                <h3 class="font-semibold text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                  <i data-lucide="bot" class="w-5 h-5"></i>人形机器人产业化前夕
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>• 特斯拉Optimus等推动人形机器人从实验室走向量产</li>
+                  <li>• 机电执行器（旋转+直线）占机器人硬件成本比重高</li>
+                  <li>• 具备电机、丝杠、传感器集成能力的零部件厂商有望率先受益</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-4 p-5 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                <strong class="text-gray-800 dark:text-gray-200">对三花智控的影响：</strong>公司完美踩中了上述三大行业趋势的交汇点。传统制冷业务提供稳定的现金流基本盘；汽车热管理业务正处于份额提升与集成化升级的红利期；而机器人与液冷业务则为公司打开了极具想象力的长期估值空间，使其从"周期成长股"向"科技成长股"估值逻辑切换。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 四、财务状况 -->
+      <section id="financial" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center">
+              <i data-lucide="bar-chart-3" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">四、财务状况</h2>
+          </div>
+
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+            以下分析三花智控近5年（2021–2025年及2026年最新）财务表现，数据来源于公司年报及公开财务数据库。
+          </p>
+
+          <div class="w-full max-w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 mb-8">
+            <table class="bg-white/90 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+              <thead class="bg-accent-50 dark:bg-accent-900/30">
+                <tr>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">指标（人民币亿元）</th>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">2021</th>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">2022</th>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">2023</th>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">2024</th>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">2025</th>
+                </tr>
+              </thead>
+              <tbody class="text-sm">
+                <tr>
+                  <td class="font-medium">营业收入</td>
+                  <td>186.5</td>
+                  <td>213.6</td>
+                  <td>245.6</td>
+                  <td>279.5</td>
+                  <td class="font-semibold text-primary-600 dark:text-primary-400">310.1</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">营收同比</td>
+                  <td>—</td>
+                  <td class="text-green-600 dark:text-green-400">+14.5%</td>
+                  <td class="text-green-600 dark:text-green-400">+15.0%</td>
+                  <td class="text-green-600 dark:text-green-400">+13.8%</td>
+                  <td class="text-green-600 dark:text-green-400">+10.9%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">归母净利润</td>
+                  <td>16.8</td>
+                  <td>25.5</td>
+                  <td>29.2</td>
+                  <td>31.0</td>
+                  <td class="font-semibold text-primary-600 dark:text-primary-400">33.5</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">净利润同比</td>
+                  <td>—</td>
+                  <td class="text-green-600 dark:text-green-400">+52.8%</td>
+                  <td class="text-green-600 dark:text-green-400">+14.5%</td>
+                  <td class="text-green-600 dark:text-green-400">+6.1%</td>
+                  <td class="text-green-600 dark:text-green-400">+8.1%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">综合毛利率</td>
+                  <td>25.7%</td>
+                  <td>26.3%</td>
+                  <td>27.1%</td>
+                  <td>27.5%</td>
+                  <td class="font-semibold text-primary-600 dark:text-primary-400">~28.0%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">资产负债率</td>
+                  <td>52.1%</td>
+                  <td>54.3%</td>
+                  <td>53.8%</td>
+                  <td>51.5%</td>
+                  <td class="font-semibold text-primary-600 dark:text-primary-400">~50.0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5 mb-8">
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>收入与净利润趋势：稳健增长
+              </h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                过去5年，公司营收从186.5亿元增长至突破300亿元，复合增速保持在双位数。2025年营收首破300亿，利润增速跑赢收入[[34]]。尽管2026年前三季度面临宏观压力（营收252.74亿元，+5.18%；归母净利润30.67亿元，-5.40%）[[7]]，但整体盈利韧性仍优于同业。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                <i data-lucide="percent" class="w-5 h-5"></i>利润率：逆势提升
+              </h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                在汽车行业价格战背景下，公司毛利率不仅未降，反而从2021年的25.68%稳步提升至2025年上半年的28.12%[[16]]。这主要得益于高毛利的汽车热管理集成组件占比提升，以及卓越的内部降本增效能力。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                <i data-lucide="wallet" class="w-5 h-5"></i>自由现金流与资本开支
+              </h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                公司处于产能扩张期，资本开支较大（主要用于海外工厂及机器人/液冷产线建设），但经营性现金流持续强劲，能够覆盖投资需求。随着前期资本开支逐步转化为产能，未来自由现金流有望进一步改善。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                <i data-lucide="activity" class="w-5 h-5"></i>ROE与债务水平：健康可控
+              </h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                2025年公司ROE达到15.5%，连续四年维持在15%以上的高水平[[3]]。资产负债率稳定在50%左右，有息负债结构合理，且公司通过衍生工具有效对冲了原材料价格波动和汇率风险[[36]]，财务结构整体稳健。
+              </p>
+            </div>
+          </div>
+
+          <div class="card-interactive p-8 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+            <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">财务稳健性综合判断</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              综合来看，三花智控的财务状况<strong>整体非常稳健且具备高质量增长特征</strong>。在宏观经济波动和下游价格战的双重压力下，公司依然保持了营收的双位数增长和毛利率的逆势提升，展现了极强的经营韧性和成本控制能力。当前的财务数据不支持"下滑"论断，而是处于"投入期向回报期"过渡的健康状态。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、估值分析 -->
+      <section id="valuation" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+              <i data-lucide="calculator" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">五、估值分析</h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5 mb-8">
+            <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+              <h3 class="font-semibold text-primary-700 dark:text-primary-300 mb-4">市盈率（P/E）对比</h3>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">三花智控（当前TTM）</span>
+                  <span class="font-bold text-primary-600 dark:text-primary-400">~35x - 38x</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">拓普集团（TTM）</span>
+                  <span class="font-semibold text-gray-600 dark:text-gray-400">~25x - 30x</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">银轮股份（TTM）</span>
+                  <span class="font-semibold text-gray-600 dark:text-gray-400">~20x - 25x</span>
+                </div>
+                <div class="flex justify-between items-center border-t border-gray-200 dark:border-gray-700 pt-3">
+                  <span class="text-sm font-medium text-gray-700 dark:text-gray-300">汽车零部件行业平均</span>
+                  <span class="font-semibold text-gray-700 dark:text-gray-300">~25x</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-400 mt-3">
+                三花智控的估值显著高于传统汽车零部件同业，这反映了市场对其"机器人+液冷"第二、第三增长曲线的溢价预期。
+              </p>
+            </div>
+
+            <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+              <h3 class="font-semibold text-accent-700 dark:text-accent-300 mb-4">券商目标价与估值逻辑</h3>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">中信证券</span>
+                  <span class="font-semibold text-accent-600 dark:text-accent-400">看好机器人量产弹性</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">太平洋证券</span>
+                  <span class="font-semibold text-accent-600 dark:text-accent-400">维持"增持"，看好液冷业务</span>
+                </div>
+                <div class="flex justify-between items-center border-t border-gray-200 dark:border-gray-700 pt-3">
+                  <span class="text-sm font-medium text-gray-700 dark:text-gray-300">远期估值锚</span>
+                  <span class="font-semibold text-gray-700 dark:text-gray-300">2027年 25-30x PE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md mb-8">
+            <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-4 flex items-center gap-2">
+              <i data-lucide="line-chart" class="w-5 h-5"></i>现金流折现（DCF）估算参考
+            </h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+              基于保守假设（未来5年营收CAGR 12-15%，WACC约 9.5%，永续增长率 2.5%），三花智控的内在价值（DCF估值）区间约在 35-42 元人民币/股。当前股价（约32-36元区间）基本处于合理估值中枢附近。若人形机器人业务在2027年前实现超预期的大规模量产，DCF模型中的永续增长率和中期现金流预期将大幅上修，打开估值上限。
+            </p>
+          </div>
+
+          <div class="pl-4 pr-3 py-4 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="search" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>估值结论：</strong>当前估值<strong>基本合理，略含机器人业务溢价</strong>。市场已部分定价了其在机器人和液冷领域的领先地位，因此短期缺乏显著的"深度低估"套利空间。但考虑到其业绩确定性和行业龙头地位，当前估值并未泡沫化，属于"合理价格买入伟大公司"的区间。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、经营展望 -->
+      <section id="outlook" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center">
+              <i data-lucide="calendar" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">六、经营展望（12–24个月）</h2>
+          </div>
+
+          <div class="space-y-5">
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3">1. 汽车热管理：份额持续提升，集成化加速</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                未来12-24个月，随着全球新能源汽车渗透率继续提升及800V高压平台车型的密集上市，三花智控的热管理集成模块（如八通阀、集成泵阀）渗透率将进一步提高。公司在特斯拉、比亚迪及国内造车新势力中的核心供应商地位稳固，海外墨西哥、波兰工厂产能爬坡将有效支撑北美及欧洲客户的就近交付需求。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3">2. 人形机器人：从"概念验证"迈向"小批量定点"</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                这是未来24个月最大的估值催化剂。三花智控在机电执行器（旋转+直线）领域具备电机、丝杠、传感器集成的技术储备。预计未来1-2年内，公司将跟随头部客户（如特斯拉Optimus）的节奏，完成样品验证并逐步获得小批量生产定点，开启从"0到1"的商业化落地。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3">3. 数据中心液冷：迎来规模化订单拐点</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                随着AI大模型训练对算力需求的爆发，传统风冷已无法满足高密度机柜散热需求。三花智控的液冷解决方案（冷板、管路、快换接头等）已亮相相关行业展会[[30]]。未来12-24个月，预计将在国内头部互联网厂商及智算中心项目中实现规模化订单落地，成为新的业绩增长极。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 七、风险识别 -->
+      <section id="risk" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-red-600 dark:text-red-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-red-700 dark:text-red-400">七、风险识别</h2>
+          </div>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">按危险程度从高到低排序：</p>
+
+          <div class="space-y-4">
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-red-500">
+              <div class="flex items-start gap-4">
+                <div class="risk-badge bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 flex-shrink-0">1</div>
+                <div>
+                  <h3 class="font-semibold text-lg text-red-700 dark:text-red-400 mb-2">竞争风险 — 新能源车价格战向上游传导</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    这是当前最直接的威胁。整车厂为维持市场份额持续打价格战，降本压力必然向上游零部件供应商传导。尽管三花具备成本优势，但若年降要求超出其内部降本速度，仍可能面临毛利率承压的风险。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-orange-500">
+              <div class="flex items-start gap-4">
+                <div class="risk-badge bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-400 flex-shrink-0">2</div>
+                <div>
+                  <h3 class="font-semibold text-lg text-orange-700 dark:text-orange-400 mb-2">经济与地缘风险 — 关税壁垒与贸易摩擦</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    公司海外收入占比较高。若美国或欧洲对中国汽车零部件加征高额关税，将直接影响产品竞争力。虽然公司正通过墨西哥、东南亚等海外产能布局对冲约67%的海外市场风险[[42]]，但地缘政治的不可预测性仍是悬在头顶的达摩克利斯之剑。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-yellow-500">
+              <div class="flex items-start gap-4">
+                <div class="risk-badge bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-400 flex-shrink-0">3</div>
+                <div>
+                  <h3 class="font-semibold text-lg text-yellow-700 dark:text-yellow-400 mb-2">行业颠覆风险 — 机器人/液冷业务量产不及预期</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    当前估值中包含了对人形机器人和液冷业务的高预期。若特斯拉Optimus等量产进度大幅推迟，或液冷技术路线发生重大变革（如被其他颠覆性技术取代），公司将面临"估值杀"，即业绩未达预期且估值倍数双降。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-blue-500">
+              <div class="flex items-start gap-4">
+                <div class="risk-badge bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 flex-shrink-0">4</div>
+                <div>
+                  <h3 class="font-semibold text-lg text-blue-700 dark:text-blue-400 mb-2">监管威胁 — 原材料价格剧烈波动</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    公司生产依赖铜、铝等大宗商品。若宏观经济刺激导致原材料价格短期内暴涨，而公司无法及时向下游传导成本，将对短期利润率造成冲击。尽管公司有套期保值策略，但极端行情下仍存在敞口风险[[38]]。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-green-500">
+              <div class="flex items-start gap-4">
+                <div class="risk-badge bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 flex-shrink-0">5</div>
+                <div>
+                  <h3 class="font-semibold text-lg text-green-700 dark:text-green-400 mb-2">债务或财务风险 — 低危</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    公司资产负债率维持在50%左右的健康水平，经营性现金流充沛，且融资渠道畅通（含A股、H股及GDR）。短期内不存在流动性危机或债务违约风险。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 八、多空视角 -->
+      <section id="longshort" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+              <i data-lucide="scale" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">八、多空视角：机构投资组合经理评估</h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6 mb-8">
+            <div class="card-interactive p-6 bg-green-50/60 dark:bg-green-900/20 rounded-xl shadow-md border border-green-200 dark:border-green-800">
+              <h3 class="font-semibold text-lg text-green-700 dark:text-green-400 mb-4 flex items-center gap-2">
+                <i data-lucide="thumbs-up" class="w-5 h-5"></i>可能买入的原因
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>确定的全球龙头地位：</strong>在制冷和汽车热管理领域市占率全球第一，基本面扎实，业绩确定性高。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>极具吸引力的"机器人期权"：</strong>若人形机器人产业爆发，三花作为核心执行器供应商，有望复制其在新能源车时代的成长路径，打开十倍级市场空间。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>卓越的财务质量：</strong>在高资本开支期仍能保持毛利率逆势提升和健康的ROE（>15%），证明管理层卓越的运营能力。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>全球化产能对冲地缘风险：</strong>墨西哥、波兰等海外基地的建成，有效缓解了单一市场贸易摩擦的担忧。</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card-interactive p-6 bg-red-50/60 dark:bg-red-900/20 rounded-xl shadow-md border border-red-200 dark:border-red-800">
+              <h3 class="font-semibold text-lg text-red-700 dark:text-red-400 mb-4 flex items-center gap-2">
+                <i data-lucide="thumbs-down" class="w-5 h-5"></i>可能回避的原因
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>估值已部分透支未来预期：</strong>当前近40倍的PE已包含了对机器人和液冷业务的乐观预期，短期缺乏深度低估的安全边际。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>汽车行业价格战无休止：</strong>若下游整车厂价格战进一步恶化，可能迫使三花接受更严苛的年降条款，侵蚀其引以为傲的毛利率。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>新业务落地时间表不确定：</strong>人形机器人量产时间一再推迟是行业常态，若2026-2027年仍无实质性大规模订单，市场耐心将被消耗，引发估值回调。</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card-interactive p-8 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md mb-6">
+            <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">关键因素：需要密切跟踪的3个指标</h3>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg text-center">
+                <i data-lucide="trending-up" class="w-6 h-6 mx-auto mb-2 text-primary-600 dark:text-primary-400"></i>
+                <div class="font-semibold text-sm text-primary-700 dark:text-primary-300">汽车热管理毛利率</div>
+                <p class="text-xs text-gray-500 mt-1">能否在价格战下维持在28%左右，是检验成本护城河的试金石</p>
+              </div>
+              <div class="p-4 bg-accent-50 dark:bg-accent-900/20 rounded-lg text-center">
+                <i data-lucide="bot" class="w-6 h-6 mx-auto mb-2 text-accent-600 dark:text-accent-400"></i>
+                <div class="font-semibold text-sm text-accent-700 dark:text-accent-300">机器人执行器定点进展</div>
+                <p class="text-xs text-gray-500 mt-1">是否获得头部客户的小批量生产订单或明确的时间表</p>
+              </div>
+              <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg text-center">
+                <i data-lucide="globe" class="w-6 h-6 mx-auto mb-2 text-gray-600 dark:text-gray-400"></i>
+                <div class="font-semibold text-sm text-gray-700 dark:text-gray-300">海外工厂产能利用率</div>
+                <p class="text-xs text-gray-500 mt-1">墨西哥/波兰工厂的爬坡进度及盈利情况</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pl-4 pr-3 py-5 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-base font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="target" class="inline-block w-5 h-5 mr-2 -mt-0.5"></i>
+              <strong>投资论点：</strong>
+              三花智控是一家具备"深厚护城河 + 卓越管理层 + 广阔第二/第三曲线"的罕见优质制造业标的。当前估值虽不便宜，但合理反映了其行业龙头地位及机器人业务的期权价值。对于长期投资者而言，若因宏观情绪或汽车行业短期价格战导致股价出现15%-20%以上的回调，将是极佳的建仓或加仓机会。核心投资逻辑在于：<strong>买入其确定的基本盘（汽车热管理），免费或低价获得其充满想象力的期权（人形机器人与液冷）。</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div>
+            <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本报告</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              本报告基于浙江三花智能控制股份有限公司（002050.SZ）公开财务报告、券商研报及行业数据，从商业模式、护城河、财务状况、估值、风险与多空视角等八个维度进行系统深度分析。
+            </p>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">数据来源</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li>• 三花智控 2021-2025年年度报告及2026年定期报告</li>
+              <li>• 中信证券、太平洋证券等头部券商深度研报</li>
+              <li>• 公司官方网站及投资者关系活动记录表</li>
+              <li>• 行业公开数据及竞争对手财务披露</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              本报告仅供教育与信息参考，不构成任何投资建议或买卖推荐。数据基于公开信息整理，分析观点仅代表研究判断。市场有风险，投资需谨慎。
+            </p>
+          </div>
+        </div>
+        <div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+          <p>© 2026 三花智控经营分析报告 · 生成日期：2026-12-04</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+      window.addEventListener("scroll", () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById("progressBar").style.width = scrolled + "%";
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        lucide.createIcons();
+        AOS.init({ duration: 800, once: true });
+      });
+    </script>
+  <script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>

@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宇树科技-W经营分析_2026-12-04</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: "hsl(210, 90%, 95%)",
+          100: "hsl(210, 90%, 85%)",
+          200: "hsl(210, 90%, 75%)",
+          300: "hsl(210, 90%, 65%)",
+          400: "hsl(210, 90%, 55%)",
+          500: "hsl(210, 90%, 50%)",
+          600: "hsl(210, 90%, 45%)",
+          700: "hsl(210, 90%, 35%)",
+          800: "hsl(210, 90%, 25%)",
+          900: "hsl(210, 90%, 15%)",
+        },
+        accent: {
+          50: "hsl(280, 85%, 95%)",
+          100: "hsl(280, 85%, 85%)",
+          200: "hsl(280, 85%, 75%)",
+          300: "hsl(280, 85%, 65%)",
+          400: "hsl(280, 85%, 60%)",
+          500: "hsl(280, 85%, 55%)",
+          600: "hsl(280, 85%, 50%)",
+          700: "hsl(280, 85%, 40%)",
+          800: "hsl(280, 85%, 30%)",
+          900: "hsl(280, 85%, 20%)",
+        },
+      },
+    },
+  },
+};
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive { transition: all 0.2s ease-out; }
+.btn-interactive:hover { transform: scale(1.05); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+.btn-interactive:active { transform: scale(0.95); }
+.card-interactive { transition: all 0.3s ease-out; border: 1px solid transparent; --border-lightness: 40%; }
+.dark .card-interactive { --border-lightness: 60%; }
+.card-interactive:hover { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); filter: brightness(0.98); }
+.card-interactive[class*="primary"]:hover, .card-interactive[class*="white"]:hover, .card-interactive[class*="gray-"]:hover { border-color: hsl(210, 90%, var(--border-lightness)); }
+.card-interactive[class*="accent"]:hover { border-color: hsl(280, 85%, var(--border-lightness)); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid hsl(0, 0%, 90%); }
+.dark th, .dark td { border-bottom-color: hsl(0, 0%, 30%); }
+.moat-bar { height: 10px; border-radius: 5px; background: hsl(0, 0%, 90%); overflow: hidden; }
+.dark .moat-bar { background: hsl(0, 0%, 30%); }
+.moat-fill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, hsl(210, 90%, 55%), hsl(280, 85%, 55%)); transition: width 1.2s ease-out; }
+.risk-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; border-radius: 8px; font-weight: 700; font-size: 13px; }
+
+/* ===== 暗色模式全局对比度增强 ===== */
+.dark body { color: #f3f4f6; }
+.dark header nav a { color: #e5e7eb !important; }
+.dark header nav a:hover { color: hsl(210, 90%, 65%) !important; }
+.dark .text-gray-400, .dark .text-gray-500 { color: #9ca3af !important; }
+.dark table th { color: #f3f4f6; }
+.dark table td { color: #e5e7eb; }
+.dark .text-gray-600 { color: #d1d5db !important; }
+.dark .text-gray-700 { color: #e5e7eb !important; }
+
+/* ===== 移动端菜单 ===== */
+#mobileMenu { display: none; }
+@media (min-width: 768px) { #mobileMenu { display: none !important; } }
+@media (max-width: 767px) { #mobileMenu.mobile-menu-open { display: block !important; } }
+</style>
+<script>
+function toggleDarkMode() {
+  document.documentElement.classList.toggle('dark');
+  const isDark = document.documentElement.classList.contains('dark');
+  document.getElementById("sunIcon").style.display = isDark ? "block" : "none";
+  document.getElementById("moonIcon").style.display = isDark ? "none" : "block";
+}
+function toggleMobileMenu() {
+  const menu = document.getElementById("mobileMenu");
+  if (!menu) return;
+  menu.classList.toggle("mobile-menu-open");
+}
+</script>
+<style>section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}</style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+
+<!-- Floating Header -->
+<header class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur bg-gray-50/90 dark:bg-gray-950/95 border-b border-primary-500/20 dark:border-primary-600/30 text-gray-900 dark:text-gray-100">
+  <div class="max-w-7xl mx-auto px-6 py-4">
+    <div class="flex items-center justify-between">
+      <h1 class="text-base sm:text-xl font-bold text-primary-700 dark:text-primary-300 whitespace-nowrap">宇树科技-W (688836) 经营分析</h1>
+      <!-- 桌面端导航 -->
+      <nav class="hidden md:flex space-x-5">
+        <a href="#model" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">商业模式</a>
+        <a href="#moat" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">护城河</a>
+        <a href="#industry" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业趋势</a>
+        <a href="#financial" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">财务状况</a>
+        <a href="#valuation" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">估值</a>
+        <a href="#outlook" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">展望</a>
+        <a href="#risk" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">风险</a>
+        <a href="#longshort" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">多空</a>
+      </nav>
+      <div class="flex items-center space-x-2">
+        <button onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300" aria-label="菜单">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all">
+          <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none"></i>
+          <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block"></i>
+        </button>
+      </div>
+    </div>
+    <!-- 移动端下拉菜单 -->
+    <div id="mobileMenu" class="mobile-menu mt-4 pt-4 border-t border-gray-200 dark:border-gray-700 max-h-[calc(100vh-80px)] overflow-y-auto">
+      <nav class="flex flex-col space-y-3">
+        <a href="#model" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">商业模式</a>
+        <a href="#moat" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">护城河</a>
+        <a href="#industry" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业趋势</a>
+        <a href="#financial" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">财务状况</a>
+        <a href="#valuation" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">估值</a>
+        <a href="#outlook" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">展望</a>
+        <a href="#risk" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">风险</a>
+        <a href="#longshort" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">多空</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="min-h-screen pt-20">
+  <!-- Hero -->
+  <section class="py-36 bg-gradient-to-br from-primary-50/60 via-white to-accent-50/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300">A股 · 科创板 · 人形机器人</span>
+        <span class="px-3 py-1 text-xs font-semibold rounded-full bg-accent-100 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300">688836.SH</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+        宇树科技股份有限公司<br /><span class="text-2xl md:text-3xl text-gray-600 dark:text-gray-400 font-medium">经营分析与投资价值全景报告</span>
+      </h2>
+      <p class="text-lg text-gray-700 dark:text-gray-300 mb-10 leading-relaxed max-w-3xl">
+        宇树科技是全球领先的民用机器人公司，专注于高性能通用足式及人形机器人的自主研发与量产。作为“人形机器人第一股”，公司在2026年成功登陆科创板，凭借全栈自研的核心零部件与极致的成本控制能力，在行业内率先实现规模化盈利。本报告从八个核心维度深度剖析其商业价值与投资前景。
+      </p>
+      <div class="grid md:grid-cols-4 gap-4">
+        <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+          <div class="text-2xl font-bold text-primary-600 dark:text-primary-400">18.17亿</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">2026年前三季度营收</div>
+        </div>
+        <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+          <div class="text-2xl font-bold text-accent-600 dark:text-accent-400">3.87亿</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">2026年前三季度归母净利润</div>
+        </div>
+        <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+          <div class="text-2xl font-bold text-primary-600 dark:text-primary-400">32.4%</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">全球四足机器人市场份额</div>
+        </div>
+        <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+          <div class="text-2xl font-bold text-accent-600 dark:text-accent-400">~3400亿</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">当前总市值 (人民币)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 一、商业模式 -->
+  <section id="model" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+          <i data-lucide="cpu" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+        </div>
+        <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">一、商业模式</h2>
+      </div>
+      <div class="space-y-6">
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          宇树科技的核心商业模式可概括为<strong>“全栈自研硬件 + 消费级/行业级双轮驱动 + 开源生态构建”</strong>。公司不依赖外部供应链，而是自主设计并制造高扭矩密度电机、减速器、主控板及关节模块，从而将硬件成本压缩至行业极低水平。
+        </p>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="layers" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+              <h3 class="font-semibold text-primary-700 dark:text-primary-300">全栈自研与垂直整合</h3>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              从底层电机驱动到上层运动控制算法全部自研，打破海外技术垄断，使得旗舰人形机器人G1起售价降至9.9万元，仍保持极高毛利率。
+            </p>
+          </div>
+          <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="users" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+              <h3 class="font-semibold text-accent-700 dark:text-accent-300">To B 与 To C 双轨并行</h3>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              消费级产品（如Go2机器狗）面向极客与教育市场，快速回笼资金；行业级产品（如B2四足机器人、G1人形机器人）面向工业巡检、物流及科研，贡献高毛利。
+            </p>
+          </div>
+          <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+            <div class="flex items-center gap-2 mb-3">
+              <i data-lucide="code" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+              <h3 class="font-semibold text-primary-700 dark:text-primary-300">开发者生态与开源战略</h3>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              通过开放SDK和仿真环境，吸引全球高校与科研机构使用宇树平台进行二次开发，形成“硬件销售-数据反馈-算法迭代”的飞轮效应。
+            </p>
+          </div>
+        </div>
+        <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg mt-6">
+          <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+            <i data-lucide="lightbulb" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            宇树的商业模式本质是“用消费电子的逻辑做机器人”——通过极致的供应链管理和规模化量产摊薄研发成本，以价格优势快速抢占市场份额，进而通过软件生态建立长期壁垒。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 二、竞争优势（护城河） -->
+  <section id="moat" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center">
+          <i data-lucide="shield" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+        </div>
+        <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">二、竞争优势：护城河评估</h2>
+      </div>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+        护城河是公司抵御竞争、维持超额回报的结构性优势。以下从五个维度对宇树科技进行打分（1–10分），并与主要竞争对手进行对比。
+      </p>
+
+      <div class="space-y-6">
+        <!-- 品牌实力 -->
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">品牌实力</h3>
+            <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">8<span class="text-sm font-normal text-gray-400">/10</span></span>
+          </div>
+          <div class="moat-bar mb-3"><div class="moat-fill" style="width: 80%"></div></div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            宇树科技在全球四足机器人市场占据约32.4%的份额，稳居第一。[[22]] 其产品在YouTube及各大科技展会上频繁“出圈”，在科研、教育和极客群体中建立了极强的品牌认知度。
+          </p>
+        </div>
+
+        <!-- 网络效应 -->
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">网络效应</h3>
+            <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">6<span class="text-sm font-normal text-gray-400">/10</span></span>
+          </div>
+          <div class="moat-bar mb-3"><div class="moat-fill" style="width: 60%"></div></div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            通过开源生态和开发者社区，宇树吸引了大量高校和研究机构。使用其平台的开发者越多，产生的运动控制数据和应用案例就越丰富，反哺其具身智能大模型的迭代，形成初步的数据网络效应。
+          </p>
+        </div>
+
+        <!-- 转换成本 -->
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">转换成本</h3>
+            <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">5<span class="text-sm font-normal text-gray-400">/10</span></span>
+          </div>
+          <div class="moat-bar mb-3"><div class="moat-fill" style="width: 50%"></div></div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            科研和教育市场存在一定的代码和开发环境粘性，但商业场景（如工业巡检）的转换成本目前仍较低，客户更看重性价比和实际任务完成率，而非单一品牌绑定。
+          </p>
+        </div>
+
+        <!-- 成本优势 -->
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">成本优势</h3>
+            <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">9<span class="text-sm font-normal text-gray-400">/10</span></span>
+          </div>
+          <div class="moat-bar mb-3"><div class="moat-fill" style="width: 90%"></div></div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            核心零部件100%自研自产，叠加规模化制造能力，宇树化身“价格屠夫”。其第二代人形机器人G1起售价仅9.9万元，据估算毛利率仍高达67%，展现出碾压级的成本控制能力。[[23]] [[37]]
+          </p>
+        </div>
+
+        <!-- 专利或自有技术 -->
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">专利或自有技术</h3>
+            <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">9<span class="text-sm font-normal text-gray-400">/10</span></span>
+          </div>
+          <div class="moat-bar mb-3"><div class="moat-fill" style="width: 90%"></div></div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            掌握了高扭矩密度电机、精密减速器、主控板及关节模块的全栈核心技术，摆脱了对海外供应链的依赖，技术壁垒深厚。[[14]]
+          </p>
+        </div>
+      </div>
+
+      <!-- 竞对对比 -->
+      <div class="mt-10">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-5">与主要竞争对手的护城河对比</h3>
+        <div class="w-full max-w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
+          <table class="bg-white/90 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+            <thead class="bg-primary-50 dark:bg-primary-900/30">
+              <tr>
+                <th class="font-semibold text-primary-700 dark:text-primary-300">维度</th>
+                <th class="font-semibold text-primary-700 dark:text-primary-300">宇树科技</th>
+                <th class="font-semibold text-gray-600 dark:text-gray-400">优必选 (09880.HK)</th>
+                <th class="font-semibold text-gray-600 dark:text-gray-400">智元机器人</th>
+                <th class="font-semibold text-gray-600 dark:text-gray-400">傅利叶智能</th>
+              </tr>
+            </thead>
+            <tbody class="text-sm">
+              <tr>
+                <td class="font-medium">核心零部件自研率</td>
+                <td class="text-primary-600 dark:text-primary-400 font-semibold">极高 (全栈)</td>
+                <td>高</td>
+                <td>中高</td>
+                <td>中高</td>
+              </tr>
+              <tr>
+                <td class="font-medium">成本与定价优势</td>
+                <td class="text-primary-600 dark:text-primary-400 font-semibold">极强 (G1仅9.9万)</td>
+                <td>中等 (Walker系列较贵)</td>
+                <td>强 (远征系列性价比高)</td>
+                <td>中等</td>
+              </tr>
+              <tr>
+                <td class="font-medium">商业化与盈利状态</td>
+                <td class="text-primary-600 dark:text-primary-400 font-semibold">已实现规模化盈利</td>
+                <td>持续亏损</td>
+                <td>未上市/未盈利</td>
+                <td>未上市/未盈利</td>
+              </tr>
+              <tr>
+                <td class="font-medium">主要优势场景</td>
+                <td>科研教育、工业巡检、消费级</td>
+                <td>教育、康养、工业</td>
+                <td>汽车制造、3C装配</td>
+                <td>康复医疗、通用工业</td>
+              </tr>
+              <tr>
+                <td class="font-medium">全球四足市场份额</td>
+                <td class="text-primary-600 dark:text-primary-400 font-semibold">~32.4% (第一)</td>
+                <td>较低</td>
+                <td>较低</td>
+                <td>较低</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-gray-400 dark:text-gray-500 mt-3">数据来源：IDC统计、公司招股书、公开研报整理。[[22]]</p>
+      </div>
+
+      <div class="mt-6 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+          <i data-lucide="award" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          综合护城河评分：<strong>7.4/10</strong>。宇树科技在“成本优势”和“自有技术”上拥有极宽的护城河，且是少数已跑通商业化并实现盈利的企业。其核心挑战在于如何将硬件优势转化为软件与生态的长期壁垒。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三、行业趋势 -->
+  <section id="industry" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+          <i data-lucide="trending-up" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+        </div>
+        <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">三、行业趋势</h2>
+      </div>
+      <div class="space-y-6">
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          全球人形机器人与具身智能产业正处于从“技术验证”向“规模化商业落地”跨越的关键拐点。政策强力支持与AI大模型突破双轮驱动，行业呈现以下核心趋势：
+        </p>
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+            <h3 class="font-semibold text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+              <i data-lucide="zap" class="w-5 h-5"></i>具身智能大模型重塑技术路线
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+              <li>• 从“规则驱动”向“端到端神经网络”演进，机器人自主泛化能力大幅提升。</li>
+              <li>• 视觉-语言-动作（VLA）大模型成为行业标配，软件定义硬件趋势确立。</li>
+              <li>• 仿真训练（Sim2Real）技术成熟，大幅缩短算法迭代周期。</li>
+            </ul>
+          </div>
+          <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+            <h3 class="font-semibold text-accent-700 dark:text-accent-300 mb-3 flex items-center gap-2">
+              <i data-lucide="factory" class="w-5 h-5"></i>商业化落地与价格战加速出清
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+              <li>• 汽车制造、3C装配、物流搬运成为首批规模化落地场景。</li>
+              <li>• 头部企业通过垂直整合将整机价格拉低至10万元以内，加速对传统人工的替代。</li>
+              <li>• 缺乏核心零部件自研能力、依赖组装的初创企业将面临淘汰。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-4 p-5 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            <strong class="text-gray-800 dark:text-gray-200">对宇树科技的影响：</strong>行业价格战对宇树而言既是挑战更是机遇。凭借全栈自研带来的极致成本优势，宇树有能力在维持高毛利的同时发起价格攻势，进一步挤压竞争对手的生存空间，加速行业集中度提升。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 四、财务状况 -->
+  <section id="financial" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center">
+          <i data-lucide="bar-chart-3" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+        </div>
+        <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">四、财务状况</h2>
+      </div>
+
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+        以下分析宇树科技近年财务表现，数据来源于公司招股书及公开财务报告。作为少数已实现盈利的机器人企业，其财务健康度显著优于同业。
+      </p>
+
+      <div class="w-full max-w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 mb-8">
+        <table class="bg-white/90 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+          <thead class="bg-accent-50 dark:bg-accent-900/30">
+            <tr>
+              <th class="font-semibold text-accent-700 dark:text-accent-300">指标（人民币亿元）</th>
+              <th class="font-semibold text-accent-700 dark:text-accent-300">2024</th>
+              <th class="font-semibold text-accent-700 dark:text-accent-300">2025</th>
+              <th class="font-semibold text-accent-700 dark:text-accent-300">2026年前三季度</th>
+            </tr>
+          </thead>
+          <tbody class="text-sm">
+            <tr>
+              <td class="font-medium">营业收入</td>
+              <td>~5.10</td>
+              <td class="font-semibold text-primary-600 dark:text-primary-400">16.99</td>
+              <td class="font-semibold text-primary-600 dark:text-primary-400">18.17</td>
+            </tr>
+            <tr>
+              <td class="font-medium">营收同比增速</td>
+              <td>—</td>
+              <td class="text-green-600 dark:text-green-400">+332.6%</td>
+              <td class="text-green-600 dark:text-green-400">+55.71%</td>
+            </tr>
+            <tr>
+              <td class="font-medium">归母净利润</td>
+              <td>~0.85</td>
+              <td class="font-semibold text-primary-600 dark:text-primary-400">2.78</td>
+              <td class="font-semibold text-primary-600 dark:text-primary-400">3.87</td>
+            </tr>
+            <tr>
+              <td class="font-medium">经营活动现金流净额</td>
+              <td>~2.10</td>
+              <td class="font-semibold text-accent-600 dark:text-accent-400">6.70</td>
+              <td class="font-semibold text-accent-600 dark:text-accent-400">持续正向</td>
+            </tr>
+            <tr>
+              <td class="font-medium">研发支出</td>
+              <td>~0.95</td>
+              <td>1.45</td>
+              <td>持续高投入</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-gray-400 dark:text-gray-500 mb-8">注：2024年数据为预估/早期披露推算值；2025年及2026年前三季度数据来源于公司公开财报。[[6]] [[8]]</p>
+
+      <div class="grid md:grid-cols-2 gap-5 mb-8">
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+            <i data-lucide="trending-up" class="w-5 h-5"></i>收入与净利润：爆发式增长
+          </h3>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            2025年营收达16.99亿元，同比暴增332.6%，归母净利润2.78亿元。[[6]] 2026年前三季度营收18.17亿元，归母净利润3.87亿元，同比增长270.54%。[[3]] 公司成功跨越“死亡之谷”，成为行业内极少数实现规模化盈利的整机厂商。
+          </p>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+            <i data-lucide="wallet" class="w-5 h-5"></i>自由现金流与造血能力
+          </h3>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            2025年经营活动现金流净额高达6.70亿元，远超同期净利润，显示出极强的产业链议价能力和健康的营运资金管理。[[8]] 强劲的造血能力支撑了公司高强度的研发投入，无需过度依赖外部融资。
+          </p>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+            <i data-lucide="percent" class="w-5 h-5"></i>利润率与毛利率
+          </h3>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            尽管G1人形机器人售价仅9.9万元，但得益于核心零部件全栈自研，其旗舰机型毛利率据估算仍高达67%。[[37]] 整体净利率保持在健康水平，证明了其“低价高毛利”商业模式的可行性。
+          </p>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+            <i data-lucide="scale" class="w-5 h-5"></i>债务水平与ROE
+          </h3>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            2026年科创板IPO募资42亿元，大幅充实了公司资本金，资产负债率处于极低水平，无重大偿债风险。由于净利润快速增长且IPO前股本较小，公司历史ROE表现优异，预计IPO摊薄后仍将维持在行业领先水平。
+          </p>
+        </div>
+      </div>
+
+      <div class="card-interactive p-8 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">财务稳健性综合判断</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+          宇树科技的财务状况<strong>极为稳健且处于高质量增长通道</strong>。与多数仍在“烧钱”的机器人同行不同，宇树已证明其具备自我造血能力。当前的财务核心任务不是“求生存”，而是如何利用IPO募集的资金，加速产能扩张和具身智能大模型的迭代，以巩固领先优势。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 五、估值分析 -->
+  <section id="valuation" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+          <i data-lucide="calculator" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+        </div>
+        <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">五、估值分析</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5 mb-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="font-semibold text-primary-700 dark:text-primary-300 mb-4">市盈率（P/E）与市销率（P/S）对比</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-600 dark:text-gray-400">宇树科技 (静态 P/E, 基于2025年)</span>
+              <span class="font-bold text-primary-600 dark:text-primary-400">>1000x</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-600 dark:text-gray-400">宇树科技 (远期 P/E, 基于2027年预期)</span>
+              <span class="font-semibold text-gray-600 dark:text-gray-400">~50x - 80x</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-600 dark:text-gray-400">优必选 (09880.HK)</span>
+              <span class="font-semibold text-gray-600 dark:text-gray-400">亏损，不适用</span>
+            </div>
+            <div class="flex justify-between items-center border-t border-gray-200 dark:border-gray-700 pt-3">
+              <span class="text-sm font-medium text-gray-700 dark:text-gray-300">人形机器人板块平均 P/S</span>
+              <span class="font-semibold text-gray-700 dark:text-gray-300">20x - 30x</span>
+            </div>
+          </div>
+          <p class="text-xs text-gray-400 mt-3">
+            注：按2026年上市后约3400亿市值及2025年2.78亿净利润计算，静态估值极高。但市场更看重其未来3年数倍的复合增长率。[[34]] [[6]]
+          </p>
+        </div>
+
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="font-semibold text-accent-700 dark:text-accent-300 mb-4">现金流折现（DCF）估算参考</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+            基于乐观情景假设（2027-2030年营收CAGR超60%，毛利率维持在50%以上，永续增长率3%，折现率10%），宇树科技的DCF内在价值区间约为 1500亿 - 2500亿 人民币。
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+            <div class="p-4 bg-accent-50 dark:bg-accent-900/20 rounded-lg">
+              <div class="text-lg font-bold text-accent-600 dark:text-accent-400">1500-2500亿</div>
+              <div class="text-xs text-gray-500">DCF 保守至中性估值</div>
+            </div>
+            <div class="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg">
+              <div class="text-lg font-bold text-primary-600 dark:text-primary-400">~3400亿</div>
+              <div class="text-xs text-gray-500">当前市场交易市值</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pl-4 pr-3 py-4 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="search" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          <strong>估值结论：</strong>当前市值（约3400亿）相对于其当前的绝对利润水平存在显著的<strong>情绪溢价与成长预期透支</strong>。市场将其视为“机器人界的大疆/比亚迪”，给予了极高的稀缺性溢价。短期来看，股票存在<strong>高估</strong>风险；但长期来看，若其能如期实现百万台级别的出货量并垄断具身智能底层生态，当前估值则可能被未来的爆发式利润所消化。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 六、经营展望 -->
+  <section id="outlook" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center">
+          <i data-lucide="calendar" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+        </div>
+        <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">六、经营展望（12–24个月）</h2>
+      </div>
+
+      <div class="space-y-5">
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3">人形机器人 G1 规模化交付与迭代</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            未来12-24个月，G1人形机器人将从“展示与科研采购”全面走向“工业场景小规模试用”。预计公司将推出G1的升级版，进一步提升负载能力、续航时间及端到端大模型的泛化操作能力，目标是在汽车制造或3C装配线实现标杆性批量部署。
+          </p>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3">四足机器人 B2 系列深耕行业应用</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            针对电力巡检、矿山勘探、消防救援等恶劣环境，B2系列工业级四足机器人将成为稳定的现金流来源。公司将加强与头部B端客户的联合开发，提供“硬件+定制化算法”的整体解决方案，提升客户粘性。
+          </p>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3">具身智能大模型与生态闭环</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            公司将持续投入“大脑”建设，从单纯的运动控制向“感知-决策-执行”一体化的通用具身智能演进。通过完善开发者工具和仿真平台，吸引更多第三方开发者为其硬件编写应用，构建类似“苹果iOS”的机器人软件生态。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 七、风险识别 -->
+  <section id="risk" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
+          <i data-lucide="alert-triangle" class="w-5 h-5 text-red-600 dark:text-red-400"></i>
+        </div>
+        <h2 class="text-3xl font-bold text-red-700 dark:text-red-400">七、风险识别</h2>
+      </div>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">按危险程度从高到低排序：</p>
+
+      <div class="space-y-4">
+        <!-- 风险1 -->
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-red-500">
+          <div class="flex items-start gap-4">
+            <div class="risk-badge bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 flex-shrink-0">1</div>
+            <div>
+              <h3 class="font-semibold text-lg text-red-700 dark:text-red-400 mb-2">竞争风险：价格战与技术同质化</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                人形机器人赛道正涌入大量资本与创业者（如智元、众擎等），部分企业推出售价低于8.8万元的竞品。[[23]] 若行业陷入恶性价格战，可能压缩宇树的高毛利空间；同时，若开源方案导致硬件快速同质化，公司的硬件壁垒将被削弱。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 风险2 -->
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-orange-500">
+          <div class="flex items-start gap-4">
+            <div class="risk-badge bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-400 flex-shrink-0">2</div>
+            <div>
+              <h3 class="font-semibold text-lg text-orange-700 dark:text-orange-400 mb-2">行业颠覆：技术路线突变风险</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                具身智能技术迭代极快。若未来出现颠覆性的技术路线（例如：纯视觉方案彻底取代激光雷达+深度相机的融合方案，或新型柔性驱动器取代传统刚性关节），宇树现有的硬件架构优势可能面临被“降维打击”的风险。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 风险3 -->
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-yellow-500">
+          <div class="flex items-start gap-4">
+            <div class="risk-badge bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-400 flex-shrink-0">3</div>
+            <div>
+              <h3 class="font-semibold text-lg text-yellow-700 dark:text-yellow-400 mb-2">经济风险：B端资本开支放缓</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                宇树的高毛利很大程度上依赖于科研、教育及部分工业B端客户。若宏观经济承压，企业削减自动化升级的资本开支，或高校科研经费缩减，将直接影响公司短期订单增速和营收预期。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 风险4 -->
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-blue-500">
+          <div class="flex items-start gap-4">
+            <div class="risk-badge bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 flex-shrink-0">4</div>
+            <div>
+              <h3 class="font-semibold text-lg text-blue-700 dark:text-blue-400 mb-2">监管威胁：数据安全与出口管制</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                机器人收集的环境数据和视频流涉及敏感地理与隐私信息，面临日益严格的数据合规监管。此外，作为高科技企业，若地缘政治摩擦加剧，可能面临核心芯片（如高端算力芯片）的供应链限制或产品出口管制。[[8]]
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 风险5 -->
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-green-500">
+          <div class="flex items-start gap-4">
+            <div class="risk-badge bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 flex-shrink-0">5</div>
+            <div>
+              <h3 class="font-semibold text-lg text-green-700 dark:text-green-400 mb-2">债务或财务风险：激进扩产压力（低风险）</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                当前公司现金流充沛，IPO募资进一步夯实了资产负债表，短期无债务违约风险。但需警惕若未来为满足预期而激进扩张产能，一旦终端需求不及预期，可能导致存货积压和固定资产减值，从而侵蚀利润。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 八、多空视角 -->
+  <section id="longshort" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+          <i data-lucide="scale" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+        </div>
+        <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">八、多空视角：机构投资组合经理评估</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <!-- 可能买入的原因 -->
+        <div class="card-interactive p-6 bg-green-50/60 dark:bg-green-900/20 rounded-xl shadow-md border border-green-200 dark:border-green-800">
+          <h3 class="font-semibold text-lg text-green-700 dark:text-green-400 mb-4 flex items-center gap-2">
+            <i data-lucide="thumbs-up" class="w-5 h-5"></i>可能买入的原因
+          </h3>
+          <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+            <li class="flex items-start gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span><strong>稀缺的已盈利标的：</strong>在人形机器人板块普遍亏损的背景下，宇树是极少数已证明其商业模式能产生正向现金流和净利润的企业，具备极高的稀缺性。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span><strong>极致的成本与工程化能力：</strong>全栈自研使其在价格战中拥有绝对的主动权，9.9万元的G1仍能保持高毛利，这是竞争对手难以复制的护城河。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span><strong>全球市场份额领先：</strong>四足机器人全球第一的市占率为其积累了海量的真实世界运动数据，这是训练具身智能大模型最宝贵的资产。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+              <span><strong>政策与产业资本双重加持：</strong>作为科创板硬科技代表，享受国内产业政策红利，且背后有顶级产业资本赋能，资源获取能力强。</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 可能回避的原因 -->
+        <div class="card-interactive p-6 bg-red-50/60 dark:bg-red-900/20 rounded-xl shadow-md border border-red-200 dark:border-red-800">
+          <h3 class="font-semibold text-lg text-red-700 dark:text-red-400 mb-4 flex items-center gap-2">
+            <i data-lucide="thumbs-down" class="w-5 h-5"></i>可能回避的原因
+          </h3>
+          <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+            <li class="flex items-start gap-2">
+              <i data-lucide="x-circle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
+              <span><strong>估值严重透支未来：</strong>当前约3400亿的市值对应极高的远期市盈率，已充分甚至过度计价了未来3-5年的完美增长预期，容错率极低。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="x-circle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
+              <span><strong>技术迭代的不确定性：</strong>具身智能仍处于早期，若“端到端”大模型进展不及预期，或出现新的颠覆性硬件架构，公司现有优势可能被快速抹平。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="x-circle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
+              <span><strong>科研收入占比过高的隐忧：</strong>当前营收中仍有较大比例来自科研与教育机构，若该部分需求饱和，而工业级大规模订单未能如期放量，业绩将面临断层风险。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="x-circle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
+              <span><strong>解禁与减持压力：</strong>作为早期高估值上市企业，IPO前进入的VC/PE及获得低价期权的员工，在限售期满后可能存在较强的套现意愿，对股价形成压制。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 关键因素与投资论点 -->
+      <div class="card-interactive p-8 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md mb-6">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">关键因素：需要密切跟踪的3个指标</h3>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg text-center">
+            <i data-lucide="package" class="w-6 h-6 mx-auto mb-2 text-primary-600 dark:text-primary-400"></i>
+            <div class="font-semibold text-sm text-primary-700 dark:text-primary-300">G1 实际出货量与复购率</div>
+            <p class="text-xs text-gray-500 mt-1">能否从“极客玩具”真正转化为工业场景的“生产力工具”</p>
+          </div>
+          <div class="p-4 bg-accent-50 dark:bg-accent-900/20 rounded-lg text-center">
+            <i data-lucide="trending-up" class="w-6 h-6 mx-auto mb-2 text-accent-600 dark:text-accent-400"></i>
+            <div class="font-semibold text-sm text-accent-700 dark:text-accent-300">综合毛利率的稳定性</div>
+            <p class="text-xs text-gray-500 mt-1">在行业价格战加剧背景下，能否维持50%以上的毛利率水平</p>
+          </div>
+          <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg text-center">
+            <i data-lucide="brain-circuit" class="w-6 h-6 mx-auto mb-2 text-gray-600 dark:text-gray-400"></i>
+            <div class="font-semibold text-sm text-gray-700 dark:text-gray-300">具身大模型泛化能力突破</div>
+            <p class="text-xs text-gray-500 mt-1">能否实现无需大量示教即可自主完成复杂陌生任务</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pl-4 pr-3 py-5 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-base font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="target" class="inline-block w-5 h-5 mr-2 -mt-0.5"></i>
+          <strong>投资论点：</strong>
+          宇树科技是中国乃至全球人形机器人赛道中，极少数兼具“硬核技术自研能力”与“优秀商业变现能力”的标杆企业。短期来看，当前市值包含了极高的流动性溢价与成长预期，存在估值回调风险，不适合风险偏好低的保守型投资者。然而，拉长周期至3-5年，若公司能成功将其在四足机器人领域的“成本+生态”优势平移至人形机器人，并真正在工业制造领域实现万台级规模化部署，其有望成为“机器人界的大疆或比亚迪”。对于具备高容忍度的成长型投资组合而言，若未来因市场情绪或宏观因素导致股价出现30%以上的深度回调，将是极具吸引力的长期布局窗口。
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本报告</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          本报告基于宇树科技股份有限公司（688836）公开招股书、财务报告、券商研报及行业数据，从商业模式、护城河、财务状况、估值、风险与多空视角等八个维度进行系统深度分析。
+        </p>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">数据来源</h3>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li>• 宇树科技首次公开发行股票科创板上市公告书</li>
+          <li>• 宇树科技2025年度及2026年第三季度财务报告</li>
+          <li>• IDC 全球四足机器人市场份额统计</li>
+          <li>• 国泰君安、中信证券等机构人形机器人行业研报</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          本报告仅供教育与信息参考，不构成任何投资建议或买卖推荐。数据基于公开信息整理，分析观点仅代表研究判断。股市有风险，投资需谨慎。
+        </p>
+      </div>
+    </div>
+    <div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+      <p>© 2026 宇树科技-W经营分析报告 · 生成日期：2026-12-04</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script>
+  window.addEventListener("scroll", () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    document.getElementById("progressBar").style.width = scrolled + "%";
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    lucide.createIcons();
+    AOS.init({ duration: 800, once: true });
+  });
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>

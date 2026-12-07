@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深南电路（002916）最新动态全景追踪 · 截至 2026-12-03</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: 'hsl(20, 90%, 95%)', 100: 'hsl(20, 90%, 85%)', 200: 'hsl(20, 90%, 75%)',
+          300: 'hsl(20, 90%, 65%)', 400: 'hsl(20, 90%, 55%)', 500: 'hsl(20, 90%, 50%)',
+          600: 'hsl(20, 90%, 45%)', 700: 'hsl(20, 90%, 35%)', 800: 'hsl(20, 90%, 25%)', 900: 'hsl(20, 90%, 15%)', 950: 'hsl(20, 90%, 10%)'
+        },
+        accent: {
+          50: 'hsl(30, 85%, 95%)', 100: 'hsl(30, 85%, 85%)', 200: 'hsl(30, 85%, 75%)',
+          300: 'hsl(30, 85%, 65%)', 400: 'hsl(30, 85%, 60%)', 500: 'hsl(30, 85%, 55%)',
+          600: 'hsl(30, 85%, 50%)', 700: 'hsl(30, 85%, 40%)', 800: 'hsl(30, 85%, 30%)', 900: 'hsl(30, 85%, 20%)', 950: 'hsl(30, 85%, 10%)'
+        }
+      }
+    }
+  }
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>
+html { scroll-behavior: smooth; }
+section[id], article[id], div[id^="card-"] { scroll-margin-top: 84px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive { transition: all 0.2s ease-out; }
+.btn-interactive:hover { transform: scale(1.05); }
+.btn-interactive:active { transform: scale(0.95); }
+.card-interactive { transition: all 0.28s ease-out; }
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.14);
+}
+.dark .card-interactive:hover {
+  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.48);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.75rem 0.85rem; border-bottom: 1px solid hsl(0, 0%, 90%); }
+.dark th, .dark td { border-bottom-color: rgba(255, 255, 255, 0.08); }
+.impact-bar { height: 8px; border-radius: 999px; background: hsl(0, 0%, 90%); overflow: hidden; }
+.dark .impact-bar { background: rgba(255, 255, 255, 0.12); }
+.impact-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, hsl(20, 90%, 55%), hsl(30, 85%, 55%));
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#mobileMenu { display: none; }
+@media (min-width: 768px) { #mobileMenu { display: none !important; } }
+@media (max-width: 767px) { #mobileMenu.mobile-menu-open { display: block !important; } }
+</style>
+<script>
+(function initTheme() {
+  const inIframe = window.self !== window.top;
+  if (inIframe || window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+})();
+
+function syncThemeIcons() {
+  const isDark = document.documentElement.classList.contains('dark');
+  const sun = document.getElementById('sunIcon');
+  const moon = document.getElementById('moonIcon');
+  if (sun) sun.style.display = isDark ? 'block' : 'none';
+  if (moon) moon.style.display = isDark ? 'none' : 'block';
+}
+
+function toggleDarkMode() {
+  document.documentElement.classList.toggle('dark');
+  syncThemeIcons();
+}
+
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  if (menu) menu.classList.toggle('mobile-menu-open');
+}
+</script>
+<style>section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}</style>
+</head>
+<body class="bg-gray-50 dark:bg-[#0f1419] text-gray-900 dark:text-gray-100 min-h-screen transition-colors duration-200">
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+
+<!-- Header -->
+<header class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur-md bg-white/90 dark:bg-[#111827]/90 border-b border-primary-500/20 dark:border-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-primary-500 shrink-0"></span>
+        <h1 class="text-sm sm:text-lg font-bold text-primary-700 dark:text-primary-300 truncate">深南电路 · 最新动态</h1>
+      </div>
+      <nav class="hidden md:flex items-center space-x-6">
+        <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+        <a href="#company" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">公司Top3</a>
+        <a href="#industry" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业Top3</a>
+        <a href="#macro" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">宏观政策Top3</a>
+        <a href="#matrix" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">催化矩阵</a>
+      </nav>
+      <div class="flex items-center space-x-2">
+        <button onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="菜单">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+        <button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="切换暗色模式">
+          <i data-lucide="sun" id="sunIcon" class="w-4 h-4" style="display:none"></i>
+          <i data-lucide="moon" id="moonIcon" class="w-4 h-4" style="display:block"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-800 max-h-[calc(100vh-80px)] overflow-y-auto">
+      <nav class="flex flex-col space-y-2.5">
+        <a href="#overview" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">总览</a>
+        <a href="#company" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">公司Top3</a>
+        <a href="#industry" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">行业Top3</a>
+        <a href="#macro" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">宏观政策Top3</a>
+        <a href="#matrix" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">催化矩阵</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="pt-20 sm:pt-24 pb-16">
+
+<!-- ========== HERO / OVERVIEW ========== -->
+<section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-10 shadow-sm border border-primary-100 dark:border-gray-800">
+    <div class="flex flex-wrap items-center gap-2.5 mb-4">
+      <span class="px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-xs font-semibold font-mono">002916.SZ</span>
+      <span class="px-3 py-1 rounded-full bg-accent-100 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300 text-xs font-semibold">印制电路板 · 封装基板</span>
+      <span class="px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-semibold flex items-center gap-1 border border-transparent dark:border-gray-700">
+        <i data-lucide="calendar" class="w-3 h-3"></i> 近30日 · 截至 2026-12-03
+      </span>
+    </div>
+
+    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">深南电路股份有限公司</h2>
+    <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-6 max-w-4xl">
+      近30日消息面呈<strong class="text-primary-600 dark:text-primary-400">“AI算力驱动高端产能释放，定增扩产与高分红预期共振”</strong>的积极格局。公司AI服务器及汽车电子PCB订单饱满，无锡AI算力电子电路产品项目定增顺利推进；同时控股股东提议高比例现金分红，彰显长期价值。尽管宏观层面面临海外技术管制延伸的扰动，但国产替代逻辑进一步强化了公司的战略稀缺性。
+    </p>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">最新市值 (12/02)</div>
+        <div class="text-lg sm:text-xl font-bold font-mono text-gray-900 dark:text-white">约1805亿 <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">+6.83%</span></div>
+      </div>
+      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">市盈率 (TTM)</div>
+        <div class="text-lg sm:text-xl font-bold font-mono text-primary-600 dark:text-primary-400">35.54x <span class="text-xs font-normal text-gray-500 dark:text-gray-400">行业合理区间</span></div>
+      </div>
+      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">2026 H1 净利润</div>
+        <div class="text-lg sm:text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400">22.51亿 <span class="text-xs font-semibold">+65.55%</span></div>
+      </div>
+      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">2026 分红提议</div>
+        <div class="text-lg sm:text-xl font-bold font-mono text-amber-600 dark:text-amber-400">≥35% <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">净利润</span></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-gray-50 dark:bg-gray-800/70 rounded-xl p-5 border border-gray-200 dark:border-gray-700 card-interactive">
+        <div class="flex items-center gap-2 mb-2.5">
+          <i data-lucide="gauge" class="w-4 h-4 text-primary-500"></i>
+          <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">消息面总体基调</span>
+        </div>
+        <p class="text-xl font-bold text-primary-600 dark:text-primary-300">中性偏多</p>
+        <p class="text-xs text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">AI算力订单与定增扩产提供强支撑，高比例分红预期托底估值，需警惕海外技术管制边际扰动。</p>
+      </div>
+      <div class="bg-emerald-50/70 dark:bg-emerald-950/30 rounded-xl p-5 border border-emerald-200 dark:border-emerald-800/60 card-interactive">
+        <div class="flex items-center gap-2 mb-2.5">
+          <i data-lucide="zap" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+          <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide">本月最强单一催化剂</span>
+        </div>
+        <p class="text-sm font-bold text-emerald-800 dark:text-emerald-200 leading-snug">AI算力订单饱满引发机构密集调研与股价涨停，无锡AI算力电子电路定增项目顺利推进</p>
+        <p class="text-xs text-emerald-700/70 dark:text-emerald-400/80 mt-2">2026-11-26 机构调研 / 2026-11-27 市场表现</p>
+      </div>
+      <div class="bg-rose-50/70 dark:bg-rose-950/30 rounded-xl p-5 border border-rose-200 dark:border-rose-800/60 card-interactive">
+        <div class="flex items-center gap-2 mb-2.5">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-500"></i>
+          <span class="text-xs font-semibold text-rose-700 dark:text-rose-300 uppercase tracking-wide">本月最需警惕信号</span>
+        </div>
+        <p class="text-sm font-bold text-rose-800 dark:text-rose-200 leading-snug">美方将先进半导体远程访问纳入管制，技术限制延伸至境外算力使用端，供应链合规审查趋严</p>
+        <p class="text-xs text-rose-700/70 dark:text-rose-400/80 mt-2">2026-11-19 美国商务部相关动态</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== COMPANY TOP 3 ========== -->
+<section id="company" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+      <i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i>
+    </div>
+    <h2 class="text-xl sm:text-2xl font-bold">一、公司最近一个月 Top 3 核心动态</h2>
+  </div>
+
+  <!-- TOP 1 -->
+  <article id="card-company-1" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500 card-interactive" data-aos="fade-up">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 1</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-26 / 11-27</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">重大利好</span>
+      </div>
+      <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 9.5 / 10</span>
+    </div>
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">AI算力订单饱满引发机构密集调研，股价强势涨停</h3>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4 text-xs">
+      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+        <span class="text-gray-500 dark:text-gray-400 block">11月27日收盘价</span>
+        <span class="font-bold font-mono text-sm text-emerald-600 dark:text-emerald-400">224.92元 (+10.00%)</span>
+      </div>
+      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+        <span class="text-gray-500 dark:text-gray-400 block">最新总市值</span>
+        <span class="font-bold font-mono text-sm text-gray-900 dark:text-white">超 1500 亿元</span>
+      </div>
+      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+        <span class="text-gray-500 dark:text-gray-400 block">核心驱动力</span>
+        <span class="font-bold font-mono text-sm text-primary-600 dark:text-primary-400">AI算力订单饱满</span>
+      </div>
+      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+        <span class="text-gray-500 dark:text-gray-400 block">定增项目</span>
+        <span class="font-bold font-mono text-sm text-gray-700 dark:text-gray-300">无锡AI算力电子电路</span>
+      </div>
+    </div>
+
+    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+      2026年11月26日，深南电路接受机构密集调研，重点回应了本次定增项目的最新推进节奏。[[11]] 市场对公司AI算力相关PCB及封装基板订单饱满的预期得到验证，直接催化11月27日公司股价涨停，报224.92元/股，最新市值突破1500亿元。[[6]] 无锡深南电路AI算力电子电路产品项目作为本次定增的核心募投项目，正处于加速建设期，将进一步提升公司在高端AI服务器领域的产能供给能力。
+    </p>
+
+    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-700/60">
+      <div class="flex items-start gap-2.5">
+        <i data-lucide="trending-up" class="w-4 h-4 text-primary-500 mt-0.5 shrink-0"></i>
+        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+          <strong>影响深度：</strong>AI算力需求从预期转化为实实在在的订单，直接改善公司营收结构与毛利率水平。定增项目的顺利推进将打破现有高端产能瓶颈，为未来2-3年的业绩增长提供确定性支撑，是本轮估值重塑的核心驱动力。
+        </p>
+      </div>
+    </div>
+    <div class="impact-bar"><div class="impact-fill" style="width: 95%;"></div></div>
+  </article>
+
+  <!-- TOP 2 -->
+  <article id="card-company-2" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-sky-500 card-interactive" data-aos="fade-up" data-aos-delay="80">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 2</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-20</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 text-xs font-bold">中性（澄清与规范）</span>
+      </div>
+      <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 6.0 / 10</span>
+    </div>
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">发布股票交易异常波动公告，澄清内外部环境未发生重大变化</h3>
+    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+      针对前期股价的连续异动，深南电路于11月20日晚间发布股票交易异常波动公告。[[4]] 公告明确指出，近期公司经营情况正常，内外部经营环境未发生重大变化。[[7]] 公司、控股股东和实际控制人不存在关于本公司的应披露而未披露的重大事项。[[5]]
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+      <div class="bg-emerald-50/60 dark:bg-emerald-950/25 rounded-xl p-3.5 border border-emerald-200/70 dark:border-emerald-800/40">
+        <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300 mb-1 flex items-center gap-1"><i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> 正面传导（消除不确定性）</div>
+        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">及时的信息披露有效消除了市场对于“是否存在未披露利空或内幕交易”的过度投机疑虑，维护了公司良好的资本市场形象。</p>
+      </div>
+      <div class="bg-sky-50/60 dark:bg-sky-950/25 rounded-xl p-3.5 border border-sky-200/70 dark:border-sky-800/40">
+        <div class="text-xs font-bold text-sky-700 dark:text-sky-300 mb-1 flex items-center gap-1"><i data-lucide="info" class="w-3.5 h-3.5"></i> 潜在约束（短期情绪降温）</div>
+        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">官方澄清意味着短期内缺乏新的超预期催化剂，股价可能从情绪驱动回归基本面驱动，波动率有望收敛。</p>
+      </div>
+    </div>
+    <div class="impact-bar"><div class="impact-fill" style="width: 60%;"></div></div>
+  </article>
+
+  <!-- TOP 3 -->
+  <article id="card-company-3" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-amber-500 card-interactive" data-aos="fade-up" data-aos-delay="120">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 3</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-08 / 11-09</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">温和利好（扩张+回报）</span>
+      </div>
+      <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 8.0 / 10</span>
+    </div>
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">定增募集说明书（注册稿）发布，叠加控股股东高比例分红提议</h3>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4 text-xs">
+      <div class="rounded-lg p-3 bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/50">
+        <div class="font-bold text-amber-700 dark:text-amber-300">定增扩产 (11-09)</div>
+        <div class="text-gray-600 dark:text-gray-300 mt-1">发布《2026年度向特定对象发行股票募集说明书(注册稿)》，无锡AI算力项目获实质性推进。[[12]]</div>
+      </div>
+      <div class="rounded-lg p-3 bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/50">
+        <div class="font-bold text-emerald-700 dark:text-emerald-300">高分红提议 (11-08)</div>
+        <div class="text-gray-600 dark:text-gray-300 mt-1">控股股东提议2026年度现金分红总额不低于净利润的35%，彰显长期价值与回报股东诚意。[[9]]</div>
+      </div>
+    </div>
+
+    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-700/60">
+      <div class="flex items-start gap-2.5">
+        <i data-lucide="scale" class="w-4 h-4 text-primary-500 mt-0.5 shrink-0"></i>
+        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+          <strong>影响深度：</strong>“定增扩产”解决未来增长的空间问题，“高比例分红”解决当前估值的安全边际问题。这一组合拳向市场传递了管理层对公司未来现金流充沛度及盈利能力的高度自信，是典型的“成长+价值”双轮驱动信号。
+        </p>
+      </div>
+    </div>
+    <div class="impact-bar"><div class="impact-fill" style="width: 80%;"></div></div>
+  </article>
+</section>
+
+<!-- ========== INDUSTRY TOP 3 ========== -->
+<section id="industry" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-2">
+    <div class="w-10 h-10 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center">
+      <i data-lucide="layers" class="w-5 h-5 text-accent-600 dark:text-accent-300"></i>
+    </div>
+    <h2 class="text-xl sm:text-2xl font-bold">二、所属行业最近一个月 Top 3 关键动态</h2>
+  </div>
+  <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-6 pl-13">细分赛道界定：<strong>高端印制电路板 (PCB) 与 封装基板 (FC-BGA等)</strong>，聚焦AI服务器、汽车电子及通信设备领域。</p>
+
+  <div class="space-y-5 mb-8">
+    <div id="card-industry-1" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 1</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-30</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">结构性利好</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-2">AI狂飙下PCB上游高阶品类缺货涨价，景气度向中下游传导</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+        据财联社11月30日报道，随着AI驱动PCB行业整体景气度持续回暖，上游相关高端基材（如高速覆铜板、特种树脂等）需求见涨，已不同程度出现缺货和涨价现象。[[21]] 行业景气度已从产业链调研预期，实实在在落到上市公司利润表里。[[24]]
+      </p>
+      <div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40">
+        <p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>深南电路作为高端PCB龙头，具备较强的上游议价能力和成本转嫁能力。上游涨价往往伴随下游终端（如AI服务器）的强劲需求，深南电路的高阶HDI及多层板产品有望直接受益于量价齐升的逻辑。</p>
+      </div>
+    </div>
+
+    <div id="card-industry-2" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 2</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-08</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">长期利好</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-2">Prismark数据印证：AI服务器与汽车电子成为PCB行业核心增长引擎</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+        行业研究机构Prismark数据显示，2026年全球PCB产值预计达957.8亿美元。[[20]] 尽管传统消费电子需求平稳，但AI服务器和汽车电子两大高景气赛道正精准锚定高端PCB产能的结构性红利。[[23]]
+      </p>
+      <div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40">
+        <p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>深南电路在通信设备基本盘稳固的基础上，已成功将产能结构向AI智算和汽车电子倾斜。行业贝塔向上，公司作为内资龙头，其高端产能利用率及毛利率表现有望持续优于行业平均水平。</p>
+      </div>
+    </div>
+
+    <div id="card-industry-3" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 3</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-08</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性偏多（国产替代加速）</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-2">封装基板身处黄金赛道，国内企业FC-BGA产能爬坡与客户验证提速</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+        据Prismark预测，2021年至2026年，封装基板为印制电路板行业内增速最高的品种，中国大陆地区复合增速达11.6%。[[34]] 国内头部企业（如深南电路、兴森科技等）在FC-BGA封装基板领域的产能建设与客户端验证正取得实质性进展，打破海外寡头垄断。[[33]]
+      </p>
+      <div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40">
+        <p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>封装基板是深南电路的“第二增长曲线”。行业国产化率的提升直接扩大了深南电路的潜在市场空间 (TAM)。随着无锡及广州等地产能的逐步释放，该业务板块有望从“投入期”正式迈入“利润贡献期”。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 行业对比表 -->
+  <div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-800">
+    <h3 class="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2 text-sm sm:text-base"><i data-lucide="table-2" class="w-4 h-4 text-accent-500"></i> 行业动态对标影响对比表</h3>
+    <div class="overflow-x-auto">
+      <table class="text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-gray-50 dark:bg-gray-800/80">
+            <th class="font-semibold text-gray-700 dark:text-gray-300">行业事件</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">涉及主体</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">对深南电路利弊传导</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300 whitespace-nowrap">影响周期</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-600 dark:text-gray-300">
+          <tr>
+            <td class="font-medium text-gray-900 dark:text-gray-100">上游高阶基材缺货涨价</td>
+            <td>覆铜板/树脂供应商、PCB厂商</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold">利大于弊。</span>印证下游AI需求强劲，公司具备成本转嫁能力，有望实现量价齐升。</td>
+            <td class="whitespace-nowrap font-mono">短期—中期</td>
+          </tr>
+          <tr>
+            <td class="font-medium text-gray-900 dark:text-gray-100">AI服务器与汽车电子成增长引擎</td>
+            <td>全行业PCB制造商</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold">显著利好。</span>公司产能结构精准卡位高景气赛道，享受行业结构性贝塔红利。</td>
+            <td class="whitespace-nowrap font-mono">中长期 (2026-2030)</td>
+          </tr>
+          <tr>
+            <td class="font-medium text-gray-900 dark:text-gray-100">FC-BGA封装基板国产化提速</td>
+            <td>深南电路、兴森科技等内资龙头</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold">长期利好。</span>打破海外垄断，公司作为先行者将率先受益于国产替代带来的份额提升。</td>
+            <td class="whitespace-nowrap font-mono">中长期 (2027-2030)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MACRO TOP 3 ========== -->
+<section id="macro" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+      <i data-lucide="globe" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i>
+    </div>
+    <h2 class="text-xl sm:text-2xl font-bold">三、强相关国内与国际宏观政策/态势 Top 3</h2>
+  </div>
+
+  <div class="space-y-5">
+    <!-- MACRO 1 -->
+    <div id="card-macro-1" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-rose-500 card-interactive">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3 py-1 rounded-lg bg-rose-500 text-white text-xs font-bold">国际 · 技术管制</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-19</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-bold">短期扰动 / 长期倒逼替代</span>
+        </div>
+        <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 8.5 / 10</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-3">美方将先进半导体远程访问纳入管制，技术限制延伸至境外算力使用</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">1. 政策要点</strong>
+          11月19日，美方宣布将先进半导体远程访问纳入管制范围，技术限制已从单纯的设备出口延伸至境外算力使用端。[[36]]
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（分母端估值 vs 分子端订单）</strong>
+          短期可能引发市场对供应链合规性及海外客户拓展的担忧，压制估值弹性；但中长期看，外部封锁越严，国内算力基础设施及高端芯片的“自主可控”紧迫性越高，直接利好本土高端PCB/封装基板供应商。
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>
+          深南电路核心基本盘在国内通信、数据中心及汽车电子领域，受直接出口管制冲击有限。相反，国内算力芯片及服务器厂商加速转向本土供应链，为公司带来显著的“国产替代”增量订单。
+        </div>
+      </div>
+    </div>
+
+    <!-- MACRO 2 -->
+    <div id="card-macro-2" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500 card-interactive">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">国内 · 产业政策</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-10</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">中长期利好</span>
+        </div>
+        <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 7.5 / 10</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-3">国内宏观政策持续向科技创新、先进制造业倾斜，大基金三期持续赋能</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">1. 政策要点</strong>
+          2026年宏观经济展望明确指出，国内宏观政策将延续积极，进一步向科技创新、先进制造业、新基建等领域倾斜。[[40]] 大基金三期及地方产业基金持续落地。
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（分子端盈利改善）</strong>
+          政策倾斜直接转化为对半导体及高端电子制造产业链的补贴、税收优惠及低息贷款支持，降低企业资本开支成本，加速高端产能（如FC-BGA）的良率爬坡与客户认证。
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>
+          深南电路作为“国家队”背景的PCB/封装基板龙头，是政策红利的核心受益者。其在无锡、南通等地的先进产能扩建项目，有望获得更优的资源配置与审批支持。
+        </div>
+      </div>
+    </div>
+
+    <!-- MACRO 3 -->
+    <div id="card-macro-3" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-amber-500 card-interactive">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold">全球 · 货币与汇率</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-30</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性偏空（汇兑扰动）</span>
+        </div>
+        <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 5.5 / 10</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-3">美国核心PCE通胀超预期，美联储降息预期受挫，美元维持强势</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">1. 态势要点</strong>
+          10月美国核心PCE物价指数同比升至3.3%，刷新近三年新高，令市场对美联储降息的预期受挫，美元汇率维持强势。[[38]]
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（财务费用与出口定价）</strong>
+          美元走强可能导致人民币阶段性承压。对于有海外收入的企业，短期内可能产生一定的汇兑收益，但若人民币贬值预期固化，也可能增加进口高端设备或原材料的成本。
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>
+          深南电路以内需及国产替代基本盘为主，海外收入占比相对可控。因此，宏观汇率波动对其整体基本面的冲击有限，公司抗宏观风险能力较强。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MATRIX & CALENDAR ========== -->
+<section id="matrix" class="max-w-7xl mx-auto px-4 sm:px-6 mb-10" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+      <i data-lucide="grid-3x3" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i>
+    </div>
+    <h2 class="text-xl sm:text-2xl font-bold">四、九大动态催化矩阵与未来 30 天跟踪日历</h2>
+  </div>
+
+  <div x-data="{ filter: 'all' }" class="bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800 mb-8">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <h3 class="font-bold text-gray-900 dark:text-white flex items-center gap-2 text-sm sm:text-base">
+        <i data-lucide="list" class="w-4 h-4 text-primary-500"></i> 九大动态催化矩阵（点击行可跳转详情）
+      </h3>
+      <div class="flex flex-wrap gap-1.5 text-xs">
+        <button @click="filter = 'all'" :class="filter === 'all' ? 'bg-primary-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">全部 (9)</button>
+        <button @click="filter = 'company'" :class="filter === 'company' ? 'bg-primary-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">公司 (3)</button>
+        <button @click="filter = 'industry'" :class="filter === 'industry' ? 'bg-accent-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">行业 (3)</button>
+        <button @click="filter = 'macro'" :class="filter === 'macro' ? 'bg-rose-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">宏观 (3)</button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-gray-50 dark:bg-gray-800/80">
+            <th class="font-semibold text-gray-700 dark:text-gray-300">类别</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">日期</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">核心事件</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">影响方向</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">强度</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">核心投资含义</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-600 dark:text-gray-300">
+          <tr x-show="filter === 'all' || filter === 'company'" onclick="(document.getElementById('card-company-1') && document.getElementById('card-company-1').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-26/27</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">AI算力订单饱满引发机构密集调研与股价涨停</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">重大利好</span></td>
+            <td class="font-bold font-mono">9.5</td>
+            <td>需求验证，定增扩产项目推进顺利，成长逻辑强化</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'macro'" onclick="(document.getElementById('card-macro-1') && document.getElementById('card-macro-1').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-19</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">美方将先进半导体远程访问纳入管制</td>
+            <td><span class="text-rose-600 dark:text-rose-400 font-semibold whitespace-nowrap">短期扰动/长期替代</span></td>
+            <td class="font-bold font-mono">8.5</td>
+            <td>外部封锁倒逼国内算力基础设施加速本土供应链导入</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'company'" onclick="(document.getElementById('card-company-3') && document.getElementById('card-company-3').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-08/09</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">定增募集说明书(注册稿)发布 + 控股股东提议分红≥35%</td>
+            <td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">温和利好</span></td>
+            <td class="font-bold font-mono">8.0</td>
+            <td>“成长+价值”双轮驱动，现金流充沛与回报股东诚意显现</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'industry'" onclick="(document.getElementById('card-industry-1') && document.getElementById('card-industry-1').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-30</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">AI驱动下PCB上游高阶基材出现缺货与涨价</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">结构性利好</span></td>
+            <td class="font-bold font-mono">7.5</td>
+            <td>印证下游需求强劲，龙头具备成本转嫁与量价齐升能力</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'macro'" onclick="(document.getElementById('card-macro-2') && document.getElementById('card-macro-2').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-10</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">国内宏观政策持续向科技创新、先进制造业倾斜</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">中长期利好</span></td>
+            <td class="font-bold font-mono">7.5</td>
+            <td>大基金及产业政策持续赋能，降低高端产能扩张成本</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'company'" onclick="(document.getElementById('card-company-2') && document.getElementById('card-company-2').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-20</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">发布股票交易异常波动公告，澄清经营正常</td>
+            <td><span class="text-sky-600 dark:text-sky-400 font-semibold whitespace-nowrap">中性（规范）</span></td>
+            <td class="font-bold font-mono">6.0</td>
+            <td>消除市场过度投机疑虑，股价有望回归基本面驱动</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'industry'" onclick="(document.getElementById('card-industry-2') && document.getElementById('card-industry-2').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-08</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">Prismark数据：AI服务器与汽车电子成PCB核心增长引擎</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">长期利好</span></td>
+            <td class="font-bold font-mono">7.0</td>
+            <td>公司产能结构精准卡位，享受行业结构性贝塔红利</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'macro'" onclick="(document.getElementById('card-macro-3') && document.getElementById('card-macro-3').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-30</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">美国核心PCE通胀超预期，美联储降息预期受挫，美元强势</td>
+            <td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">中性偏空（汇兑）</span></td>
+            <td class="font-bold font-mono">5.5</td>
+            <td>内需为主基本盘抗风险能力强，宏观汇率冲击有限</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'industry'" onclick="(document.getElementById('card-industry-3') && document.getElementById('card-industry-3').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-08</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">封装基板(FC-BGA)国产化提速，国内龙头产能验证取得进展</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">中性偏多</span></td>
+            <td class="font-bold font-mono">6.5</td>
+            <td>打破海外垄断，公司第二增长曲线潜在市场空间(TAM)扩大</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Forward calendar -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" data-aos="fade-up" data-aos-delay="80">
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex items-center gap-2 mb-2.5">
+        <i data-lucide="file-text" class="w-4 h-4 text-primary-500"></i>
+        <span class="text-xs font-bold text-primary-600 dark:text-primary-300 font-mono">2026年12月中下旬</span>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">定增项目审批与落地进展</h4>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">重点关注无锡AI算力电子电路产品项目定增注册的最终批复及资金募集节奏，这直接决定2027年高端产能释放斜率。</p>
+    </div>
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex items-center gap-2 mb-2.5">
+        <i data-lucide="wrench" class="w-4 h-4 text-accent-500"></i>
+        <span class="text-xs font-bold text-accent-600 dark:text-accent-300">未来30日持续跟踪</span>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">FC-BGA封装基板客户验证进度</h4>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">跟踪公司在先进封装基板领域是否公告新的大客户批量订单，这是验证“第二增长曲线”盈利拐点的最核心指标。</p>
+    </div>
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex items-center gap-2 mb-2.5">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-rose-500"></i>
+        <span class="text-xs font-bold text-rose-600 dark:text-rose-400">未来30日持续跟踪</span>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">海外技术管制细则与供应链合规</h4>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">密切关注美方11月19日新规的落地执行细节，评估对公司上游设备采购及下游部分海外客户交付的潜在边际影响。</p>
+    </div>
+  </div>
+  <p class="text-xs text-gray-400 dark:text-gray-500 mt-4">注：近30日内无深南电路限售解禁事件。投资者需关注公司后续关于定增股份发行及上市的公告。</p>
+</section>
+
+</main>
+
+<footer class="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0b0f15] py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+      <div>
+        <h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">数据来源</h4>
+        <ul class="text-xs text-gray-500 dark:text-gray-400 space-y-1.5 leading-relaxed">
+          <li>深南电路官方公告及投资者关系活动记录表 (2026-11-08 至 11-26)</li>
+          <li>财联社、格隆汇等主流财经媒体关于PCB行业景气度的报道 (2026-11-30)</li>
+          <li>Prismark 全球PCB行业产值预测数据 (2026-11-08)</li>
+          <li>美国商务部相关技术管制动态及宏观PCE数据 (2026-11-19 / 11-30)</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">覆盖时间区间</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">主窗口为 2026-11-03 至 2026-12-03（30个自然日）。所有实际发生日期均已明确标注，部分行业趋势数据引用自近期权威机构月度/季度报告。</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">免责声明</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">本报告基于公开信息整理，仅供研究与教育参考，不构成任何投资建议。半导体及PCB行业受地缘政治、技术迭代与周期波动多重影响，请独立判断并承担风险。</p>
+      </div>
+    </div>
+    <div class="border-t border-gray-100 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-gray-400 dark:text-gray-500">深南电路（002916.SZ）· 最新动态全景追踪 · 截至 2026-12-03</p>
+      <p class="text-xs text-gray-400 dark:text-gray-500">Generated for event-driven research purposes</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('progressBar').style.width = (height > 0 ? (winScroll / height) * 100 : 0) + '%';
+});
+document.addEventListener('DOMContentLoaded', () => {
+  syncThemeIcons();
+  if (window.lucide) lucide.createIcons();
+  if (window.AOS) AOS.init({ duration: 450, offset: 30, once: true });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>

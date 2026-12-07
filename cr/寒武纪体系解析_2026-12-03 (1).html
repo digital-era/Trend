@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寒武纪体系全景解析</title>
+<!-- Essential CDN Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+primary: {
+50: 'hsl(20, 90%, 95%)',
+100: 'hsl(20, 90%, 85%)',
+200: 'hsl(20, 90%, 75%)',
+300: 'hsl(20, 90%, 65%)',
+400: 'hsl(20, 90%, 55%)',
+500: 'hsl(20, 90%, 50%)',
+600: 'hsl(20, 90%, 45%)',
+700: 'hsl(20, 90%, 35%)',
+800: 'hsl(20, 90%, 25%)',
+900: 'hsl(20, 90%, 15%)'
+},
+accent: {
+50: 'hsl(30, 85%, 95%)',
+100: 'hsl(30, 85%, 85%)',
+200: 'hsl(30, 85%, 75%)',
+300: 'hsl(30, 85%, 65%)',
+400: 'hsl(30, 85%, 60%)',
+500: 'hsl(30, 85%, 55%)',
+600: 'hsl(30, 85%, 50%)',
+700: 'hsl(30, 85%, 40%)',
+800: 'hsl(30, 85%, 30%)',
+900: 'hsl(30, 85%, 20%)'
+}
+}
+}
+}
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- Micro-interactions & Custom Styles -->
+<style>
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive {
+  transition: all 0.2s ease-out;
+}
+.btn-interactive:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.btn-interactive:active {
+  transform: scale(0.95);
+}
+.card-interactive {
+  transition: all 0.3s ease-out;
+  border: 1px solid transparent;
+  --border-lightness: 40%;
+}
+.dark .card-interactive {
+  --border-lightness: 60%;
+}
+.card-interactive:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  filter: brightness(0.98);
+}
+.card-interactive[class*="primary"]:hover,
+.card-interactive[class*="white"]:hover,
+.card-interactive[class*="gray-"]:hover {
+  border-color: hsl(20, 90%, var(--border-lightness));
+}
+.card-interactive[class*="accent"]:hover {
+  border-color: hsl(30, 85%, var(--border-lightness));
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid hsl(0, 0%, 90%);
+}
+.dark th, .dark td {
+  border-bottom-color: hsl(0, 0%, 30%);
+}
+/* ===== 评分条 moat-bar ===== */
+.moat-bar {
+  height: 8px;
+  border-radius: 9999px;
+  background: hsl(0, 0%, 90%);
+  overflow: hidden;
+  flex: 1;
+}
+.dark .moat-bar { background: hsl(0, 0%, 25%); }
+.moat-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, hsl(20, 90%, 55%), hsl(30, 85%, 50%));
+}
+/* ===== 移动端导航菜单 ===== */
+#mobileMenu {
+  display: none;
+}
+
+#mobileMenu.mobile-menu-open {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  #mobileMenu {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  header .max-w-7xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  header .flex.items-center.justify-between > h1 {
+    font-size: 1rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    margin-right: 0.5rem;
+  }
+
+  #mobileMenu {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid rgba(20, 20, 20, 0.12);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dark #mobileMenu {
+    border-top-color: rgba(255, 255, 255, 0.15);
+  }
+
+  #mobileMenu a {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.5rem;
+    border-radius: 0.5rem;
+  }
+
+  #mobileMenu a:active {
+    background: rgba(20, 20, 20, 0.06);
+  }
+
+  .dark #mobileMenu a:active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* 桌面端导航：明确指定亮色/暗色文字，避免 dark 模式下依赖继承导致不可见 */
+@media (min-width: 768px) {
+  header nav[aria-label="桌面端导航"] a {
+    color: #374151;
+  }
+
+  .dark header nav[aria-label="桌面端导航"] a {
+    color: #e5e7eb;
+  }
+
+  header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 45%);
+  }
+
+  .dark header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 55%);
+  }
+}
+
+/* 防止固定 Header 在展开移动菜单时被内容裁剪 */
+header {
+  overflow: visible;
+}
+</style>
+<script>
+function toggleDarkMode() {
+document.documentElement.classList.toggle('dark');
+const isDark = document.documentElement.classList.contains('dark');
+document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+}
+</script>
+<style>section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}</style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+<!-- Floating Header -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-gray-50/90 dark:bg-gray-900/90 border-b border-primary-500/20 dark:border-primary-600/20">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<h1 class="text-xl font-bold text-primary-700 dark:text-primary-300">寒武纪体系全景解析</h1>
+    <!-- 桌面端导航 -->
+    <nav class="hidden md:flex space-x-6 flex-shrink-0" aria-label="桌面端导航">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">创始人</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">激励机制</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+
+    <!-- 右侧按钮 -->
+    <div class="flex items-center space-x-2 flex-shrink-0">
+      <!-- 移动端汉堡菜单 -->
+      <button
+        type="button"
+        onclick="toggleMobileMenu()"
+        class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="打开或关闭导航菜单"
+        aria-controls="mobileMenu"
+        aria-expanded="false"
+        id="mobileMenuButton"
+      >
+        <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+      </button>
+
+      <!-- 暗色模式 -->
+      <button
+        type="button"
+        onclick="toggleDarkMode()"
+        class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="切换暗色模式"
+      >
+        <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none;"></i>
+        <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block;"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- 移动端导航菜单 -->
+  <div id="mobileMenu" aria-hidden="true">
+    <nav class="flex flex-col space-y-1">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">创始人</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">激励机制</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+  </div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section id="overview" class="py-40 bg-primary-50/50 dark:bg-gray-900" data-aos="fade-up">
+<div class="max-w-5xl mx-auto px-6">
+<h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+寒武纪体系全景解析
+</h2>
+<p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+本页系统梳理中科寒武纪科技股份有限公司（688256.SH，以下简称“寒武纪”）的核心议题：创始人陈天石的科研出身与战略演进、公司股本数量与历次资本运作、控制权与股权结构、子公司及参股企业关系，以及限制性股票激励与人才绑定机制。通过把公司治理、资本运作、经营表现与组织激励放在同一框架内，帮助你快速理解这家国产 AI 芯片龙头的全貌。数据截至 2026 年 12 月 3 日，主要依据公司 2025 年年度报告、2026 年定期报告及公开公告。
+</p>
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="user" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">创始人与管理层</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          陈天石：从中科院计算所研究员到 AI 芯片上市公司掌舵人
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="database" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">股本与股权</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          IPO、定增、转增与实际控制人控制权安排
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="pie-chart" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">关联与激励</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          子公司/参股公司矩阵与核心人才股权激励
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 1: 创始人/核心管理层发展 -->
+<section id="founder" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      创始人陈天石的发展历程与战略重心迁移
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        寒武纪的创业路径带有典型的“科研成果转化”特征：兄弟二人在中科院计算所的冷门交叉方向长期深耕，先以学术论文和原型芯片建立技术原点，再走向产品化、资本化，经历过失去大客户与连续亏损的低谷，最终在大模型算力周期中迎来业绩拐点。其个人身份也从研究员、创始人，到同时担任董事长与总经理，始终是公司技术路线与经营决策的核心。
+      </p>
+      <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          关键人物：陈天石，男，1985 年生，江西南昌人，中国科学技术大学少年班出身，计算机软件与理论专业博士；2010 年至 2019 年就职于中科院计算所，历任助理研究员、副研究员及硕士生导师、研究员及博士生导师；2016 年 3 月创立公司，现任董事长、总经理、法定代表人。[reference:1]
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">早期：冷门学术路线与原型突破</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2010 年前后，陈天石、陈云霁兄弟在中科院计算所提出 AI 与芯片设计交叉研究构想</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2014 年 DianNao 系列论文发表于 ASPLOS、MICRO，首次提出深度学习专用处理器架构</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2015 年团队研发出世界首款深度学习专用处理器原型芯片</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">中期：产品化、上市与深度调整</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2016 年 3 月公司成立；2017 年寒武纪 1A 处理器搭载于华为麒麟 970 手机芯片</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2020 年 7 月登陆科创板，成为“AI 芯片第一股”，首日市值突破千亿元</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">失去主要客户后连续多年亏损，2022 年 4 月股价一度跌至 46.59 元/股，较高点回撤超八成</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          近年：算力周期上行与业绩扭亏
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          随着国内大模型训练与推理算力需求爆发，寒武纪以思元系列云端芯片为核心实现量级跨越。2025 年公司实现营业收入 64.97 亿元，同比增长 453.21%；归母净利润 20.59 亿元，实现上市以来首次年度盈利。[reference:2] 2026 年上半年营收 59.96 亿元（同比 +108.13%），归母净利润 23.11 亿元，半年利润已超过 2025 年全年；2026 年前三季度营收 95.26 亿元（同比 +106.76%），归母净利润 37.15 亿元（同比 +131.49%）。[reference:3][reference:4]
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          兄弟分工上，哥哥陈云霁并未在寒武纪任职，而是留在中科院计算所及处理器芯片全国重点实验室从事前瞻性研究；陈天石负责公司经营，形成“前沿科研在体制内、产品商业化在公司”的协同格局。[reference:5]
+        </p>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md mt-6">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">管理哲学与战略重点</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>技术自主路线。</strong>以自研 MLU 指令集为生态基石，贯通云边端芯片与基础软件栈（Cambricon NeuWare、MagicMind），构建独立于国外闭源体系的 AI 算力生态。[reference:6]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>聚焦云端训推。</strong>2026 年上半年云端产品线收入 59.94 亿元，占营业收入比例约 99.98%，收入几乎完全由云端训练与推理芯片业务扛起。[reference:7]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>产品迭代节奏。</strong>思元 590 采用 7nm 工艺与 Chiplet 封装；2026 年初新一代旗舰思元 690 实现量产，双 die 封装、FP16 算力超 700 TFLOPS、配备 196GB HBM3。[reference:8]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>务实披露导向。</strong>2026 年 10 月业绩说明会上，陈天石当场否认“明年芯片出货超百万颗”的市场传闻，体现对订单与产能口径的审慎表述。[reference:9]</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: 股本数量变化 -->
+<section id="capital" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      股本数量变化过程：从 IPO、定增到资本公积转增
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        寒武纪总股本经历了“IPO 设立—定向增发补充—资本公积转增放大”三个阶段。2025 年公司以高价定增募集近 40 亿元资金投向大模型芯片与软件平台；2026 年 5 月实施 2025 年度权益分派，以资本公积每 10 股转增 4.9 股，总股本由 4.22 亿股扩张至 6.28 亿股。截至 2026 年 12 月 3 日，公司总股本约 6.29 亿股，总市值约 6,854.51 亿元。[reference:10]
+      </p>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">股本与资本运作关键节点</h3>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>事项</th>
+                <th>关键数据</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2020-07-20</td>
+                <td>科创板 IPO 上市</td>
+                <td>发行价 13.99 元/股，成为科创板 AI 芯片第一股</td>
+              </tr>
+              <tr>
+                <td>2025-09-26</td>
+                <td>2025 年度向特定对象发行 A 股</td>
+                <td>发行 333.49 万股，发行价 1,195.02 元/股，募集资金总额 39.85 亿元，净额 39.53 亿元，13 家发行对象认购 [reference:11]</td>
+              </tr>
+              <tr>
+                <td>2026-05</td>
+                <td>2025 年度权益分派实施</td>
+                <td>每 10 股派现 15.00 元（含税），每 10 股转增 4.9 股；合计转增 2.07 亿股 [reference:12]</td>
+              </tr>
+              <tr>
+                <td>转增后</td>
+                <td>总股本变更</td>
+                <td>总股本由 421,685,170 股增至 628,292,969 股，注册资本同步变更 [reference:12]</td>
+              </tr>
+              <tr>
+                <td>2026-12-03</td>
+                <td>最新行情口径</td>
+                <td>总股本约 6.29 亿股，股价 1,090.00 元/股，总市值约 6,854.51 亿元 [reference:10]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">近年经营与盈利节奏</h3>
+          <div class="overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>报告期</th>
+                  <th>营业收入</th>
+                  <th>归母净利润</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2025 年报</td>
+                  <td>64.97 亿元（+453.21%）</td>
+                  <td>20.59 亿元（扭亏）</td>
+                </tr>
+                <tr>
+                  <td>2026 一季报</td>
+                  <td>28.85 亿元（+159.56%）</td>
+                  <td>10.13 亿元（+185.04%）</td>
+                </tr>
+                <tr>
+                  <td>2026 中报</td>
+                  <td>59.96 亿元（+108.13%）</td>
+                  <td>23.11 亿元</td>
+                </tr>
+                <tr>
+                  <td>2026 三季报</td>
+                  <td>95.26 亿元（+106.76%）</td>
+                  <td>37.15 亿元（+131.49%）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">数据来源：公司 2025 年年度报告、2026 年一季报/中报/三季报 [reference:2][reference:3][reference:4]</p>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">分红与回购</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">2025 年度现金分红</span>
+              <span class="text-base font-semibold text-accent-600 dark:text-accent-400">6.32 亿元</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">占 2025 年归母净利润比例</span>
+              <span class="text-base font-semibold text-accent-600 dark:text-accent-400">30.71%</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">2025 年集中竞价回购金额</span>
+              <span class="text-base font-semibold text-accent-600 dark:text-accent-400">0.20 亿元</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">分红+回购占净利比例</span>
+              <span class="text-base font-semibold text-accent-600 dark:text-accent-400">31.69%</span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400 pt-2">回购专用证券账户持有 36,600 股，不参与本次利润分配及转增。[reference:12]</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+          <i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          估值提示：截至 2026 年 12 月 3 日，公司动态市盈率约 138.40 倍、动态市净率约 45.32 倍，股价与市值已较大程度反映国产 AI 算力的成长预期，估值对业绩兑现节奏高度敏感。[reference:10]
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: 股权结构变化 -->
+<section id="equity" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      股权结构：实际控制人、科研院所平台与员工持股平台
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        寒武纪不存在家族信托式的境外多层架构，控制权主要通过“自然人直接持股 + 担任有限合伙执行事务合伙人”的方式实现。实际控制人陈天石直接持股，并通过艾溪合伙间接控制相应表决权；第二大股东中科算源为中科院计算所背景的国有法人平台，构成科研院所与上市公司之间的股权纽带。
+      </p>
+      <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+        <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">前十大股东持股（截至 2025 年 12 月 31 日）</h3>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>股东名称</th>
+                <th>持股数量（股）</th>
+                <th>比例</th>
+                <th>性质 / 说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>陈天石</td>
+                <td>119,530,650</td>
+                <td>28.35%</td>
+                <td>境内自然人，实际控制人、董事长兼总经理</td>
+              </tr>
+              <tr>
+                <td>北京中科算源资产管理有限公司</td>
+                <td>65,669,721</td>
+                <td>15.57%</td>
+                <td>国有法人，中科院计算所投资管理平台</td>
+              </tr>
+              <tr>
+                <td>北京艾溪科技中心（有限合伙）</td>
+                <td>30,645,870</td>
+                <td>7.27%</td>
+                <td>其他，执行事务合伙人为陈天石</td>
+              </tr>
+              <tr>
+                <td>香港中央结算有限公司</td>
+                <td>13,163,681</td>
+                <td>3.12%</td>
+                <td>境外法人（北向资金席位）</td>
+              </tr>
+              <tr>
+                <td>章建平</td>
+                <td>6,814,868</td>
+                <td>1.62%</td>
+                <td>境内自然人（2026 年中报已退出前十）[reference:13]</td>
+              </tr>
+              <tr>
+                <td>北京艾加溪科技中心（有限合伙）</td>
+                <td>4,844,598</td>
+                <td>1.15%</td>
+                <td>其他，员工/骨干持股平台性质</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">数据来源：公司 2025 年年度报告摘要 [reference:2][reference:14]</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">控制权安排</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">陈天石直接持股约 28.35%，并作为艾溪合伙执行事务合伙人控制该平台所持股份</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">据募集说明书口径，其直接持股与通过艾溪合伙合计拥有约 35.90% 表决权，为公司实际控制人 [reference:1]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">报告期内实际控制人未发生变更，所持股份不存在权属纠纷或权利限制 [reference:1]</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">股权结构演变特征</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">创始团队 + 科研院所平台 + 有限合伙持股平台的三足结构，贯穿上市前后</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2025 年定增引入 13 家机构投资者，但控股股东与实控人地位未被稀释动摇</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2026 年转增后同比例摊薄，各股东相对持股比例基本维持不变 [reference:12]</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          控制权稳定性分析
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          截至 2026 年 10 月 26 日行情口径，陈天石持股约 28.32%，中科算源约 15.56%，艾溪合伙约 7.26%，三大核心股东持股比例较 2025 年末基本一致；股东户数约 72,004 户，较 2025 年末 52,818 户有所增加，反映股价上行过程中筹码有所分散，但控制权并未发生变化。[reference:10][reference:14]
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          需要说明的是，公司未披露家族信托、境外持股平台等复杂安排；股权链条相对简洁，主要风险不在控制权争夺，而在于实控人个人技术影响力与公司治理专业化程度之间的平衡。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: 关联上市公司/企业关系 -->
+<section id="companies" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      关联企业：全资子公司、控股公司与参股平台
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        与拥有多家分拆上市主体的餐饮集团不同，寒武纪目前为单一上市主体，未形成“主品牌+分拆上市”的资本矩阵。其关联企业主要包括：承担研发、销售与区域落地职能的全资子公司，控股的行歌科技，以及从事产业投资与生态布局的参股公司。第二大股东中科算源是公司与中科院计算所体系之间最重要的股权纽带。
+      </p>
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">主要全资子公司</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">研发、销售与区域落地载体</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>• 上海寒武纪信息科技有限公司</li>
+            <li>• 安徽寒武纪信息科技有限公司</li>
+            <li>• 雄安寒武纪科技有限公司</li>
+            <li>• 南京艾溪信息科技有限公司</li>
+            <li>• 苏州、昆山、西安、台州、南京、呼和浩特寒武纪</li>
+            <li>• 香港寒武纪（已注销）[reference:15]</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="git-branch" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">控股子公司</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">业务延伸与合资落地平台</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>• 寒武纪行歌（南京）科技有限公司（行歌科技，控股子公司）</li>
+            <li>• 面向智能计算相关业务的区域主体</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="globe" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">参股与投资平台</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">产业生态与早期项目布局</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>• 中科算网科技有限公司（参股）</li>
+            <li>• 南京三叶虫创业投资合伙企业（有限合伙），持股 42.57% 合伙份额</li>
+            <li>• 南京寒武纪涌铧股权投资管理有限公司 [reference:16]</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          关联交易与业务协同
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          公司股权层面与中科院计算所体系联系紧密：第二大股东中科算源为计算所投资管理平台，早期科研成果、人才与技术积累均源自该体系。日常经营中，公司以直销模式面向服务器厂商、互联网与金融头部客户及地方智算平台；全资子公司主要承担区域销售、研发与募投项目实施职能，2025 年定增募集资金即由公司及上海寒武纪、安徽寒武纪、西安寒武纪等作为实施主体投入“面向大模型的芯片平台项目”和“面向大模型的软件平台项目”。[reference:17]
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          半年报披露，公司不存在被控股股东及其他关联方非经营性占用资金的情况。[reference:17] 由于关联销售占比较低、客户以市场化订单为主，关联交易对收入与利润的影响有限；更值得跟踪的是客户集中度风险，而非关联方输送风险。
+        </p>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md mt-6">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">业务结构与协同现状（2026 年上半年）</h3>
+          <div class="space-y-4">
+            <div class="flex items-center space-x-4">
+              <span class="text-sm text-gray-700 dark:text-gray-300 w-32 flex-shrink-0">云端产品线</span>
+              <div class="moat-bar"><div class="moat-bar-fill" style="width: 99.98%;"></div></div>
+              <span class="text-sm font-semibold text-primary-600 dark:text-primary-400 w-20 text-right">99.98%</span>
+            </div>
+            <div class="flex items-center space-x-4">
+              <span class="text-sm text-gray-700 dark:text-gray-300 w-32 flex-shrink-0">边缘产品线</span>
+              <div class="moat-bar"><div class="moat-bar-fill" style="width: 1%;"></div></div>
+              <span class="text-sm font-semibold text-primary-600 dark:text-primary-400 w-20 text-right">约 0.01%</span>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400">云端收入 59.94 亿元；边缘产品线收入仅 87.70 万元；IP 授权及软件在本期收入分类中已基本淡出。[reference:7][reference:18]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: 员工持股与激励机制 -->
+<section id="employee" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      员工持股与激励机制：限制性股票绑定核心研发团队
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        寒武纪作为芯片设计公司，核心资产是研发人才。公司没有餐饮企业式的“师徒制虚拟分红”，而是采用科创板通行的第二类限制性股票激励工具，配合个人绩效考核与公司营收里程碑，将核心骨干利益与长期业绩绑定；艾溪合伙、艾加溪合伙等有限合伙平台则作为历史上的持股载体。
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">2023 年限制性股票激励计划</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">首次授予 650 万股，预留授予 104.31 万股，合计 754.31 万股</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">授予价经 2025 年度权益分派调整后由 75.10 元/股降至 49.40 元/股 [reference:19]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2024 年营收 11.74 亿元超目标值 11 亿元，公司层面归属比例 100%；21 名考核“3”级对象个人归属比例 80% [reference:20]</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">2026 年限制性股票激励计划（草案）</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">拟授予 500 万股，占公告时总股本 0.80%；首次 400 万股（0.64%），预留 100 万股（0.16%）[reference:21]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">工具为第二类限制性股票，授予价格 750 元/股；草案覆盖约 945 名激励对象 [reference:21][reference:18]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">董事王在、刘少礼、叶淏尹为激励对象，相关议案回避表决 [reference:22]</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          业绩考核指标：营收里程碑
+        </h3>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="overflow-x-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>归属期</th>
+                  <th>考核年度</th>
+                  <th>目标值（Am）</th>
+                  <th>触发值（An）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>第一个归属期</td>
+                  <td>2026 年</td>
+                  <td>营业收入不低于 135 亿元</td>
+                  <td>营业收入不低于 108 亿元</td>
+                </tr>
+                <tr>
+                  <td>第二个归属期</td>
+                  <td>2026—2027 年累计</td>
+                  <td>累计营收不低于 405 亿元</td>
+                  <td>累计营收不低于 324 亿元</td>
+                </tr>
+                <tr>
+                  <td>第三个归属期</td>
+                  <td>2026—2028 年累计</td>
+                  <td>累计营收不低于 1,000 亿元</td>
+                  <td>累计营收不低于 800 亿元</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mt-4">
+            归属规则：A ≥ Am 时公司层面归属比例 100%；Am &gt; A ≥ An 时归属 80%；A &lt; An 时归属 0%。公司层面考核与个人层面绩效考核每个归属期各考核一次。[reference:23]
+          </p>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          薪酬体系与人才结构
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          截至 2026 年上半年，公司研发人员 1,007 人，占总人数比例 80.62%；研发人员薪酬合计 3.06 亿元，平均薪酬 30.34 万元/人。[reference:17] 公司整体约 1,200 余人，销售与管理团队精简，与“几乎全部直销、客户高度集中”的业务模式相匹配。
+        </p>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md mt-4">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">激励效果与潜在矛盾</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>正向绑定：</strong>营收里程碑式考核把团队激励与产品放量周期对齐，有助于在业绩上行期留住核心芯片与软件人才。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>股份支付压力：</strong>新激励覆盖人数较多，财报风险章节提示后续将持续产生大额股份支付费用，对当期利润形成摊销压力。[reference:18]</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>考核集中于营收：</strong>归属条件以营业收入为主，未直接挂钩毛利率、现金流或客户结构，若后续以低毛利集群项目冲收入，激励导向可能与盈利质量存在偏差。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: 综合研判 -->
+<section id="summary" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      综合研判与关键结论
+    </h2>
+    <div class="space-y-6">
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          1. 组织与战略阶段：从“求生研发”进入“规模兑现”阶段
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          寒武纪已走过学术孵化、独立创业、低谷亏损三个阶段，2025 年首次年度盈利，2026 年前三季度利润增速持续高于营收增速，规模效益开始兑现。当前战略聚焦云端大模型训练与推理芯片，思元 690 量产接续思元 590，模型适配覆盖 GLM、DeepSeek、Qwen、Kimi、MiniMax 等主流国产开源大模型。[reference:7][reference:8]
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          但公司本质仍是一家“科学家型企业家 + 精干研发组织”驱动的芯片设计公司，治理专业化、流程化与人才梯队厚度，需要随规模扩张持续补齐。
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          2. 财务核心矛盾：高增长背后的集中度、存货与估值压力
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          2026 年上半年毛利率维持在 55% 左右，收入翻倍主要由云端产品线与头部客户订单驱动；但存货由年初 49.44 亿元增至 82.48 亿元，提前锁定上游产能的备货策略在需求放缓或产品迭代加快时，可能带来存货跌价冲击。[reference:25][reference:24]
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          公司动态市盈率约 138 倍、市净率约 45 倍，高估值要求未来三年营收（激励目标累计千亿元）与利润持续兑现，任何订单节奏波动都会被股价放大。[reference:10][reference:23]
+        </p>
+        <div class="space-y-4 mt-4">
+          <div class="flex items-center space-x-4">
+            <span class="text-sm text-gray-700 dark:text-gray-300 w-36 flex-shrink-0">自研指令集与软硬件生态</span>
+            <div class="moat-bar"><div class="moat-bar-fill" style="width: 85%;"></div></div>
+            <span class="text-sm font-semibold text-primary-600 dark:text-primary-400 w-12 text-right">8.5</span>
+          </div>
+          <div class="flex items-center space-x-4">
+            <span class="text-sm text-gray-700 dark:text-gray-300 w-36 flex-shrink-0">客户与订单卡位</span>
+            <div class="moat-bar"><div class="moat-bar-fill" style="width: 80%;"></div></div>
+            <span class="text-sm font-semibold text-primary-600 dark:text-primary-400 w-12 text-right">8.0</span>
+          </div>
+          <div class="flex items-center space-x-4">
+            <span class="text-sm text-gray-700 dark:text-gray-300 w-36 flex-shrink-0">盈利与现金流质量</span>
+            <div class="moat-bar"><div class="moat-bar-fill" style="width: 70%;"></div></div>
+            <span class="text-sm font-semibold text-primary-600 dark:text-primary-400 w-12 text-right">7.0</span>
+          </div>
+          <div class="flex items-center space-x-4">
+            <span class="text-sm text-gray-700 dark:text-gray-300 w-36 flex-shrink-0">供应链自主可控</span>
+            <div class="moat-bar"><div class="moat-bar-fill" style="width: 55%;"></div></div>
+            <span class="text-sm font-semibold text-primary-600 dark:text-primary-400 w-12 text-right">5.5</span>
+          </div>
+          <div class="flex items-center space-x-4">
+            <span class="text-sm text-gray-700 dark:text-gray-300 w-36 flex-shrink-0">估值安全边际</span>
+            <div class="moat-bar"><div class="moat-bar-fill" style="width: 40%;"></div></div>
+            <span class="text-sm font-semibold text-primary-600 dark:text-primary-400 w-12 text-right">4.0</span>
+          </div>
+          <p class="text-xs text-gray-500 dark:text-gray-400">评分为本研究基于公开信息的主观判断（满分 10 分），不构成投资建议。</p>
+        </div>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          3. 股权与激励的“稳定器”作用
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          实控人陈天石通过直接持股与艾溪合伙保持约 35.90% 表决权，控制权稳定；中科院计算所背景的中科算源持股 15.57%，为公司提供科研渊源与产业信任背书。[reference:1][reference:2]
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          两期限制性股票计划覆盖核心研发与管理团队，营收里程碑考核与公司当前放量周期匹配，有助于在规模快速扩张期维持组织稳定；但股份支付摊销、激励对象集中于单一营收指标，是需要持续观察的制度成本。
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          4. 风险提示
+        </h3>
+        <div class="space-y-4">
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>客户与产品线高度集中。</strong>云端产品线贡献约 99.98% 收入，少数头部客户采购节奏变化会被直接放大到业绩波动；边缘端与 IP 业务基本边缘化，抗周期能力有限。[reference:7][reference:24]
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>供应链与生态受限。</strong>公司曾被列入出口管制“实体清单”，部分 EDA 工具与核心 IP 仍存在对海外供应商的依赖；自研指令集生态与 CUDA 通用图形生态之间存在兼容鸿沟，客户迁移成本不容忽视。[reference:9][reference:24]
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>新一代产品与交付考验。</strong>思元 690 及后续微架构、指令集升级仍在推进中，产能、良率、软件适配与大客户集群交付能力，决定高估值能否被后续业绩兑现；存货高企也对库存管理提出要求。[reference:8][reference:18]
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>人才与治理风险。</strong>核心技术高度依赖创始团队与资深研发骨干，随着公司规模从千人级继续扩张，职业化管理、激励梯队接续与核心人员稳定性将成为组织层面的长期课题。
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="trending-up" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          一句话总结：寒武纪的故事已从“能不能活下来”转向“能不能把国产算力需求兑现成持续盈利”，控制权与团队激励提供了组织底盘，但客户集中、供应链受限与高估值，是穿越下一个周期必须回答的三道考题。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Sources -->
+<section id="sources" class="py-16 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-2xl font-bold mb-6 text-primary-700 dark:text-primary-300">主要资料来源</h2>
+    <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">下列链接对应正文中的 [reference:N] 标记，数据截至 2026 年 12 月 3 日。</p>
+    <div class="grid md:grid-cols-2 gap-x-8 gap-y-2 text-sm">
+      <ol class="space-y-2 text-gray-600 dark:text-gray-400 list-decimal list-inside">
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-09-17/688256_20250917_W9IL.pdf" target="_blank" rel="noopener">2025 年度向特定对象发行股票募集说明书（注册稿）</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="http://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-03-13/688256_20260313_AC0V.pdf" target="_blank" rel="noopener">2025 年年度报告摘要（上交所）</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="https://static.cninfo.com.cn/finalpage/2026-10-24/1225620944.PDF" target="_blank" rel="noopener">2026 年第三季度报告</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-04-30/688256_20260430_I4ZK.pdf" target="_blank" rel="noopener">2026 年第一季度报告</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="https://iaii.cas.cn/mtfc/202610/t20261027_8298891.html" target="_blank" rel="noopener">中科院工业人工智能研究所：陈云霁专访（21 世纪经济报道）</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="https://resource.stockstar.com/DataCenter/PrivateData/GetInvestRank_c688256_t3_p1.html" target="_blank" rel="noopener">开源证券首次覆盖报告：国产 AI 芯片龙头全栈布局</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="https://36kr.com/p/3930248675497858" target="_blank" rel="noopener">36 氪：寒武纪上半年暴赚 23 亿，下半年看交付</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="http://m.hibor.net/wap_detail.aspx?id=e6d739757deb71606903e3d049efc500" target="_blank" rel="noopener">国海证券：2026 年半年报点评（思元 690 量产）</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="http://news.qq.com/rain/a/20261108A09MU900" target="_blank" rel="noopener">腾讯新闻：那个玩够了的游戏少年，干出个万亿巨头</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="https://www.stcn.com/quotes/index/sh688256.html" target="_blank" rel="noopener">证券时报：寒武纪（688256）行情走势与财务指标</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="http://dataclouds.cninfo.com.cn/shgonggao/2025/2025-10-21/0e8b9f72adab11f0ae15fa163e957f7a.pdf" target="_blank" rel="noopener">2025 年度向特定对象发行 A 股股票上市公告书</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="http://paper.cnstock.com/html/2026-03/13/content_2188078.htm" target="_blank" rel="noopener">上海证券报：2025 年度利润分配及资本公积转增股本方案</a></li>
+      </ol>
+      <ol start="13" class="space-y-2 text-gray-600 dark:text-gray-400 list-decimal list-inside">
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="https://36kr.com/p/3929466054163584" target="_blank" rel="noopener">36 氪：章建平退出前十股东行列</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="https://static.cninfo.com.cn/finalpage/2026-03-13/1225007365.PDF" target="_blank" rel="noopener">2025 年年度报告摘要（巨潮资讯）</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="http://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-03-13/688256_20260313_GWH3.pdf" target="_blank" rel="noopener">2025 年年度报告全文（子公司释义）</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="https://static.sse.com.cn/stock/disclosure/announcement/c/202506/688256_20250604_MLCZ.pdf" target="_blank" rel="noopener">中伦律所：2025 年度定增法律意见书（参股公司）</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="http://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12484346&stockid=688256" target="_blank" rel="noopener">2026 年半年度报告（研发人员与薪酬）</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="https://36kr.com/p/3930248675497858" target="_blank" rel="noopener">36 氪：半年报业务结构、激励覆盖与股份支付</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="http://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-07-25/688256_20260725_MQFG.pdf" target="_blank" rel="noopener">关于调整 2023 年激励计划授予价格及数量的公告</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="http://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-07-25/688256_20260725_5CKB.pdf" target="_blank" rel="noopener">关于作废 2023 年激励计划部分限制性股票的公告</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="http://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-07-29/688256_20260729_KREB.pdf" target="_blank" rel="noopener">2026 年限制性股票激励计划（草案）</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="http://paper.cnstock.com/html/2026-07/29/content_2249472.htm" target="_blank" rel="noopener">上海证券报：2026 年第一次临时股东会通知（回避表决）</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="http://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-07-29/688256_20260729_AXO0.pdf" target="_blank" rel="noopener">2026 年激励计划实施考核管理办法</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="https://database.caixin.com/2026-08-27/102478502.html" target="_blank" rel="noopener">财新：国产 AI 算力头部 GPU 企业中报亮点与风险</a></li>
+        <li><a class="hover:text-primary-600 dark:hover:text-primary-400 break-all" href="http://m.toutiao.com/group/7671532991428051506/" target="_blank" rel="noopener">红星资本局：寒武纪半年报翻倍增长拆解（存货与备货）</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+<div class="max-w-5xl mx-auto px-6">
+<div class="grid md:grid-cols-3 gap-8">
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本页面</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页综合公司公告、定期报告、市场公开数据与本研究分析，系统梳理寒武纪的创始人历程、股本与股权变化、关联企业关系与股权激励机制。
+</p>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">研究范围</h3>
+<ul class="space-y-2 text-sm text-gray-400">
+<li>• 创始人与核心管理层演进</li>
+<li>• 股本数量与资本运作</li>
+<li>• 股权结构与控制权稳定性</li>
+<li>• 子公司、控股与参股企业关系</li>
+<li>• 限制性股票激励与人才绑定</li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页面仅供教育与信息参考，不构成任何投资建议。数据基于截至 2026 年 12 月 3 日的公开信息整理，分析观点仅供参考，据此操作风险自担。
+</p>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+<p>© 2026 寒武纪体系全景研究 · 688256.SH · 保留所有权利。</p>
+</div>
+</div>
+</footer>
+
+<!-- Scripts -->
+<script>
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+
+  if (!menu) return;
+
+  const isOpen = menu.classList.toggle('mobile-menu-open');
+
+  menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+
+  if (button) {
+    button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  if (icon) {
+    icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+    lucide.createIcons();
+  }
+}
+
+function closeMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+
+  if (!menu) return;
+
+  menu.classList.remove('mobile-menu-open');
+  menu.setAttribute('aria-hidden', 'true');
+
+  if (button) {
+    button.setAttribute('aria-expanded', 'false');
+  }
+
+  if (icon) {
+    icon.setAttribute('data-lucide', 'menu');
+    lucide.createIcons();
+  }
+}
+
+// Progress Bar
+window.addEventListener('scroll', () => {
+const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+const scrolled = (winScroll / height) * 100;
+document.getElementById('progressBar').style.width = scrolled + '%';
+});
+// Initialize AOS & Lucide
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  AOS.init({ duration: 800, once: true });
+
+  // 点击移动端导航后自动收起菜单
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => {
+      closeMobileMenu();
+    });
+  });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>优必选（09880.HK）经营分析报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "hsl(210, 90%, 95%)",
+                100: "hsl(210, 90%, 85%)",
+                200: "hsl(210, 90%, 75%)",
+                300: "hsl(210, 90%, 65%)",
+                400: "hsl(210, 90%, 55%)",
+                500: "hsl(210, 90%, 50%)",
+                600: "hsl(210, 90%, 45%)",
+                700: "hsl(210, 90%, 35%)",
+                800: "hsl(210, 90%, 25%)",
+                900: "hsl(210, 90%, 15%)",
+              },
+              accent: {
+                50: "hsl(280, 85%, 95%)",
+                100: "hsl(280, 85%, 85%)",
+                200: "hsl(280, 85%, 75%)",
+                300: "hsl(280, 85%, 65%)",
+                400: "hsl(280, 85%, 60%)",
+                500: "hsl(280, 85%, 55%)",
+                600: "hsl(280, 85%, 50%)",
+                700: "hsl(280, 85%, 40%)",
+                800: "hsl(280, 85%, 30%)",
+                900: "hsl(280, 85%, 20%)",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        html { scroll-behavior: auto; }
+      }
+      .btn-interactive { transition: all 0.2s ease-out; }
+      .btn-interactive:hover { transform: scale(1.05); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+      .btn-interactive:active { transform: scale(0.95); }
+      .card-interactive { transition: all 0.3s ease-out; border: 1px solid transparent; --border-lightness: 40%; }
+      .dark .card-interactive { --border-lightness: 60%; }
+      .card-interactive:hover { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); filter: brightness(0.98); }
+      .card-interactive[class*="primary"]:hover, .card-interactive[class*="white"]:hover, .card-interactive[class*="gray-"]:hover { border-color: hsl(210, 90%, var(--border-lightness)); }
+      .card-interactive[class*="accent"]:hover { border-color: hsl(280, 85%, var(--border-lightness)); }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid hsl(0, 0%, 90%); }
+      .dark th, .dark td { border-bottom-color: hsl(0, 0%, 30%); }
+      .moat-bar { height: 10px; border-radius: 5px; background: hsl(0, 0%, 90%); overflow: hidden; }
+      .dark .moat-bar { background: hsl(0, 0%, 30%); }
+      .moat-fill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, hsl(210, 90%, 55%), hsl(280, 85%, 55%)); transition: width 1.2s ease-out; }
+      .risk-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; border-radius: 8px; font-weight: 700; font-size: 13px; }
+      .dark body { color: #f3f4f6; }
+      .dark header nav a { color: #e5e7eb !important; }
+      .dark header nav a:hover { color: hsl(210, 90%, 65%) !important; }
+      .dark .text-gray-400, .dark .text-gray-500 { color: #9ca3af !important; }
+      .dark table th { color: #f3f4f6; }
+      .dark table td { color: #e5e7eb; }
+      .dark .text-gray-600 { color: #d1d5db !important; }
+      .dark .text-gray-700 { color: #e5e7eb !important; }
+      #mobileMenu { display: none; }
+      @media (min-width: 768px) { #mobileMenu { display: none !important; } }
+      @media (max-width: 767px) { #mobileMenu.mobile-menu-open { display: block !important; } }
+    </style>
+    <script>
+      function toggleDarkMode() {
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        document.getElementById("sunIcon").style.display = isDark ? "block" : "none";
+        document.getElementById("moonIcon").style.display = isDark ? "none" : "block";
+      }
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobileMenu");
+        if (!menu) return;
+        menu.classList.toggle("mobile-menu-open");
+      }
+    </script>
+  <style>section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}</style>
+</head>
+  <body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+    <div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%"></div>
+    <header class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur bg-gray-50/90 dark:bg-gray-950/95 border-b border-primary-500/20 dark:border-primary-600/30 text-gray-900 dark:text-gray-100">
+      <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <h1 class="text-base sm:text-xl font-bold text-primary-700 dark:text-primary-300 whitespace-nowrap">优必选 09880.HK 经营分析</h1>
+          <nav class="hidden md:flex space-x-5">
+            <a href="#model" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">商业模式</a>
+            <a href="#moat" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">护城河</a>
+            <a href="#industry" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业趋势</a>
+            <a href="#financial" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">财务状况</a>
+            <a href="#valuation" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">估值</a>
+            <a href="#outlook" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">展望</a>
+            <a href="#risk" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">风险</a>
+            <a href="#longshort" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">多空</a>
+          </nav>
+          <div class="flex items-center space-x-2">
+            <button onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300" aria-label="菜单">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all">
+              <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none"></i>
+              <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block"></i>
+            </button>
+          </div>
+        </div>
+        <div id="mobileMenu" class="mobile-menu mt-4 pt-4 border-t border-gray-200 dark:border-gray-700 max-h-[calc(100vh-80px)] overflow-y-auto">
+          <nav class="flex flex-col space-y-3">
+            <a href="#model" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">商业模式</a>
+            <a href="#moat" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">护城河</a>
+            <a href="#industry" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业趋势</a>
+            <a href="#financial" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">财务状况</a>
+            <a href="#valuation" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">估值</a>
+            <a href="#outlook" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">展望</a>
+            <a href="#risk" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">风险</a>
+            <a href="#longshort" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">多空</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="min-h-screen">
+      <section class="py-36 bg-gradient-to-br from-primary-50/60 via-white to-accent-50/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300">港股 · 人工智能 · 人形机器人</span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-accent-100 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300">09880.HK</span>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+            深圳市优必选科技股份有限公司<br /><span class="text-2xl md:text-3xl text-gray-600 dark:text-gray-400 font-medium">经营分析报告</span>
+          </h2>
+          <p class="text-lg text-gray-700 dark:text-gray-300 mb-10 leading-relaxed max-w-3xl">
+            优必选是全球人形机器人行业的领军企业，被誉为“人形机器人第一股”。公司坚持全栈式技术研发，正从技术验证期加速迈向工业与家庭场景的规模化量产阶段。本报告从八个维度系统评估其商业模式、护城河、财务健康度及长期投资价值。
+          </p>
+          <div class="grid md:grid-cols-4 gap-4">
+            <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+              <div class="text-2xl font-bold text-primary-600 dark:text-primary-400">20.01亿</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">2025年总营收（人民币）</div>
+            </div>
+            <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+              <div class="text-2xl font-bold text-accent-600 dark:text-accent-400">12.69亿</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">2026年H1营收（同比+104.2%）</div>
+            </div>
+            <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+              <div class="text-2xl font-bold text-primary-600 dark:text-primary-400">1,079台</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">2025年全尺寸机器人交付量</div>
+            </div>
+            <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+              <div class="text-2xl font-bold text-accent-600 dark:text-accent-400">44.7%</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">2026年H1整体毛利率</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="model" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+              <i data-lucide="cpu" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">一、商业模式</h2>
+          </div>
+          <div class="space-y-6">
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+              优必选的核心商业模式可概括为<strong>“全栈技术自研 + 硬件产品销售 + 行业解决方案服务”</strong>。公司不仅销售人形机器人本体，更提供涵盖软件算法、系统集成及后期运维的整体解决方案。2025年，全尺寸具身智能人形机器人成为公司第一大收入来源，标志着商业化重心的成功转移。
+            </p>
+            <div class="grid md:grid-cols-3 gap-5">
+              <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+                <div class="flex items-center gap-2 mb-3">
+                  <i data-lucide="layers" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+                  <h3 class="font-semibold text-primary-700 dark:text-primary-300">全栈自研与垂直整合</h3>
+                </div>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  从伺服驱动器、关节模组到运动控制算法、SLAM导航及大模型交互，优必选实现了核心零部件与软件系统的全面自研，有效控制了BOM成本并保障了技术迭代速度。
+                </p>
+              </div>
+              <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+                <div class="flex items-center gap-2 mb-3">
+                  <i data-lucide="factory" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+                  <h3 class="font-semibold text-accent-700 dark:text-accent-300">B端工业场景先行</h3>
+                </div>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  以Walker S系列切入汽车制造、3C电子等工业场景，通过“实训+小批量交付”模式积累真实场景数据，反哺算法迭代，构建“数据飞轮”效应。
+                </p>
+              </div>
+              <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+                <div class="flex items-center gap-2 mb-3">
+                  <i data-lucide="users" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+                  <h3 class="font-semibold text-primary-700 dark:text-primary-300">C端教育与消费级拓展</h3>
+                </div>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  依托早期在教育机器人领域积累的品牌认知与渠道网络，持续向家庭情感陪伴、康养等C端场景延伸，探索第二增长曲线。
+                </p>
+              </div>
+            </div>
+            <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg mt-6">
+              <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+                <i data-lucide="lightbulb" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                优必选的商业模式本质上是“技术驱动型硬科技平台”——以高研发投入构筑技术壁垒，通过B端场景落地实现数据积累与成本摊薄，最终向高毛利的C端市场渗透。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="moat" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center">
+              <i data-lucide="shield" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">二、竞争优势：护城河评估</h2>
+          </div>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+            护城河是公司抵御竞争、维持超额回报的结构性优势。以下从五个维度对优必选进行打分（1–10分），并与主要竞争对手进行对比。
+          </p>
+          <div class="space-y-6">
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">专利或自有技术</h3>
+                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">9<span class="text-sm font-normal text-gray-400">/10</span></span>
+              </div>
+              <div class="moat-bar mb-3"><div class="moat-fill" style="width: 90%"></div></div>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                优必选在人形机器人有效专利数量上位居全球第一，共持有超2600项授权专利，覆盖伺服控制、SLAM导航等核心模块，构成了最基础且深厚的技术护城河。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">品牌实力</h3>
+                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">8<span class="text-sm font-normal text-gray-400">/10</span></span>
+              </div>
+              <div class="moat-bar mb-3"><div class="moat-fill" style="width: 80%"></div></div>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                作为“人形机器人第一股”，优必选在资本市场与公众认知中享有极高的先发品牌红利，多次亮相春晚及国际展会，品牌号召力在国产机器人中首屈一指。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">转换成本</h3>
+                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">6<span class="text-sm font-normal text-gray-400">/10</span></span>
+              </div>
+              <div class="moat-bar mb-3"><div class="moat-fill" style="width: 60%"></div></div>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                在工业场景中，一旦客户将优必选的机器人集成到其生产线并完成了定制化算法训练，替换供应商将面临较高的数据迁移成本与产线停机风险，粘性较强。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">成本优势</h3>
+                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">6<span class="text-sm font-normal text-gray-400">/10</span></span>
+              </div>
+              <div class="moat-bar mb-3"><div class="moat-fill" style="width: 60%"></div></div>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                公司在高性能、小型化伺服舵机的量产上拥有深厚积累，但随着宇树科技等竞争对手通过极致供应链压缩成本，优必选的相对成本优势正面临挑战。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">网络效应</h3>
+                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">4<span class="text-sm font-normal text-gray-400">/10</span></span>
+              </div>
+              <div class="moat-bar mb-3"><div class="moat-fill" style="width: 40%"></div></div>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                硬件销售本身网络效应较弱。虽然公司正试图通过开放开发者平台构建生态，但目前仍处于早期阶段，尚未形成类似操作系统的强双边网络效应。
+              </p>
+            </div>
+          </div>
+          <div class="mt-10">
+            <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-5">与主要竞争对手的护城河对比</h3>
+            <div class="w-full max-w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
+              <table class="bg-white/90 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+                <thead class="bg-primary-50 dark:bg-primary-900/30">
+                  <tr>
+                    <th class="font-semibold text-primary-700 dark:text-primary-300">维度</th>
+                    <th class="font-semibold text-primary-700 dark:text-primary-300">优必选</th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">宇树科技</th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">智元机器人</th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">特斯拉 (Optimus)</th>
+                  </tr>
+                </thead>
+                <tbody class="text-sm">
+                  <tr>
+                    <td class="font-medium">技术专利积累</td>
+                    <td class="text-primary-600 dark:text-primary-400 font-semibold">9</td>
+                    <td>7</td>
+                    <td>6</td>
+                    <td>8</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">量产与成本控制</td>
+                    <td class="text-primary-600 dark:text-primary-400 font-semibold">6</td>
+                    <td>9</td>
+                    <td>7</td>
+                    <td>9</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">B端场景落地进度</td>
+                    <td class="text-primary-600 dark:text-primary-400 font-semibold">8</td>
+                    <td>7</td>
+                    <td>7</td>
+                    <td>5</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">2025年出货量(预估)</td>
+                    <td>~1,000台</td>
+                    <td>~4,200台</td>
+                    <td>未公开(快速攀升)</td>
+                    <td>小规模内部测试</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="mt-6 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+              <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+                <i data-lucide="award" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                综合护城河评分：<strong>6.6/10</strong>。优必选的核心壁垒在于“全栈自研技术+先发商业化落地经验”，但在面对以极致成本著称的新兴竞争对手时，其成本优势护城河仍需通过规模效应进一步加固。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="industry" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+              <i data-lucide="trending-up" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">三、行业趋势</h2>
+          </div>
+          <div class="space-y-6">
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+              全球人形机器人行业正处于从“技术验证”向“规模化量产”跨越的奇点。2025年被广泛视为人形机器人量产元年，行业呈现出爆发式增长与激烈洗牌并存的特征。
+            </p>
+            <div class="grid md:grid-cols-2 gap-5">
+              <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+                <h3 class="font-semibold text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                  <i data-lucide="zap" class="w-5 h-5"></i>核心驱动力
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>• <strong>AI大模型赋能：</strong>多模态大模型与具身智能结合，大幅提升了机器人的泛化能力和复杂任务执行效率。</li>
+                  <li>• <strong>供应链成熟：</strong>中国完善的机电供应链使得核心零部件（如谐波减速器、无框力矩电机）成本快速下降。</li>
+                  <li>• <strong>政策强力支持：</strong>多国将人形机器人列为未来产业战略核心，提供研发补贴与应用场景开放支持。</li>
+                </ul>
+              </div>
+              <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+                <h3 class="font-semibold text-accent-700 dark:text-accent-300 mb-3 flex items-center gap-2">
+                  <i data-lucide="alert-circle" class="w-5 h-5"></i>行业痛点与挑战
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>• <strong>商业化ROI尚未完全跑通：</strong>除少数头部车企外，大部分中小企业对人形机器人的投资回报周期仍存疑虑。</li>
+                  <li>• <strong>价格战初现端倪：</strong>随着入局者增多，部分厂商开始以极低价格抢占市场份额，压缩行业整体利润空间。</li>
+                  <li>• <strong>长尾场景碎片化：</strong>不同工业场景的定制化需求极高，难以实现标准化产品的快速复制。</li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-4 p-5 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                <strong class="text-gray-800 dark:text-gray-200">对优必选的影响：</strong>行业爆发为优必选提供了广阔的增量市场，其Walker S系列在工业场景的领先布局使其有望率先享受红利。但同时，行业价格战和宇树等强劲对手的快速迭代，要求优必选必须在保持技术领先的同时，加速降低BOM成本，否则将面临“叫好不叫座”的市场份额流失风险。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="financial" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center">
+              <i data-lucide="bar-chart-3" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">四、财务状况</h2>
+          </div>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+            以下分析优必选近年财务表现。作为高研发投入的硬科技企业，其财务特征表现为“营收高速增长、毛利率改善，但净利润与自由现金流持续承压”。
+          </p>
+          <div class="w-full max-w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 mb-8">
+            <table class="bg-white/90 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+              <thead class="bg-accent-50 dark:bg-accent-900/30">
+                <tr>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">指标（人民币亿元）</th>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">2023</th>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">2024</th>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">2025</th>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">2026 H1</th>
+                </tr>
+              </thead>
+              <tbody class="text-sm">
+                <tr>
+                  <td class="font-medium">营业收入</td>
+                  <td>10.53</td>
+                  <td>13.05</td>
+                  <td class="font-semibold text-primary-600 dark:text-primary-400">20.01</td>
+                  <td class="font-semibold text-primary-600 dark:text-primary-400">12.69</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">营收同比增速</td>
+                  <td>—</td>
+                  <td class="text-green-600 dark:text-green-400">+23.9%</td>
+                  <td class="text-green-600 dark:text-green-400">+53.3%</td>
+                  <td class="text-green-600 dark:text-green-400">+104.2%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">归母净利润</td>
+                  <td class="text-red-600 dark:text-red-400">-11.43</td>
+                  <td class="text-red-600 dark:text-red-400">-9.85</td>
+                  <td class="text-red-600 dark:text-red-400">-7.89</td>
+                  <td class="text-red-600 dark:text-red-400">-3.39</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">毛利率</td>
+                  <td>35.2%</td>
+                  <td>38.0%</td>
+                  <td>42.5%</td>
+                  <td class="font-semibold text-accent-600 dark:text-accent-400">44.7%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">研发费用率</td>
+                  <td>~50%</td>
+                  <td>~45%</td>
+                  <td>~40%</td>
+                  <td>~38%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid md:grid-cols-2 gap-5 mb-8">
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>收入增长与利润率
+              </h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                营收呈现强劲增长态势，2026年上半年同比大增104.2%至12.69亿元，主要得益于全尺寸人形机器人销量爆发。同时，毛利率持续改善，2026年上半年达到44.7%，同比提升9.7个百分点，表明高毛利产品占比提升及规模效应开始显现。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                <i data-lucide="trending-down" class="w-5 h-5"></i>净利润与自由现金流
+              </h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                尽管亏损逐年收窄，但公司仍未实现盈利。高昂的研发投入（研发人员占比超40%）和销售网络建设导致期间费用高企。此外，资本开支的增加使得自由现金流持续为负，这是硬科技企业在扩张期的典型特征，但也对资金链管理提出了高要求。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                <i data-lucide="scale" class="w-5 h-5"></i>债务水平与ROE
+              </h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                由于净利润为负，股本回报率（ROE）目前为负值。债务方面，公司资产负债率处于可控范围，但经营性现金流尚未转正，对外部融资（如股权定增或政府补助）存在一定依赖。需密切关注其现金储备能否支撑至盈亏平衡点。
+              </p>
+            </div>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>财务健康度判断：</strong> 营收与毛利率的“双升”证明其商业化逻辑正在兑现，财务状况处于<strong>“战略性投入期”</strong>。当前核心矛盾并非生存危机，而是如何加速跨越盈亏平衡点，将技术优势转化为真实的自由现金流。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="valuation" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+              <i data-lucide="calculator" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">五、估值分析</h2>
+          </div>
+          <div class="grid md:grid-cols-2 gap-5 mb-8">
+            <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+              <h3 class="font-semibold text-primary-700 dark:text-primary-300 mb-4">相对估值（P/S 对比）</h3>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">优必选 (09880.HK)</span>
+                  <span class="font-bold text-primary-600 dark:text-primary-400">~14x (基于2025E营收)</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">宇树科技 (一级市场估值参考)</span>
+                  <span class="font-semibold text-gray-600 dark:text-gray-400">~10-12x P/S</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">全球AI机器人同业平均</span>
+                  <span class="font-semibold text-gray-700 dark:text-gray-300">15–25x P/S</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-400 mt-3">
+                注：由于公司尚未盈利，P/E不适用，市场主要采用市销率（P/S）进行估值。当前估值处于同业中等偏上水平，反映了其“第一股”的稀缺性溢价。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+              <h3 class="font-semibold text-accent-700 dark:text-accent-300 mb-4">券商目标价汇总 (港元)</h3>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">招商证券国际</span>
+                  <span class="font-semibold text-accent-600 dark:text-accent-400">172.00</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">申万宏源</span>
+                  <span class="font-semibold text-accent-600 dark:text-accent-400">145.00</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">财通证券</span>
+                  <span class="font-semibold text-accent-600 dark:text-accent-400">120.00</span>
+                </div>
+                <div class="flex justify-between items-center border-t border-gray-200 dark:border-gray-700 pt-3">
+                  <span class="text-sm font-medium text-gray-700 dark:text-gray-300">当前股价 (参考)</span>
+                  <span class="font-semibold text-gray-700 dark:text-gray-300">~63.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md mb-8">
+            <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-4 flex items-center gap-2">
+              <i data-lucide="line-chart" class="w-5 h-5"></i>现金流折现（DCF）估算逻辑
+            </h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+              对于优必选此类高成长、暂未盈利的企业，DCF模型高度依赖远期假设。核心假设包括：2027-2028年实现盈亏平衡，2030年人形机器人业务营收突破百亿，稳态净利率达到15%。在此乐观假设下，折现回当前的公允价值显著高于当前市值。然而，若商业化落地延迟1-2年，DCF估值将大幅缩水。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-4 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="search" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>估值结论：</strong> 结合相对估值与DCF框架，优必选当前股价已较前期高点大幅回调，部分消化了高估值泡沫。考虑到其在人形机器人赛道的稀缺性、全栈技术壁垒及营收翻倍的增长势头，当前估值处于<strong>合理偏低</strong>区间。但投资需承受较高的波动率，估值修复的催化剂在于“单季度净利润转正”或“超预期的大额订单落地”。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="outlook" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center">
+              <i data-lucide="calendar" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">六、经营展望（12–24个月）</h2>
+          </div>
+          <div class="space-y-5">
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3">1. 工业场景规模化交付提速</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Walker S系列已在多家头部车企进行实训。未来12-24个月，公司将从“小批量验证”转向“百台级/千台级”规模化交付。随着产线数据的积累，算法迭代速度将加快，进一步巩固其在工业人形机器人领域的市占率第一地位。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3">2. 产业链整合与资本运作</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                公司拟通过收购A股上市公司（如锋龙股份）等方式，强化精密零部件供应链能力，并探索“港股+ A股”双资本平台运作。这将有助于降低BOM成本，提升量产效率，并拓宽国内融资渠道。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3">3. 迈向盈亏平衡的关键拐点</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                随着营收规模突破20亿大关，规模效应将逐步摊薄固定研发费用。管理层已明确表示将加强费用管控，提升运营效率。市场普遍预期，若销量保持当前增速，公司有望在2027年前后实现Non-GAAP层面的盈亏平衡。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="risk" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-red-600 dark:text-red-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-red-700 dark:text-red-400">七、风险识别</h2>
+          </div>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">按危险程度从高到低排序：</p>
+          <div class="space-y-4">
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-red-500">
+              <div class="flex items-start gap-4">
+                <div class="risk-badge bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 flex-shrink-0">1</div>
+                <div>
+                  <h3 class="font-semibold text-lg text-red-700 dark:text-red-400 mb-2">商业化落地不及预期风险（最高）</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    人形机器人在工业场景的实际ROI若无法在短期内得到客户验证，可能导致大额订单取消或推迟。这是目前对公司营收预期和估值打击最大的风险。
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-orange-500">
+              <div class="flex items-start gap-4">
+                <div class="risk-badge bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-400 flex-shrink-0">2</div>
+                <div>
+                  <h3 class="font-semibold text-lg text-orange-700 dark:text-orange-400 mb-2">持续亏损与现金流断裂风险</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    公司自由现金流持续为负，若后续融资环境收紧（如一级市场估值倒挂、二级市场定增困难），高昂的研发和运营开支可能耗尽现金储备，迫使公司收缩战线。
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-yellow-500">
+              <div class="flex items-start gap-4">
+                <div class="risk-badge bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-400 flex-shrink-0">3</div>
+                <div>
+                  <h3 class="font-semibold text-lg text-yellow-700 dark:text-yellow-400 mb-2">行业竞争加剧与价格战风险</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    宇树科技、智元机器人等竞争对手在成本控制上表现激进，若行业爆发恶性价格战，优必选的高研发投入模式将面临毛利率被严重压缩的风险。
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-blue-500">
+              <div class="flex items-start gap-4">
+                <div class="risk-badge bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 flex-shrink-0">4</div>
+                <div>
+                  <h3 class="font-semibold text-lg text-blue-700 dark:text-blue-400 mb-2">技术迭代与颠覆风险</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    AI大模型与具身智能技术迭代极快。若公司在下一代通用人工智能（AGI）算法或新型执行器研发上落后于特斯拉等全球巨头，现有技术护城河可能被快速瓦解。
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-green-500">
+              <div class="flex items-start gap-4">
+                <div class="risk-badge bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 flex-shrink-0">5</div>
+                <div>
+                  <h3 class="font-semibold text-lg text-green-700 dark:text-green-400 mb-2">宏观与监管风险（较低）</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    宏观经济复苏乏力可能延缓企业资本开支。此外，人形机器人在数据安全、隐私保护及伦理方面的监管政策若趋严，可能增加合规成本。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="longshort" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+              <i data-lucide="scale" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">八、多空视角：机构投资组合经理评估</h2>
+          </div>
+          <div class="grid md:grid-cols-2 gap-6 mb-8">
+            <div class="card-interactive p-6 bg-green-50/60 dark:bg-green-900/20 rounded-xl shadow-md border border-green-200 dark:border-green-800">
+              <h3 class="font-semibold text-lg text-green-700 dark:text-green-400 mb-4 flex items-center gap-2">
+                <i data-lucide="thumbs-up" class="w-5 h-5"></i>可能买入的原因 (Bull Case)
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>稀缺的纯正标的：</strong> 作为港股“人形机器人第一股”，优必选是机构配置该赛道几乎无法绕开的核心标的，享有流动性溢价。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>全栈技术壁垒：</strong> 专利数量全球第一，从硬件到软件的垂直整合能力确保了长期产品迭代的自主可控。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>商业化领先身位：</strong> Walker S系列在工业场景的落地进度国内领先，已构建初步的“数据飞轮”效应。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>财务边际改善：</strong> 营收翻倍增长且毛利率持续攀升，证明其商业模式正在被市场验证，距离盈亏平衡点越来越近。</span>
+                </li>
+              </ul>
+            </div>
+            <div class="card-interactive p-6 bg-red-50/60 dark:bg-red-900/20 rounded-xl shadow-md border border-red-200 dark:border-red-800">
+              <h3 class="font-semibold text-lg text-red-700 dark:text-red-400 mb-4 flex items-center gap-2">
+                <i data-lucide="thumbs-down" class="w-5 h-5"></i>可能回避的原因 (Bear Case)
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>估值依然偏高：</strong> 即使股价回调，基于市销率（P/S）的估值仍高于传统硬件公司，透支了部分未来增长预期。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>盈利时间表不确定：</strong> 自由现金流持续为负，若宏观经济导致企业IT/自动化资本开支放缓，盈亏平衡点可能进一步推迟。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>强劲对手的价格战：</strong> 宇树科技等竞争对手以极致性价比快速抢占市场，可能迫使优必选降价，损害其毛利率改善趋势。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>技术路线颠覆风险：</strong> 若行业出现革命性的新型驱动方式或AI架构，公司现有的庞大研发资产可能面临减值风险。</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="card-interactive p-8 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md mb-6">
+            <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">关键因素：需要密切跟踪的3个指标</h3>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg text-center">
+                <i data-lucide="package" class="w-6 h-6 mx-auto mb-2 text-primary-600 dark:text-primary-400"></i>
+                <div class="font-semibold text-sm text-primary-700 dark:text-primary-300">全尺寸机器人交付量</div>
+                <p class="text-xs text-gray-500 mt-1">能否从千台级跨越至万台级，是验证规模化量产能力的核心指标。</p>
+              </div>
+              <div class="p-4 bg-accent-50 dark:bg-accent-900/20 rounded-lg text-center">
+                <i data-lucide="activity" class="w-6 h-6 mx-auto mb-2 text-accent-600 dark:text-accent-400"></i>
+                <div class="font-semibold text-sm text-accent-700 dark:text-accent-300">经营性现金流拐点</div>
+                <p class="text-xs text-gray-500 mt-1">何时实现单季度经营性现金流转正，是判断其财务自我造血能力的关键。</p>
+              </div>
+              <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg text-center">
+                <i data-lucide="users" class="w-6 h-6 mx-auto mb-2 text-gray-600 dark:text-gray-400"></i>
+                <div class="font-semibold text-sm text-gray-700 dark:text-gray-300">大客户复购率</div>
+                <p class="text-xs text-gray-500 mt-1">工业客户是否从“试点采购”转向“规模化复购”，验证真实ROI。</p>
+              </div>
+            </div>
+          </div>
+          <div class="pl-4 pr-3 py-5 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-base font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="target" class="inline-block w-5 h-5 mr-2 -mt-0.5"></i>
+              <strong>投资论点：</strong> 优必选是一家具备全球竞争力的硬科技平台型公司，正处于商业化爆发的前夜。对于具备高风险承受能力、投资期限在3年以上的长期机构投资者而言，当前估值回调提供了具备吸引力的左侧布局机会。其核心投资逻辑在于“全栈技术壁垒+工业场景先发优势”最终将转化为规模效应和正向现金流。然而，投资者必须密切监控其现金流消耗率及竞争对手的价格战策略。若2027年前未能证明其规模化盈利能力，则需重新评估其估值逻辑。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div>
+            <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本报告</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              本报告基于优必选科技（09880.HK）公开财务报告、券商研报及行业数据，从商业模式、护城河、财务状况、估值、风险与多空视角等八个维度进行系统分析。
+            </p>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">数据来源</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li>• 优必选2025年度全年业绩公告</li>
+              <li>• 优必选2026年中期业绩公告</li>
+              <li>• 招商证券国际、申万宏源等券商研报</li>
+              <li>• 弗若斯特沙利文行业研究报告</li>
+              <li>• 公开专利信息及媒体报道</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              本报告仅供教育与信息参考，不构成投资建议或买卖推荐。数据基于公开信息整理，分析观点仅代表研究判断。投资有风险，决策需谨慎。
+            </p>
+          </div>
+        </div>
+        <div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+          <p>© 2026 优必选经营分析报告 · 生成日期：2026-12-04</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      window.addEventListener("scroll", () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById("progressBar").style.width = scrolled + "%";
+      });
+      document.addEventListener("DOMContentLoaded", function () {
+        lucide.createIcons();
+        AOS.init({ duration: 800, once: true });
+      });
+    </script>
+  <script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
