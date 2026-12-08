@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地平线机器人-W（09660）最新走势归因与操作指引_2026-12-08</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={
+ darkMode:'class',
+ theme:{extend:{colors:{
+ primary:{50:'hsl(20,90%,95%)',100:'hsl(20,90%,85%)',200:'hsl(20,90%,75%)',300:'hsl(20,90%,65%)',400:'hsl(20,90%,55%)',500:'hsl(20,90%,50%)',600:'hsl(20,90%,45%)',700:'hsl(20,90%,35%)',800:'hsl(20,90%,25%)',900:'hsl(20,90%,15%)',950:'hsl(20,90%,10%)'},
+ accent:{50:'hsl(30,85%,95%)',100:'hsl(30,85%,85%)',200:'hsl(30,85%,75%)',300:'hsl(30,85%,65%)',400:'hsl(30,85%,60%)',500:'hsl(30,85%,55%)',600:'hsl(30,85%,50%)',700:'hsl(30,85%,40%)',800:'hsl(30,85%,30%)',900:'hsl(30,85%,20%)',950:'hsl(30,85%,10%)'}
+ }}
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+section[id]{scroll-margin-top:90px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+.btn-interactive{transition:all .2s ease}
+.btn-interactive:hover{transform:scale(1.04)}
+.btn-interactive:active{transform:scale(.96)}
+.card-interactive{transition:all .28s ease}
+.card-interactive:hover{transform:translateY(-3px);box-shadow:0 16px 30px -10px rgba(0,0,0,.16)}
+.dark .card-interactive:hover{box-shadow:0 16px 30px -10px rgba(0,0,0,.5)}
+table{width:100%;border-collapse:collapse}
+th{padding:.8rem;text-align:left;white-space:nowrap;border-bottom:1px solid #d1d5db}
+td{padding:.8rem;text-align:left;vertical-align:top;line-height:1.6;border-bottom:1px solid #e5e7eb}
+.dark th,.dark td{border-bottom-color:#465163;color:#e5e7eb}
+.dark th{background:#202c3b;color:#f3f4f6}
+.driver-bar{height:9px;border-radius:999px;background:#e5e7eb;overflow:hidden}
+.dark .driver-bar{background:#374151}
+.driver-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,hsl(20,90%,55%),hsl(30,85%,55%))}
+#mobileMenu{display:none}
+@media(min-width:768px){#mobileMenu{display:none!important}}
+@media(max-width:767px){#mobileMenu.mobile-menu-open{display:block!important}}
+.price-tag{font-variant-numeric:tabular-nums}
+.bg-grid{background-image:radial-gradient(circle at 1px 1px,rgba(0,0,0,.055) 1px,transparent 0);background-size:24px 24px}
+.dark .bg-grid{background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.05) 1px,transparent 0)}
+.ref-tag{font-size:10px;opacity:.75;margin-left:3px;font-family:monospace}
+.section-label{font-size:11px;letter-spacing:.13em;font-weight:800;text-transform:uppercase}
+.source-link{color:#ea580c;text-decoration:underline;text-underline-offset:3px}
+.dark .source-link{color:#fdba74}
+.chart-line{stroke:#f97316;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.chart-grid{stroke:#9ca3af;stroke-width:.5;stroke-dasharray:3 4;opacity:.45}
+.chart-point{fill:#f97316;stroke:white;stroke-width:1.5}
+.dark .chart-point{stroke:#161f2c}
+</style>
+<script>
+(function(){
+try{
+if(window.self!==window.top||window.matchMedia('(prefers-color-scheme: dark)').matches)
+document.documentElement.classList.add('dark');
+}catch(e){document.documentElement.classList.add('dark')}
+})();
+function syncThemeIcons(){
+const dark=document.documentElement.classList.contains('dark');
+const s=document.getElementById('sunIcon');
+const m=document.getElementById('moonIcon');
+if(s)s.style.display=dark?'block':'none';
+if(m)m.style.display=dark?'none':'block';
+}
+function toggleDarkMode(){
+document.documentElement.classList.toggle('dark');
+syncThemeIcons();
+}
+function toggleMobileMenu(){
+document.getElementById('mobileMenu')?.classList.toggle('mobile-menu-open');
+}
+</script>
+<style>section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}</style>
+</head>
+
+<body class="bg-gray-50 dark:bg-[#0f1419] text-gray-900 dark:text-gray-100 min-h-screen bg-grid transition-colors duration-200">
+
+<div id="progressBar" class="fixed top-0 left-0 h-1 bg-primary-500 z-[70] transition-all duration-300" style="width:0%"></div>
+
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/95 dark:bg-[#111827]/95 border-b border-primary-500/20 dark:border-gray-700">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0"></span>
+<h1 class="text-sm sm:text-lg font-bold text-primary-700 dark:text-primary-300 whitespace-nowrap">地平线机器人-W <span class="text-xs font-mono text-gray-500">09660.HK</span></h1>
+</div>
+<nav class="hidden md:flex space-x-5">
+<a href="#overview" class="text-sm hover:text-primary-500">走势总览</a>
+<a href="#phases" class="text-sm hover:text-primary-500">阶段复盘</a>
+<a href="#drivers" class="text-sm hover:text-primary-500">涨跌根因</a>
+<a href="#technicals" class="text-sm hover:text-primary-500">量价技术</a>
+<a href="#strategy" class="text-sm hover:text-primary-500">操作指引</a>
+</nav>
+<div class="flex gap-2">
+<button onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300" aria-label="菜单"><i data-lucide="menu" class="w-4 h-4"></i></button>
+<button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300" aria-label="切换暗色模式">
+<i data-lucide="sun" id="sunIcon" class="w-4 h-4" style="display:none"></i>
+<i data-lucide="moon" id="moonIcon" class="w-4 h-4"></i>
+</button>
+</div>
+</div>
+<div id="mobileMenu" class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+<nav class="flex flex-col gap-3 text-sm">
+<a href="#overview" onclick="toggleMobileMenu()">走势总览</a>
+<a href="#phases" onclick="toggleMobileMenu()">阶段复盘</a>
+<a href="#drivers" onclick="toggleMobileMenu()">涨跌根因</a>
+<a href="#technicals" onclick="toggleMobileMenu()">量价技术</a>
+<a href="#strategy" onclick="toggleMobileMenu()">操作指引</a>
+</nav>
+</div>
+</div>
+</header>
+
+<main class="pt-24 pb-16 max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+
+<!-- HERO -->
+<section id="overview" data-aos="fade-up">
+<div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800">
+<div class="flex flex-wrap justify-between items-start gap-4">
+<div>
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="section-label text-primary-600 dark:text-primary-400">量价归因 · 买方视角</span>
+<span class="text-[11px] rounded-full px-2 py-1 bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300">HKEX · 港股</span>
+<span class="text-[11px] rounded-full px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">2026-11-06 → 2026-12-07</span>
+</div>
+<h2 class="text-2xl sm:text-4xl font-black">地平线机器人-W</h2>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Horizon Robotics · 09660.HK · 港元计价</p>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">
+<i data-lucide="activity" class="w-4 h-4"></i> 弱势下行 → 反弹修复
+</span>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-2">中期下降趋势尚未得到确认性扭转</p>
+</div>
+</div>
+
+<div class="mt-5 p-4 rounded-xl bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900">
+<p class="text-sm leading-7 text-gray-800 dark:text-gray-200">
+**核心判断：** 地平线机器人近一个月经历了“高位持续回撤—低位超跌反弹—消息催化修复”的三个阶段。11月13日盘中触及区间高点4.030港元后，股价持续下探，11月25日最低触及2.825港元。11月27日至30日出现显著反弹，但12月初再次回落。12月7日收于3.220港元，单日上涨4.89%。公司智能驾驶芯片供应、比亚迪供应链份额及机器人业务构成潜在基本面支撑，但股价仍低于MA200，短线反弹不能直接等同于中期趋势反转。
+</p>
+</div>
+
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+<div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
+<p class="text-[11px] text-gray-500 dark:text-gray-400">最新收盘价</p>
+<p class="text-2xl font-black price-tag mt-1">3.220 <span class="text-xs font-normal">HKD</span></p>
+<p class="text-xs text-emerald-600 dark:text-emerald-400 mt-1">12-07 · +4.89%</p>
+</div>
+<div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
+<p class="text-[11px] text-gray-500 dark:text-gray-400">近一月区间涨跌幅</p>
+<p class="text-2xl font-black text-rose-600 dark:text-rose-400 mt-1">-14.81%</p>
+<p class="text-xs text-rose-500 mt-1">跑输恒生指数约6.11个百分点</p>
+</div>
+<div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
+<p class="text-[11px] text-gray-500 dark:text-gray-400">区间最高 / 最低</p>
+<p class="text-xl font-black price-tag mt-1">4.030 / 2.825</p>
+<p class="text-xs text-gray-500 mt-1">区间振幅约31.88%（以期初收盘价计）</p>
+</div>
+<div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
+<p class="text-[11px] text-gray-500 dark:text-gray-400">趋势定性</p>
+<p class="text-xl font-black text-amber-600 dark:text-amber-400 mt-1">反弹修复</p>
+<p class="text-xs text-gray-500 mt-1">中期弱势结构仍待扭转</p>
+</div>
+</div>
+
+<div class="mt-6 grid md:grid-cols-3 gap-3">
+<div class="rounded-xl bg-gray-50 dark:bg-gray-800 p-4">
+<p class="text-xs text-gray-500">关键观察一</p>
+<p class="text-sm font-bold mt-1">2.825港元</p>
+<p class="text-xs text-gray-500 mt-1">11月25日区间最低价，重要防守锚点</p>
+</div>
+<div class="rounded-xl bg-gray-50 dark:bg-gray-800 p-4">
+<p class="text-xs text-gray-500">关键观察二</p>
+<p class="text-sm font-bold mt-1">3.450–3.500港元</p>
+<p class="text-xs text-gray-500 mt-1">MA200附近的中期趋势确认区域</p>
+</div>
+<div class="rounded-xl bg-gray-50 dark:bg-gray-800 p-4">
+<p class="text-xs text-gray-500">关键观察三</p>
+<p class="text-sm font-bold mt-1">12月7日成交量约2.76亿股</p>
+<p class="text-xs text-gray-500 mt-1">反弹放量，但仍需观察连续性</p>
+</div>
+</div>
+
+<p class="text-[11px] text-gray-500 dark:text-gray-400 mt-4 leading-relaxed">
+数据口径：12月8日北京上午尚未形成当日完整收盘数据，故以12月7日港股收盘为最新完整交易日。区间涨跌幅以11月6日收盘3.780港元至12月7日收盘3.220港元计算。
+</p>
+</div>
+</section>
+
+<!-- PHASES -->
+<section id="phases" data-aos="fade-up">
+<div class="flex items-center gap-3 mb-5">
+<span class="w-9 h-9 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center"><i data-lucide="layers" class="w-4 h-4 text-primary-600 dark:text-primary-300"></i></span>
+<h2 class="text-xl font-bold">一、近一月量价全景与阶段拆解</h2>
+</div>
+
+<div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800 mb-5">
+<div class="flex justify-between flex-wrap gap-2 mb-4">
+<h3 class="font-bold text-sm">标的 vs 港股市场基准</h3>
+<span class="text-xs text-gray-500">2026-11-06 至 2026-12-07</span>
+</div>
+<div class="overflow-x-auto">
+<table class="text-xs sm:text-sm min-w-[680px]">
+<thead><tr><th>标的 / 指数</th><th>期初收盘</th><th>期末收盘</th><th>区间涨跌幅</th><th>区间极值</th><th>表现判断</th></tr></thead>
+<tbody>
+<tr>
+<td class="font-bold text-primary-700 dark:text-primary-300">地平线机器人-W</td>
+<td>3.780</td><td>3.220</td>
+<td class="text-rose-600 font-bold">-14.81%</td>
+<td>4.030 / 2.825</td><td>明显弱于大盘</td>
+</tr>
+<tr>
+<td class="font-semibold">恒生指数</td>
+<td>24,481.86</td><td>22,351.86</td>
+<td class="text-rose-600 font-bold">约-8.70%</td>
+<td>按指数历史行情</td><td>整体风险偏好偏弱</td>
+</tr>
+<tr>
+<td class="font-semibold">恒生科技指数</td>
+<td>约4,078.27*</td><td>3,502.17</td>
+<td class="text-rose-600 font-bold">约-14.13%*</td>
+<td>11月以来高位持续回落</td><td>科技成长股承压</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-[11px] text-gray-500 mt-3 leading-relaxed">
+*恒生科技指数期初值为根据11月9日收盘值及当日涨跌幅反推的近似值，相关收益率仅作辅助比较。地平线区间收益率采用11月6日与12月7日实际收盘价计算。恒生指数收益率采用相同日期的收盘数据计算。Alpha为算术差值，不考虑股息、汇率及风险调整。
+</p>
+<div class="grid md:grid-cols-2 gap-4 mt-5">
+<div>
+<div class="flex justify-between text-xs mb-1"><span>地平线机器人-W</span><strong class="text-rose-500">-14.81%</strong></div>
+<div class="h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full bg-rose-500 rounded-full" style="width:100%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1"><span>恒生指数</span><strong class="text-rose-500">-8.70%</strong></div>
+<div class="h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="h-full bg-orange-500 rounded-full" style="width:58.7%"></div></div>
+</div>
+</div>
+</div>
+
+<!-- 走势示意 -->
+<div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800 mb-5">
+<div class="flex flex-wrap justify-between gap-2 items-center mb-4">
+<h3 class="font-bold text-sm">关键交易日收盘价变化</h3>
+<span class="text-[11px] text-gray-500">单位：港元 · 非等间距示意图</span>
+</div>
+<svg viewBox="0 0 760 290" width="100%" role="img" aria-label="地平线机器人近期收盘价变化示意图">
+<line x1="55" y1="35" x2="735" y2="35" class="chart-grid"/>
+<line x1="55" y1="95" x2="735" y2="95" class="chart-grid"/>
+<line x1="55" y1="155" x2="735" y2="155" class="chart-grid"/>
+<line x1="55" y1="215" x2="735" y2="215" class="chart-grid"/>
+<g fill="currentColor" opacity=".65" font-size="11">
+<text x="8" y="39">4.0</text><text x="8" y="99">3.6</text><text x="8" y="159">3.2</text><text x="8" y="219">2.8</text>
+<text x="55" y="255">11-06</text><text x="190" y="255">11-13</text><text x="330" y="255">11-20</text><text x="465" y="255">11-25</text><text x="600" y="255">11-30</text><text x="690" y="255">12-07</text>
+</g>
+<path d="M65 68 L125 42 L190 73 L255 75 L325 167 L390 172 L465 208 L535 162 L610 125 L675 144 L715 142" class="chart-line"/>
+<g class="chart-point">
+<circle cx="65" cy="68" r="4"/><circle cx="125" cy="42" r="4"/><circle cx="190" cy="73" r="4"/><circle cx="255" cy="75" r="4"/><circle cx="325" cy="167" r="4"/><circle cx="390" cy="172" r="4"/><circle cx="465" cy="208" r="4"/><circle cx="535" cy="162" r="4"/><circle cx="610" cy="125" r="4"/><circle cx="675" cy="144" r="4"/><circle cx="715" cy="142" r="4"/>
+</g>
+<text x="120" y="27" font-size="11" fill="#ea580c">4.03</text>
+<text x="447" y="228" font-size="11" fill="#ea580c">2.825</text>
+<text x="690" y="130" font-size="11" fill="#ea580c">3.22</text>
+</svg>
+<p class="text-[11px] text-gray-500">仅用于展示已核验的关键价格锚点，不代表完整日K线或连续每日行情。</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-4">
+<div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 border border-gray-200 dark:border-gray-800 border-l-4 border-l-amber-500">
+<div class="flex justify-between gap-2 mb-3">
+<span class="text-xs font-bold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 rounded px-2 py-1">阶段一 · 高位转弱</span>
+<span class="text-xs text-gray-500">11-06 → 11-13</span>
+</div>
+<p class="text-2xl font-black text-rose-500">-0.79%</p>
+<p class="text-xs text-gray-500 mt-1">收盘3.780 → 3.750港元</p>
+<p class="text-sm text-gray-600 dark:text-gray-300 mt-3 leading-6">
+11月10日收盘3.950港元，单日上涨7.48%，成交约1.80亿股，短线资金曾推动明显反弹。11月13日盘中最高4.030港元，但收盘回落至3.750港元，形成冲高回落。高位抛压开始显现，未能将盘中突破转化为持续收盘新高。
+</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 border border-gray-200 dark:border-gray-800 border-l-4 border-l-rose-500">
+<div class="flex justify-between gap-2 mb-3">
+<span class="text-xs font-bold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 rounded px-2 py-1">阶段二 · 加速下跌</span>
+<span class="text-xs text-gray-500">11-16 → 11-25</span>
+</div>
+<p class="text-2xl font-black text-rose-500">约-24.93%</p>
+<p class="text-xs text-gray-500 mt-1">收盘3.790 → 2.845港元</p>
+<p class="text-sm text-gray-600 dark:text-gray-300 mt-3 leading-6">
+11月17日收盘下跌7.92%，11月20日再次下跌8.10%，成交量分别约2.08亿股和2.75亿股。11月19日Bernstein将评级由买入调整为持有，目标价由8港元下调至4.50港元。连续放量下跌说明市场对估值、行业竞争及供应链风险进行了重新定价。
+</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500">
+<div class="flex justify-between gap-2 mb-3">
+<span class="text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 rounded px-2 py-1">阶段三 · 超跌反弹</span>
+<span class="text-xs text-gray-500">11-26 → 11-30</span>
+</div>
+<p class="text-2xl font-black text-emerald-600">约+16.02%</p>
+<p class="text-xs text-gray-500 mt-1">收盘2.840 → 3.295港元</p>
+<p class="text-sm text-gray-600 dark:text-gray-300 mt-3 leading-6">
+11月27日上涨10.21%，收盘3.130港元，成交约2.49亿股。11月30日再涨5.27%，收盘3.295港元，成交约3.11亿股。摩根士丹利将地平线纳入中国人形机器人价值链名单，机器人业务叙事与低位超跌修复共同推动资金回流。
+</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 border border-gray-200 dark:border-gray-800 border-l-4 border-l-primary-500">
+<div class="flex justify-between gap-2 mb-3">
+<span class="text-xs font-bold bg-primary-100 dark:bg-primary-950 text-primary-700 dark:text-primary-300 rounded px-2 py-1">阶段四 · 震荡修复</span>
+<span class="text-xs text-gray-500">12-01 → 12-07</span>
+</div>
+<p class="text-2xl font-black text-rose-500">约+2.06%</p>
+<p class="text-xs text-gray-500 mt-1">收盘3.155 → 3.220港元</p>
+<p class="text-sm text-gray-600 dark:text-gray-300 mt-3 leading-6">
+12月1日下跌4.25%，12月2日下跌3.17%，说明前期反弹尚未形成稳定趋势。12月2日公司创始人回应BIS新规，称部分芯片库存可支持4—6个月，部分产品审批进入后期。12月7日Citi报告再次强化供应链和比亚迪业务预期，当日股价上涨4.89%，成交约2.76亿股。
+</p>
+</div>
+</div>
+
+<div class="mt-5 bg-white dark:bg-[#161f2c] rounded-xl p-5 border border-gray-200 dark:border-gray-800">
+<h3 class="font-bold text-sm mb-3">关键异动日行情核对</h3>
+<div class="overflow-x-auto">
+<table class="text-xs sm:text-sm min-w-[650px]">
+<thead><tr><th>日期</th><th>收盘价（HKD）</th><th>日涨跌幅</th><th>成交量</th><th>市场表现</th></tr></thead>
+<tbody>
+<tr><td>11-10</td><td>3.950</td><td class="text-emerald-600">+7.48%</td><td>179.92M</td><td>阶段性反弹</td></tr>
+<tr><td>11-13</td><td>3.750</td><td class="text-rose-600">-2.72%</td><td>133.57M</td><td>冲高回落，最高4.030</td></tr>
+<tr><td>11-17</td><td>3.490</td><td class="text-rose-600">-7.92%</td><td>208.47M</td><td>放量下挫</td></tr>
+<tr><td>11-20</td><td>3.120</td><td class="text-rose-600">-8.10%</td><td>275.39M</td><td>进一步放量下跌</td></tr>
+<tr><td>11-25</td><td>2.845</td><td class="text-rose-600">-4.05%</td><td>234.48M</td><td>触及区间最低2.825</td></tr>
+<tr><td>11-27</td><td>3.130</td><td class="text-emerald-600">+10.21%</td><td>249.28M</td><td>低位强力反弹</td></tr>
+<tr><td>11-30</td><td>3.295</td><td class="text-emerald-600">+5.27%</td><td>311.06M</td><td>连续反弹</td></tr>
+<tr><td>12-01</td><td>3.155</td><td class="text-rose-600">-4.25%</td><td>154.24M</td><td>反弹后回吐</td></tr>
+<tr><td>12-02</td><td>3.055</td><td class="text-rose-600">-3.17%</td><td>169.97M</td><td>继续调整</td></tr>
+<tr><td>12-07</td><td>3.220</td><td class="text-emerald-600">+4.89%</td><td>275.60M</td><td>消息催化反弹</td></tr>
+</tbody>
+</table>
+</div>
+<p class="text-[11px] text-gray-500 mt-3">行情来源：Yahoo Finance历史行情、StockAnalysis、Investing.com及Makkler历史行情。成交量单位为股，M代表百万股。</p>
+</div>
+</section>
+
+<!-- DRIVERS -->
+<section id="drivers" data-aos="fade-up">
+<div class="flex items-center gap-3 mb-5">
+<span class="w-9 h-9 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center"><i data-lucide="git-branch" class="w-4 h-4 text-accent-600"></i></span>
+<h2 class="text-xl font-bold">二、上涨与下跌的深层根因剖析</h2>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-5">
+<div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800 card-interactive">
+<h3 class="font-bold text-emerald-700 dark:text-emerald-300 mb-5 flex items-center gap-2"><i data-lucide="trending-up" class="w-5 h-5"></i>多头根因：基本面与预期修复</h3>
+<div class="space-y-5 text-sm text-gray-600 dark:text-gray-300">
+<div class="pl-3 border-l-2 border-emerald-500">
+<p class="font-bold text-gray-900 dark:text-white mb-1">① 比亚迪智能驾驶供应链份额预期提升</p>
+<p class="leading-6">12月7日Citi研究报告指出，地平线在比亚迪“天神之眼C”ADAS芯片月度供应中的份额，由2026年初约20%升至年末约70%，并预计有望进入“天神之眼B”供应链。报告还提及NVIDIA在相关市场的份额可能下降，地平线与Momenta有望受益。该信息构成12月7日反弹的重要基本面催化，但份额数字属于券商行业调研估算，并非公司已披露的审计数据。</p>
+</div>
+<div class="pl-3 border-l-2 border-emerald-500">
+<p class="font-bold text-gray-900 dark:text-white mb-1">② BIS供应链风险得到管理层主动回应</p>
+<p class="leading-6">12月1日至2日，余凯回应美国商务部BIS相关规则，表示公司部分芯片库存可维持4—6个月，部分芯片持续出货，当前不存在整体断供；部分芯片审批已进入最后阶段，其余仍在申请审核。该表态降低市场对短期交付中断的极端担忧，但审批最终结果与时间尚不能视为确定事实。</p>
+</div>
+<div class="pl-3 border-l-2 border-emerald-500">
+<p class="font-bold text-gray-900 dark:text-white mb-1">③ 人形机器人业务打开第二增长叙事</p>
+<p class="leading-6">11月30日前后，地平线进入摩根士丹利中国人形机器人价值链名单。11月25日发布HoloBrain-0.5具身操作模型，12月2日发布HoloMotion-2生成式行为基础模型。公司原有汽车智能驾驶芯片与算法能力，开始向机器人感知、控制和计算领域延伸。该业务有望拓宽长期市场空间，但现阶段不宜将技术发布直接等同于已形成大规模商业收入。</p>
+</div>
+<div class="pl-3 border-l-2 border-emerald-500">
+<p class="font-bold text-gray-900 dark:text-white mb-1">④ 机构研究观点仍存在积极一面</p>
+<p class="leading-6">12月7日Citi维持“买入/高风险”评级，目标价10.50港元。市场对智能驾驶芯片国产替代、供应链份额及机器人业务仍存在较强长期预期。但高目标价不代表短期股价具有必然上涨路径，尤其在公司仍处亏损阶段时，估值对未来增长兑现高度敏感。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800 card-interactive">
+<h3 class="font-bold text-rose-600 dark:text-rose-400 mb-5 flex items-center gap-2"><i data-lucide="trending-down" class="w-5 h-5"></i>空头根因：估值重估与兑现压力</h3>
+<div class="space-y-5 text-sm text-gray-600 dark:text-gray-300">
+<div class="pl-3 border-l-2 border-rose-500">
+<p class="font-bold text-gray-900 dark:text-white mb-1">① 比亚迪相关预期重新定价</p>
+<p class="leading-6">11月中下旬，Tiger Brokers多次将地平线股价下跌与BYD相关重新定价压力联系起来。11月17日至20日连续出现大幅下跌，11月20日单日跌幅8.10%，成交约2.75亿股。该信息说明市场当时正在重新评估相关客户业务的订单预期和供应链估值，但公开材料不足以证明比亚迪实际取消订单或大规模更换供应商，不能把股价下跌直接解释成订单流失。</p>
+</div>
+<div class="pl-3 border-l-2 border-rose-500">
+<p class="font-bold text-gray-900 dark:text-white mb-1">② Bernstein下调评级与目标价</p>
+<p class="leading-6">11月19日Bernstein SocGen Group将评级由买入调整为持有，目标价从8.00港元下调至4.50港元。目标价下修反映机构对增长、竞争、盈利兑现及估值的风险重新评估。该动作与11月17日至20日下跌区间高度重合，可能强化机构和交易资金的风险规避。</p>
+</div>
+<div class="pl-3 border-l-2 border-rose-500">
+<p class="font-bold text-gray-900 dark:text-white mb-1">③ BIS出口管制带来的实际供应链不确定性</p>
+<p class="leading-6">BIS新规则于11月19日生效。地平线部分产品的审批流程仍在进行，尤其先进制程芯片的供应安排存在不确定性。管理层表示库存足以覆盖部分短期需求，但库存只能缓冲风险，不能完全替代长期稳定的晶圆代工及审批能力。</p>
+</div>
+<div class="pl-3 border-l-2 border-rose-500">
+<p class="font-bold text-gray-900 dark:text-white mb-1">④ 亏损状态下估值对未来兑现高度敏感</p>
+<p class="leading-6">截至已检索到的2026年上半年业绩资料，公司上半年收入20.55亿元人民币，同比增长32.9%，毛利率约66%，但调整后净亏损约16.7亿元人民币。高研发投入与商业化规模增长并存，说明收入增长不等于利润拐点已经形成。当前市场仍需要验证费用率下降、芯片出货放量和经营现金流改善。</p>
+</div>
+<div class="pl-3 border-l-2 border-rose-500">
+<p class="font-bold text-gray-900 dark:text-white mb-1">⑤ 可转债带来的潜在股本稀释预期</p>
+<p class="leading-6">公司2026年12月3日提交的月度证券变动资料显示，未偿还零息可转债约4.50亿美元，转换价5.55港元，期限至2027年7月左右。若全部转股，涉及约6.3564亿股的潜在发行或库存股转让安排。转换价高于现价，短期并非直接抛压，但未来转股稀释及潜在供给预期值得跟踪。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800 mt-5">
+<h3 class="font-bold text-sm mb-5">近一月走势归因权重矩阵</h3>
+<p class="text-xs text-gray-500 mb-5">以下为基于价格表现、事件时间和行业环境的主观解释权重，并非可直接观测的资金因果比例。</p>
+<div class="space-y-5">
+<div>
+<div class="flex justify-between text-xs mb-2"><span class="font-semibold">个股基本面与公司事件驱动</span><strong class="text-primary-600">45%</strong></div>
+<div class="driver-bar"><div class="driver-fill" style="width:45%"></div></div>
+<p class="text-xs text-gray-500 mt-2">BYD供应链预期、BIS审批、机构评级变化、机器人业务新进展及可转债安排。</p>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-2"><span class="font-semibold">行业景气与板块情绪轮动</span><strong class="text-primary-600">35%</strong></div>
+<div class="driver-bar"><div class="driver-fill" style="width:35%"></div></div>
+<p class="text-xs text-gray-500 mt-2">港股科技成长股整体承压，汽车智能驾驶竞争与人形机器人概念轮动并存。</p>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-2"><span class="font-semibold">宏观利率、汇率与大盘Beta</span><strong class="text-primary-600">20%</strong></div>
+<div class="driver-bar"><div class="driver-fill" style="width:20%"></div></div>
+<p class="text-xs text-gray-500 mt-2">恒生指数同期下跌约8.70%，恒生科技指数波动较大，成长资产风险偏好对估值形成压力。</p>
+</div>
+</div>
+</div>
+
+<div class="mt-5 bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900 rounded-xl p-5">
+<h3 class="font-bold text-sm text-orange-800 dark:text-orange-300 mb-2">买方视角的核心结论</h3>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+本轮股价下跌不能简单归因于港股大盘。地平线跌幅约14.81%，明显超过恒生指数约8.70%的同期跌幅。个股特有的供应链风险、机构评级下修以及市场对比亚迪相关业务的重新定价，是超额下跌的重要解释因素。反弹则由机器人业务叙事、管理层供应链回应和Citi对比亚迪供应份额的积极判断推动。当前最关键的问题不是公司有没有技术，而是技术优势能否转化为可持续的芯片出货、客户份额、收入和现金流。
+</p>
+</div>
+</section>
+
+<!-- TECHNICALS -->
+<section id="technicals" data-aos="fade-up">
+<div class="flex items-center gap-3 mb-5">
+<span class="w-9 h-9 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center"><i data-lucide="activity" class="w-4 h-4 text-primary-600"></i></span>
+<h2 class="text-xl font-bold">三、资金行为与技术面关键位诊断</h2>
+</div>
+
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-5">
+<div class="bg-white dark:bg-[#161f2c] p-4 rounded-xl border border-gray-200 dark:border-gray-800">
+<p class="text-xs text-gray-500">MA5</p><p class="text-xl font-bold mt-2">3.21</p><p class="text-xs text-emerald-600 mt-1">买入信号</p>
+</div>
+<div class="bg-white dark:bg-[#161f2c] p-4 rounded-xl border border-gray-200 dark:border-gray-800">
+<p class="text-xs text-gray-500">MA10</p><p class="text-xl font-bold mt-2">3.14</p><p class="text-xs text-emerald-600 mt-1">买入信号</p>
+</div>
+<div class="bg-white dark:bg-[#161f2c] p-4 rounded-xl border border-gray-200 dark:border-gray-800">
+<p class="text-xs text-gray-500">MA20</p><p class="text-xl font-bold mt-2">3.11</p><p class="text-xs text-emerald-600 mt-1">买入信号</p>
+</div>
+<div class="bg-white dark:bg-[#161f2c] p-4 rounded-xl border border-gray-200 dark:border-gray-800">
+<p class="text-xs text-gray-500">MA50</p><p class="text-xl font-bold mt-2">3.09</p><p class="text-xs text-emerald-600 mt-1">买入信号</p>
+</div>
+<div class="bg-white dark:bg-[#161f2c] p-4 rounded-xl border border-gray-200 dark:border-gray-800">
+<p class="text-xs text-gray-500">MA200</p><p class="text-xl font-bold mt-2">3.45</p><p class="text-xs text-rose-600 mt-1">卖出信号</p>
+</div>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-4 mb-5">
+<div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 border border-gray-200 dark:border-gray-800 card-interactive">
+<h3 class="text-sm font-bold mb-3">技术指标诊断</h3>
+<div class="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-700">
+<span class="text-sm text-gray-600 dark:text-gray-300">RSI(14)</span><strong>57.224</strong>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-700">
+<span class="text-sm text-gray-600 dark:text-gray-300">MACD(12,26)</span><strong class="text-emerald-600">0.031 · 买入</strong>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-700">
+<span class="text-sm text-gray-600 dark:text-gray-300">ADX(14)</span><strong>24.500</strong>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-700">
+<span class="text-sm text-gray-600 dark:text-gray-300">STOCHRSI</span><strong class="text-amber-600">85.275 · 偏热</strong>
+</div>
+<div class="flex items-center justify-between py-2">
+<span class="text-sm text-gray-600 dark:text-gray-300">ATR(14)</span><strong>0.0787</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3 leading-6">来源：Investing.com 2026年12月7日技术分析快照。指标反映该平台当日计算结果，并非本报告独立重算。</p>
+</div>
+
+<div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 border border-gray-200 dark:border-gray-800 card-interactive">
+<h3 class="text-sm font-bold mb-3">量价与筹码结构判断</h3>
+<p class="font-bold text-gray-900 dark:text-white text-sm mb-2">低位反弹资金回流，但中期套牢盘仍然较重</p>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-7">
+11月20日成交量约2.75亿股，股价大跌8.10%；11月30日成交约3.11亿股，股价上涨5.27%。前者是放量下跌，后者是放量修复，说明高位筹码出清与低位资金重新交换同时发生。12月7日成交约2.76亿股，较12月4日约2.88亿股略低，但较12月3日约1.03亿股显著增加。
+</p>
+<div class="mt-4 p-3 rounded-lg bg-gray-50 dark:bg-gray-800 text-xs leading-6">
+<strong>筹码结论：</strong>短线属于低位换手反弹，不足以确认机构持续建仓。若后续价格突破3.45–3.50港元且成交量持续放大，才能进一步验证中期资金回流。
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800 mb-5">
+<h3 class="font-bold text-sm mb-4">价格水位空间标尺</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center gap-2 rounded-lg p-3 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900">
+<div><span class="font-bold text-rose-700 dark:text-rose-300 text-sm">强阻力区</span><p class="text-xs text-gray-600 dark:text-gray-400 mt-1">3.750–4.030 HKD</p></div>
+<span class="text-xs text-rose-600 dark:text-rose-300">前期高位密集压力</span>
+</div>
+<div class="flex justify-between items-center gap-2 rounded-lg p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
+<div><span class="font-bold text-amber-700 dark:text-amber-300 text-sm">第一压力区</span><p class="text-xs text-gray-600 dark:text-gray-400 mt-1">3.325–3.450 HKD</p></div>
+<span class="text-xs text-amber-600 dark:text-amber-300">12月7日高点及MA200下方</span>
+</div>
+<div class="flex justify-between items-center gap-2 rounded-lg p-3 bg-primary-50 dark:bg-primary-950/40 border-2 border-primary-500">
+<div><span class="font-black text-primary-800 dark:text-primary-200 text-sm">最新收盘价</span><p class="text-lg font-black price-tag text-primary-700 dark:text-primary-300">3.220 HKD</p></div>
+<span class="text-xs text-primary-700 dark:text-primary-300">2026-12-07</span>
+</div>
+<div class="flex justify-between items-center gap-2 rounded-lg p-3 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900">
+<div><span class="font-bold text-emerald-700 dark:text-emerald-300 text-sm">第一支撑区</span><p class="text-xs text-gray-600 dark:text-gray-400 mt-1">3.080–3.150 HKD</p></div>
+<span class="text-xs text-emerald-600 dark:text-emerald-300">MA10/MA20附近</span>
+</div>
+<div class="flex justify-between items-center gap-2 rounded-lg p-3 bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600">
+<div><span class="font-bold text-gray-800 dark:text-gray-200 text-sm">强支撑 / 防守底线</span><p class="text-xs text-gray-600 dark:text-gray-400 mt-1">2.825–2.900 HKD</p></div>
+<span class="text-xs text-gray-600 dark:text-gray-300">区间最低及低位平台</span>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800">
+<h3 class="font-bold text-sm mb-3">关键价格锚点明细</h3>
+<div class="overflow-x-auto">
+<table class="text-xs sm:text-sm min-w-[650px]">
+<thead><tr><th>价格层级</th><th>港元</th><th>技术依据</th><th>相对现价</th></tr></thead>
+<tbody>
+<tr><td class="text-rose-600 font-bold">强阻力</td><td class="font-mono font-bold">3.750–4.030</td><td>11月13日高点4.030及前期成交密集区域</td><td class="text-rose-600">+16.46%至+25.16%</td></tr>
+<tr><td class="text-amber-600 font-bold">第一压力</td><td class="font-mono font-bold">3.325–3.450</td><td>12月7日高点3.325及MA200约3.45</td><td class="text-amber-600">+3.26%至+7.14%</td></tr>
+<tr><td class="text-primary-600 font-bold">最新收盘</td><td class="font-mono font-bold">3.220</td><td>12月7日实际收盘价</td><td>—</td></tr>
+<tr><td class="text-emerald-600 font-bold">第一支撑</td><td class="font-mono font-bold">3.080–3.150</td><td>短期均线区域与近期价格平台</td><td class="text-emerald-600">-4.35%至-2.17%</td></tr>
+<tr><td class="text-emerald-700 font-bold">强支撑</td><td class="font-mono font-bold">2.825–2.900</td><td>11月25日区间低点与超跌反弹起点</td><td class="text-emerald-600">-12.27%至-9.94%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3 leading-6">说明：支撑及压力为根据历史实际价格、均线快照与交易平台推导的观察区间，不是交易所保证有效的精确价位。MA60未取得可独立核验的同口径数值，因此不虚构MA60；以公开技术快照中的MA50作为辅助中期均线观察值。</p>
+</div>
+</section>
+
+<!-- STRATEGY -->
+<section id="strategy" x-data="{role:'all'}" data-aos="fade-up">
+<div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+<div class="flex items-center gap-3">
+<span class="w-9 h-9 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center"><i data-lucide="target" class="w-4 h-4 text-accent-600"></i></span>
+<h2 class="text-xl font-bold">四、未来情景推演与实战操作指引</h2>
+</div>
+<div class="flex flex-wrap gap-2 text-xs">
+<button @click="role='all'" :class="role==='all'?'bg-primary-500 text-white':'bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700'" class="rounded-full px-3 py-2">全部指引</button>
+<button @click="role='hold'" :class="role==='hold'?'bg-emerald-600 text-white':'bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700'" class="rounded-full px-3 py-2">我是持仓者</button>
+<button @click="role='wait'" :class="role==='wait'?'bg-primary-500 text-white':'bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700'" class="rounded-full px-3 py-2">我是观望者</button>
+</div>
+</div>
+
+<div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800 mb-5">
+<h3 class="font-bold text-sm mb-4">未来2–4周三情景推演矩阵</h3>
+<div class="overflow-x-auto">
+<table class="text-xs sm:text-sm min-w-[780px]">
+<thead><tr><th>情景</th><th>触发条件（价格+量能）</th><th>主观概率</th><th>潜在目标</th><th>操作动作</th></tr></thead>
+<tbody>
+<tr>
+<td class="font-bold text-emerald-600">乐观突破</td>
+<td>收盘有效站上3.450港元，连续2日成交量超过3.00亿股，并突破3.50港元</td>
+<td class="font-bold">25%</td>
+<td>3.750–4.030</td>
+<td>持仓者保留底仓；观望者等待突破确认后小仓位跟随</td>
+</tr>
+<tr>
+<td class="font-bold text-amber-600">中性震荡</td>
+<td>3.080–3.450港元之间运行，成交量维持1.30–2.80亿股，低位不出现持续放量破位</td>
+<td class="font-bold">50%</td>
+<td>3.100–3.450</td>
+<td>持仓者以区间管理仓位；观望者等待回踩企稳，不追高</td>
+</tr>
+<tr>
+<td class="font-bold text-rose-600">悲观破位</td>
+<td>收盘跌破3.080港元且成交量超过2.80亿股；或放量跌破2.825港元</td>
+<td class="font-bold">25%</td>
+<td>2.500–2.825</td>
+<td>主动降低仓位，等待重新站回关键平台后再评估</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3">以上概率为主观情景权重，合计100%，不是统计模型输出。目标区间为条件触发后的交易观察区域，不构成价格预测保证。</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-4 mb-5">
+<div x-show="role==='all'||role==='hold'" :class="role==='hold'?'md:col-span-2':''" class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-emerald-200 dark:border-emerald-900 card-interactive">
+<h3 class="font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-2 mb-4"><i data-lucide="briefcase" class="w-5 h-5"></i>已持仓投资者操作指南</h3>
+<div class="space-y-4 text-sm text-gray-600 dark:text-gray-300 leading-7">
+<div>
+<strong class="text-emerald-600">① 3.080–3.150港元：第一防守区域</strong>
+<p>若回踩该区间后成交量收缩、出现止跌K线，可继续观察，不必因为单日波动机械清仓。但如果放量收盘跌破3.080港元，应首先减掉短线交易仓位。</p>
+</div>
+<div>
+<strong class="text-emerald-600">② 3.325–3.450港元：反弹减仓与确认区域</strong>
+<p>反弹至该区域若成交量不能持续增加，出现长上影或放量滞涨，可考虑减仓20%–30%，降低反弹失败风险。若放量站稳3.450港元，则不宜过早全部卖出。</p>
+</div>
+<div>
+<strong class="text-amber-600">③ 3.750–4.030港元：中期强压力区</strong>
+<p>若股价反弹至该区间，必须观察成交量、公司订单和供应链审批是否同步改善。若出现放量冲高回落，应优先锁定部分收益。</p>
+</div>
+<div>
+<strong class="text-rose-600">④ 2.825港元：硬性风险观察线</strong>
+<p>若收盘有效跌破2.825港元，意味着近一个月低位反弹结构失效，应大幅降低仓位，避免将交易性持仓转化为被动长期套牢。</p>
+</div>
+</div>
+</div>
+
+<div x-show="role==='all'||role==='wait'" :class="role==='wait'?'md:col-span-2':''" class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-primary-200 dark:border-primary-900 card-interactive">
+<h3 class="font-bold text-primary-700 dark:text-primary-300 flex items-center gap-2 mb-4"><i data-lucide="eye" class="w-5 h-5"></i>未持仓 / 观望者操作指南</h3>
+<div class="space-y-4 text-sm text-gray-600 dark:text-gray-300 leading-7">
+<div>
+<strong class="text-primary-600">① 左侧观察：3.080–3.150港元</strong>
+<p>股价回踩该区域，成交量缩减至近期较低水平，且没有连续放量长阴时，可观察是否出现止跌反转信号。只有在企稳确认后才考虑小仓位试探，不建议提前重仓抄底。</p>
+</div>
+<div>
+<strong class="text-primary-600">② 右侧确认：3.450–3.500港元</strong>
+<p>收盘有效突破3.450港元，连续两日成交量达到或超过3亿股，且恒生科技指数不出现同步大幅下跌，可考虑小仓位右侧跟随。若进一步站稳3.500港元，中期趋势确认程度提高。</p>
+</div>
+<div>
+<strong class="text-amber-600">③ 不宜追高：3.325–3.450港元压力带</strong>
+<p>在没有有效突破MA200附近压力的情况下，不宜因单日上涨4%–5%就追涨。尤其在3.450港元附近出现成交量放大但收盘走弱时，应等待回踩确认。</p>
+</div>
+<div>
+<strong class="text-rose-600">④ 风险控制：2.825港元下方不做盲目补仓</strong>
+<p>若跌破2.825港元且成交量扩大，意味着低位支撑失效。应等待新平台形成，不应以摊低成本为理由持续加仓。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800 mb-5">
+<h3 class="font-bold text-sm mb-4">交易执行计划：价格与量能双重确认</h3>
+<div class="overflow-x-auto">
+<table class="text-xs sm:text-sm min-w-[650px]">
+<thead><tr><th>交易动作</th><th>价格条件</th><th>量能条件</th><th>参考仓位</th><th>纪律</th></tr></thead>
+<tbody>
+<tr><td class="text-emerald-600 font-bold">试探性建仓</td><td>3.080–3.150</td><td>缩量企稳、出现反转K线</td><td>5%–10%</td><td>失守3.080暂停加仓</td></tr>
+<tr><td class="text-primary-600 font-bold">右侧加仓</td><td>站稳3.450–3.500</td><td>连续2日放量至3亿股以上</td><td>追加5%–10%</td><td>跌回突破区及时复核</td></tr>
+<tr><td class="text-amber-600 font-bold">反弹减仓</td><td>3.325–3.450</td><td>放量滞涨、长上影</td><td>减仓20%–30%</td><td>防止反弹失败</td></tr>
+<tr><td class="text-rose-600 font-bold">风险退出</td><td>收盘跌破2.825</td><td>放量下跌</td><td>显著降低仓位</td><td>等待重新构筑平台</td></tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3">仓位比例为账户总资产的参考比例，不是对所有投资者适用的统一配置。应结合成本、风险承受能力、流动性和投资期限调整。</p>
+</div>
+
+<div class="rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 p-5 sm:p-6">
+<h3 class="font-bold text-rose-700 dark:text-rose-300 flex items-center gap-2 mb-4"><i data-lucide="shield-alert" class="w-5 h-5"></i>核心证伪与风控红线</h3>
+<div class="grid md:grid-cols-2 gap-5 text-sm text-rose-900 dark:text-rose-200 leading-7">
+<div>
+<strong>1. 技术面证伪</strong>
+<p>有效跌破2.825港元，意味着本轮反弹的核心低位支撑失效；如果同时出现放量下跌，应重新评估中期趋势，而不是仅将其视作正常回调。</p>
+</div>
+<div>
+<strong>2. 供应链基本面证伪</strong>
+<p>BIS审批出现实质性否决、核心芯片持续断供、客户量产交付延迟，或管理层披露库存不足以维持生产，均可能导致当前供应链修复预期失效。</p>
+</div>
+<div>
+<strong>3. 商业化兑现证伪</strong>
+<p>比亚迪相关供应份额无法兑现、重要客户定点未能转化为量产出货、机器人业务长期不能形成实际订单，均会削弱未来增长估值。</p>
+</div>
+<div>
+<strong>4. 财务与资金证伪</strong>
+<p>收入增速明显下降、亏损持续扩大、经营现金流持续恶化，或者股价反弹时成交量持续萎缩、下跌时连续放量，应下调投资判断。</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CATALYST TRACKER -->
+<section id="catalysts" data-aos="fade-up">
+<div class="flex items-center gap-3 mb-5">
+<span class="w-9 h-9 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center"><i data-lucide="calendar-clock" class="w-4 h-4 text-accent-600"></i></span>
+<h2 class="text-xl font-bold">五、未来关键催化剂与跟踪清单</h2>
+</div>
+<div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800">
+<div class="space-y-5">
+<div class="flex gap-4">
+<div class="w-10 h-10 shrink-0 rounded-xl bg-orange-100 dark:bg-orange-950 flex items-center justify-center text-orange-600"><i data-lucide="cpu"></i></div>
+<div>
+<p class="font-bold text-sm">BIS芯片出口审批结果</p>
+<p class="text-xs text-gray-500 mt-1">未来1–3个月重点跟踪</p>
+<p class="text-sm text-gray-600 dark:text-gray-300 mt-2 leading-6">关注J6P及其他核心芯片审批是否最终完成，境外先进制程供应安排是否稳定，以及是否对客户交付产生实际影响。</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 shrink-0 rounded-xl bg-blue-100 dark:bg-blue-950 flex items-center justify-center text-blue-600"><i data-lucide="car"></i></div>
+<div>
+<p class="font-bold text-sm">比亚迪天神之眼供应链份额</p>
+<p class="text-xs text-gray-500 mt-1">关注月度出货及车型量产进度</p>
+<p class="text-sm text-gray-600 dark:text-gray-300 mt-2 leading-6">跟踪券商报告提及的约70%供应份额能否通过公司公告、客户车型搭载及实际芯片出货得到验证，重点关注是否进入天神之眼B供应链。</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-100 dark:bg-emerald-950 flex items-center justify-center text-emerald-600"><i data-lucide="bot"></i></div>
+<div>
+<p class="font-bold text-sm">具身智能与机器人业务商业化</p>
+<p class="text-xs text-gray-500 mt-1">关注2027年产品落地</p>
+<p class="text-sm text-gray-600 dark:text-gray-300 mt-2 leading-6">HoloBrain-0.5和HoloMotion-2体现技术研发延伸。需要进一步跟踪机器人芯片订单、客户合作、授权收入与规模化交付。</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 shrink-0 rounded-xl bg-purple-100 dark:bg-purple-950 flex items-center justify-center text-purple-600"><i data-lucide="chart-no-axes-combined"></i></div>
+<div>
+<p class="font-bold text-sm">经营现金流及盈利拐点</p>
+<p class="text-xs text-gray-500 mt-1">下一份业绩报告重点核验</p>
+<p class="text-sm text-gray-600 dark:text-gray-300 mt-2 leading-6">重点关注收入增速、毛利率、研发费用率、调整后净亏损和经营现金流，判断收入增长是否真正转化为经营杠杆。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0b0f15]">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-4 text-xs text-gray-500 dark:text-gray-400 leading-6">
+<h3 class="font-bold text-gray-800 dark:text-gray-200 text-sm">数据来源与核验依据</h3>
+<div class="grid md:grid-cols-2 gap-3">
+<div class="p-3 rounded-lg bg-gray-50 dark:bg-gray-800">
+<strong class="text-gray-800 dark:text-gray-200">1. 个股历史行情</strong>
+<p>Yahoo Finance：09660.HK历史行情，包含开盘、最高、最低、收盘和成交量。</p>
+<a class="source-link" href="https://finance.yahoo.com/quote/9660.HK/history/" target="_blank" rel="noopener">查看Yahoo Finance历史数据</a>
+</div>
+<div class="p-3 rounded-lg bg-gray-50 dark:bg-gray-800">
+<strong class="text-gray-800 dark:text-gray-200">2. 港股基准指数</strong>
+<p>恒生指数历史行情及恒生科技指数历史行情。</p>
+<a class="source-link" href="https://finance.yahoo.com/quote/%5EHSI/history/" target="_blank" rel="noopener">恒生指数历史数据</a><br>
+<a class="source-link" href="https://www.investing.com/indices/hang-seng-tech-historical-data" target="_blank" rel="noopener">恒生科技指数历史数据</a>
+</div>
+<div class="p-3 rounded-lg bg-gray-50 dark:bg-gray-800">
+<strong class="text-gray-800 dark:text-gray-200">3. 技术指标与分析师观点</strong>
+<p>Investing.com：RSI、MACD、均线、Bernstein评级调整及机构目标价。</p>
+<a class="source-link" href="https://www.investing.com/equities/horizon-robotics-technical" target="_blank" rel="noopener">查看技术分析</a><br>
+<a class="source-link" href="https://www.investing.com/equities/horizon-robotics-consensus-estimates" target="_blank" rel="noopener">查看机构评级</a>
+</div>
+<div class="p-3 rounded-lg bg-gray-50 dark:bg-gray-800">
+<strong class="text-gray-800 dark:text-gray-200">4. 公司新闻及公告</strong>
+<p>地平线官方新闻、产品发布、BIS回应和月度证券变动信息。</p>
+<a class="source-link" href="https://www.horizon.auto/news" target="_blank" rel="noopener">地平线官方新闻</a><br>
+<a class="source-link" href="https://www.financialfilings.com/companies/horizon-robotics/2026/" target="_blank" rel="noopener">2026年公司公告索引</a>
+</div>
+<div class="p-3 rounded-lg bg-gray-50 dark:bg-gray-800">
+<strong class="text-gray-800 dark:text-gray-200">5. BIS供应链新闻</strong>
+<p>管理层对芯片库存、审批进度及供应风险的回应。</p>
+<a class="source-link" href="https://autonews.gasgoo.com/articles/icv/horizon-robotics-yu-kai-responds-to-bis-new-rules-2127785502480465921" target="_blank" rel="noopener">Gasgoo相关报道</a><br>
+<a class="source-link" href="https://www.eastfrontier.com/2026/12/02/horizon-robotics-says-chip-inventory-covers-four-to-six-months-under-us-rule/" target="_blank" rel="noopener">BIS与库存分析</a>
+</div>
+<div class="p-3 rounded-lg bg-gray-50 dark:bg-gray-800">
+<strong class="text-gray-800 dark:text-gray-200">6. 12月7日机构观点</strong>
+<p>Citi关于芯片供应保障、比亚迪供应链份额及城市NOA市场份额的研究摘要。</p>
+<a class="source-link" href="https://secure.aastocks.com/en/mobile/News.aspx?NewsID=NOW.1558330&NewsSource=HK6&NewsType=" target="_blank" rel="noopener">AASTOCKS研究摘要</a>
+</div>
+</div>
+<div class="border-t border-gray-200 dark:border-gray-700 pt-4">
+<p><strong class="text-gray-800 dark:text-gray-200">分析基准：</strong>2026年11月6日至12月7日。12月8日为报告生成日，采用12月7日最新完整收盘行情。股票价格、成交量采用公开历史行情；均线及技术指标采用2026年12月7日公开技术分析快照。</p>
+<p><strong class="text-gray-800 dark:text-gray-200">币种说明：</strong>股票价格及交易区间均为港元（HKD）；公司财务数据使用人民币（RMB）；成交量以股为单位。</p>
+<p><strong class="text-gray-800 dark:text-gray-200">数据限制：</strong>个别网站历史行情可能存在延迟、供应商口径差异或复权处理差异。恒生科技指数期初比较值为反推近似值。机构调研数据不等同于公司正式披露。技术位为分析推导，不是交易所公布的固定价格。</p>
+<p><strong class="text-gray-800 dark:text-gray-200">免责声明：</strong>本报告仅为基于公开资料的市场研究、量价分析和情景推演，不构成投资建议、证券买卖邀约或收益保证。港股市场波动较大，科技成长类公司估值和经营预期存在较高不确定性。投资者应独立判断，审慎控制仓位和风险。</p>
+<p class="text-center pt-4">地平线机器人-W（09660.HK）· 最新走势归因与操作指引 · 2026-12-08</p>
+</div>
+</div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+const y=document.documentElement.scrollTop||document.body.scrollTop;
+const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+const p=document.getElementById('progressBar');
+if(p)p.style.width=(h>0?y/h*100:0)+'%';
+});
+document.addEventListener('DOMContentLoaded',()=>{
+syncThemeIcons();
+if(window.lucide)lucide.createIcons();
+if(window.AOS)AOS.init({duration:450,once:true,offset:30});
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>

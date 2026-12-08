@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地平线机器人-W（09660）最新动态全景追踪 · 截至 2026-12-08</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: 'hsl(20, 90%, 95%)', 100: 'hsl(20, 90%, 85%)', 200: 'hsl(20, 90%, 75%)',
+          300: 'hsl(20, 90%, 65%)', 400: 'hsl(20, 90%, 55%)', 500: 'hsl(20, 90%, 50%)',
+          600: 'hsl(20, 90%, 45%)', 700: 'hsl(20, 90%, 35%)', 800: 'hsl(20, 90%, 25%)', 900: 'hsl(20, 90%, 15%)', 950: 'hsl(20, 90%, 10%)'
+        },
+        accent: {
+          50: 'hsl(30, 85%, 95%)', 100: 'hsl(30, 85%, 85%)', 200: 'hsl(30, 85%, 75%)',
+          300: 'hsl(30, 85%, 65%)', 400: 'hsl(30, 85%, 60%)', 500: 'hsl(30, 85%, 55%)',
+          600: 'hsl(30, 85%, 50%)', 700: 'hsl(30, 85%, 40%)', 800: 'hsl(30, 85%, 30%)', 900: 'hsl(30, 85%, 20%)', 950: 'hsl(30, 85%, 10%)'
+        }
+      }
+    }
+  }
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>
+html { scroll-behavior: smooth; }
+section[id], article[id], div[id^="card-"] { scroll-margin-top: 84px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive { transition: all 0.2s ease-out; }
+.btn-interactive:hover { transform: scale(1.05); }
+.btn-interactive:active { transform: scale(0.95); }
+.card-interactive { transition: all 0.28s ease-out; }
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.14);
+}
+.dark .card-interactive:hover {
+  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.48);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.75rem 0.85rem; border-bottom: 1px solid hsl(0, 0%, 90%); }
+.dark th, .dark td { border-bottom-color: rgba(255, 255, 255, 0.08); }
+.impact-bar { height: 8px; border-radius: 999px; background: hsl(0, 0%, 90%); overflow: hidden; }
+.dark .impact-bar { background: rgba(255, 255, 255, 0.12); }
+.impact-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, hsl(20, 90%, 55%), hsl(30, 85%, 55%));
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#mobileMenu { display: none; }
+@media (min-width: 768px) { #mobileMenu { display: none !important; } }
+@media (max-width: 767px) { #mobileMenu.mobile-menu-open { display: block !important; } }
+</style>
+<script>
+(function initTheme() {
+  const inIframe = window.self !== window.top;
+  if (inIframe || window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+})();
+
+function syncThemeIcons() {
+  const isDark = document.documentElement.classList.contains('dark');
+  const sun = document.getElementById('sunIcon');
+  const moon = document.getElementById('moonIcon');
+  if (sun) sun.style.display = isDark ? 'block' : 'none';
+  if (moon) moon.style.display = isDark ? 'none' : 'block';
+}
+
+function toggleDarkMode() {
+  document.documentElement.classList.toggle('dark');
+  syncThemeIcons();
+}
+
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  if (menu) menu.classList.toggle('mobile-menu-open');
+}
+</script>
+</head>
+<body class="bg-gray-50 dark:bg-[#0f1419] text-gray-900 dark:text-gray-100 min-h-screen transition-colors duration-200">
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+
+<!-- Header -->
+<header class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur-md bg-white/90 dark:bg-[#111827]/90 border-b border-primary-500/20 dark:border-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-primary-500 shrink-0"></span>
+        <h1 class="text-sm sm:text-lg font-bold text-primary-700 dark:text-primary-300 truncate">地平线机器人-W · 最新动态</h1>
+      </div>
+      <nav class="hidden md:flex items-center space-x-6">
+        <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+        <a href="#company" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">公司Top3</a>
+        <a href="#industry" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业Top3</a>
+        <a href="#macro" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">宏观政策Top3</a>
+        <a href="#matrix" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">催化矩阵</a>
+      </nav>
+      <div class="flex items-center space-x-2">
+        <button onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="菜单">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+        <button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="切换暗色模式">
+          <i data-lucide="sun" id="sunIcon" class="w-4 h-4" style="display:none"></i>
+          <i data-lucide="moon" id="moonIcon" class="w-4 h-4" style="display:block"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-800 max-h-[calc(100vh-80px)] overflow-y-auto">
+      <nav class="flex flex-col space-y-2.5">
+        <a href="#overview" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">总览</a>
+        <a href="#company" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">公司Top3</a>
+        <a href="#industry" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">行业Top3</a>
+        <a href="#macro" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">宏观政策Top3</a>
+        <a href="#matrix" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">催化矩阵</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="pt-20 sm:pt-24 pb-16">
+
+<!-- ========== HERO / OVERVIEW ========== -->
+<section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-10 shadow-sm border border-primary-100 dark:border-gray-800">
+    <div class="flex flex-wrap items-center gap-2.5 mb-4">
+      <span class="px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-xs font-semibold font-mono">09660.HK</span>
+      <span class="px-3 py-1 rounded-full bg-accent-100 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300 text-xs font-semibold">智能驾驶芯片 · 具身智能</span>
+      <span class="px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-semibold flex items-center gap-1 border border-transparent dark:border-gray-700">
+        <i data-lucide="calendar" class="w-3 h-3"></i> 近30日 · 截至 2026-12-08
+      </span>
+    </div>
+
+    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">地平线机器人（Horizon Robotics）</h2>
+    <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-6 max-w-4xl">
+      近30日核心叙事从<strong class="text-primary-600 dark:text-primary-400">“芯片供应担忧压制估值”</strong>转向<strong class="text-accent-600 dark:text-accent-400">“双重保障路径确认 + 机器人业务爆发验证”</strong>。花旗与大摩先后指出旗舰芯片CCATS实质审查已完成、IP授权模式可并行保供；子公司地瓜机器人于DDC2026宣布累计出货突破1000万颗、开发者超25万，并规划2027上半年三款旭日7系列芯片（最高100TOPS）。同时HoloBrain-0.5与HoloMotion-2相继落地，完成“感知-操作-全身控制”基座闭环。股价从历史低位反弹，机构目标价区间8.7–10.5港元。
+    </p>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">近期收盘（约）</div>
+        <div class="text-lg font-bold text-primary-700 dark:text-primary-300">~3.22–3.30</div>
+        <div class="text-[10px] text-gray-400 mt-0.5">港元 · 12月上旬</div>
+      </div>
+      <div class="rounded-xl p-3.5 bg-accent-50/70 dark:bg-gray-800/80 border border-accent-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">花旗目标价</div>
+        <div class="text-lg font-bold text-accent-700 dark:text-accent-300">10.5</div>
+        <div class="text-[10px] text-gray-400 mt-0.5">港元 · 买入/高风险</div>
+      </div>
+      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">大摩目标价</div>
+        <div class="text-lg font-bold text-primary-700 dark:text-primary-300">8.7</div>
+        <div class="text-[10px] text-gray-400 mt-0.5">港元 · 增持</div>
+      </div>
+      <div class="rounded-xl p-3.5 bg-accent-50/70 dark:bg-gray-800/80 border border-accent-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">地瓜芯片累计出货</div>
+        <div class="text-lg font-bold text-accent-700 dark:text-accent-300">>1000万</div>
+        <div class="text-[10px] text-gray-400 mt-0.5">颗 · DDC2026披露</div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-400">
+      <span class="inline-flex items-center gap-1"><i data-lucide="info" class="w-3 h-3"></i> 数据截至2026-12-08，来源：港交所公告、花旗/大摩研报、公司官网及主流财经媒体</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 公司层 Top3 ========== -->
+<section id="company" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center">
+      <i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+    </div>
+    <div>
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white">公司层关键催化 · Top3</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400">直接影响基本面与估值的公司自身事件</p>
+    </div>
+  </div>
+
+  <div class="grid gap-5">
+    <!-- Card 1 -->
+    <article class="card-interactive bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 border border-gray-100 dark:border-gray-800 shadow-sm" data-aos="fade-up">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-xs font-semibold">#1</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 font-mono">2026-12-07</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-gray-500 dark:text-gray-400">影响力</span>
+          <div class="impact-bar w-24"><div class="impact-fill" style="width: 92%"></div></div>
+          <span class="text-xs font-bold text-primary-600 dark:text-primary-400">9.2</span>
+        </div>
+      </div>
+      <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">地瓜机器人DDC2026：累计出货破千万 + 旭日7系列规划</h4>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+        在上海举行的DDC2026地瓜机器人开发者大会上，CEO王丛披露：旭日系列芯片累计出货突破<strong>1000万颗</strong>，覆盖下游机器人品类超100种，全球开发者规模突破<strong>25万</strong>（覆盖42个国家和地区）；出货量同比增长约180%，客户数量增长约200%。国内约六至七成具身智能客户采用S100及S600。公司计划2027年上半年集中推出三款旭日7系列芯片（7M/7H/7P），算力覆盖16–100 TOPS，搭载新一代BPU IP，面向专用机器人、智能硬件及通用具身智能场景。同时提出“Agentic Making”开发范式。
+      </p>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">来源：公司公开披露 / 新浪科技 / 北京商报 2026-12-07</span>
+        <span class="px-2 py-1 rounded bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300">机器人业务放量验证</span>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="card-interactive bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 border border-gray-100 dark:border-gray-800 shadow-sm" data-aos="fade-up">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-xs font-semibold">#2</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 font-mono">2026-12-04 / 12-07</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-gray-500 dark:text-gray-400">影响力</span>
+          <div class="impact-bar w-24"><div class="impact-fill" style="width: 88%"></div></div>
+          <span class="text-xs font-bold text-primary-600 dark:text-primary-400">8.8</span>
+        </div>
+      </div>
+      <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">花旗 & 大摩双双确认芯片供应“双重保障路径”</h4>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+        <strong>花旗（12-07）</strong>：地平线正积极申请旗舰芯片（含7nm J6P）CCATS备案，实质审查已成功完成，仅余最终行政签发；5nm等更先进节点可通过国内外中介IC设计公司结构安排继续取得。估算地平线在比亚迪「天神之眼C」每月ADAS芯片份额已从2026年初约20%升至年底约70%，并有望进入「天神之眼B」。给予「买入/高风险」、目标价<strong>10.5港元</strong>。<br>
+        <strong>大摩（12-04）</strong>：市场对供应中断的担忧已过度定价。占出货约九成的旗舰芯片已通过实质分类审查，正式CCATS签发为近期关键催化剂；采用类似ARM/Android的IP授权模式为J6P/Starry 6P提供并行供应路径。维持「增持」、目标价<strong>8.7港元</strong>。
+      </p>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">来源：AAStocks / 花旗研报 / 大摩研报 2026-12-04至12-07</span>
+        <span class="px-2 py-1 rounded bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300">估值核心压制因素缓解</span>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="card-interactive bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 border border-gray-100 dark:border-gray-800 shadow-sm" data-aos="fade-up">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-xs font-semibold">#3</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 font-mono">2026-11-24 / 12-01</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-gray-500 dark:text-gray-400">影响力</span>
+          <div class="impact-bar w-24"><div class="impact-fill" style="width: 85%"></div></div>
+          <span class="text-xs font-bold text-primary-600 dark:text-primary-400">8.5</span>
+        </div>
+      </div>
+      <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">具身智能基座闭环：HoloBrain-0.5 + HoloMotion-2 真机验证</h4>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+        11月24日发布跨本体操作基座<strong>HoloBrain-0.5</strong>（开源代码与权重，覆盖15种构型、超1万小时数据）；12月1日发布生成式全身控制基座<strong>HoloMotion-2</strong>（支持稀疏时空指令，同一模型可处理稠密轨迹与稀疏关键点）。二者在宇树G1上联合验证：开冰箱取饮料成功率80%、衣物搬运递送85%（各20次测试）。创始人余凯12月1日公开表示，公司拥有4–6个月芯片库存缓冲，预计1–3个月内获批，整体无供应中断风险。
+      </p>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">来源：地平线官网 / 技术报告 / 长桥 2026-11-24至12-03</span>
+        <span class="px-2 py-1 rounded bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300">技术底座完善 · 情绪催化</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ========== 行业层 Top3 ========== -->
+<section id="industry" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-10 h-10 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center">
+      <i data-lucide="cpu" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+    </div>
+    <div>
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white">行业层关键催化 · Top3</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400">智驾与具身智能产业链动态</p>
+    </div>
+  </div>
+
+  <div class="grid gap-5">
+    <article class="card-interactive bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 border border-gray-100 dark:border-gray-800 shadow-sm" data-aos="fade-up">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 text-xs font-semibold">#1</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 font-mono">2026年10月数据</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-gray-500 dark:text-gray-400">影响力</span>
+          <div class="impact-bar w-24"><div class="impact-fill" style="width: 80%"></div></div>
+          <span class="text-xs font-bold text-accent-600 dark:text-accent-400">8.0</span>
+        </div>
+      </div>
+      <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">城市NOA软件装机市占持续扩张</h4>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+        花旗研报引用数据：2026年10月城市NOA软件装机市占方面，小米、华为、地平线、小鹏分别按月上升2.7、2.5、1.9、1.1个百分点；特斯拉因零售销售下滑按月下降约10.8个百分点。地平线在自主品牌ADAS及城区NOA芯片份额维持领先或前列地位，受益于英伟达ADAS芯片市占预期下降的替代空间。
+      </p>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">来源：花旗研报 2026-12-07</span>
+      </div>
+    </article>
+
+    <article class="card-interactive bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 border border-gray-100 dark:border-gray-800 shadow-sm" data-aos="fade-up">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 text-xs font-semibold">#2</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 font-mono">2026-11-27</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-gray-500 dark:text-gray-400">影响力</span>
+          <div class="impact-bar w-24"><div class="impact-fill" style="width: 75%"></div></div>
+          <span class="text-xs font-bold text-accent-600 dark:text-accent-400">7.5</span>
+        </div>
+      </div>
+      <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">舱驾融合芯片与车载智能操作平台推进</h4>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+        在2026新汽车年会上，地平线市场副总裁陈遥介绍技术布局正从辅助驾驶延伸至座舱，推出舱驾融合芯片和车载智能操作平台，相关产品计划于2026年第四季度量产。公司同时入选2026新汽车年度智驾先锋优秀案例。这与此前Starry系列单芯片舱驾一体路线形成呼应。
+      </p>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">来源：财闻网等 2026-11-27</span>
+      </div>
+    </article>
+
+    <article class="card-interactive bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 border border-gray-100 dark:border-gray-800 shadow-sm" data-aos="fade-up">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 text-xs font-semibold">#3</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 font-mono">2026 H1 数据回顾</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-gray-500 dark:text-gray-400">影响力</span>
+          <div class="impact-bar w-24"><div class="impact-fill" style="width: 70%"></div></div>
+          <span class="text-xs font-bold text-accent-600 dark:text-accent-400">7.0</span>
+        </div>
+      </div>
+      <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">自主品牌ADAS芯片份额突破50%（H1回顾）</h4>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+        据公司及第三方数据，2026年上半年地平线在中国市场自主品牌乘用车基础辅助驾驶解决方案（ADAS）市场份额达到约50%，首次突破半数并创历史新高；城区NOA相关芯片份额亦显著提升。H1营收约20.5亿元人民币，同比增长约33%，毛利率约66%。授权与服务业务增速显著高于产品解决方案。
+      </p>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">来源：公司中期业绩 / 国信等研报</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ========== 宏观政策 Top3 ========== -->
+<section id="macro" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-10 h-10 rounded-xl bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+      <i data-lucide="globe-2" class="w-5 h-5 text-gray-700 dark:text-gray-300"></i>
+    </div>
+    <div>
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white">宏观与政策层 · Top3</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400">出口管制与供应链政策影响</p>
+    </div>
+  </div>
+
+  <div class="grid gap-5">
+    <article class="card-interactive bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 border border-gray-100 dark:border-gray-800 shadow-sm" data-aos="fade-up">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-xs font-semibold">#1</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 font-mono">2026-11-16 / 11-23</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-gray-500 dark:text-gray-400">影响力</span>
+          <div class="impact-bar w-24"><div class="impact-fill" style="width: 82%"></div></div>
+          <span class="text-xs font-bold text-gray-600 dark:text-gray-300">8.2</span>
+        </div>
+      </div>
+      <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">美国BIS远程算力新规 + Jetson出口管制讨论</h4>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+        11月16日前后，美国商务部工业与安全局（BIS）发布限制中国企业远程使用海外先进算力的新规。11月23日路透报道，白宫国安会与FCC讨论是否将英伟达用于机器人与无人机的Jetson芯片纳入对华出口管制。市场一度将此解读为“国产替代”催化，但管制仍处讨论阶段，型号与算力门槛未定，且车用DRIVE系列芯片未被明确提及。地平线方面强调自身规格远低于数据中心AI芯片限制目标，并已有库存缓冲。
+      </p>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">来源：Reuters / BIS / 长桥研究 2026-11</span>
+      </div>
+    </article>
+
+    <article class="card-interactive bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 border border-gray-100 dark:border-gray-800 shadow-sm" data-aos="fade-up">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-xs font-semibold">#2</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 font-mono">2026-12-01</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-gray-500 dark:text-gray-400">影响力</span>
+          <div class="impact-bar w-24"><div class="impact-fill" style="width: 78%"></div></div>
+          <span class="text-xs font-bold text-gray-600 dark:text-gray-300">7.8</span>
+        </div>
+      </div>
+      <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">创始人余凯：4–6个月库存，无供应中断风险</h4>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+        余凯通过社交媒体公开表态：公司拥有一定库存，部分芯片可供应4个月、部分6个月，部分仍在持续出货，整体不存在供应切断；对在新出口管制框架下获得批准保持乐观，预计1–3个月可完成。此表态与后续花旗、大摩对CCATS进度的核实形成呼应，显著缓解市场对供应链中断的定价。
+      </p>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">来源：公司创始人公开表态 / GlobalChinaEV 2026-12-01</span>
+      </div>
+    </article>
+
+    <article class="card-interactive bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 border border-gray-100 dark:border-gray-800 shadow-sm" data-aos="fade-up">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-xs font-semibold">#3</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 font-mono">2026-12-03</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-gray-500 dark:text-gray-400">影响力</span>
+          <div class="impact-bar w-24"><div class="impact-fill" style="width: 45%"></div></div>
+          <span class="text-xs font-bold text-gray-600 dark:text-gray-300">4.5</span>
+        </div>
+      </div>
+      <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">港交所月报表：2026年11月股份无变动</h4>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+        公司公告2026年11月A类、B类法定/注册股份及已发行股份均无变动；B类库存股份约8016.18万股，符合25%最低公众持股量要求。股份期权期末结存为0；股权激励计划可用授权额度对应约3.39亿股B类普通股。4.50亿美元2027年到期零息可换股债券余额无变动，转换价5.55港元。
+      </p>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">来源：港交所 / 新浪财经 2026-12-03</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ========== 催化矩阵 ========== -->
+<section id="matrix" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center">
+      <i data-lucide="layout-grid" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+    </div>
+    <div>
+      <h3 class="text-xl font-bold text-gray-900 dark:text-white">关键催化矩阵与传导框架</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400">公司—行业—宏观三层联动</p>
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 border border-gray-100 dark:border-gray-800 shadow-sm overflow-x-auto">
+    <table class="min-w-full text-sm">
+      <thead>
+        <tr class="text-left text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
+          <th class="py-3 pr-4 font-semibold">层级</th>
+          <th class="py-3 pr-4 font-semibold">事件</th>
+          <th class="py-3 pr-4 font-semibold">时间</th>
+          <th class="py-3 pr-4 font-semibold">传导路径</th>
+          <th class="py-3 font-semibold">预期影响</th>
+        </tr>
+      </thead>
+      <tbody class="text-gray-700 dark:text-gray-200">
+        <tr>
+          <td class="py-3 pr-4 font-medium text-primary-600 dark:text-primary-400">公司</td>
+          <td class="py-3 pr-4">地瓜出货破千万 + 旭日7规划</td>
+          <td class="py-3 pr-4 whitespace-nowrap">12-07</td>
+          <td class="py-3 pr-4">机器人业务收入弹性验证 → 多元化叙事强化</td>
+          <td class="py-3 text-green-600 dark:text-green-400">正面 · 中高</td>
+        </tr>
+        <tr>
+          <td class="py-3 pr-4 font-medium text-primary-600 dark:text-primary-400">公司</td>
+          <td class="py-3 pr-4">CCATS实质审查完成（花旗/大摩）</td>
+          <td class="py-3 pr-4 whitespace-nowrap">12-04/07</td>
+          <td class="py-3 pr-4">供应风险定价下行 → 估值修复空间打开</td>
+          <td class="py-3 text-green-600 dark:text-green-400">正面 · 高</td>
+        </tr>
+        <tr>
+          <td class="py-3 pr-4 font-medium text-primary-600 dark:text-primary-400">公司</td>
+          <td class="py-3 pr-4">HoloBrain/HoloMotion真机闭环</td>
+          <td class="py-3 pr-4 whitespace-nowrap">11-24/12-01</td>
+          <td class="py-3 pr-4">技术底座完善 → 具身智能客户拓展与生态粘性</td>
+          <td class="py-3 text-green-600 dark:text-green-400">正面 · 中</td>
+        </tr>
+        <tr>
+          <td class="py-3 pr-4 font-medium text-accent-600 dark:text-accent-400">行业</td>
+          <td class="py-3 pr-4">城市NOA市占提升</td>
+          <td class="py-3 pr-4 whitespace-nowrap">10月数据</td>
+          <td class="py-3 pr-4">份额巩固 → 与英伟达替代逻辑共振</td>
+          <td class="py-3 text-green-600 dark:text-green-400">正面 · 中</td>
+        </tr>
+        <tr>
+          <td class="py-3 pr-4 font-medium text-gray-600 dark:text-gray-300">宏观</td>
+          <td class="py-3 pr-4">BIS新规 + Jetson管制讨论</td>
+          <td class="py-3 pr-4 whitespace-nowrap">11月中下旬</td>
+          <td class="py-3 pr-4">短期情绪波动 → 中长期强化国产替代预期</td>
+          <td class="py-3 text-amber-600 dark:text-amber-400">中性偏正 · 中</td>
+        </tr>
+        <tr>
+          <td class="py-3 pr-4 font-medium text-gray-600 dark:text-gray-300">宏观</td>
+          <td class="py-3 pr-4">正式CCATS签发时间表</td>
+          <td class="py-3 pr-4 whitespace-nowrap">待定（近期关键）</td>
+          <td class="py-3 pr-4">最终行政确认 → 供应担忧彻底消退</td>
+          <td class="py-3 text-green-600 dark:text-green-400">正面 · 高（待触发）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-6 grid sm:grid-cols-2 gap-4">
+    <div class="rounded-xl p-4 bg-primary-50/60 dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800/40">
+      <h5 class="font-semibold text-primary-800 dark:text-primary-300 mb-2 flex items-center gap-2"><i data-lucide="trending-up" class="w-4 h-4"></i> 正向催化优先级</h5>
+      <ol class="text-sm text-gray-700 dark:text-gray-300 space-y-1 list-decimal list-inside">
+        <li>正式CCATS签发或明确时间表</li>
+        <li>比亚迪天神之眼B正式进入供应</li>
+        <li>地瓜旭日7系列量产节奏与客户定点</li>
+        <li>舱驾融合芯片Q4量产落地验证</li>
+      </ol>
+    </div>
+    <div class="rounded-xl p-4 bg-gray-100 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700">
+      <h5 class="font-semibold text-gray-800 dark:text-gray-200 mb-2 flex items-center gap-2"><i data-lucide="alert-triangle" class="w-4 h-4"></i> 需持续跟踪的风险</h5>
+      <ul class="text-sm text-gray-700 dark:text-gray-300 space-y-1 list-disc list-inside">
+        <li>J6P实际放量节奏是否达预期</li>
+        <li>大客户自研芯片分流压力</li>
+        <li>美国出口管制最终细则范围</li>
+        <li>具身智能行业资本与订单退潮程度</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 总结 ========== -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 mb-10" data-aos="fade-up">
+  <div class="bg-gradient-to-br from-primary-50 to-accent-50 dark:from-primary-950/40 dark:to-accent-950/30 rounded-2xl p-6 sm:p-8 border border-primary-100 dark:border-primary-900/50">
+    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+      <i data-lucide="sparkles" class="w-5 h-5 text-primary-500"></i>
+      事件驱动策略师观点摘要
+    </h3>
+    <p class="text-sm sm:text-base text-gray-700 dark:text-gray-200 leading-relaxed mb-4">
+      近30日地平线的核心矛盾已从“供应中断恐慌”转向“基本面验证与估值修复”的博弈。花旗与大摩对CCATS进度及IP授权并行路径的确认，显著降低了市场对供应风险的定价；地瓜机器人出货与生态数据的披露，则为“汽车以外”增长曲线提供了可量化证据。技术侧Holo系列基座的闭环落地，强化了公司作为具身智能“底座”而非整机厂商的定位。短期股价弹性主要取决于正式CCATS签发节奏与下一阶段大客户定点/份额数据；中期则需观察J6P放量与授权业务占比提升是否能持续支撑毛利率与收入增速。当前机构目标价较现价仍有显著上行空间，但波动率与政策不确定性仍要求事件驱动仓位管理保持纪律。
+    </p>
+    <p class="text-xs text-gray-500 dark:text-gray-400">
+      免责声明：本报告基于公开信息整理与分析，不构成任何投资建议。所有日期、数字与事件均标注来源，截至2026-12-08。市场有风险，投资需谨慎。
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-gray-200 dark:border-gray-800 py-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs text-gray-500 dark:text-gray-400">
+    <p>地平线机器人-W（09660.HK）最新动态全景追踪 · 生成日期 2026-12-08 · 买方事件驱动研究框架</p>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  AOS.init({ duration: 650, once: true, offset: 40 });
+  syncThemeIcons();
+
+  // Progress bar
+  window.addEventListener('scroll', function() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    const bar = document.getElementById('progressBar');
+    if (bar) bar.style.width = progress + '%';
+  });
+});
+</script>
+</body>
+</html>
