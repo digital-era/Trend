@@ -1275,12 +1275,34 @@
     // --------------------------------------------------------
     const Studio = {
         open: async function (ctx) {
+            console.log('[MiaoStar] open v20261209 ctx =', ctx);
             ensureDom();
+
+            // ⭐ 1. 每次打开先彻底清空上一个节点的定时器和舞台残留
+            if (inputDebounce) {
+                clearTimeout(inputDebounce);
+                inputDebounce = null;
+            }
+            nodeDraftCache.clear();
+            if (els.codeInput) els.codeInput.value = '';
+            if (els.stageFrame) {
+                els.stageFrame.classList.remove('is-visible');
+                els.stageFrame.srcdoc = '';
+                els.stageFrame.removeAttribute('srcdoc');
+            }
+            if (els.stageEmpty) els.stageEmpty.style.display = 'flex';
+            if (els.exportJsonBtn) els.exportJsonBtn.style.display = 'none';
+            if (els.draftLen) els.draftLen.textContent = '0 字';
+
+            setStatus('点击「① 复制创作提示词」后发给大模型', '#8b98a5');
+
             currentCtx = ctx || {};
             activeFormat = currentCtx.defaultFormat || 'album';
 
             const leader = currentCtx.leaderInfo || {};
-            const htmlMode = isHtmlReportMode(currentCtx);
+            const htmlMode = typeof isHtmlReportMode === 'function'
+                ? isHtmlReportMode(currentCtx)
+                : !!(currentCtx.sourceType === 'html' || currentCtx.htmlContent || currentCtx.htmlUrl || currentCtx.reportTitle || (!currentCtx.question && !leader.name));
 
             els.masterBadge.textContent =
                 leader.name || currentCtx.subjectName || currentCtx.categoryLabel || 'North Star';
@@ -1314,8 +1336,6 @@
             renderFormatCards();
             renderStyleOptions();
 
-            const cached = nodeDraftCache.get(getCacheKey(activeFormat)) || '';
-            els.codeInput.value = cached;
             els.pasteHint.textContent = activeFormat === 'audio'
                 ? '粘贴大模型返回的 JSON 剧本'
                 : '粘贴大模型返回的完整 HTML 代码';
@@ -1326,8 +1346,8 @@
             document.body.style.overflow = 'hidden';
             overlayEl.classList.add('is-open');
 
-            // ⭐ 若未传 answer/htmlContent 但传了 htmlUrl，也在工作台内自带等待提示拉取提取
-            if (htmlMode && !currentCtx.answer && !currentCtx.htmlContent && currentCtx.htmlUrl) {
+            // ⭐ 2. 若未传 answer/htmlContent 但传了 htmlUrl，先拉取并提取正文
+            if (htmlMode && !currentCtx.answer && !currentCtx.htmlContent && currentCtx.htmlUrl && typeof extractTextFromHtmlReport === 'function') {
                 setStatus('⏳ 正在拉取并提取 HTML 报告内容，请稍候...', '#00E5FF');
                 try {
                     const res = await fetch(currentCtx.htmlUrl, { cache: 'no-store' });
@@ -1345,6 +1365,10 @@
                 }
             }
 
+            // ⭐ 3. 在完成 htmlUrl 拉取之后再读取 cached（此时缓存 Key 指纹已完整）
+            const cached = nodeDraftCache.get(getCacheKey(activeFormat)) || '';
+            els.codeInput.value = cached;
+
             if (cached.trim()) {
                 renderStagePreview();
             } else {
@@ -1354,19 +1378,20 @@
         },
 
         close: function () {
-             if (!overlayEl) return;
-             if (inputDebounce) {
-                 clearTimeout(inputDebounce);
-                 inputDebounce = null;
-             }
-             overlayEl.classList.remove('is-open');
-             els.stageFrame.classList.remove('is-visible');
-             els.stageFrame.srcdoc = '';
-             els.stageFrame.removeAttribute('srcdoc'); // 彻底卸载音频/动画播放
-             if (els.codeInput) els.codeInput.value = '';
-             document.body.style.overflow = prevBodyOverflow || '';
-             // ⭐ 如果希望每次关闭窗口后彻底清空草稿（即使再次打开同一个节点也从空白开始），取消下面这行注释即可：
-             // nodeDraftCache.clear();
+            if (!overlayEl) return;
+            if (inputDebounce) {
+                clearTimeout(inputDebounce);
+                inputDebounce = null;
+            }
+            nodeDraftCache.clear(); // ⭐ 关闭即清理跨节点草稿
+            overlayEl.classList.remove('is-open');
+            if (els.codeInput) els.codeInput.value = '';
+            if (els.stageFrame) {
+                els.stageFrame.classList.remove('is-visible');
+                els.stageFrame.srcdoc = '';
+                els.stageFrame.removeAttribute('srcdoc'); // 关闭时卸载音频/动画播放
+            }
+            document.body.style.overflow = prevBodyOverflow || '';
         },
 
         // 预留：未来接入 API / Agent 后注册此钩子即可全自动运行
