@@ -165,7 +165,7 @@
         }
     }
 
-    function quickHash(str) {
+   function quickHash(str) {
         const s = String(str || '');
         let h = 2166136261;
         for (let i = 0; i < s.length; i++) {
@@ -179,18 +179,12 @@
         if (!currentCtx) return 'default::' + (fmt || activeFormat);
         const explicitId = currentCtx.nodeId || currentCtx.reportKey || currentCtx.fileName || currentCtx.htmlUrl || '';
         const subject = (currentCtx.leaderInfo && currentCtx.leaderInfo.name) || currentCtx.subjectName || '';
-        const bodySample = String(currentCtx.answer || currentCtx.htmlContent || '').slice(0, 800);
-        const contentSig = (currentCtx.question || bodySample || currentCtx.reportTitle)
-            ? quickHash((currentCtx.question || '') + '|' + bodySample + '|' + (currentCtx.reportTitle || ''))
-            : '';
+        const bodyFull = String(currentCtx.answer || currentCtx.htmlContent || '');
+        const rawSig = (currentCtx.question || '') + '|' + bodyFull + '|' + (currentCtx.reportTitle || '');
+        const contentSig = rawSig !== '||' ? (bodyFull.length + '_' + quickHash(rawSig)) : '';
 
         const prefix = [explicitId, subject, contentSig].filter(Boolean).join('::') || 'default';
         return prefix + '::' + (fmt || activeFormat);
-    }
-
-    function getCacheKey(fmt) {
-        const nid = (currentCtx && currentCtx.nodeId) || 'default';
-        return nid + '::' + (fmt || activeFormat);
     }
 
     function extractHtmlDocument(rawInput) {
@@ -1283,7 +1277,7 @@
                 clearTimeout(inputDebounce);
                 inputDebounce = null;
             }
-            nodeDraftCache.clear();
+            //nodeDraftCache.clear();
             if (els.codeInput) els.codeInput.value = '';
             if (els.stageFrame) {
                 els.stageFrame.classList.remove('is-visible');
@@ -1365,8 +1359,10 @@
                 }
             }
 
-            // ⭐ 3. 在完成 htmlUrl 拉取之后再读取 cached（此时缓存 Key 指纹已完整）
-            const cached = nodeDraftCache.get(getCacheKey(activeFormat)) || '';
+            // ⭐ 3. 在完成 htmlUrl 拉取之后再读取 cached
+            const cacheKey = getCacheKey(activeFormat);
+            const cached = nodeDraftCache.get(cacheKey) || '';
+            console.log('[MiaoStar] cacheKey =', cacheKey, 'cachedLen =', cached.length);
             els.codeInput.value = cached;
 
             if (cached.trim()) {
@@ -1382,8 +1378,11 @@
             if (inputDebounce) {
                 clearTimeout(inputDebounce);
                 inputDebounce = null;
+                // ⭐ 防止用户刚粘贴完 260ms 内就点关闭导致没来得及存入草稿
+                if (currentCtx && els.codeInput) {
+                    nodeDraftCache.set(getCacheKey(activeFormat), els.codeInput.value.trim());
+                }
             }
-            nodeDraftCache.clear(); // ⭐ 关闭即清理跨节点草稿
             overlayEl.classList.remove('is-open');
             if (els.codeInput) els.codeInput.value = '';
             if (els.stageFrame) {
