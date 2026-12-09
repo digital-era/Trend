@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <!-- 访问守卫：必须放在最前面，且不要加 async / defer -->
+  <script src="/scripts/miaoStarStudio.js"></script>
   <script src="/scripts/guard.js"></script>  
   <!-- 后面再写其他 meta、title、style、脚本... -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -287,6 +288,156 @@
       background: #0f1419;
     }
 
+    /* ========== 风格条目子选项浮层 ========== */
+    .trend-popover-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .trend-popover-panel {
+      width: min(390px, 100%);
+      background: #1a2332;
+      border: 1px solid #38444d;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.78);
+      max-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .trend-popover-title {
+      font-size: 12px;
+      color: #8b98a5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 8px;
+    }
+    .trend-popover-title strong {
+      color: #00E5FF;
+      font-size: 13px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .trend-popover-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .trend-opt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #253041;
+      border: 1px solid #38444d;
+      border-radius: 7px;
+      padding: 8px 10px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .trend-opt-row:hover {
+      border-color: #6b7f99;
+      background: #2b384c;
+    }
+    .trend-opt-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #e7e9ea;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+    .trend-opt-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .trend-icon-btn {
+      width: 30px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid #38444d;
+      background: #16202a;
+      color: #e7e9ea;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .trend-icon-btn:hover {
+      border-color: #00E5FF;
+      color: #00E5FF;
+      background: rgba(0, 229, 255, 0.12);
+    }
+    .trend-icon-btn.miaoxing:hover {
+      border-color: #fbbf24;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.14);
+    }
+    .trend-icon-btn:disabled {
+      opacity: 0.45;
+      cursor: wait;
+    }
+
+    /* ========== 喵星处理等待提示 ========== */
+    .miaoxing-loading-toast {
+      position: fixed;
+      inset: 0;
+      z-index: 35000;
+      background: rgba(11, 15, 25, 0.65);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .miaoxing-loading-toast.show {
+      display: flex;
+    }
+    .miaoxing-loading-box {
+      background: #16202a;
+      border: 1px solid #00E5FF;
+      border-radius: 10px;
+      padding: 16px 22px;
+      color: #e7e9ea;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
+    }
+    @keyframes trendSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .miaoxing-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(0, 229, 255, 0.25);
+      border-top-color: #00E5FF;
+      border-radius: 50%;
+      animation: trendSpin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
     footer {
       text-align: center;
       margin-top: 56px;
@@ -384,25 +535,47 @@
     const REPO = 'digital-era/Trend';
     const BRANCH = 'main';
     const SITE_ORIGIN = 'https://trend.aivibeinvest.com';
-    const MAX_ITEMS_PER_COLUMN = 300;   // 每个专栏最多展示的文章数
-    
-    // 美化显示名称
-    function prettyName(filename) {
-      return filename
-        .replace(/\.html$/i, '')
-        .replace(/_/g, ' · ')
-        .replace(/(\d{4}-\d{2}-\d{2})/g, '· $1')
-        .replace(/(\d{4}\.\d{2}\.\d{2})/g, '· $1');
+    const MAX_ITEMS_PER_COLUMN = 300;   // 每个专栏最多拉取的 HTML 文件数
+
+    // 三个专栏对应的二级选项配置
+    const TA_OPTION_DEFS = [
+      { label: '大流盘前分析报告', matchTags: ['大流盘前分析报告'] },
+      { label: '行业盘前分析报告', matchTags: ['行业盘前分析报告'] },
+      { label: '红利盘前分析报告', matchTags: ['红利盘前分析报告'] },
+      { label: '低波盘前分析报告', matchTags: ['低波盘前分析报告'] },
+      { label: '自选盘前分析报告', matchTags: ['自选盘前分析报告', '自选盘前分下报告'] },
+      { label: 'ETF盘前分析报告',  matchTags: ['ETF盘前分析报告'] },
+      { label: '盘前综合分析报告', matchTags: ['盘前综合分析报告'] }
+    ];
+
+    const CR_OPTION_DEFS = [
+      { label: '治理体系', matchTags: ['体系解析', '治理体系'] },
+      { label: '经营分析', matchTags: ['经营分析'] },
+      { label: '最新动态', matchTags: ['最新动态'] },
+      { label: '最新走势', matchTags: ['最新走势'] }
+    ];
+
+    const HT_OPTION_DEFS = [
+      { label: '热点图谱', matchTags: ['24小时热点', '热点图谱'] }
+    ];
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
-    
-    // 从文件名提取日期（用于排序），没有日期返回 0
-    function extractDateFromName(name) {
-      const m = name.match(/(\d{4})[-.](\d{2})[-.](\d{2})/);
-      if (!m) return 0;
-      return new Date(`${m[1]}-${m[2]}-${m[3]}`).getTime();
+
+    // 提取规范日期 YYYY-MM-DD 与时间戳
+    function parseDateInfo(filename) {
+      const m = String(filename || '').match(/(\d{4})[-.](\d{2})[-.](\d{2})/);
+      if (!m) return { dateStr: '', ts: 0 };
+      const dateStr = `${m[1]}-${m[2]}-${m[3]}`;
+      return { dateStr, ts: new Date(dateStr).getTime() || 0 };
     }
-    
-    // 获取某个目录下的所有 .html 文件（只请求一次）
+
+    // 获取某个目录下的所有 .html 文件
     async function fetchDirFiles(dir) {
       const url = `https://api.github.com/repos/${REPO}/contents/${dir}?ref=${BRANCH}`;
       const res = await fetch(url);
@@ -410,39 +583,34 @@
       const data = await res.json();
       return data.filter(item => item.type === 'file' && /\.html$/i.test(item.name));
     }
-    
-     // 渲染列表
-    // 判断是否处于「仅热点」模式
+
     function isOnlyHotTopics() {
       const user = window.__TRADE_AGENT_USER__ || {};
       return user.from === 'talktonorthstar';
     }
-        
+
+    // ========== 同页阅读器（保持原逻辑并去重监听） ==========
     let readerOpen = false;
-    
+
     function openReader(url, title) {
       const overlay = document.getElementById('readerOverlay');
       const frame = document.getElementById('readerFrame');
       const titleEl = document.getElementById('readerTitle');
       const openNew = document.getElementById('readerOpenNew');
-    
+
       titleEl.textContent = title || '热点事件';
       openNew.href = url;
-    
-      // 先清空，避免旧内容闪一下
       frame.src = 'about:blank';
-    
+
       overlay.classList.add('open');
       overlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       readerOpen = true;
-    
-      // 只推一次历史（用 hash，便于识别）
+
       if (location.hash !== '#reader') {
         history.pushState({ reader: true }, '', '#reader');
       }
-    
-      // 同域用 replace，减少 iframe 额外历史记录
+
       frame.onload = function () {
         frame.onload = null;
         try {
@@ -451,116 +619,388 @@
           frame.src = url;
         }
       };
-      // 触发一次 about:blank 的 onload
       frame.src = 'about:blank';
     }
-    
+
     function closeReader(fromPopstate) {
       if (!readerOpen && !document.getElementById('readerOverlay').classList.contains('open')) {
         return;
       }
-    
       const overlay = document.getElementById('readerOverlay');
       const frame = document.getElementById('readerFrame');
-    
+
       overlay.classList.remove('open');
       overlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
       readerOpen = false;
-    
-      // 立刻清空，避免出现「只剩标题的黑页」
       frame.src = 'about:blank';
-    
-      // 仅在点 ✕ / ESC 时主动退历史；浏览器后退触发的 popstate 不再 back
+
       if (!fromPopstate && location.hash === '#reader') {
         history.back();
       } else if (location.hash === '#reader') {
-        // popstate 后若 hash 还在，清掉（兼容部分浏览器）
         history.replaceState(null, '', location.pathname + location.search);
       }
     }
-    
-    // 关闭按钮 / ESC
+
+    // ========== 1. 按目录规则将文件聚合成主列表条目 ==========
+    function groupFilesForColumn(files, dir) {
+      // 保持与原版一致：按文件名集合先做上限裁剪
+      const limited = files.slice(0, MAX_ITEMS_PER_COLUMN);
+      const groupMap = new Map();
+
+      if (dir === 'ht') {
+        limited.forEach(file => {
+          const { dateStr, ts } = parseDateInfo(file.name);
+          const key = dateStr || file.name;
+          if (!groupMap.has(key)) {
+            const displayTitle = dateStr ? `24小时热点 · · ${dateStr}` : file.name.replace(/\.html$/i, '');
+            groupMap.set(key, {
+              dir,
+              dateStr,
+              ts,
+              displayTitle,
+              subjectName: '24小时热点',
+              files: []
+            });
+          }
+          groupMap.get(key).files.push(file);
+        });
+      } else if (dir === 'ta') {
+        limited.forEach(file => {
+          const { dateStr, ts } = parseDateInfo(file.name);
+          const key = dateStr || file.name;
+          if (!groupMap.has(key)) {
+            const displayTitle = dateStr ? `每日分析报告· · ${dateStr}` : file.name.replace(/\.html$/i, '');
+            groupMap.set(key, {
+              dir,
+              dateStr,
+              ts,
+              displayTitle,
+              subjectName: '每日盘前市场分析',
+              files: []
+            });
+          }
+          groupMap.get(key).files.push(file);
+        });
+      } else if (dir === 'cr') {
+        limited.forEach(file => {
+          const { dateStr, ts } = parseDateInfo(file.name);
+          let base = file.name.replace(/\.html$/i, '');
+          if (dateStr) {
+            base = base.replace(new RegExp(`[_\\-.\\s]*${dateStr}$`), '');
+          }
+          // 剥离 4 类商业调研后缀得到公司/标的名称
+          let companyName = base;
+          for (const def of CR_OPTION_DEFS) {
+            for (const tag of def.matchTags) {
+              if (companyName.includes(tag)) {
+                companyName = companyName.replace(tag, '');
+              }
+            }
+          }
+          companyName = companyName.replace(/[_\-\s·]+$/g, '').trim() || base;
+
+          const key = `${companyName}__${dateStr}`;
+          if (!groupMap.has(key)) {
+            const displayTitle = dateStr ? `${companyName} · · ${dateStr}` : companyName;
+            groupMap.set(key, {
+              dir,
+              dateStr,
+              ts,
+              displayTitle,
+              subjectName: companyName,
+              files: []
+            });
+          }
+          groupMap.get(key).files.push(file);
+        });
+      }
+
+      const entries = Array.from(groupMap.values());
+      entries.sort((a, b) => {
+        if (b.ts !== a.ts) return b.ts - a.ts;
+        return b.displayTitle.localeCompare(a.displayTitle, 'zh');
+      });
+      return entries;
+    }
+
+    // 匹配某个聚合条目下实际存在的可选项（缺失文件则不展示该选项）
+    function resolveEntryOptions(entry) {
+      let defs = [];
+      if (entry.dir === 'ht') defs = HT_OPTION_DEFS;
+      else if (entry.dir === 'ta') defs = TA_OPTION_DEFS;
+      else if (entry.dir === 'cr') defs = CR_OPTION_DEFS;
+
+      const options = [];
+      defs.forEach(def => {
+        const matchedFile = entry.files.find(f =>
+          def.matchTags.some(tag => f.name.toUpperCase().includes(tag.toUpperCase()))
+        ) || (entry.dir === 'ht' && entry.files.length === 1 ? entry.files[0] : null);
+
+        if (matchedFile) {
+          options.push({
+            optionLabel: def.label,
+            file: matchedFile,
+            url: `${SITE_ORIGIN}/${entry.dir}/${encodeURIComponent(matchedFile.name)}`
+          });
+        }
+      });
+      return options;
+    }
+
+    // ========== 2. HTML 拉取与正文结构化提取（供喵星使用） ==========
+    function setMiaoxingLoading(show, text) {
+      const el = document.getElementById('miaoxingLoading');
+      const txtEl = document.getElementById('miaoxingLoadingText');
+      if (!el) return;
+      if (text && txtEl) txtEl.textContent = text;
+      el.classList.toggle('show', !!show);
+      el.setAttribute('aria-hidden', show ? 'false' : 'true');
+    }
+
+    async function fetchReportHtmlText(entry, opt) {
+      const rawProxyUrl = `https://githubproxy.aivibeinvest.com/${REPO}/${BRANCH}/${entry.dir}/${encodeURIComponent(opt.file.name)}?_t=${Date.now()}`;
+      const rawGithubUrl = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${entry.dir}/${encodeURIComponent(opt.file.name)}?_t=${Date.now()}`;
+      const candidates = [opt.url, rawProxyUrl, rawGithubUrl];
+      if (opt.file.download_url) candidates.push(opt.file.download_url);
+
+      let lastErr = null;
+      for (const u of candidates) {
+        try {
+          const res = await fetch(u, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+          if (text && text.trim().length > 20) return text;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error('获取报告 HTML 内容失败');
+    }
+
+    function extractTextFromReportHtml(htmlStr) {
+      const doc = new DOMParser().parseFromString(String(htmlStr || ''), 'text/html');
+      const docTitle = (doc.querySelector('title')?.textContent || '').trim();
+      const body = doc.body;
+      if (!body) return { docTitle, text: String(htmlStr || '').trim() };
+
+      // 剔除脚本、样式、矢量图标、纯交互导航栏
+      body.querySelectorAll('script, style, noscript, svg, iframe, button').forEach(n => n.remove());
+
+      // 将表格转为更易被大模型理解的 Markdown 表格行
+      body.querySelectorAll('table').forEach(tbl => {
+        const lines = [];
+        tbl.querySelectorAll('tr').forEach((tr, idx) => {
+          const cells = Array.from(tr.querySelectorAll('th, td')).map(td =>
+            td.textContent.replace(/\s+/g, ' ').trim()
+          );
+          if (cells.length) {
+            lines.push('| ' + cells.join(' | ') + ' |');
+            if (idx === 0) lines.push('| ' + cells.map(() => '---').join(' | ') + ' |');
+          }
+        });
+        const pre = doc.createElement('div');
+        pre.textContent = '\n' + lines.join('\n') + '\n';
+        tbl.replaceWith(pre);
+      });
+
+      // 给标题和段落增加换行，保持层次结构
+      body.querySelectorAll('h1, h2, h3, h4, p, li, section, article').forEach(el => {
+        el.insertAdjacentText('beforebegin', '\n');
+        el.insertAdjacentText('afterend', '\n');
+      });
+
+      const rawText = (body.textContent || '')
+        .replace(/\u00a0/g, ' ')
+        .replace(/[ \t]+\n/g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+
+      return { docTitle, text: rawText };
+    }
+
+    let isOpeningMiaoxing = false;
+    async function openMiaoxingWithHtml(entry, opt) {
+      if (isOpeningMiaoxing) return;
+      if (!window.MiaoStarStudio || typeof window.MiaoStarStudio.open !== 'function') {
+        alert('喵星模块（miaoStarStudio.js）尚未加载，请检查脚本路径。');
+        return;
+      }
+
+      isOpeningMiaoxing = true;
+      setMiaoxingLoading(true, `🐱 喵星正在拉取并提取「${opt.optionLabel}」HTML 内容...`);
+      await new Promise(r => requestAnimationFrame(r)); // 确保加载提示先完成绘制
+
+      try {
+        const htmlStr = await fetchReportHtmlText(entry, opt);
+        setMiaoxingLoading(true, `🐱 正在提纯「${opt.optionLabel}」正文结构...`);
+        const extracted = extractTextFromReportHtml(htmlStr);
+        if (!extracted.text) throw new Error('HTML 正文提取结果为空');
+
+        const categoryLabel = entry.dir === 'ht' ? '热点事件' : (entry.dir === 'ta' ? '市场分析' : '商业调研');
+        const reportTitle = `${entry.subjectName} · ${opt.optionLabel}${entry.dateStr ? ' (' + entry.dateStr + ')' : ''}`;
+
+        setMiaoxingLoading(false);
+
+        window.MiaoStarStudio.open({
+          sourceType: 'html',
+          reportKey: `${entry.dir}/${opt.file.name}`,
+          fileName: opt.file.name,
+          subjectName: entry.subjectName,
+          categoryLabel: categoryLabel,
+          reportTitle: reportTitle,
+          dateStr: entry.dateStr || '',
+          htmlContent: htmlStr,
+          answer: extracted.text,
+          lang: 'zh-CN'
+        });
+      } catch (err) {
+        alert('❌ 喵星提取 HTML 失败：' + (err && err.message ? err.message : err));
+      } finally {
+        isOpeningMiaoxing = false;
+        setMiaoxingLoading(false);
+      }
+    }
+
+
+    // ========== 3. skdetail 风格子选项浮层 ==========
+    let activePopoverMask = null;
+
+    function closeEntryPopover() {
+      if (activePopoverMask) {
+        activePopoverMask.remove();
+        activePopoverMask = null;
+      }
+    }
+
+    function openEntryPopover(entry) {
+      closeEntryPopover();
+      const options = resolveEntryOptions(entry);
+
+      const mask = document.createElement('div');
+      mask.className = 'trend-popover-mask';
+      mask.onclick = () => closeEntryPopover();
+
+      const panel = document.createElement('div');
+      panel.className = 'trend-popover-panel';
+      panel.onclick = (e) => e.stopPropagation();
+
+      const header = document.createElement('div');
+      header.className = 'trend-popover-title';
+      header.innerHTML = `<strong>${escapeHtml(entry.displayTitle)}</strong><span style="flex-shrink:0;">点击空白关闭</span>`;
+      panel.appendChild(header);
+
+      const listEl = document.createElement('div');
+      listEl.className = 'trend-popover-list';
+
+      if (options.length === 0) {
+        listEl.innerHTML = `<div class="status">当日暂无匹配报告文件</div>`;
+      } else {
+        options.forEach(opt => {
+          const row = document.createElement('div');
+          row.className = 'trend-opt-row';
+
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'trend-opt-label';
+          labelSpan.textContent = opt.optionLabel;
+          labelSpan.title = opt.file.name;
+
+          const actions = document.createElement('div');
+          actions.className = 'trend-opt-actions';
+
+          // 图标 1：当日对应 HTML 文章链接图标
+          const linkBtn = document.createElement('a');
+          linkBtn.className = 'trend-icon-btn';
+          linkBtn.title = `打开文章：${opt.file.name}`;
+          linkBtn.innerHTML = '📄';
+          if (isOnlyHotTopics()) {
+            linkBtn.href = 'javascript:void(0)';
+            linkBtn.onclick = (e) => {
+              e.preventDefault();
+              closeEntryPopover();
+              openReader(opt.url, `${entry.subjectName} · ${opt.optionLabel} · ${entry.dateStr}`);
+            };
+          } else {
+            linkBtn.href = opt.url;
+            linkBtn.target = '_blank';
+            linkBtn.rel = 'noopener';
+            linkBtn.onclick = () => closeEntryPopover();
+          }
+
+          // 图标 2：喵星图标（提取对应 HTML 内容打开喵星）
+          const catBtn = document.createElement('button');
+          catBtn.type = 'button';
+          catBtn.className = 'trend-icon-btn miaoxing';
+          catBtn.title = `喵星提取解析：${opt.file.name}`;
+          catBtn.innerHTML = '🐱';
+          catBtn.onclick = () => {
+            closeEntryPopover();
+            openMiaoxingWithHtml(entry, opt);
+          };
+
+          actions.appendChild(linkBtn);
+          actions.appendChild(catBtn);
+          row.appendChild(labelSpan);
+          row.appendChild(actions);
+          listEl.appendChild(row);
+        });
+      }
+
+      panel.appendChild(listEl);
+      mask.appendChild(panel);
+      document.body.appendChild(mask);
+      activePopoverMask = mask;
+    }
+
+    // 统一绑定关闭事件（避免重复绑定）
     document.getElementById('readerClose').addEventListener('click', () => closeReader(false));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeReader(false);
+      if (e.key === 'Escape') {
+        if (activePopoverMask) closeEntryPopover();
+        else closeReader(false);
+      }
     });
-    
-    // 浏览器后退 / 前进
     window.addEventListener('popstate', () => {
       if (readerOpen || document.getElementById('readerOverlay').classList.contains('open')) {
         closeReader(true);
       }
     });
-    
-    // 渲染列表（支持同页打开）
-    function renderList(containerId, files, dir) {
+
+    // ========== 4. 渲染聚合后的专栏条目 ==========
+    function renderGroupedList(containerId, entries) {
       const ul = document.getElementById(containerId);
-      if (!files.length) {
+      if (!entries.length) {
         ul.innerHTML = '<li class="status">暂无文件</li>';
         return;
       }
-    
-      const onlyHot = isOnlyHotTopics();
-    
-      ul.innerHTML = files.map(file => {
-        const display = prettyName(file.name);
-        const href = `${SITE_ORIGIN}/${dir}/${encodeURIComponent(file.name)}`;
-    
-        if (onlyHot) {
-          return `
-            <li class="file-item">
-              <a href="javascript:void(0)" title="${file.name}"
-                 data-reader-url="${href}" data-reader-title="${display}">
-                <span class="file-icon">📄</span>
-                <span class="file-name">${display}</span>
-                <span class="arrow">→</span>
-              </a>
-            </li>
-          `;
-        }
-    
-        return `
-          <li class="file-item">
-            <a href="${href}" title="${file.name}" target="_blank" rel="noopener">
-              <span class="file-icon">📄</span>
-              <span class="file-name">${display}</span>
-              <span class="arrow">→</span>
-            </a>
-          </li>
+
+      ul.innerHTML = '';
+      entries.forEach(entry => {
+        const li = document.createElement('li');
+        li.className = 'file-item';
+
+        const a = document.createElement('a');
+        a.href = 'javascript:void(0)';
+        a.title = `共 ${entry.files.length} 份报告，点击查看选项`;
+        a.innerHTML = `
+          <span class="file-icon">📁</span>
+          <span class="file-name">${escapeHtml(entry.displayTitle)}</span>
+          <span class="arrow">→</span>
         `;
-      }).join('');
-    
-      if (onlyHot) {
-        ul.querySelectorAll('a[data-reader-url]').forEach(a => {
-          a.addEventListener('click', (e) => {
-            e.preventDefault();
-            openReader(a.dataset.readerUrl, a.dataset.readerTitle);
-          });
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          openEntryPopover(entry);
         });
-      }
+
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
     }
-    
-    // 绑定关闭按钮 + ESC + 浏览器后退
-    document.getElementById('readerClose').addEventListener('click', () => closeReader(false));
-    
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeReader(false);
-    });
-    
-    window.addEventListener('popstate', () => {
-      // 用户点了浏览器后退
-      if (readerOpen) {
-        closeReader(true);
-      }
-    });
-    
+
     // ========== 主加载逻辑 ==========
     async function loadAll() {
-      const user = window.__TRADE_AGENT_USER__ || {};
-      const onlyHotTopics = (user.from === 'talktonorthstar');
-    
-      // 根据来源决定加载哪些目录
+      const onlyHotTopics = isOnlyHotTopics();
+
       const configs = onlyHotTopics
         ? [{ id: 'list-ht', dir: 'ht' }]
         : [
@@ -568,62 +1008,56 @@
             { id: 'list-ta', dir: 'ta' },
             { id: 'list-ht', dir: 'ht' }
           ];
-    
-      // 只显示热点事件时，隐藏另外两个卡片
-      // if (onlyHotTopics) {
-      //   const crCard = document.querySelector('.card.cr');
-      //   const taCard = document.querySelector('.card.ta');
-      //   if (crCard) crCard.style.display = 'none';
-      //   if (taCard) taCard.style.display = 'none';
-      // }
 
       if (onlyHotTopics) {
         const crCard = document.querySelector('.card.cr');
         const taCard = document.querySelector('.card.ta');
         if (crCard) crCard.style.display = 'none';
         if (taCard) taCard.style.display = 'none';
-      
-        // 热点卡片拉满宽度
+
         const grid = document.querySelector('.grid');
         if (grid) {
           grid.style.gridTemplateColumns = '1fr';
           grid.style.maxWidth = '640px';
           grid.style.margin = '0 auto';
         }
-
-        // 只修改副标题，主标题 Trend 不变
         const subtitle = document.querySelector('.subtitle');
         if (subtitle) {
           subtitle.textContent = '科技 · 商业 · 社会   最新热点图谱';
         }
       }
-    
+
       await Promise.all(configs.map(async ({ id, dir }) => {
         try {
           const files = await fetchDirFiles(dir);
-    
-          // 按文件名中的日期倒序（最新在前），没有日期的排后面
+          // 先按日期倒序再按上限裁剪（保持以对应 html 文件数量限制）
           files.sort((a, b) => {
-            const da = extractDateFromName(a.name);
-            const db = extractDateFromName(b.name);
+            const da = parseDateInfo(a.name).ts;
+            const db = parseDateInfo(b.name).ts;
             if (db !== da) return db - da;
             return b.name.localeCompare(a.name, 'zh');
           });
-
-          // ★ 新增：每个专栏最多展示 30 篇
-          renderList(id, files.slice(0, MAX_ITEMS_PER_COLUMN ), dir);
+          const entries = groupFilesForColumn(files, dir);
+          renderGroupedList(id, entries);
         } catch (err) {
           console.error(dir, err);
           const el = document.getElementById(id);
           if (el) {
-            el.innerHTML = `<li class="status error">加载失败：${err.message}</li>`;
+            el.innerHTML = `<li class="status error">加载失败：${escapeHtml(err.message)}</li>`;
           }
         }
       }));
     }
-    
-    // 页面加载后执行
+
     loadAll();
   </script>
+
+  <!-- 喵星 HTML 提取等待提示 -->
+  <div id="miaoxingLoading" class="miaoxing-loading-toast" aria-hidden="true">
+    <div class="miaoxing-loading-box">
+      <span class="miaoxing-spinner"></span>
+      <span id="miaoxingLoadingText">🐱 喵星正在提取 HTML 报告内容，请稍候...</span>
+    </div>
+  </div>
 </body>
 </html>
