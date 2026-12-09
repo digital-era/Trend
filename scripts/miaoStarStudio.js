@@ -67,6 +67,7 @@
     let autoRunnerFn = null;         // 未来自动化生成管线钩子
     let isRunningAuto = false;
     let prevBodyOverflow = '';
+    let inputDebounce = null;
 
     // 节点级草稿记忆（同一会话切换画册/声音/视频不丢失已粘贴内容）
     const nodeDraftCache = new Map();
@@ -164,16 +165,27 @@
         }
     }
 
+    function quickHash(str) {
+        const s = String(str || '');
+        let h = 2166136261;
+        for (let i = 0; i < s.length; i++) {
+            h ^= s.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36);
+    }
+
     function getCacheKey(fmt) {
-        const nid = (currentCtx && (
-            currentCtx.nodeId ||
-            currentCtx.reportKey ||
-            currentCtx.fileName ||
-            currentCtx.htmlUrl ||
-            currentCtx.reportTitle ||
-            currentCtx.subjectName
-        )) || 'default';
-        return nid + '::' + (fmt || activeFormat);
+        if (!currentCtx) return 'default::' + (fmt || activeFormat);
+        const explicitId = currentCtx.nodeId || currentCtx.reportKey || currentCtx.fileName || currentCtx.htmlUrl || '';
+        const subject = (currentCtx.leaderInfo && currentCtx.leaderInfo.name) || currentCtx.subjectName || '';
+        const bodySample = String(currentCtx.answer || currentCtx.htmlContent || '').slice(0, 800);
+        const contentSig = (currentCtx.question || bodySample || currentCtx.reportTitle)
+            ? quickHash((currentCtx.question || '') + '|' + bodySample + '|' + (currentCtx.reportTitle || ''))
+            : '';
+
+        const prefix = [explicitId, subject, contentSig].filter(Boolean).join('::') || 'default';
+        return prefix + '::' + (fmt || activeFormat);
     }
 
     function getCacheKey(fmt) {
@@ -1178,7 +1190,7 @@
             els.togglePaneBtn.textContent = isFull ? '◨ 展开输入栏' : '◧ 收起输入栏';
         });
 
-        let inputDebounce = null;
+        //let inputDebounce = null;
         els.codeInput.addEventListener('input', () => {
             if (inputDebounce) clearTimeout(inputDebounce);
             inputDebounce = setTimeout(renderStagePreview, 260);
@@ -1342,10 +1354,19 @@
         },
 
         close: function () {
-            if (!overlayEl) return;
-            overlayEl.classList.remove('is-open');
-            els.stageFrame.removeAttribute('srcdoc'); // 关闭时卸载音频/动画播放
-            document.body.style.overflow = prevBodyOverflow || '';
+             if (!overlayEl) return;
+             if (inputDebounce) {
+                 clearTimeout(inputDebounce);
+                 inputDebounce = null;
+             }
+             overlayEl.classList.remove('is-open');
+             els.stageFrame.classList.remove('is-visible');
+             els.stageFrame.srcdoc = '';
+             els.stageFrame.removeAttribute('srcdoc'); // 彻底卸载音频/动画播放
+             if (els.codeInput) els.codeInput.value = '';
+             document.body.style.overflow = prevBodyOverflow || '';
+             // ⭐ 如果希望每次关闭窗口后彻底清空草稿（即使再次打开同一个节点也从空白开始），取消下面这行注释即可：
+             // nodeDraftCache.clear();
         },
 
         // 预留：未来接入 API / Agent 后注册此钩子即可全自动运行
