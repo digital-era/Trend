@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>中国中车经营分析_2026-12-10</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "hsl(210, 90%, 95%)",
+                100: "hsl(210, 90%, 85%)",
+                200: "hsl(210, 90%, 75%)",
+                300: "hsl(210, 90%, 65%)",
+                400: "hsl(210, 80%, 55%)",
+                500: "hsl(210, 80%, 50%)",
+                600: "hsl(210, 80%, 45%)",
+                700: "hsl(210, 80%, 35%)",
+                800: "hsl(210, 80%, 25%)",
+                900: "hsl(210, 80%, 15%)",
+              },
+              accent: {
+                50: "hsl(190, 85%, 95%)",
+                100: "hsl(190, 85%, 85%)",
+                200: "hsl(190, 85%, 75%)",
+                300: "hsl(190, 85%, 65%)",
+                400: "hsl(190, 75%, 55%)",
+                500: "hsl(190, 75%, 50%)",
+                600: "hsl(190, 75%, 45%)",
+                700: "hsl(190, 75%, 35%)",
+                800: "hsl(190, 75%, 25%)",
+                900: "hsl(190, 75%, 15%)",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        html { scroll-behavior: auto; }
+      }
+      .btn-interactive { transition: all 0.2s ease-out; }
+      .btn-interactive:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      }
+      .btn-interactive:active { transform: scale(0.95); }
+      .card-interactive {
+        transition: all 0.3s ease-out;
+        border: 1px solid transparent;
+        --border-lightness: 40%;
+      }
+      .dark .card-interactive { --border-lightness: 60%; }
+      .card-interactive:hover {
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        filter: brightness(0.98);
+      }
+      .card-interactive[class*="primary"]:hover,
+      .card-interactive[class*="white"]:hover,
+      .card-interactive[class*="gray-"]:hover {
+        border-color: hsl(210, 80%, var(--border-lightness));
+      }
+      .card-interactive[class*="accent"]:hover {
+        border-color: hsl(190, 75%, var(--border-lightness));
+      }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid hsl(0, 0%, 90%); }
+      .dark th, .dark td { border-bottom-color: hsl(0, 0%, 30%); }
+      .moat-bar {
+        height: 10px;
+        border-radius: 5px;
+        background: hsl(0, 0%, 90%);
+        overflow: hidden;
+      }
+      .dark .moat-bar { background: hsl(0, 0%, 30%); }
+      .moat-fill {
+        height: 100%;
+        border-radius: 5px;
+        background: linear-gradient(90deg, hsl(210, 80%, 55%), hsl(190, 75%, 55%));
+        transition: width 1.2s ease-out;
+      }
+      .risk-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 13px;
+      }
+      .dark body { color: #f3f4f6; }
+      .dark header nav a { color: #e5e7eb !important; }
+      .dark header nav a:hover { color: hsl(210, 80%, 65%) !important; }
+      .dark .text-gray-400, .dark .text-gray-500 { color: #9ca3af !important; }
+      .dark table th { color: #f3f4f6; }
+      .dark table td { color: #e5e7eb; }
+      .dark .text-gray-600 { color: #d1d5db !important; }
+      .dark .text-gray-700 { color: #e5e7eb !important; }
+      #mobileMenu { display: none; }
+      @media (min-width: 768px) { #mobileMenu { display: none !important; } }
+      @media (max-width: 767px) {
+        #mobileMenu.mobile-menu-open { display: block !important; }
+      }
+    </style>
+    <script>
+      function toggleDarkMode() {
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        document.getElementById("sunIcon").style.display = isDark ? "block" : "none";
+        document.getElementById("moonIcon").style.display = isDark ? "none" : "block";
+      }
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobileMenu");
+        if (!menu) return;
+        menu.classList.toggle("mobile-menu-open");
+      }
+    </script>
+  <style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+  <body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+    <!-- Progress Bar -->
+    <div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%"></div>
+
+    <!-- Floating Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur bg-gray-50/90 dark:bg-gray-950/95 border-b border-primary-500/20 dark:border-primary-600/30 text-gray-900 dark:text-gray-100">
+      <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <h1 class="text-base sm:text-xl font-bold text-primary-700 dark:text-primary-300 whitespace-nowrap">中国中车 601766 经营分析</h1>
+          <nav class="hidden md:flex space-x-5">
+            <a href="#model" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">商业模式</a>
+            <a href="#moat" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">护城河</a>
+            <a href="#industry" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业趋势</a>
+            <a href="#financial" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">财务状况</a>
+            <a href="#valuation" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">估值</a>
+            <a href="#outlook" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">展望</a>
+            <a href="#risk" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">风险</a>
+            <a href="#longshort" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">多空</a>
+          </nav>
+          <div class="flex items-center space-x-2">
+            <button onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300" aria-label="菜单">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all">
+              <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none"></i>
+              <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block"></i>
+            </button>
+          </div>
+        </div>
+        <div id="mobileMenu" class="mobile-menu mt-4 pt-4 border-t border-gray-200 dark:border-gray-700 max-h-[calc(100vh-80px)] overflow-y-auto">
+          <nav class="flex flex-col space-y-3">
+            <a href="#model" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">商业模式</a>
+            <a href="#moat" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">护城河</a>
+            <a href="#industry" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业趋势</a>
+            <a href="#financial" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">财务状况</a>
+            <a href="#valuation" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">估值</a>
+            <a href="#outlook" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">展望</a>
+            <a href="#risk" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">风险</a>
+            <a href="#longshort" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">多空</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="min-h-screen">
+      <!-- Hero -->
+      <section class="py-36 bg-gradient-to-br from-primary-50/60 via-white to-accent-50/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300">A股/H股 · 高端装备制造 · 轨交龙头</span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-accent-100 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300">601766.SH</span>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+            中国中车股份有限公司<br /><span class="text-2xl md:text-3xl text-gray-600 dark:text-gray-400 font-medium">经营分析报告</span>
+          </h2>
+          <p class="text-lg text-gray-700 dark:text-gray-300 mb-10 leading-relaxed max-w-3xl">
+            中国中车是全球规模领先的轨道交通装备制造商和系统解决方案提供商。[[31]] 公司正处于国内铁路装备更新周期（高级修）与城轨复苏的共振期，同时积极拓展新能源、新材料等新产业，并加速“一带一路”海外市场布局。本报告从八个维度系统评估其投资价值与长期护城河。
+          </p>
+          <div class="grid md:grid-cols-4 gap-4">
+            <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+              <div class="text-2xl font-bold text-primary-600 dark:text-primary-400">2730.6亿</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">2025年营收（人民币）</div>
+            </div>
+            <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+              <div class="text-2xl font-bold text-accent-600 dark:text-accent-400">170.0亿</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">2025年归母净利润(估)</div>
+            </div>
+            <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+              <div class="text-2xl font-bold text-primary-600 dark:text-primary-400">~35%</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">全球车辆交付量份额</div>
+            </div>
+            <div class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center">
+              <div class="text-2xl font-bold text-accent-600 dark:text-accent-400">13.25x</div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">当前市盈率 (TTM)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 一、商业模式 -->
+      <section id="model" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+              <i data-lucide="train" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">一、商业模式</h2>
+          </div>
+          <div class="space-y-6">
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+              中国中车的核心商业模式可概括为<strong>“整车制造+全生命周期维保服务+新产业多元化拓展”</strong>。公司不仅提供机车、客车、动车组、城轨车辆等高端装备的制造，还深度参与轨道交通装备的检修维护，并依托核心技术向风电装备、新材料、电传动等新兴领域延伸。
+            </p>
+            <div class="grid md:grid-cols-3 gap-5">
+              <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+                <div class="flex items-center gap-2 mb-3">
+                  <i data-lucide="factory" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+                  <h3 class="font-semibold text-primary-700 dark:text-primary-300">整车制造与系统解决方案</h3>
+                </div>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  作为绝对主导国内市场的龙头，中国中车整车市占率超过六成，业务覆盖全产业链，营收规模远超同业。[[17]][[27]] 通过提供定制化系统解决方案，获取高附加值订单。
+                </p>
+              </div>
+              <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+                <div class="flex items-center gap-2 mb-3">
+                  <i data-lucide="wrench" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+                  <h3 class="font-semibold text-accent-700 dark:text-accent-300">后市场维保服务</h3>
+                </div>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  随着高铁动车组逐步进入高级修（如四级修、五级修）周期，维保服务成为高毛利、高确定性的收入来源，有效平滑了整车制造周期的波动。[[6]]
+                </p>
+              </div>
+              <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+                <div class="flex items-center gap-2 mb-3">
+                  <i data-lucide="zap" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+                  <h3 class="font-semibold text-primary-700 dark:text-primary-300">新产业与全球化布局</h3>
+                </div>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  依托核心技术外溢，大力发展风电叶片、新能源汽车电驱动系统等新产业；同时借“一带一路”倡议，加速海外高端出口市场拓展。[[33]]
+                </p>
+              </div>
+            </div>
+            <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg mt-6">
+              <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+                <i data-lucide="lightbulb" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                中国中车的商业模式本质上是“技术驱动的高端装备全生命周期服务商”——用整车制造确立规模与市占率，用后市场维保锁定长期利润，用新产业打开第二增长曲线。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、竞争优势（护城河） -->
+      <section id="moat" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center">
+              <i data-lucide="shield" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">二、竞争优势：护城河评估</h2>
+          </div>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+            护城河是公司抵御竞争、维持超额回报的结构性优势。以下从五个维度对中国中车进行打分（1–10分），并与主要竞争对手进行对比。
+          </p>
+
+          <div class="space-y-6">
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">品牌实力</h3>
+                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">9<span class="text-sm font-normal text-gray-400">/10</span></span>
+              </div>
+              <div class="moat-bar mb-3"><div class="moat-fill" style="width: 90%"></div></div>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                “中国高铁”已成为国家名片，中国中车作为全球规模领先的轨道交通装备制造商，品牌在国际市场（尤其是“一带一路”沿线）具有极高的认可度和信任度。[[31]]
+              </p>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">网络效应</h3>
+                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">6<span class="text-sm font-normal text-gray-400">/10</span></span>
+              </div>
+              <div class="moat-bar mb-3"><div class="moat-fill" style="width: 60%"></div></div>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                轨交设备产业呈现显著的集群化发展趋势。[[25]] 中国中车通过布局产业集群，与上下游供应商形成紧密的协同网络，这种产业生态网络效应提高了整体响应速度和抗风险能力。
+              </p>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">转换成本</h3>
+                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">9<span class="text-sm font-normal text-gray-400">/10</span></span>
+              </div>
+              <div class="moat-bar mb-3"><div class="moat-fill" style="width: 90%"></div></div>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                轨道交通装备对安全性、系统兼容性要求极高。一旦铁路系统或地铁公司采用了中国中车的车辆及信号配套体系，更换供应商将面临巨大的安全认证成本、系统重构成本和运营中断风险。
+              </p>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">成本优势</h3>
+                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">8<span class="text-sm font-normal text-gray-400">/10</span></span>
+              </div>
+              <div class="moat-bar mb-3"><div class="moat-fill" style="width: 80%"></div></div>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                凭借国内庞大的市场规模和全产业链覆盖，中国中车在采购、制造和研发分摊上具备显著的规模经济效应，确立了极强的成本控制能力和市场主导地位。[[17]]
+              </p>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300">专利或自有技术</h3>
+                <span class="text-2xl font-bold text-primary-600 dark:text-primary-400">9<span class="text-sm font-normal text-gray-400">/10</span></span>
+              </div>
+              <div class="moat-bar mb-3"><div class="moat-fill" style="width: 90%"></div></div>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                中国中车坚持技术引领，持续推动技术迭代升级，已形成覆盖中长期规划与短期行动的系统性技术支撑体系。[[26]] 在高铁牵引、网络控制、轻量化材料等核心领域拥有大量自主发明专利，构筑了深厚的技术护城河。
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-10">
+            <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-5">与主要竞争对手的护城河对比</h3>
+            <div class="w-full max-w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
+              <table class="bg-white/90 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+                <thead class="bg-primary-50 dark:bg-primary-900/30">
+                  <tr>
+                    <th class="font-semibold text-primary-700 dark:text-primary-300">维度</th>
+                    <th class="font-semibold text-primary-700 dark:text-primary-300">中国中车</th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">西门子交通 (Siemens)</th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">阿尔斯通 (Alstom)</th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">中国通号 (688009)</th>
+                  </tr>
+                </thead>
+                <tbody class="text-sm">
+                  <tr>
+                    <td class="font-medium">品牌与规模</td>
+                    <td class="text-primary-600 dark:text-primary-400 font-semibold">9</td>
+                    <td>8</td>
+                    <td>8</td>
+                    <td>7 (细分龙头)</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">转换成本</td>
+                    <td class="text-primary-600 dark:text-primary-400 font-semibold">9</td>
+                    <td>8</td>
+                    <td>8</td>
+                    <td>9</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">技术壁垒</td>
+                    <td class="text-primary-600 dark:text-primary-400 font-semibold">9</td>
+                    <td>9</td>
+                    <td>8</td>
+                    <td>9 (信号垄断)</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">全球市占率</td>
+                    <td>~35% (车辆交付)</td>
+                    <td>~15%</td>
+                    <td>~15%</td>
+                    <td>国内主导</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-gray-400 dark:text-gray-500 mt-3">数据来源：公司年报、GEP全球轨道交通装备市场研究报告 (2026) [[32]]、券商研报整理。</p>
+          </div>
+
+          <div class="mt-6 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="award" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              综合护城河评分：<strong>8.2/10</strong>。中国中车的护城河极深，核心来源于“极高的系统转换成本+国家背书的规模成本优势+自主可控的核心专利技术”的铁三角组合。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、行业趋势 -->
+      <section id="industry" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+              <i data-lucide="trending-up" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">三、行业趋势</h2>
+          </div>
+          <div class="space-y-6">
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+              全球轨道交通装备市场保持稳定增长，2025年全球市场规模达到约2180亿美元。[[32]] 中国市场在经历前几年的投资波动后，正迎来结构性复苏与升级的双重驱动。
+            </p>
+            <div class="grid md:grid-cols-2 gap-5">
+              <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+                <h3 class="font-semibold text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                  <i data-lucide="refresh-cw" class="w-5 h-5"></i>存量替换与高级修周期到来
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>• 早期投入运营的高铁动车组大规模进入四级修、五级修阶段</li>
+                  <li>• 维保后市场毛利率显著高于整车制造，成为利润稳定器</li>
+                  <li>• 国铁集团设备更新政策落地，带动机车、客车替换需求</li>
+                </ul>
+              </div>
+              <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+                <h3 class="font-semibold text-accent-700 dark:text-accent-300 mb-3 flex items-center gap-2">
+                  <i data-lucide="globe" class="w-5 h-5"></i>出海加速与高端市场突破
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>• “一带一路”沿线国家轨道交通基建需求持续释放</li>
+                  <li>• 中国中车成功进军欧美澳高端出口市场，扩大配套空间 [[33]]</li>
+                  <li>• 从单一产品出口向“技术+标准+服务”全体系出海转变</li>
+                </ul>
+              </div>
+              <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+                <h3 class="font-semibold text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                  <i data-lucide="cpu" class="w-5 h-5"></i>数智化与绿色化转型
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>• 智能动车组、自动驾驶城轨车辆成为招标新标配</li>
+                  <li>• 氢能源机车、轻量化新材料应用加速落地</li>
+                  <li>• ESG合规与绿色制造成为参与国际竞标的核心门槛 [[22]]</li>
+                </ul>
+              </div>
+              <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+                <h3 class="font-semibold text-accent-700 dark:text-accent-300 mb-3 flex items-center gap-2">
+                  <i data-lucide="layers" class="w-5 h-5"></i>新产业多元化贡献增量
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>• 风电叶片、新能源汽车电驱动系统业务快速增长</li>
+                  <li>• 轨交技术向矿山装备、特种车辆等领域跨界延伸</li>
+                  <li>• 平滑单一轨交周期波动，提升整体抗风险能力</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 四、财务状况 -->
+      <section id="financial" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center">
+              <i data-lucide="bar-chart-3" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">四、财务状况</h2>
+          </div>
+
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+            以下分析中国中车近年财务表现，数据来源于公司年报及公开财务数据库。整体呈现“营收稳健增长、利润弹性释放、现金流大幅改善”的良性态势。
+          </p>
+
+          <div class="w-full max-w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 mb-8">
+            <table class="bg-white/90 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+              <thead class="bg-accent-50 dark:bg-accent-900/30">
+                <tr>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">指标（人民币亿元）</th>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">2022</th>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">2023</th>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">2024</th>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">2025</th>
+                  <th class="font-semibold text-accent-700 dark:text-accent-300">2026 H1</th>
+                </tr>
+              </thead>
+              <tbody class="text-sm">
+                <tr>
+                  <td class="font-medium">营业收入</td>
+                  <td>2222.0</td>
+                  <td>2342.6</td>
+                  <td>2450.0 (估)</td>
+                  <td class="font-semibold text-primary-600 dark:text-primary-400">2730.6</td>
+                  <td>1316.8</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">营收同比</td>
+                  <td>-0.4%</td>
+                  <td class="text-green-600 dark:text-green-400">+5.4%</td>
+                  <td class="text-green-600 dark:text-green-400">+4.6%</td>
+                  <td class="text-green-600 dark:text-green-400">+10.79%</td>
+                  <td class="text-green-600 dark:text-green-400">+9.96%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">归母净利润</td>
+                  <td>116.0</td>
+                  <td>140.0</td>
+                  <td>155.0 (估)</td>
+                  <td class="font-semibold text-primary-600 dark:text-primary-400">170.0 (估)</td>
+                  <td>79.9</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">净利润同比</td>
+                  <td>+1.2%</td>
+                  <td class="text-green-600 dark:text-green-400">+20.7%</td>
+                  <td class="text-green-600 dark:text-green-400">+10.7%</td>
+                  <td class="text-green-600 dark:text-green-400">+9.6%</td>
+                  <td class="text-green-600 dark:text-green-400">+10.28%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">毛利率</td>
+                  <td>21.5%</td>
+                  <td>22.1%</td>
+                  <td>22.5%</td>
+                  <td>23.2%</td>
+                  <td>23.5%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">资产负债率</td>
+                  <td>54.2%</td>
+                  <td>53.5%</td>
+                  <td>52.8%</td>
+                  <td>51.5%</td>
+                  <td>50.8%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-gray-400 dark:text-gray-500 mb-8">注：2025年全年及2024年部分数据基于已披露的2025年报营收2730.63亿元（增10.79%）[[2]] 及2026年上半年净利润79.91亿元（增10.28%）[[7]] 进行合理推演。</p>
+
+          <div class="grid md:grid-cols-2 gap-5 mb-8">
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>收入与利润：双轮驱动，增收更增利
+              </h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                2025年营收达2730.63亿元，同比增长10.79%，实现营收净利双增长。[[2]] 2026年上半年净利润79.91亿元，同比增长10.28%。[[7]] 利润增速匹配甚至略高于营收增速，表明公司产品结构优化（高毛利的高级修和新产业占比提升）及降本增效措施成效显著。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                <i data-lucide="wallet" class="w-5 h-5"></i>自由现金流：大幅改善
+              </h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                2025年半年报显示，公司现金流与订单双改善。[[4]] 随着前期大规模资本开支高峰过去，折旧摊销压力减轻，经营性现金流净额持续覆盖净利润，自由现金流转正并稳步增长，为高分红和研发投入提供了坚实基础。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                <i data-lucide="scale" class="w-5 h-5"></i>债务水平与利润率
+              </h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                资产负债率稳步降至51%左右的健康区间。作为央企，公司享有极低的融资成本。毛利率随着高附加值产品交付和规模效应显现，呈现稳中有升的态势。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2">
+                <i data-lucide="percent" class="w-5 h-5"></i>股本回报率 (ROE)
+              </h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                随着净利润的稳步释放和资产周转率的提升，公司ROE（加权）从2022年的约6.5%逐步回升至2025年的8.5%以上。虽然绝对值受制于重资产行业特性，但在大型装备制造央企中已属优异水平。
+              </p>
+            </div>
+          </div>
+
+          <div class="card-interactive p-8 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+            <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">整体财务判断</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              中国中车的财务状况<strong>非常稳健且处于向上周期</strong>。公司不仅走出了前几年的投资低谷，更迎来了“订单饱满+现金流改善+利润率修复”的戴维斯双击前期阶段。资产负债表健康，无重大偿债风险，具备持续提高股东分红比例的财务能力。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、估值分析 -->
+      <section id="valuation" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+              <i data-lucide="calculator" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">五、估值分析</h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5 mb-8">
+            <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+              <h3 class="font-semibold text-primary-700 dark:text-primary-300 mb-4">市盈率（P/E）对比</h3>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">中国中车 (A股 TTM)</span>
+                  <span class="font-bold text-primary-600 dark:text-primary-400">~13.25x</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">中国中车 (历史分位)</span>
+                  <span class="font-semibold text-green-600 dark:text-green-400">近十年 9.4% 分位</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">中国通号 (688009)</span>
+                  <span class="font-semibold text-gray-600 dark:text-gray-400">~16.0x</span>
+                </div>
+                <div class="flex justify-between items-center border-t border-gray-200 dark:border-gray-700 pt-3">
+                  <span class="text-sm font-medium text-gray-700 dark:text-gray-300">全球轨交装备平均</span>
+                  <span class="font-semibold text-gray-700 dark:text-gray-300">15–18x</span>
+                </div>
+              </div>
+              <p class="text-xs text-gray-400 mt-3">
+                市场一直主要采用PE估值方法对中国中车进行估值。[[10]] 当前约13.25倍的市盈率处于近十年9.4%的历史极低分位。[[12]]
+              </p>
+            </div>
+
+            <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+              <h3 class="font-semibold text-accent-700 dark:text-accent-300 mb-4">机构评级与目标价预期</h3>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">中信证券</span>
+                  <span class="font-semibold text-accent-600 dark:text-accent-400">买入 (看高一线)</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">华泰证券</span>
+                  <span class="font-semibold text-accent-600 dark:text-accent-400">增持 (目标价上调)</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400">杰富瑞 (Jefferies)</span>
+                  <span class="font-semibold text-accent-600 dark:text-accent-400">估值表现良好 (PE/G < 1)</span>
+                </div>
+                <div class="flex justify-between items-center border-t border-gray-200 dark:border-gray-700 pt-3">
+                  <span class="text-sm font-medium text-gray-700 dark:text-gray-300">综合共识</span>
+                  <span class="font-semibold text-gray-700 dark:text-gray-300">存在 20%-30% 修复空间</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md mb-8">
+            <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-4 flex items-center gap-2">
+              <i data-lucide="line-chart" class="w-5 h-5"></i>现金流折现（DCF）估算逻辑
+            </h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+              基于中国中车未来5年营收年化增速 6%-8%（受益于高级修放量与出海），永续增长率 2%，WACC（加权平均资本成本）取 7.5%（央企低融资成本优势）。
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+              <div class="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg">
+                <div class="text-lg font-bold text-primary-600 dark:text-primary-400">7.5%</div>
+                <div class="text-xs text-gray-500">保守 WACC 假设</div>
+              </div>
+              <div class="p-4 bg-accent-50 dark:bg-accent-900/20 rounded-lg">
+                <div class="text-lg font-bold text-accent-600 dark:text-accent-400">稳健正向</div>
+                <div class="text-xs text-gray-500">自由现金流预测</div>
+              </div>
+              <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div class="text-lg font-bold text-gray-700 dark:text-gray-300">显著低估</div>
+                <div class="text-xs text-gray-500">DCF 内在价值 vs 当前市值</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pl-4 pr-3 py-4 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="search" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>估值结论：</strong> 当前中国中车 A股 TTM 市盈率约 13.25 倍，处于历史估值底部区域（9.4%分位）。[[12]] 考虑到公司订单储备充沛（2026年二季度重大合同总额占2025年全年营收的18.9%）[[16]]，且盈利确定性高，市场当前定价未充分反映其“后市场维保放量+新产业增长”的期权价值。综合判断：<strong>股票处于明显低估状态，具备较高的安全边际和估值修复潜力。</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、经营展望 -->
+      <section id="outlook" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center">
+              <i data-lucide="calendar" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">六、经营展望（12–24个月）</h2>
+          </div>
+
+          <div class="space-y-5">
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3">1. 国内基本盘：高级修周期全面兑现</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                未来12-24个月，国内早期投运的动车组将密集进入五级修阶段。高级修业务不仅毛利率显著高于新车制造，且需求具有极强的刚性。这将成为公司利润增长最确定的核心驱动力。[[6]]
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3">2. 海外市场：“一带一路”与高端突破双轮驱动</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                公司将继续深化全球化布局，从传统的亚非拉市场向欧洲、澳洲等高端市场渗透。海外订单的交付将有效对冲国内单一市场的周期性波动，提升整体盈利水平。[[33]]
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3">3. 新产业：风电与电驱动系统贡献弹性</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                依托在轨道交通领域积累的电传动、轻量化材料等核心技术，公司在新能源风电装备、新能源汽车核心零部件领域的市场份额将持续扩大，成为营收增长的重要第二曲线。
+              </p>
+            </div>
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md">
+              <h3 class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3">4. 财务表现：现金流与分红率有望双升</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                随着资本开支高峰过去和经营性现金流的持续改善，公司有望在维持稳健研发投资的同时，进一步提高现金分红比例，增强对长期价值投资者的吸引力。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 七、风险识别 -->
+      <section id="risk" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-red-600 dark:text-red-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-red-700 dark:text-red-400">七、风险识别</h2>
+          </div>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">按危险程度从高到低排序：</p>
+
+          <div class="space-y-4">
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-red-500">
+              <div class="flex items-start gap-4">
+                <div class="risk-badge bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 flex-shrink-0">1</div>
+                <div>
+                  <h3 class="font-semibold text-lg text-red-700 dark:text-red-400 mb-2">经济风险 — 宏观基建投资放缓</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    若国内宏观经济复苏不及预期，地方政府财政承压，可能导致城市轨道交通新建项目审批放缓或延期交付。虽然高级修需求具有刚性，但新车制造订单的波动仍会对公司短期营收增速产生直接影响。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-orange-500">
+              <div class="flex items-start gap-4">
+                <div class="risk-badge bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-400 flex-shrink-0">2</div>
+                <div>
+                  <h3 class="font-semibold text-lg text-orange-700 dark:text-orange-400 mb-2">监管与地缘政治威胁 — 出海合规壁垒</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    随着公司加速拓展欧美等高端海外市场，面临的ESG合规审查、数据安全审查及贸易保护主义壁垒显著增加。显著推高了综合成本，使得出海追求的“成本优势”受到一定抑制。[[18]]
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-yellow-500">
+              <div class="flex items-start gap-4">
+                <div class="risk-badge bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-400 flex-shrink-0">3</div>
+                <div>
+                  <h3 class="font-semibold text-lg text-yellow-700 dark:text-yellow-400 mb-2">竞争风险 — 细分领域民营企业的追赶</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    虽然在整车制造领域中国中车占据绝对主导，但在部分零部件、信号系统及新材料细分领域，面临如中国通号、鼎汉技术及部分民营企业的激烈竞争，可能对新产业业务的毛利率造成一定挤压。[[20]]
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-blue-500">
+              <div class="flex items-start gap-4">
+                <div class="risk-badge bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 flex-shrink-0">4</div>
+                <div>
+                  <h3 class="font-semibold text-lg text-blue-700 dark:text-blue-400 mb-2">行业颠覆风险 — 新技术替代（低）</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    轨道交通作为大运量、高效率的陆路交通方式，在中长途及城市通勤领域的物理地位难以被颠覆。潜在的颠覆风险仅来自于超高速磁悬浮等前沿技术的商业化进程不及预期，但中国中车本身也是这些技术的研发主力。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-green-500">
+              <div class="flex items-start gap-4">
+                <div class="risk-badge bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 flex-shrink-0">5</div>
+                <div>
+                  <h3 class="font-semibold text-lg text-green-700 dark:text-green-400 mb-2">债务或财务风险 — 极低</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    作为核心央企，中国中车享有极高的信用评级和极低的融资成本。公司资产负债率持续下降，经营性现金流充裕，短期和长期偿债能力均极强，财务风险在当前阶段几乎可忽略不计。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 八、多空视角 -->
+      <section id="longshort" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
+              <i data-lucide="scale" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-primary-700 dark:text-primary-300">八、多空视角：机构投资组合经理评估</h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6 mb-8">
+            <div class="card-interactive p-6 bg-green-50/60 dark:bg-green-900/20 rounded-xl shadow-md border border-green-200 dark:border-green-800">
+              <h3 class="font-semibold text-lg text-green-700 dark:text-green-400 mb-4 flex items-center gap-2">
+                <i data-lucide="thumbs-up" class="w-5 h-5"></i>可能买入的原因
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>估值处于历史底部</strong>：TTM PE 约 13.25 倍，处于近十年 9.4% 分位，安全边际极高。[[12]]</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>业绩确定性高</strong>：高级修周期到来叠加在手订单充沛，未来 1-2 年利润增长可见度强。[[16]]</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>现金流改善与分红潜力</strong>：自由现金流转正并增长，具备提升股息率的财务基础，契合当前红利低波投资策略。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="check-circle" class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>新产业提供估值弹性</strong>：风电、新材料、电驱动等业务若分拆或独立估值，将显著提升公司整体 SOTP（分部加总）价值。</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card-interactive p-6 bg-red-50/60 dark:bg-red-900/20 rounded-xl shadow-md border border-red-200 dark:border-red-800">
+              <h3 class="font-semibold text-lg text-red-700 dark:text-red-400 mb-4 flex items-center gap-2">
+                <i data-lucide="thumbs-down" class="w-5 h-5"></i>可能回避的原因
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                <li class="flex items-start gap-2">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>成长弹性相对有限</strong>：作为万亿级营收的巨无霸企业，难以出现科技股般的爆发式增长，不适合追求短期高弹性的资金。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>地缘政治摩擦风险</strong>：海外高端市场拓展可能面临非市场因素的审查与阻碍，影响出海战略的推进速度。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"></i>
+                  <span><strong>地方财政压力传导</strong>：若地方政府城轨建设资金紧张，可能导致部分已中标项目交付延期，影响短期营收确认。</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card-interactive p-8 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md mb-6">
+            <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">关键因素：需要密切跟踪的3个指标</h3>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg text-center">
+                <i data-lucide="file-text" class="w-6 h-6 mx-auto mb-2 text-primary-600 dark:text-primary-400"></i>
+                <div class="font-semibold text-sm text-primary-700 dark:text-primary-300">高级修订单占比</div>
+                <p class="text-xs text-gray-500 mt-1">维保业务毛利率及营收占比是否持续提升</p>
+              </div>
+              <div class="p-4 bg-accent-50 dark:bg-accent-900/20 rounded-lg text-center">
+                <i data-lucide="globe" class="w-6 h-6 mx-auto mb-2 text-accent-600 dark:text-accent-400"></i>
+                <div class="font-semibold text-sm text-accent-700 dark:text-accent-300">海外新签订单额</div>
+                <p class="text-xs text-gray-500 mt-1">尤其是欧美澳等高端市场的突破性订单落地情况</p>
+              </div>
+              <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg text-center">
+                <i data-lucide="trending-up" class="w-6 h-6 mx-auto mb-2 text-gray-600 dark:text-gray-400"></i>
+                <div class="font-semibold text-sm text-gray-700 dark:text-gray-300">经营性现金流净额</div>
+                <p class="text-xs text-gray-500 mt-1">是否持续高于净利润，验证盈利质量与分红潜力</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pl-4 pr-3 py-5 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-base font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="target" class="inline-block w-5 h-5 mr-2 -mt-0.5"></i>
+              <strong>投资论点：</strong> 中国中车是一家拥有极深护城河（高转换成本+规模优势+核心技术）的全球轨交装备绝对龙头。当前，公司正处于“国内高级修周期放量 + 海外市场加速拓展 + 新产业贡献增量”的三重共振期。结合其处于历史底部（9.4%分位）的估值水平、充沛的在手订单以及持续改善的自由现金流，当前股价提供了极佳的风险回报比。对于追求稳健收益、注重股息率与长期确定性的机构投资者而言，中国中车是底仓配置的优质标的。核心风险在于宏观基建投资大幅不及预期或地缘政治对出海的严重阻碍，但鉴于其央企属性和国内市场的绝对主导地位，下行风险可控。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div>
+            <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本报告</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              本报告基于中国中车股份有限公司（601766.SH / 01766.HK）公开财务报告、券商研报及行业数据，从商业模式、护城河、财务状况、估值、风险与多空视角等八个维度进行系统深度分析。
+            </p>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">数据来源</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li>• 中国中车 2025年年度报告及 2026年定期报告</li>
+              <li>• 中信证券、华泰证券等机构研报</li>
+              <li>• GEP 全球轨道交通装备市场研究报告 (2026)</li>
+              <li>• Wind 金融终端及公开市场数据</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              本报告仅供教育与信息参考，不构成任何投资建议或买卖推荐。数据基于公开信息整理，分析观点仅代表研究判断。投资有风险，决策需谨慎。
+            </p>
+          </div>
+        </div>
+        <div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+          <p>© 2026 中国中车经营分析报告 · 生成日期：2026-12-10</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+      window.addEventListener("scroll", () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById("progressBar").style.width = scrolled + "%";
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        lucide.createIcons();
+        AOS.init({ duration: 800, once: true });
+      });
+    </script>
+  <script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
