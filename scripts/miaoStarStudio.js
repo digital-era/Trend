@@ -125,16 +125,261 @@
         return !ctx.question && !(ctx.leaderInfo && ctx.leaderInfo.name);
     }
 
+    // ============================================================
+    // 纯词法解析 <script> 中的 JS 数据数组（零 eval，防 CSP 拦截）
+    // 兼容：chaptersData / chapters / coreConcepts / 任意自定义对象数组
+    // ============================================================
+    function parseJsDataArrayLiteral(src, startIdx) {
+        const len = src.length;
+        let i = startIdx;
+    
+        function skipWsAndComments() {
+            while (i < len) {
+                const ch = src[i];
+                if (ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r') { i++; continue; }
+                if (ch === '/' && src[i + 1] === '/') {
+                    i += 2;
+                    while (i < len && src[i] !== '\n') i++;
+                    continue;
+                }
+                if (ch === '/' && src[i + 1] === '*') {
+                    i += 2;
+                    while (i < len && !(src[i] === '*' && src[i + 1] === '/')) i++;
+                    i += 2;
+                    continue;
+                }
+                break;
+            }
+        }
+    
+        function readStringLiteral(quote) {
+            i++; // skip opening quote
+            let out = '';
+            while (i < len) {
+                const ch = src[i];
+                if (ch === quote) { i++; break; }
+                if (ch === '\\') {
+                    i++;
+                    if (i >= len) break;
+                    const esc = src[i++];
+                    if (esc === 'n') out += '\n';
+                    else if (esc === 'r') out += '\r';
+                    else if (esc === 't') out += '\t';
+                    else if (esc === 'u') {
+                        const hex = src.slice(i, i + 4);
+                        if (/^[0-9a-fA-F]{4}$/.test(hex)) {
+                            out += String.fromCharCode(parseInt(hex, 16));
+                            i += 4;
+                        }
+                    } else {
+                        out += esc;
+                    }
+                } else {
+                    out += ch;
+                    i++;
+                }
+            }
+            return out;
+        }
+    
+        function parseValue() {
+            skipWsAndComments();
+            if (i >= len) return undefined;
+            const ch = src[i];
+    
+            if (ch === '\'' || ch === '"' || ch === '`') {
+                let s = readStringLiteral(ch);
+                // 兼容 '+' 字符串拼接
+                while (true) {
+                    const save = i;
+                    skipWsAndComments();
+                    if (src[i] === '+') {
+                        i++;
+                        skipWsAndComments();
+                        if (src[i] === '\'' || src[i] === '"' || src[i] === '`') {
+                            s += readStringLiteral(src[i]);
+                            continue;
+                        }
+                    }
+                    i = save;
+                    break;
+                }
+                return s;
+            }
+            if (ch === '{') return parseObject();
+            if (ch === '[') return parseArray();
+            if (ch === '-' || (ch >= '0' && ch <= '9')) {
+                const m = src.slice(i).match(/^-?\d+(?:\.\d+)?/);
+                if (m) { i += m[0].length; return Number(m[0]); }
+            }
+            if (src.startsWith('true', i)) { i += 4; return true; }
+            if (src.startsWith('false', i)) { i += 5; return false; }
+            if (src.startsWith('null', i)) { i += 4; return null; }
+            if (src.startsWith('undefined', i)) { i += 9; return undefined; }
+    
+            // 遇到未知表达式时安全跳到下一个分隔符
+            while (i < len && src[i] !== ',' && src[i] !== '}' && src[i] !== ']') i++;
+            return undefined;
+        }
+    
+        function parseObject() {
+            i++; // skip '{'
+            const obj = {};
+            while (i < len) {
+                skipWsAndComments();
+                if (src[i] === '}') { i++; break; }
+                let key = '';
+                if (src[i] === '\'' || src[i] === '"') {
+                    key = readStringLiteral(src[i]);
+                } else {
+                    const km = src.slice(i).match(/^[A-Za-z_$][\w$]*/);
+                    if (!km) break;
+                    key = km[0];
+                    i += key.length;
+                }
+                skipWsAndComments();
+                if (src[i] !== ':') break;
+                i++; // skip ':'
+                const val = parseValue();
+                if (key) obj[key] = val;
+                skipWsAndComments();
+                if (src[i] === ',') i++;
+                else if (src[i] === '}') { i++; break; }
+                else break;
+            }
+            return obj;
+        }
+    
+        function parseArray() {
+            i++; // skip '['
+            const arr = [];
+            while (i < len) {
+                skipWsAndComments();
+                if (src[i] === ']') { i++; break; }
+                arr.push(parseValue());
+                skipWsAndComments();
+                if (src[i] === ',') i++;
+                else if (src[i] === ']') { i++; break; }
+                else break;
+            }
+            return arr;
+        }
+    
+        return parseArray();
+    }
+
+    function stripInlineHtmlTags(str) {
+        const s = String(str || '').trim();
+        if (!/[<>]/.test(s)) return s;
+        return s
+            .replace(/<br\s*\/?>/gi, '\n')
+            .replace(/<\/(p|div|li|h[1-6]|tr)>/gi, '\n')
+            .replace(/<[^>]+>/g, '')
+            .replace(/&nbsp;/gi, ' ')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+    }
+    
+    function extractScriptDataArrays(doc) {
+        // 仅保留极少数字面无意义的单字母/拼音别名（也可随时清空，不影响提取）
+        const OPTIONAL_LABEL_MAP = {
+            m: '名句', s: '原文', y: '通义', p: '玄览', u: '照见',
+            original: '原文', translation: '通义', tongyi: '通义',
+            insight: '玄览', xuanlan: '玄览', practical: '照见', rilun: '照见'
+        };
+        const SKIP_KEYS = new Set(['id', 'n', 'part', 'chapterId', 'pdfPage', 'start', 'end', 'visualType', 'color', 'icon', 'href', 'url', 'src']);
+        const TITLE_KEYS = ['title', 'name', 't', 'headline', 'kicker', 'subject'];
+    
+        const blocks = [];
+        const scripts = Array.from(doc.querySelectorAll('script'));
+    
+        for (const sc of scripts) {
+            if (sc.src) continue;
+            const code = sc.textContent || '';
+            if (code.length < 400) continue;
+    
+            // 兼容 const/let/var xxx = [ 以及 window.xxx = [
+            const declRe = /(?:(?:const|let|var)\s+([A-Za-z_$][\w$]*)|window\.([A-Za-z_$][\w$]*))\s*=\s*\[/g;
+            let m;
+            while ((m = declRe.exec(code)) !== null) {
+                const varName = m[1] || m[2];
+                const openBracketIdx = m.index + m[0].length - 1;
+                const arr = parseJsDataArrayLiteral(code, openBracketIdx);
+                if (!Array.isArray(arr) || arr.length === 0) continue;
+    
+                const validItems = arr.filter(item =>
+                    item && typeof item === 'object' && !Array.isArray(item) &&
+                    Object.values(item).some(v => typeof v === 'string' && v.trim().length >= 15)
+                );
+                if (validItems.length === 0) continue;
+    
+                const itemSections = [];
+                validItems.forEach((item, idx) => {
+                    const numId = item.id != null ? item.id : (item.n != null ? item.n : (idx + 1));
+                    let titleVal = '';
+                    for (const tk of TITLE_KEYS) {
+                        if (typeof item[tk] === 'string' && item[tk].trim()) {
+                            titleVal = stripInlineHtmlTags(item[tk]);
+                            break;
+                        }
+                    }
+                    const lines = [];
+                    const prefix = (item.id != null || item.n != null) ? `第${numId}章 ` : '';
+                    if (titleVal) lines.push(`## ${prefix}${titleVal}`);
+    
+                    for (const [k, v] of Object.entries(item)) {
+                        if (SKIP_KEYS.has(k) || TITLE_KEYS.includes(k)) continue;
+    
+                        const isChineseKey = /[\u4e00-\u9fff]/.test(k);
+                        const mappedLabel = OPTIONAL_LABEL_MAP[k] || (isChineseKey ? k : '');
+    
+                        if (Array.isArray(v) && v.length > 0) {
+                            const txt = v.filter(x => typeof x === 'string').map(stripInlineHtmlTags).filter(Boolean).join('；');
+                            if (txt) lines.push(mappedLabel ? `${mappedLabel}：${txt}` : txt);
+                        } else if (typeof v === 'string' && v.trim()) {
+                            const cleanVal = stripInlineHtmlTags(v);
+                            if (!cleanVal || cleanVal.length < 2) continue;
+                            // 跳过纯 URL / CSS 颜色值 / 纯英文短标识符
+                            if (/^(https?:\/\/|#[0-9a-f]{3,8}$|[a-z0-9_-]{1,12}$)/i.test(cleanVal)) continue;
+    
+                            lines.push(mappedLabel ? `${mappedLabel}：${cleanVal}` : cleanVal);
+                        }
+                    }
+                    if (lines.length > 0) {
+                        itemSections.push({ heading: titleVal ? `${prefix}${titleVal}` : '', lines });
+                    }
+                });
+    
+                if (itemSections.length > 0) {
+                    blocks.push({ varName, items: itemSections });
+                }
+            }
+        }
+        return blocks;
+    }
+
     function extractTextFromHtmlReport(htmlStr) {
         const raw = String(htmlStr || '').trim();
         if (!raw) return { docTitle: '', text: '' };
         try {
             const doc = new DOMParser().parseFromString(raw, 'text/html');
             const docTitle = (doc.querySelector('title')?.textContent || '').trim();
+
+            // ⭐ 1. 在移除 <script> 前先抽取 JS 数据数组（道德经81章 / 自由体系15篇等）
+            const scriptBlocks = extractScriptDataArrays(doc);
+            const scriptText = scriptBlocks
+                .map(b => b.items.map(it => it.lines.join('\n')).join('\n\n'))
+                .join('\n\n')
+                .trim();
+
             const body = doc.body;
-            if (!body) return { docTitle, text: raw };
+            if (!body) return { docTitle, text: scriptText || raw };
 
             body.querySelectorAll('script, style, noscript, svg, iframe, button').forEach((n) => n.remove());
+            if (scriptText.length >= 500) {
+                body.querySelectorAll('aside, nav, header, footer, .catalog-sidebar, .sidebar, #toc, #sidebar').forEach((n) => n.remove());
+            }
+
             body.querySelectorAll('table').forEach((tbl) => {
                 const lines = [];
                 tbl.querySelectorAll('tr').forEach((tr, idx) => {
@@ -155,12 +400,19 @@
                 el.insertAdjacentText('afterend', '\n');
             });
 
-            const text = (body.textContent || '')
+            const domText = (body.textContent || '')
                 .replace(/\u00a0/g, ' ')
                 .replace(/[ \t]+\n/g, '\n')
                 .replace(/\n{3,}/g, '\n\n')
                 .trim();
-            return { docTitle, text };
+
+            let finalText = domText;
+            if (scriptText.length >= 500) {
+                finalText = (domText && domText.length > 20 && !domText.includes(scriptText.slice(0, 40)))
+                    ? (domText + '\n\n' + scriptText)
+                    : scriptText;
+            }
+            return { docTitle, text: finalText };
         } catch (e) {
             return { docTitle: '', text: raw };
         }
@@ -294,7 +546,31 @@
                     const docTitle = (doc.querySelector('title')?.textContent || '').trim();
                     if (!c.reportTitle && docTitle) reportTitle = docTitle;
 
-                    if (doc.body) {
+                    // ⭐ 优先检测 JS 数据驱动型 HTML（如 道德经81章 / 自由体系15篇）
+                    const scriptBlocks = typeof extractScriptDataArrays === 'function' ? extractScriptDataArrays(doc) : [];
+                    if (scriptBlocks.length > 0) {
+                        scriptBlocks.forEach(block => {
+                            block.items.forEach(it => {
+                                const cue = (it.heading || reportTitle).slice(0, 28);
+                                it.lines.forEach((line, lIdx) => {
+                                    const cleanLine = line.replace(/^##\s*/, '');
+                                    splitTextForMiaoStarTTS(cleanLine).forEach(chunk => {
+                                        segments.push({
+                                            speaker: masterName,
+                                            role: 'master',
+                                            rate: 1.0,
+                                            pauseMs: lIdx === 0 ? 360 : 260,
+                                            visualCue: cue,
+                                            text: chunk
+                                        });
+                                    });
+                                });
+                            });
+                        });
+                    }
+
+                    // ⭐ 若非数据驱动型，则按普通静态 HTML DOM 段落提取
+                    if (segments.length === 0 && doc.body) {
                         doc.body.querySelectorAll('script, style, noscript, svg, iframe, button').forEach(n => n.remove());
                         const blocks = Array.from(doc.body.querySelectorAll('h1, h2, h3, h4, p, li, blockquote, tr'));
                         const filtered = blocks.filter(node => {
