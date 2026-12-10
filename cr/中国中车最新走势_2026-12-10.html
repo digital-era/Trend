@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国中车（601766）最新走势归因与操作指引｜截至 2026-12-10</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"Noto Serif SC"', 'serif'],
+        body: ['"Noto Sans SC"', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'monospace']
+      },
+      colors: {
+        primary: {
+          50: 'hsl(20, 90%, 95%)', 100: 'hsl(20, 90%, 85%)', 200: 'hsl(20, 90%, 75%)',
+          300: 'hsl(20, 90%, 65%)', 400: 'hsl(20, 90%, 55%)', 500: 'hsl(20, 90%, 50%)',
+          600: 'hsl(20, 90%, 45%)', 700: 'hsl(20, 90%, 35%)', 800: 'hsl(20, 90%, 25%)',
+          900: 'hsl(20, 90%, 15%)', 950: 'hsl(20, 90%, 10%)'
+        },
+        accent: {
+          50: 'hsl(30, 85%, 95%)', 100: 'hsl(30, 85%, 85%)', 200: 'hsl(30, 85%, 75%)',
+          300: 'hsl(30, 85%, 65%)', 400: 'hsl(30, 85%, 60%)', 500: 'hsl(30, 85%, 55%)',
+          600: 'hsl(30, 85%, 50%)', 700: 'hsl(30, 85%, 40%)', 800: 'hsl(30, 85%, 30%)',
+          900: 'hsl(30, 85%, 20%)', 950: 'hsl(30, 85%, 10%)'
+        }
+      }
+    }
+  }
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 84px; }
+body { font-family: 'Noto Sans SC', sans-serif; }
+h1, h2, h3, .font-display { font-family: 'Noto Serif SC', serif; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive { transition: all 0.2s ease-out; }
+.btn-interactive:hover { transform: scale(1.05); }
+.btn-interactive:active { transform: scale(0.95); }
+.card-interactive { transition: all 0.28s ease-out; }
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.14);
+}
+.dark .card-interactive:hover {
+  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.45);
+}
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 0.7rem 0.75rem; border-bottom: 1px solid hsl(0, 0%, 90%); white-space: nowrap; }
+td { text-align: left; padding: 0.75rem; border-bottom: 1px solid hsl(0, 0%, 90%); vertical-align: top; line-height: 1.5; }
+.dark th, .dark td { border-bottom-color: rgba(255, 255, 255, 0.10); color: #e5e7eb; }
+.dark th { color: #cbd5e1; }
+.driver-bar { height: 9px; border-radius: 999px; background: hsl(0, 0%, 90%); overflow: hidden; }
+.dark .driver-bar { background: rgba(255, 255, 255, 0.12); }
+.driver-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, hsl(20, 90%, 55%), hsl(30, 85%, 55%)); }
+#mobileMenu { display: none; }
+@media (min-width: 768px) { #mobileMenu { display: none !important; } }
+@media (max-width: 767px) { #mobileMenu.mobile-menu-open { display: block !important; } }
+.price-tag { font-variant-numeric: tabular-nums; }
+.bg-grid { background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.06) 1px, transparent 0); background-size: 24px 24px; }
+.dark .bg-grid { background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 0); }
+.ref-tag { font-size: 10px; opacity: 0.6; margin-left: 2px; font-family: 'IBM Plex Mono', monospace; }
+.num { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+.up { color: hsl(160, 84%, 32%); }
+.dark .up { color: hsl(152, 66%, 55%); }
+.down { color: hsl(355, 84%, 52%); }
+.dark .down { color: hsl(355, 86%, 66%); }
+</style>
+<script>
+(function initTheme() {
+  const inIframe = window.self !== window.top;
+  if (inIframe || window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+})();
+
+function syncThemeIcons() {
+  const isDark = document.documentElement.classList.contains('dark');
+  const sun = document.getElementById('sunIcon');
+  const moon = document.getElementById('moonIcon');
+  if (sun) sun.style.display = isDark ? 'block' : 'none';
+  if (moon) moon.style.display = isDark ? 'none' : 'block';
+}
+
+function toggleDarkMode() {
+  document.documentElement.classList.toggle('dark');
+  syncThemeIcons();
+}
+
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  if (menu) menu.classList.toggle('mobile-menu-open');
+}
+</script>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+<body class="bg-gray-50 dark:bg-[#0f1419] text-gray-900 dark:text-gray-100 min-h-screen bg-grid transition-colors duration-200">
+
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+
+<header class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur-md bg-white/90 dark:bg-[#111827]/90 border-b border-primary-500/20 dark:border-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+        <h1 class="text-sm sm:text-lg font-bold text-primary-700 dark:text-primary-300 whitespace-nowrap">
+          中国中车 <span class="text-xs sm:text-sm font-mono text-gray-400 dark:text-gray-500">601766.SH</span>
+        </h1>
+      </div>
+      <nav class="hidden md:flex space-x-6">
+        <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">走势总览</a>
+        <a href="#phases" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">阶段复盘</a>
+        <a href="#drivers" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">涨跌根因</a>
+        <a href="#technicals" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">量价结构</a>
+        <a href="#strategy" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">操作指引</a>
+      </nav>
+      <div class="flex items-center space-x-2">
+        <button onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="菜单">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+        <button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="切换暗色模式">
+          <i data-lucide="sun" id="sunIcon" class="w-4 h-4" style="display:none"></i>
+          <i data-lucide="moon" id="moonIcon" class="w-4 h-4" style="display:block"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-800 max-h-[calc(100vh-80px)] overflow-y-auto">
+      <nav class="flex flex-col space-y-2.5">
+        <a href="#overview" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">走势总览</a>
+        <a href="#phases" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">阶段复盘</a>
+        <a href="#drivers" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">涨跌根因</a>
+        <a href="#technicals" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">量价结构</a>
+        <a href="#strategy" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">操作指引</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="pt-20 sm:pt-24 pb-16 max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+
+<!-- ================= HERO ================= -->
+<section id="overview" data-aos="fade-up">
+  <div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="text-xs font-semibold tracking-wider uppercase text-primary-600 dark:text-primary-400">量价归因 · 买方视角</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 font-mono">CNY · 上交所主板</span>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 font-mono border border-transparent dark:border-gray-700">2026-11-10 → 2026-12-10（23个交易日）</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white font-display">中国中车（601766.SH）</h2>
+      </div>
+      <div class="flex flex-col sm:items-end gap-1">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> 逆势走强 · 逼近前高
+        </span>
+        <span class="text-[11px] text-gray-400 dark:text-gray-500">高低切换资金流入 + CR450 设计定型点火，缩量蓄势待变盘</span>
+      </div>
+    </div>
+
+    <p class="mt-4 text-sm leading-relaxed text-gray-600 dark:text-gray-300 max-w-4xl">
+      近一月 A 股科技成长剧烈调整（创业板指 11-13 跌 3.32%、11-16 跌 4.37%、12-04 跌 4.48%，沪深 300 较 6/22 高点 5,059.66 点已回撤逾 20%），资金持续向低估值央企、红利与"大国重器"主题高低切换。中国中车自 <strong class="text-gray-900 dark:text-white">11-13 低点 6.23 元</strong> 逆势放量反转，11-16/11-17 连续两日放量上攻（217/230 万手），12-07 受 <strong>CR450 动车组完成设计定型</strong> 催化放量大涨 2.37%（主力净流入 2.67 亿元），12-08 见区间高点 <strong class="text-primary-600 dark:text-primary-400">6.95 元</strong> 后缩量回落，12-09 收于 <strong class="text-primary-600 dark:text-primary-400">6.84 元</strong>。区间涨幅约 <strong>+6.5%</strong>，显著跑赢沪深 300（约 −1.6%），Alpha ≈ <strong>+8.1 个百分点</strong>；现价紧贴 6.88–6.95 前高压力带，短线进入"缩量蓄势、等量变盘"的关键窗口。
+    </p>
+
+    <div class="bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-xl px-4 py-2.5 mt-4 text-[11px] text-amber-800 dark:text-amber-200 leading-relaxed">
+      <strong>数据时点说明：</strong>2026-12-10 为当前最新北京交易日，截至本报告生成时（上午 11:30 前）仍处盘中，故所有"收盘价、区间涨跌幅"以 <strong>2026-12-09 完整收盘</strong> 为准，12-10 盘中数据（6.88 元 / +0.58%）单独标注，未收盘数据以 * 号注明。
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+      <div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700/80">
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">最新收盘价</p>
+        <p class="text-xl sm:text-2xl font-black price-tag text-gray-900 dark:text-white">6.84 <span class="text-xs font-normal text-gray-400">元</span></p>
+        <p class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 font-mono">2026-12-09 · −0.44%</p>
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 font-mono">12-10 盘中 6.88（+0.58%）*</p>
+      </div>
+      <div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700/80">
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">近 1 月区间涨跌幅</p>
+        <p class="text-xl sm:text-2xl font-black price-tag text-emerald-600 dark:text-emerald-400">+6.54%</p>
+        <p class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1">跑赢沪深300 ≈ +8.1 pct</p>
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">6.42（11-10 收）→ 6.84（12-09 收）</p>
+      </div>
+      <div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700/80">
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">区间最高 / 最低价</p>
+        <p class="text-lg sm:text-2xl font-black price-tag text-gray-900 dark:text-white">6.95 <span class="text-sm font-normal text-gray-400">/</span> 6.23</p>
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">区间振幅约 11.2%（0.72 元）</p>
+        <p class="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">高 12-08 / 低 11-13</p>
+      </div>
+      <div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700/80">
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">当前技术定位</p>
+        <p class="text-base sm:text-lg font-black text-amber-600 dark:text-amber-400">紧贴第一压力区</p>
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">均线多头排列，12-08/09 缩量背离</p>
+        <p class="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">MA5 6.80 · MA20 6.68 · MA60 6.41</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 1. 量价全景与阶段拆解 ================= -->
+<section id="phases" data-aos="fade-up">
+  <div class="flex items-center gap-2.5 mb-5">
+    <span class="w-9 h-9 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+      <i data-lucide="layers" class="w-4 h-4 text-primary-600 dark:text-primary-300"></i>
+    </span>
+    <h2 class="text-lg sm:text-xl font-bold font-display">一、近一月量价全景与阶段拆解</h2>
+  </div>
+
+  <!-- 对比表格 -->
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-4 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800 mb-5">
+    <h3 class="text-sm font-bold mb-3 flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4 text-primary-500"></i>标的 vs 基准指数（2026-11-10 → 2026-12-09 收盘口径）</h3>
+    <div class="overflow-x-auto">
+      <table class="text-xs sm:text-sm">
+        <thead>
+          <tr class="text-gray-500 dark:text-gray-400 text-xs bg-gray-50 dark:bg-gray-800/70">
+            <th>标的 / 指数</th><th>区间涨跌幅</th><th>区间最高（日）</th><th>区间最低（日）</th><th>量能与风格特征</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-700 dark:text-gray-300">
+          <tr>
+            <td class="font-semibold text-primary-700 dark:text-primary-300 whitespace-nowrap">中国中车 601766</td>
+            <td class="font-bold text-emerald-600 dark:text-emerald-400 price-tag whitespace-nowrap">+6.54%</td>
+            <td class="whitespace-nowrap font-mono">6.95（12-08）</td>
+            <td class="whitespace-nowrap font-mono">6.23（11-13）</td>
+            <td class="min-w-[220px]">日均约 156 万手 / 10 亿元；11-16/11-17（217/230 万手）、11-27（256 万手天量）、12-07（184 万手）三次显著放量</td>
+          </tr>
+          <tr>
+            <td class="font-semibold whitespace-nowrap">沪深 300</td>
+            <td class="font-bold text-rose-500 dark:text-rose-400 price-tag whitespace-nowrap">≈ −1.55%</td>
+            <td class="whitespace-nowrap font-mono">4,085.00（11-11）</td>
+            <td class="whitespace-nowrap font-mono">3,942.38（11-17）</td>
+            <td class="min-w-[220px]">4,059 → 3,995.85 点；调整中缩量，12-07 尾盘宽基 ETF 放量护盘（华泰柏瑞沪深300ETF 最后 20 分钟成交超 64 亿元）</td>
+          </tr>
+          <tr>
+            <td class="font-semibold whitespace-nowrap">创业板指（科技成长）</td>
+            <td class="font-bold text-rose-500 dark:text-rose-400 whitespace-nowrap">显著下跌（区间值未逐日核实）</td>
+            <td class="whitespace-nowrap">—</td>
+            <td class="whitespace-nowrap">12-04 收 2,354.09</td>
+            <td class="min-w-[220px]">已核实单日：11-13 −3.32%、11-16 −4.37%（算力硬件重挫）、12-04 −4.48%；风险偏好收缩是本轮"高低切换"的直接背景</td>
+          </tr>
+          <tr>
+            <td class="font-semibold whitespace-nowrap">轨交设备行业</td>
+            <td class="font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">事件驱动走强</td>
+            <td class="whitespace-nowrap">—</td>
+            <td class="whitespace-nowrap">—</td>
+            <td class="min-w-[220px]">12-05/06 CR450 完成设计定型；申万宏源 12-08《轨交设备行业点评：CR450 完成设计定型，量产在即》；1-10 月全国铁路固定资产投资 6,773 亿元（+0.9%）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-[11px] text-gray-400 dark:text-gray-500 mt-3 leading-relaxed">
+      数据来源：Yahoo Finance（601766.SS / 000300.SS）历史行情、英为财情沪深300 历史数据、搜狐证券、证券之星、21 财经、国铁集团（中国交通报）、华泰柏瑞基金。沪深300 的 11-10 收盘点位约 4,059（按 11-11 收盘 4,075.71、+0.41% 反推）。Alpha 按算术差估算：+6.54% −（−1.55%）≈ <strong class="text-emerald-600 dark:text-emerald-400">+8.1 个百分点</strong>；若以 12-10 盘中价（6.88 元 / 沪深300 4,047.35 点）计，Alpha ≈ +7.4 个百分点。
+    </p>
+  </div>
+
+  <!-- 量价全景图 -->
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-4 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800 mb-5">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="line-chart" class="w-4 h-4 text-primary-500"></i>近一月收盘价与成交量全景（2026-11-10 → 2026-12-10 盘中）</h3>
+      <div class="flex items-center gap-3 text-[10px] text-gray-500 dark:text-gray-400 font-mono">
+        <span class="flex items-center gap-1"><span class="w-3 h-[2px] bg-primary-500 inline-block"></span>收盘价</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500/70 inline-block"></span>成交量</span>
+        <span class="flex items-center gap-1"><span class="w-3 h-[2px] bg-rose-400 inline-block border-dashed"></span>区间高/低</span>
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <svg viewBox="0 0 800 336" class="w-full min-w-[640px]" role="img" aria-label="中国中车近一月收盘价与成交量走势图">
+        <!-- 网格 -->
+        <g stroke="rgba(120,120,120,0.18)" stroke-width="1">
+          <line x1="55" y1="40" x2="785" y2="40"/><line x1="55" y1="100" x2="785" y2="100"/>
+          <line x1="55" y1="160" x2="785" y2="160"/><line x1="55" y1="220" x2="785" y2="220"/>
+          <line x1="55" y1="280" x2="785" y2="280"/>
+        </g>
+        <g fill="#9ca3af" font-size="11" font-family="IBM Plex Mono, monospace">
+          <text x="18" y="44">7.00</text><text x="18" y="104">6.80</text>
+          <text x="18" y="164">6.60</text><text x="18" y="224">6.40</text><text x="18" y="284">6.20</text>
+        </g>
+        <!-- 高低参考线 -->
+        <line x1="55" y1="55" x2="785" y2="55" stroke="hsl(355,84%,52%)" stroke-width="1" stroke-dasharray="5,4" opacity="0.7"/>
+        <text x="600" y="50" fill="hsl(355,84%,52%)" font-size="11" font-family="IBM Plex Mono, monospace">6.95 区间高点（12-08）</text>
+        <line x1="55" y1="271" x2="785" y2="271" stroke="hsl(160,84%,32%)" stroke-width="1" stroke-dasharray="5,4" opacity="0.7"/>
+        <text x="600" y="266" fill="hsl(160,84%,32%)" font-size="11" font-family="IBM Plex Mono, monospace">6.23 区间低点（11-13）</text>
+        <!-- 成交量柱 -->
+        <g fill="hsl(30,85%,55%)" opacity="0.55">
+          <rect x="55" y="306.2" width="10" height="15.8"/><rect x="87.5" y="305.7" width="10" height="16.3"/>
+          <rect x="120" y="302.6" width="10" height="19.4"/><rect x="152.5" y="298.8" width="10" height="23.2"/>
+          <rect x="185" y="288.5" width="10" height="33.5"/><rect x="217.5" y="286.6" width="10" height="35.4"/>
+          <rect x="250" y="300" width="10" height="22"/><rect x="282.5" y="303.9" width="10" height="18.1"/>
+          <rect x="315" y="295" width="10" height="27"/><rect x="347.5" y="293.2" width="10" height="28.8"/>
+          <rect x="380" y="300.8" width="10" height="21.2"/><rect x="412.5" y="291.5" width="10" height="30.5"/>
+          <rect x="445" y="296.7" width="10" height="25.3"/>
+          <rect x="477.5" y="282.7" width="10" height="39.3"/>
+          <rect x="510" y="294.1" width="10" height="27.9"/><rect x="542.5" y="302.4" width="10" height="19.6"/>
+          <rect x="575" y="301.4" width="10" height="20.6"/><rect x="607.5" y="305.8" width="10" height="16.2"/>
+          <rect x="640" y="298.2" width="10" height="23.8"/><rect x="672.5" y="293.6" width="10" height="28.4"/>
+          <rect x="705" y="305.4" width="10" height="16.6"/><rect x="737.5" y="303.7" width="10" height="18.3"/>
+          <rect x="770" y="311.5" width="10" height="10.5" opacity="0.35"/>
+        </g>
+        <!-- 价格折线 -->
+        <polyline fill="none" stroke="hsl(20,90%,48%)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+          points="60,214 92.5,238 125,259 157.5,211 190,160 222.5,121 255,106 287.5,112 320,121 352.5,145 385,148 417.5,139 450,112 482.5,142 515,151 547.5,127 580,166 612.5,145 645,115 677.5,67 710,79 742.5,88"/>
+        <polyline fill="none" stroke="hsl(20,90%,48%)" stroke-width="2.5" stroke-dasharray="6,4" stroke-linecap="round"
+          points="742.5,88 775,73"/>
+        <!-- 关键点 -->
+        <g>
+          <circle cx="125" cy="259" r="4.5" fill="hsl(160,84%,32%)"/>
+          <circle cx="677.5" cy="67" r="4.5" fill="hsl(20,90%,48%)"/>
+          <circle cx="775" cy="73" r="4.5" fill="hsl(30,85%,55%)"/>
+        </g>
+        <g font-size="10.5" font-family="IBM Plex Mono, monospace">
+          <text x="103" y="278" fill="hsl(160,84%,32%)">6.23</text>
+          <text x="655" y="58" fill="hsl(20,90%,45%)">6.91</text>
+          <text x="741" y="62" fill="hsl(30,85%,45%)">6.88*</text>
+        </g>
+        <!-- X 轴 -->
+        <line x1="55" y1="322" x2="785" y2="322" stroke="rgba(120,120,120,0.35)"/>
+        <g fill="#9ca3af" font-size="10.5" font-family="IBM Plex Mono, monospace">
+          <text x="46" y="334">11-10</text><text x="143" y="334">11-13</text><text x="240" y="334">11-18</text>
+          <text x="395" y="334">11-25</text><text x="533" y="334">12-01</text><text x="658" y="334">12-07</text><text x="752" y="334">12-10</text>
+        </g>
+      </svg>
+    </div>
+    <p class="text-[11px] text-gray-400 dark:text-gray-500 mt-2 leading-relaxed">价格为每日收盘价（12-10 为盘中价、以虚线标注），成交量单位为万手（1 万手 = 100 万股），数据源 Yahoo Finance / 搜狐证券 / 证券之星。</p>
+  </div>
+
+  <!-- 波段卡片 -->
+  <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+    <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-gray-400 dark:border-l-gray-500">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">波段 1 · 缩量阴跌</span>
+        <span class="text-xs font-mono text-gray-400">11-10 → 11-13</span>
+      </div>
+      <p class="text-2xl font-black price-tag text-rose-500 dark:text-rose-400 mb-2">−2.3% → V 反</p>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+        11-10 收 6.42（主力净买入仅 650 万元），连续三日缩量阴跌至 11-12 的 <strong>6.27 元</strong>；11-13 逆创业板（−3.32%）放量拉升 <strong>+2.55%</strong> 收 6.43（150.5 万手），长阳吞没前两日阴线，止跌反转。
+      </p>
+    </div>
+    <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">波段 2 · 高低切换主升</span>
+        <span class="text-xs font-mono text-gray-400">11-16 → 11-18</span>
+      </div>
+      <p class="text-2xl font-black price-tag text-emerald-600 dark:text-emerald-400 mb-2">+5.4%</p>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+        11-16 创业板指暴跌 4.37%，资金涌向低估值央企，中车放量 <strong>+2.64%</strong>（217 万手）；11-17 再涨 <strong>+1.97%</strong>（230 万手，区间第二大成交量），11-18 三季度业绩说明会当日续涨至 <strong>6.78 元</strong>，三日累计 +5.4%。
+      </p>
+    </div>
+    <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-amber-500">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300">波段 3 · 天量消化</span>
+        <span class="text-xs font-mono text-gray-400">11-19 → 11-30</span>
+      </div>
+      <p class="text-2xl font-black price-tag text-rose-500 dark:text-rose-400 mb-2">−2.2%</p>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+        6.78 元（11-18 高点）构成平台压力。11-27 高开 6.78 即全天最高，放出区间天量 <strong>255.8 万手</strong> 收 6.66（−1.48%），为典型的放量冲高回落；随后在 6.54–6.66 缩量整理，筹码充分换手。
+      </p>
+    </div>
+    <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-primary-500">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">波段 4 · 抗跌 + 事件点火</span>
+        <span class="text-xs font-mono text-gray-400">12-01 → 12-10</span>
+      </div>
+      <p class="text-2xl font-black price-tag text-emerald-600 dark:text-emerald-400 mb-2">+3.8%</p>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+        12-04 大盘高开低走（上证 −1.24%、创指 −4.48%），中车逆势 <strong>+1.50%</strong>；12-07 CR450 动车组完成设计定型催化放量 <strong>+2.37%</strong>（184 万手，主力净流入 2.67 亿元），12-08 见 6.95 后缩量回落至 6.84，12-10 盘中回升 6.88。
+      </p>
+    </div>
+  </div>
+
+  <!-- 逐日行情表 -->
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-4 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800 mt-5">
+    <h3 class="text-sm font-bold mb-3 flex items-center gap-2"><i data-lucide="table-2" class="w-4 h-4 text-primary-500"></i>区间逐日行情明细（单位：元 / 万手）</h3>
+    <div class="overflow-x-auto">
+      <table class="text-xs sm:text-sm">
+        <thead>
+          <tr class="text-gray-500 dark:text-gray-400 text-xs bg-gray-50 dark:bg-gray-800/70">
+            <th>日期</th><th>开盘</th><th>最高</th><th>最低</th><th>收盘</th><th>涨跌幅</th><th>成交量</th><th>关键事件 / 资金</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-700 dark:text-gray-300">
+          <tr><td class="font-mono whitespace-nowrap">11-10</td><td class="num">6.43</td><td class="num">6.44</td><td class="num">6.36</td><td class="num font-semibold">6.42</td><td class="num down">−0.77%</td><td class="num">102.7</td><td class="min-w-[180px]">主力净买入 650.23 万元，成交额 6.58 亿元</td></tr>
+          <tr><td class="font-mono whitespace-nowrap">11-11</td><td class="num">6.42</td><td class="num">6.43</td><td class="num">6.33</td><td class="num font-semibold">6.34</td><td class="num down">−1.25%</td><td class="num">106.0</td><td class="min-w-[180px]">公告 11-18 召开三季度业绩说明会</td></tr>
+          <tr><td class="font-mono whitespace-nowrap">11-12</td><td class="num">6.32</td><td class="num">6.34</td><td class="num">6.24</td><td class="num font-semibold">6.27</td><td class="num down">−1.10%</td><td class="num">126.1</td><td class="min-w-[180px]">缩量阴跌第 3 日</td></tr>
+          <tr class="bg-emerald-50/60 dark:bg-emerald-950/30"><td class="font-mono whitespace-nowrap">11-13</td><td class="num">6.25</td><td class="num">6.47</td><td class="num">6.23</td><td class="num font-semibold">6.43</td><td class="num up">+2.55%</td><td class="num">150.5</td><td class="min-w-[180px]">上证 −0.59%、创业板指 −3.32%，逆势放量反转</td></tr>
+          <tr class="bg-emerald-50/60 dark:bg-emerald-950/30"><td class="font-mono whitespace-nowrap">11-16</td><td class="num">6.41</td><td class="num">6.62</td><td class="num">6.40</td><td class="num font-semibold">6.60</td><td class="num up">+2.64%</td><td class="num">217.5</td><td class="min-w-[180px]">创业板指 −4.37%（算力硬件重挫），高低切换加速</td></tr>
+          <tr class="bg-emerald-50/60 dark:bg-emerald-950/30"><td class="font-mono whitespace-nowrap">11-17</td><td class="num">6.60</td><td class="num">6.74</td><td class="num">6.59</td><td class="num font-semibold">6.73</td><td class="num up">+1.97%</td><td class="num">229.8</td><td class="min-w-[180px]">1-10 月铁路固定资产投资 6,773 亿元（+0.9%）公布</td></tr>
+          <tr><td class="font-mono whitespace-nowrap">11-18</td><td class="num">6.77</td><td class="num">6.78</td><td class="num">6.69</td><td class="num font-semibold">6.78</td><td class="num up">+0.74%</td><td class="num">142.9</td><td class="min-w-[180px]">三季度业绩说明会（16:00-17:00，上证路演中心）</td></tr>
+          <tr><td class="font-mono whitespace-nowrap">11-19</td><td class="num">6.73</td><td class="num">6.76</td><td class="num">6.68</td><td class="num font-semibold">6.76</td><td class="num down">−0.30%</td><td class="num">118.0</td><td class="min-w-[180px]">高位缩量整理</td></tr>
+          <tr><td class="font-mono whitespace-nowrap">11-20</td><td class="num">6.70</td><td class="num">6.73</td><td class="num">6.60</td><td class="num font-semibold">6.73</td><td class="num down">−0.44%</td><td class="num">175.8</td><td class="min-w-[180px]">披露 11-18 接待 1 家机构调研</td></tr>
+          <tr><td class="font-mono whitespace-nowrap">11-23</td><td class="num">6.65</td><td class="num">6.70</td><td class="num">6.56</td><td class="num font-semibold">6.65</td><td class="num down">−1.19%</td><td class="num">187.5</td><td class="min-w-[180px]">获利回吐，量增价跌</td></tr>
+          <tr><td class="font-mono whitespace-nowrap">11-24</td><td class="num">6.62</td><td class="num">6.65</td><td class="num">6.55</td><td class="num font-semibold">6.64</td><td class="num down">−0.15%</td><td class="num">137.6</td><td class="min-w-[180px]">迪拜地铁蓝线无人驾驶列车设计亮相（中车供 28 列）</td></tr>
+          <tr><td class="font-mono whitespace-nowrap">11-25</td><td class="num">6.64</td><td class="num">6.74</td><td class="num">6.58</td><td class="num font-semibold">6.67</td><td class="num up">+0.45%</td><td class="num">198.2</td><td class="min-w-[180px]">下影企稳</td></tr>
+          <tr><td class="font-mono whitespace-nowrap">11-26</td><td class="num">6.69</td><td class="num">6.76</td><td class="num">6.64</td><td class="num font-semibold">6.76</td><td class="num up">+1.35%</td><td class="num">164.7</td><td class="min-w-[180px]">再试 11-18 平台</td></tr>
+          <tr class="bg-rose-50/60 dark:bg-rose-950/30"><td class="font-mono whitespace-nowrap">11-27</td><td class="num">6.78</td><td class="num">6.78</td><td class="num">6.53</td><td class="num font-semibold">6.66</td><td class="num down">−1.48%</td><td class="num font-bold">255.8</td><td class="min-w-[180px]">区间天量，开盘即最高，放量冲高回落</td></tr>
+          <tr><td class="font-mono whitespace-nowrap">11-30</td><td class="num">6.62</td><td class="num">6.66</td><td class="num">6.54</td><td class="num font-semibold">6.63</td><td class="num down">−0.45%</td><td class="num">181.6</td><td class="min-w-[180px]">大盘回升（上证 +1.89%），个股缩量休整</td></tr>
+          <tr><td class="font-mono whitespace-nowrap">12-01</td><td class="num">6.61</td><td class="num">6.71</td><td class="num">6.57</td><td class="num font-semibold">6.71</td><td class="num up">+1.21%</td><td class="num">127.5</td><td class="min-w-[180px]">缩量反弹</td></tr>
+          <tr><td class="font-mono whitespace-nowrap">12-02</td><td class="num">6.68</td><td class="num">6.68</td><td class="num">6.55</td><td class="num font-semibold">6.58</td><td class="num down">−1.94%</td><td class="num">134.1</td><td class="min-w-[180px]">高开低走，区间单日最大回撤</td></tr>
+          <tr><td class="font-mono whitespace-nowrap">12-03</td><td class="num">6.58</td><td class="num">6.66</td><td class="num">6.52</td><td class="num font-semibold">6.65</td><td class="num up">+1.06%</td><td class="num">105.5</td><td class="min-w-[180px]">缩量修复</td></tr>
+          <tr class="bg-emerald-50/60 dark:bg-emerald-950/30"><td class="font-mono whitespace-nowrap">12-04</td><td class="num">6.75</td><td class="num">6.78</td><td class="num">6.60</td><td class="num font-semibold">6.75</td><td class="num up">+1.50%</td><td class="num">154.6</td><td class="min-w-[180px]">上证 −1.24%、深成指 −3.03%、创指 −4.48%，逆势上涨</td></tr>
+          <tr class="bg-emerald-50/60 dark:bg-emerald-950/30"><td class="font-mono whitespace-nowrap">12-07</td><td class="num">6.80</td><td class="num">6.92</td><td class="num">6.71</td><td class="num font-semibold">6.91</td><td class="num up">+2.37%</td><td class="num">184.3</td><td class="min-w-[180px]">CR450 完成设计定型；主力净流入 2.67 亿元、融资净卖出 1,155 万元</td></tr>
+          <tr><td class="font-mono whitespace-nowrap">12-08</td><td class="num">6.91</td><td class="num">6.95</td><td class="num">6.84</td><td class="num font-semibold">6.87</td><td class="num down">−0.58%</td><td class="num">108.1</td><td class="min-w-[180px]">见区间高点回落；主力净买入 6,045.39 万元，成交额 7.44 亿元</td></tr>
+          <tr><td class="font-mono whitespace-nowrap">12-09</td><td class="num">6.89</td><td class="num">6.91</td><td class="num">6.78</td><td class="num font-semibold">6.84</td><td class="num down">−0.44%</td><td class="num">119.0</td><td class="min-w-[180px]">缩量整理，成交额 8.15 亿元</td></tr>
+          <tr class="bg-amber-50/50 dark:bg-amber-950/25"><td class="font-mono whitespace-nowrap">12-10 *</td><td class="num">6.85</td><td class="num">6.90</td><td class="num">6.79</td><td class="num font-semibold">6.88</td><td class="num up">+0.58%</td><td class="num">68.2</td><td class="min-w-[180px]">盘中（上午 11:30 前），沪深300 盘中 +1.29% 至 4,047.35 点</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-[11px] text-gray-400 dark:text-gray-500 mt-3 leading-relaxed">* 2026-12-10 为未收盘盘中数据（快照时点约北京时间 10:40–11:30），仅供参考；涨跌幅按前收盘价 6.84 元计算。其余为交易所收盘口径。</p>
+  </div>
+</section>
+
+<!-- ================= 2. 涨跌深层根因 ================= -->
+<section id="drivers" data-aos="fade-up">
+  <div class="flex items-center gap-2.5 mb-5">
+    <span class="w-9 h-9 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center">
+      <i data-lucide="git-branch" class="w-4 h-4 text-accent-600 dark:text-accent-300"></i>
+    </span>
+    <h2 class="text-lg sm:text-xl font-bold font-display">二、上涨与下跌的深层根因剖析</h2>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-5">
+    <!-- 多头根因 -->
+    <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800">
+      <h3 class="text-sm font-bold mb-4 flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
+        <i data-lucide="arrow-up-circle" class="w-4 h-4"></i> 多头根因（上涨驱动）
+      </h3>
+      <div class="space-y-4 text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+        <div class="pl-3.5 border-l-2 border-emerald-500">
+          <p class="font-semibold text-gray-900 dark:text-white mb-1">① CR450 动车组完成设计定型：从"样车"迈向"量产合格证"</p>
+          <p class="leading-relaxed">12 月 5 日前后，CR450 动车组在完成 <strong>70 项整车型式试验 + 60 万公里运用考核</strong> 后完成设计定型，创单列 <strong>时速 453 公里</strong>、相对交会 <strong>896 公里</strong> 纪录，目标运营时速 400 公里，我国在世界上率先构建时速 400 公里高速列车技术体系<span class="ref-tag">[人民日报 12-07 / 科技日报 12-05 / 新京报]</span>。中国中车为整车供应主体，"量产在即"预期直接点燃 12-07 的放量 2.37% 大涨（主力净流入 2.67 亿元）。</p>
+        </div>
+        <div class="pl-3.5 border-l-2 border-emerald-500">
+          <p class="font-semibold text-gray-900 dark:text-white mb-1">② 三季报稳健 + 铁路景气延续，基本盘扎实</p>
+          <p class="leading-relaxed">2026 年前三季度营收 <strong>1,946.85 亿元</strong>（同比 +5.88%），归母净利润 <strong>103.14 亿元</strong>（+3.70%），基本每股收益 0.36 元<span class="ref-tag">[三季报/业绩说明会纪要]</span>；11-04 券商点评《铁路景气延续，看好全年业绩》。1-10 月全国铁路固定资产投资 <strong>6,773 亿元</strong>（同比 +0.9%）、客运量较快增长<span class="ref-tag">[国铁集团 11-17]</span>，为装备采购提供确定性底仓需求。</p>
+        </div>
+        <div class="pl-3.5 border-l-2 border-emerald-500">
+          <p class="font-semibold text-gray-900 dark:text-white mb-1">③ 科技股杀跌引发"高低切换"，低估值央企承接避险资金</p>
+          <p class="leading-relaxed">11-13 创业板指 −3.32%、11-16 −4.37%、12-04 −4.48%，沪深 300 自 6/22 高点 5,059.66 点回撤逾 20%。资金转向低估值、高流动性、红利属性的央企蓝筹，中车 <strong>11-13、11-16、12-04 三次逆市上涨</strong>，是本轮独立行情的资金面核心逻辑。</p>
+        </div>
+        <div class="pl-3.5 border-l-2 border-emerald-500">
+          <p class="font-semibold text-gray-900 dark:text-white mb-1">④ 出海订单与装备事件持续提供题材弹药</p>
+          <p class="leading-relaxed">迪拜地铁蓝线（中车与 MAPA/LIMAK 联合体承建、总合同约 56 亿美元）由中车供应 <strong>28 列全自动无人驾驶地铁列车</strong>，11-22 迪拜王储视察时项目进度已达 29%<span class="ref-tag">[国复咨询/ARTS]</span>；12-08 成都地铁 209.5 亿元地铁车辆与施工招标、15 亿元运营采购中标公示等消息持续烘托轨交装备板块关注度。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 空头根因 -->
+    <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800">
+      <h3 class="text-sm font-bold mb-4 flex items-center gap-2 text-rose-600 dark:text-rose-400">
+        <i data-lucide="arrow-down-circle" class="w-4 h-4"></i> 空头 / 压制根因（回调与阻力）
+      </h3>
+      <div class="space-y-4 text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+        <div class="pl-3.5 border-l-2 border-rose-500">
+          <p class="font-semibold text-gray-900 dark:text-white mb-1">① 业绩增速偏温和，弹性依赖事件而非盈利</p>
+          <p class="leading-relaxed">前三季度净利增速仅 <strong>+3.70%</strong>（营收 +5.88%），三季报披露后首个交易日（11-02）放量下跌 4.12%（<strong>332.9 万手</strong>，窗口前最大量），说明市场对"业绩内生弹性"定价谨慎；本轮上涨主要由事件催化与资金轮动推动，缺乏盈利加速的第二引擎。</p>
+        </div>
+        <div class="pl-3.5 border-l-2 border-rose-500">
+          <p class="font-semibold text-gray-900 dark:text-white mb-1">② 11-27 天量冲高回落，平台套牢盘压制</p>
+          <p class="leading-relaxed">11-27 高开 <strong>6.78 元即全天最高</strong>（正对 11-18 平台高点），放出区间天量 <strong>255.8 万手</strong> 后收 6.66（−1.48%），为标准的放量滞涨形态；短线获利盘与前期套牢盘在 6.76–6.78 一线集中兑现，构成第一压力带上方的筹码密集区。</p>
+        </div>
+        <div class="pl-3.5 border-l-2 border-rose-500">
+          <p class="font-semibold text-gray-900 dark:text-white mb-1">③ 大盘 Beta 压制 + 逼近前高缩量背离</p>
+          <p class="leading-relaxed">沪深 300 区间约 <strong>−1.55%</strong>，12-02 大盘走弱日个股回撤 1.94% 为区间最大单日跌幅；12-08/12-09 股价贴着 6.95 高点却缩量至 <strong>108/119 万手</strong>，且 12-07 融资净卖出 1,155 万元，追高意愿明显不足，量价背离初现。</p>
+        </div>
+        <div class="pl-3.5 border-l-2 border-rose-500">
+          <p class="font-semibold text-gray-900 dark:text-white mb-1">④ CR450 量产节奏与订单兑现仍待官方确认</p>
+          <p class="leading-relaxed">卖方点评明确"后续何时投入运营、何时批量上线仍待官方通知"<span class="ref-tag">[申万宏源 12-08]</span>；设计定型属研发节点，短期难以转化为实际订单与利润，主题属性强、持续性依赖后续招标与配属计划落地。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 异动日归因 -->
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-4 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800 mt-5">
+    <h3 class="text-sm font-bold mb-3 flex items-center gap-2"><i data-lucide="zap" class="w-4 h-4 text-accent-500"></i>关键异动日归因表（大涨日 / 大跌日逐日拆解）</h3>
+    <div class="overflow-x-auto">
+      <table class="text-xs sm:text-sm">
+        <thead>
+          <tr class="text-gray-500 dark:text-gray-400 text-xs bg-gray-50 dark:bg-gray-800/70">
+            <th>日期</th><th>涨跌幅 / 量能</th><th>真实归因（事件 + 资金 + 情绪）</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-700 dark:text-gray-300">
+          <tr>
+            <td class="font-mono whitespace-nowrap">11-13</td>
+            <td class="whitespace-nowrap"><span class="num up font-bold">+2.55%</span> / 150.5 万手</td>
+            <td class="min-w-[260px]">创业板指 −3.32%、算力硬件重挫背景下逆势放量长阳，资金高低切换首度显性化；叠加 11-11 业绩说明会公告带来的关注度抬升，属"避险轮动 + 事件预期"双重驱动的止跌反转日。</td>
+          </tr>
+          <tr>
+            <td class="font-mono whitespace-nowrap">11-16 / 11-17</td>
+            <td class="whitespace-nowrap"><span class="num up font-bold">+2.64% / +1.97%</span> / 217.5、229.8 万手</td>
+            <td class="min-w-[260px]">11-16 创业板指暴跌 4.37%（算力硬件重挫），机构资金加速从高位科技撤向低估值央企；11-17 国铁集团公布 1-10 月铁路投资 6,773 亿元（+0.9%）验证景气，两日为区间主升段，量价齐升、筹码良性换手。</td>
+          </tr>
+          <tr>
+            <td class="font-mono whitespace-nowrap">11-27</td>
+            <td class="whitespace-nowrap"><span class="num down font-bold">−1.48%</span> / 255.8 万手（天量）</td>
+            <td class="min-w-[260px]">开盘 6.78 即最高、正对 11-18 平台压力，放量冲高回落收 6.66；当日大盘反而回升（11-30 上证 +1.89% "延续上周五回升"），说明抛压来自个股获利/解套盘而非系统性风险，属筹码派发与换手日。</td>
+          </tr>
+          <tr>
+            <td class="font-mono whitespace-nowrap">12-02</td>
+            <td class="whitespace-nowrap"><span class="num down font-bold">−1.94%</span> / 134.1 万手</td>
+            <td class="min-w-[260px]">高开 6.68 后单边走低收 6.58，跟随大盘风险偏好收缩的补跌，未见公司层面利空；当日量能温和，属短线情绪波动而非趋势破坏。</td>
+          </tr>
+          <tr>
+            <td class="font-mono whitespace-nowrap">12-04</td>
+            <td class="whitespace-nowrap"><span class="num up font-bold">+1.50%</span> / 154.6 万手</td>
+            <td class="min-w-[260px]">A 股高开低走（上证 −1.24%、深成指 −3.03%、创业板指 −4.48%），沪深 300 距 6/22 高点回撤已达 20.83%；中车逆势上涨，防御属性、低估值红利属性获避险资金集中配置。</td>
+          </tr>
+          <tr>
+            <td class="font-mono whitespace-nowrap">12-07</td>
+            <td class="whitespace-nowrap"><span class="num up font-bold">+2.37%</span> / 184.3 万手</td>
+            <td class="min-w-[260px]">周末 CR450 完成设计定型官宣（70 项型式试验 + 60 万公里考核、目标运营 400km/h），"全球最快高铁量产在即"叙事点火；当日主力净流入 2.67 亿元（全市场净流入榜第 12 名），尾盘宽基 ETF 放量护盘（沪深300ETF 华泰柏瑞最后 20 分钟成交超 64 亿元）。</td>
+          </tr>
+          <tr>
+            <td class="font-mono whitespace-nowrap">12-08 / 12-09</td>
+            <td class="whitespace-nowrap"><span class="num down font-bold">−0.58% / −0.44%</span> / 108.1、119.0 万手</td>
+            <td class="min-w-[260px]">12-08 冲高 6.95（区间最高）后回落，主力仍净买入 6,045 万元但融资净卖出 1,155 万元（12-07），利好兑现型滞涨；12-09 继续缩量整理，等待量能重新放大确认方向。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 归因权重 -->
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800 mt-5">
+    <h3 class="text-sm font-bold mb-4 flex items-center gap-2"><i data-lucide="pie-chart" class="w-4 h-4 text-accent-500"></i>归因权重矩阵（近一月走势解释力，合计 100%）</h3>
+    <div class="space-y-4">
+      <div>
+        <div class="flex justify-between text-xs mb-1.5"><span class="font-semibold text-gray-800 dark:text-gray-200">行业景气、板块情绪与高低切换轮动</span><span class="font-bold font-mono text-primary-600 dark:text-primary-400">40%</span></div>
+        <div class="driver-bar"><div class="driver-fill" style="width:40%"></div></div>
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">科技成长持续杀跌（创指三次单日跌逾 3.3%）→ 资金涌向低估值央企/红利/大国重器主题，是本轮独立行情的首要动力；CR450 主题属于同一叙事下的情绪放大器。</p>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs mb-1.5"><span class="font-semibold text-gray-800 dark:text-gray-200">个股基本面与公司事件驱动</span><span class="font-bold font-mono text-primary-600 dark:text-primary-400">35%</span></div>
+        <div class="driver-bar"><div class="driver-fill" style="width:35%"></div></div>
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">三季报（营收 +5.88%、净利 +3.70%）提供估值底，11-18 业绩说明会、CR450 设计定型、迪拜蓝线 28 列车与成都地铁招标等事件提供上行催化。</p>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs mb-1.5"><span class="font-semibold text-gray-800 dark:text-gray-200">宏观利率、汇率与大盘 Beta 冲击</span><span class="font-bold font-mono text-primary-600 dark:text-primary-400">25%</span></div>
+        <div class="driver-bar"><div class="driver-fill" style="width:25%"></div></div>
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">沪深 300 区间 −1.55%、较 6 月高点回撤逾 20%，大盘 Beta 为负但被个股 Alpha 覆盖；12-02 等调整日的跟跌即来自该维度。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. 资金行为与技术面 ================= -->
+<section id="technicals" data-aos="fade-up">
+  <div class="flex items-center gap-2.5 mb-5">
+    <span class="w-9 h-9 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+      <i data-lucide="activity" class="w-4 h-4 text-primary-600 dark:text-primary-300"></i>
+    </span>
+    <h2 class="text-lg sm:text-xl font-bold font-display">三、资金行为与技术面关键位诊断</h2>
+  </div>
+
+  <!-- 技术指标速览条 -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-5 text-xs">
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-3 border border-gray-200 dark:border-gray-800">
+      <span class="text-gray-400 block">MA5 均线</span>
+      <span class="font-bold font-mono text-sm text-gray-900 dark:text-white">≈ 6.80 元</span>
+    </div>
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-3 border border-gray-200 dark:border-gray-800">
+      <span class="text-gray-400 block">MA10 均线</span>
+      <span class="font-bold font-mono text-sm text-gray-900 dark:text-white">≈ 6.74 元</span>
+    </div>
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-3 border border-gray-200 dark:border-gray-800">
+      <span class="text-gray-400 block">MA20 均线</span>
+      <span class="font-bold font-mono text-sm text-emerald-600 dark:text-emerald-400">≈ 6.68（已站上）</span>
+    </div>
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-3 border border-gray-200 dark:border-gray-800">
+      <span class="text-gray-400 block">MA60 均线</span>
+      <span class="font-bold font-mono text-sm text-emerald-600 dark:text-emerald-400">≈ 6.41（已站上）</span>
+    </div>
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-3 border border-gray-200 dark:border-gray-800">
+      <span class="text-gray-400 block">RSI(14) 估算</span>
+      <span class="font-bold font-mono text-sm text-primary-600 dark:text-primary-400">≈ 55（中性偏强）</span>
+    </div>
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-3 border border-gray-200 dark:border-gray-800">
+      <span class="text-gray-400 block">换手 / 质押</span>
+      <span class="font-bold font-mono text-sm text-gray-700 dark:text-gray-300">0.44%~0.76% · 质押0.11%</span>
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-4 mb-5">
+    <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800">
+      <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">量价配合与资金结构</h3>
+      <p class="text-sm font-semibold text-gray-900 dark:text-white mb-2">"放量上攻 → 天量换手 → 缩量蓄势"，筹码由散向集中过渡</p>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+        11-13 至 11-17 三根放量阳线（150/217/230 万手）完成主力建仓式抢筹；11-27 以 255.8 万手天量冲高回落，完成一轮充分换手（短线获利盘出局、新资金接盘）；12-07 再度放量 184 万手并录得主力净流入 <strong>2.67 亿元</strong>，12-08/09 缩量至 108/119 万手回调整理——<strong>缩量回调不破 6.73 平台</strong>，属健康蓄势而非派发。融资端 12-07 净卖出 1,155 万元、11-10 主力净买入仅 650 万元，说明杠杆资金参与克制、以机构与配置型资金为主；H 股（01766.HK）12-08 南向资金增持 246.81 万股，A/H 联动偏正面。
+      </p>
+      <div class="text-xs bg-gray-50 dark:bg-gray-800/70 rounded-lg p-3 border border-gray-100 dark:border-gray-700/70">
+        <strong>趋势结论：</strong>MA5（6.80）&gt; MA10（6.74）&gt; MA20（6.68）&gt; MA60（6.41），均线多头排列完好，中期趋势偏多；但现价距 MA20 乖离约 2.4%、距 MA60 约 6.7%，短线贴前高 6.95 且连续两日缩量，须防技术性回踩（6.73–6.78）确认后再上。
+      </div>
+    </div>
+
+    <!-- 价格水位阶梯图 -->
+    <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800">
+      <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center justify-between">
+        <span>价格水位空间标尺（一眼看清盈亏比）</span>
+        <span class="font-mono text-primary-600 dark:text-primary-400">现价 6.84</span>
+      </h3>
+      <div class="space-y-2 text-xs font-mono">
+        <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/50">
+          <span class="text-rose-700 dark:text-rose-300 font-bold">▲ 强阻力区 6.95 – 7.00</span>
+          <span class="text-rose-600 dark:text-rose-400">+1.6% ~ +2.3%（12-08 高点 + 整数关）</span>
+        </div>
+        <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50">
+          <span class="text-amber-700 dark:text-amber-300 font-bold">◆ 第一压力带 6.88 – 6.92</span>
+          <span class="text-amber-600 dark:text-amber-400">+0.6% ~ +1.2%（12-07/09/10 高点带）</span>
+        </div>
+        <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-primary-100/80 dark:bg-primary-900/50 border-2 border-primary-500">
+          <span class="text-primary-800 dark:text-primary-200 font-black">● 现价 6.84（12-09 收盘）</span>
+          <span class="text-primary-700 dark:text-primary-300 font-sans font-semibold">12-10 盘中 6.88*</span>
+        </div>
+        <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50">
+          <span class="text-emerald-700 dark:text-emerald-300 font-bold">▼ 第一支撑 6.73 – 6.78</span>
+          <span class="text-emerald-600 dark:text-emerald-400">−1.6% ~ −0.9%（MA5 + 12-04 平台）</span>
+        </div>
+        <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+          <span class="text-gray-700 dark:text-gray-300 font-bold">⛨ 中期支撑 6.60 – 6.68</span>
+          <span class="text-gray-500 dark:text-gray-400">−3.5% ~ −2.3%（MA20 + 11-16 平台）</span>
+        </div>
+        <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+          <span class="text-gray-700 dark:text-gray-300 font-bold">⛔ 防守底线 6.40 – 6.43</span>
+          <span class="text-gray-500 dark:text-gray-400">−6.4% ~ −6.0%（MA60 + 11-13 起涨平台）</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 关键价格锚点表 -->
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-4 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800">
+    <h3 class="text-sm font-bold mb-3 flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-primary-500"></i>关键价格锚点明细表（截至 2026-12-09 收盘 6.84 元 / 12-10 盘中 6.88 元）</h3>
+    <div class="overflow-x-auto">
+      <table class="text-xs sm:text-sm">
+        <thead>
+          <tr class="text-gray-500 dark:text-gray-400 text-xs bg-gray-50 dark:bg-gray-800/70">
+            <th>层级</th><th>价格（元）</th><th>技术与筹码依据</th><th>距现价（6.84）</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-700 dark:text-gray-300">
+          <tr>
+            <td class="font-semibold text-rose-600 dark:text-rose-400 whitespace-nowrap">强阻力位</td>
+            <td class="price-tag font-bold whitespace-nowrap">6.95 – 7.00</td>
+            <td class="min-w-[220px]">12-08 区间最高 6.95；7.00 整数心理关口；上方为 11 月初（11-02 前）6.78 平台突破后的量度空间</td>
+            <td class="text-rose-500 whitespace-nowrap font-mono">+1.6% ~ +2.3%</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-amber-600 dark:text-amber-400 whitespace-nowrap">第一压力位</td>
+            <td class="price-tag font-bold whitespace-nowrap">6.88 – 6.92</td>
+            <td class="min-w-[220px]">12-07 高 6.92 / 12-09 高 6.91 / 12-10 盘中高 6.90 三重压制，短线密集成交阻力</td>
+            <td class="text-amber-500 whitespace-nowrap font-mono">+0.6% ~ +1.2%</td>
+          </tr>
+          <tr class="bg-primary-50/70 dark:bg-primary-950/50">
+            <td class="font-bold text-primary-700 dark:text-primary-300 whitespace-nowrap">当前最新价</td>
+            <td class="price-tag font-black text-primary-700 dark:text-primary-300 whitespace-nowrap">6.84 / 6.88*</td>
+            <td>2026-12-09 收盘 6.84 元（−0.44%）；12-10 盘中 6.88 元（+0.58%，未收盘）</td>
+            <td class="font-mono">—</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">第一支撑位</td>
+            <td class="price-tag font-bold whitespace-nowrap">6.73 – 6.78</td>
+            <td class="min-w-[220px]">MA5（6.80）下沿 + 12-04 收盘 6.75 + 11-17/11-20 平台 6.73，短线多头生命线</td>
+            <td class="text-emerald-500 whitespace-nowrap font-mono">−1.6% ~ −0.9%</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">中期支撑位</td>
+            <td class="price-tag font-bold whitespace-nowrap">6.60 – 6.68</td>
+            <td class="min-w-[220px]">MA20（6.68）+ 11-16 收盘 6.60 + 11-30 低 6.54 平台，跌破则中期转弱</td>
+            <td class="text-emerald-600 whitespace-nowrap font-mono">−3.5% ~ −2.3%</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-gray-600 dark:text-gray-300 whitespace-nowrap">强支撑 / 防守底线</td>
+            <td class="price-tag font-bold whitespace-nowrap">6.40 – 6.43</td>
+            <td class="min-w-[220px]">MA60（6.41）+ 11-13 起涨平台 6.43；收盘跌破则 11-13 以来上升结构破坏，下看 6.23（区间低点）</td>
+            <td class="text-gray-500 whitespace-nowrap font-mono">−6.4% ~ −6.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. 情景推演与操作指引 ================= -->
+<section id="strategy" x-data="{ role: 'all' }" data-aos="fade-up">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center">
+        <i data-lucide="target" class="w-4 h-4 text-accent-600 dark:text-accent-300"></i>
+      </span>
+      <h2 class="text-lg sm:text-xl font-bold font-display">四、未来情景推演与实战操作指引</h2>
+    </div>
+    <!-- 交互角色切换 -->
+    <div class="flex gap-1.5 text-xs">
+      <button @click="role = 'all'" :class="role === 'all' ? 'bg-primary-500 text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700'" class="px-3 py-1.5 rounded-full font-semibold transition-colors">全部指引</button>
+      <button @click="role = 'hold'" :class="role === 'hold' ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700'" class="px-3 py-1.5 rounded-full font-semibold transition-colors">我是持仓者</button>
+      <button @click="role = 'wait'" :class="role === 'wait' ? 'bg-primary-500 text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700'" class="px-3 py-1.5 rounded-full font-semibold transition-colors">我是观望者</button>
+    </div>
+  </div>
+
+  <!-- 三情景矩阵 -->
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-4 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800 mb-5">
+    <h3 class="text-sm font-bold mb-3 flex items-center gap-2"><i data-lucide="git-merge" class="w-4 h-4 text-accent-500"></i>三情景推演矩阵（未来 2–4 周）</h3>
+    <div class="overflow-x-auto">
+      <table class="text-xs sm:text-sm">
+        <thead>
+          <tr class="text-gray-500 dark:text-gray-400 text-xs bg-gray-50 dark:bg-gray-800/70">
+            <th>情景</th><th>触发条件（价格 + 量能）</th><th>概率</th><th>目标区间</th><th>对应仓位动作</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-700 dark:text-gray-300">
+          <tr>
+            <td class="font-bold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">乐观突破</td>
+            <td class="min-w-[200px]">放量（单日 ≥ <strong>170 万手</strong>）收盘站稳 <strong>6.95 元</strong> 以上，且次日回踩 6.88–6.90 不破</td>
+            <td class="font-mono font-bold whitespace-nowrap">25%</td>
+            <td class="whitespace-nowrap font-mono">7.00 – 7.20 元</td>
+            <td class="min-w-[210px]">持仓者持股待涨、6.95 上方暂不加仓；观望者右侧轻仓（≤15%）跟进，止损设 <strong>6.75 元</strong></td>
+          </tr>
+          <tr>
+            <td class="font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">中性震荡（基准）</td>
+            <td class="min-w-[200px]">在 <strong>6.73 – 6.95</strong> 箱体运行，量能 110–160 万手，MA20（6.68）不破</td>
+            <td class="font-mono font-bold whitespace-nowrap">50%</td>
+            <td class="whitespace-nowrap font-mono">6.73 – 6.95 元</td>
+            <td class="min-w-[210px]">持仓者留底仓，6.90–6.95 上沿小幅兑现 10%–20%；观望者等回踩 <strong>6.73–6.78 且缩量至 120 万手以下</strong> 再分批低吸</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap">悲观破位</td>
+            <td class="min-w-[200px]">放量（&gt;180 万手）跌破 <strong>6.73 元</strong>，或收盘有效跌破 <strong>6.60 元</strong>（MA20）</td>
+            <td class="font-mono font-bold whitespace-nowrap">25%</td>
+            <td class="whitespace-nowrap font-mono">6.43 – 6.55 元（破 6.43 看 6.23）</td>
+            <td class="min-w-[210px]">短线仓果断离场；中线仓在 6.43–6.60 观察止跌信号，收盘破 <strong>6.43 元</strong> 无条件降至 3 成以下</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-[11px] text-gray-400 dark:text-gray-500 mt-3 leading-relaxed">概率为基于当前量价结构的主观评估。核心变量：CR450 量产/招标落地节奏、12 月央企与红利风格持续性、大盘能否在 4,000 点（沪深300）附近企稳。</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-4 mb-5">
+    <!-- 已持仓 -->
+    <div x-show="role === 'all' || role === 'hold'" :class="role === 'hold' ? 'md:col-span-2' : ''" class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 shadow-sm border border-emerald-200/80 dark:border-emerald-900/60">
+      <h3 class="text-sm font-bold mb-3 flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
+        <i data-lucide="briefcase" class="w-4 h-4"></i>已持仓投资者操作指南
+      </h3>
+      <ul class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 space-y-2.5 leading-relaxed">
+        <li><strong class="text-emerald-600 dark:text-emerald-400">动态止盈保护：</strong>以 <strong>6.73 元</strong>（12-04 收盘 + 11 月下旬平台）为短线止盈线；收盘跌破则将 11-13 以来的加仓部分减掉一半以上，底仓以 <strong>MA20 6.68 元</strong> 为第二道防线。</li>
+        <li><strong class="text-emerald-600 dark:text-emerald-400">继续持有条件：</strong>股价守于 6.73–6.95 区间、单日量能维持 110 万手上方、MA20 未失守，可留底仓博弈 CR450 量产与央企红利风格的中期逻辑。</li>
+        <li><strong class="text-amber-600 dark:text-amber-400">高位减仓参考：</strong>6.90–6.95 区域若再度放量（≥170 万手）却滞涨收阴（复制 11-27 形态），主动减仓 20%–30% 锁定利润；反之缩量创新高则持股看高一线。</li>
+        <li><strong class="text-rose-600 dark:text-rose-400">硬性破位纪律：</strong>收盘跌破 <strong>6.43 元</strong>（MA60 + 起涨平台），无条件将仓位降至 3 成以下；若进一步跌破 <strong>6.23 元</strong>（11-13 低点），短线仓清零、等待重新筑底。</li>
+      </ul>
+    </div>
+
+    <!-- 未持仓 -->
+    <div x-show="role === 'all' || role === 'wait'" :class="role === 'wait' ? 'md:col-span-2' : ''" class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 shadow-sm border border-primary-200/80 dark:border-primary-900/60">
+      <h3 class="text-sm font-bold mb-3 flex items-center gap-2 text-primary-700 dark:text-primary-300">
+        <i data-lucide="eye" class="w-4 h-4"></i>未持仓 / 观望者操作指南
+      </h3>
+      <ul class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 space-y-2.5 leading-relaxed">
+        <li><strong class="text-primary-600 dark:text-primary-400">左侧低吸观察区：</strong><strong>6.73 – 6.78 元</strong>，前提是回踩时<strong>缩量至 120 万手以下</strong>且不破 6.73（MA5 与 12-04 平台重合带，盈亏比最佳，止损 6.65）。</li>
+        <li><strong class="text-primary-600 dark:text-primary-400">右侧突破确认点：</strong>放量（≥170 万手）收盘站稳 <strong>6.95 元</strong>，或回踩 6.88–6.90 缩量企稳后第二根阳线确认，可轻仓（≤15%）跟进，止损 6.75 元。</li>
+        <li><strong class="text-rose-600 dark:text-rose-400">严禁盲目追高区：</strong><strong>6.90 – 6.95 元</strong>。该区域正对 12-08 前高且 12-08/09 已现缩量背离，无量冲高极易复制 11-27 的天量回落，现价直接重仓追涨短线赔率差。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 风控红线 -->
+  <div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/70 rounded-xl p-5 sm:p-6">
+    <h3 class="text-sm font-bold mb-2.5 flex items-center gap-2 text-rose-700 dark:text-rose-300">
+      <i data-lucide="shield-alert" class="w-4 h-4"></i>核心证伪与风控红线
+    </h3>
+    <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm text-rose-900 dark:text-rose-200 leading-relaxed">
+      <div>
+        <p class="font-bold mb-1">1. 价格证伪线</p>
+        <p>收盘跌破 <strong>6.60 元</strong>（MA20）→ 中期多头结构转弱，减仓防风险；收盘跌破 <strong>6.43 元</strong>（MA60 + 11-13 起涨平台）→ 11 月中旬以来的上升结构证伪，果断降仓；进一步跌破 <strong>6.23 元</strong>（区间低点）则重回弱势寻底。</p>
+      </div>
+      <div>
+        <p class="font-bold mb-1">2. 基本面 / 量价证伪信号</p>
+        <p>① CR450 量产时点或批量招标明显不及预期（当前卖方亦提示"运营时间待官方通知"）；② 铁路固定资产投资增速进一步走弱（1-10 月仅 +0.9%）；③ 连续 3 日放量（&gt;170 万手）滞涨收阴且主力净流出合计超 5 亿元；④ 大盘再度破位（沪深300 跌破 3,942 点区间低点）引发系统性杀估值。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0b0f15]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-xs text-gray-500 dark:text-gray-400 leading-relaxed space-y-2">
+    <p><strong class="text-gray-700 dark:text-gray-300">数据来源：</strong>Yahoo Finance（601766.SS / 000300.SS 历史行情）、搜狐证券历史行情、证券之星（资金与成交数据）、新浪财经（公告与成交快照）、东方财富财富号（主力资金榜单）、英为财情（沪深300 历史数据）、国铁集团（中国交通报，1-10 月铁路投资）、人民日报 / 科技日报 / 新京报 / 证券时报（CR450 报道）、申万宏源轨交设备行业点评、21 财经与华泰柏瑞基金（市场与指数数据）、公司公告（三季度业绩说明会公告、业绩说明会纪要、股份变动公告）。价格单位为人民币元（CNY），指数为点位。</p>
+    <p><strong class="text-gray-700 dark:text-gray-300">分析基准：</strong>统计区间 2026-11-10 至 2026-12-10（23 个交易日，其中 2026-12-10 为盘中未收盘数据、以 * 标注）。区间涨跌幅按收盘价 6.42 → 6.84 计算（+6.54%），沪深300 按 4,059 → 3,995.85 计算（≈ −1.55%），Alpha 为算术差值估算；MA5/MA10/MA20/MA60 由区间实际收盘价计算，RSI(14) 为基于收盘价的估算值，仅作参考。</p>
+    <p><strong class="text-gray-700 dark:text-gray-300">免责声明：</strong>本报告为基于公开数据的量价归因与情景推演，所有操作指引均以触发条件形式给出，仅供研究参考，不构成任何投资建议。市场有风险，决策需谨慎。</p>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('progressBar').style.width = (height > 0 ? (winScroll / height) * 100 : 0) + '%';
+});
+document.addEventListener('DOMContentLoaded', () => {
+  syncThemeIcons();
+  if (window.lucide) lucide.createIcons();
+  if (window.AOS) AOS.init({ duration: 450, once: true, offset: 30 });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
