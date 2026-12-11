@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国中铁体系全景解析</title>
+<!-- Essential CDN Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+primary: {
+50: 'hsl(20, 90%, 95%)',
+100: 'hsl(20, 90%, 85%)',
+200: 'hsl(20, 90%, 75%)',
+300: 'hsl(20, 90%, 65%)',
+400: 'hsl(20, 90%, 55%)',
+500: 'hsl(20, 90%, 50%)',
+600: 'hsl(20, 90%, 45%)',
+700: 'hsl(20, 90%, 35%)',
+800: 'hsl(20, 90%, 25%)',
+900: 'hsl(20, 90%, 15%)'
+},
+accent: {
+50: 'hsl(30, 85%, 95%)',
+100: 'hsl(30, 85%, 85%)',
+200: 'hsl(30, 85%, 75%)',
+300: 'hsl(30, 85%, 65%)',
+400: 'hsl(30, 85%, 60%)',
+500: 'hsl(30, 85%, 55%)',
+600: 'hsl(30, 85%, 50%)',
+700: 'hsl(30, 85%, 40%)',
+800: 'hsl(30, 85%, 30%)',
+900: 'hsl(30, 85%, 20%)'
+}
+}
+}
+}
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- Micro-interactions & Custom Styles -->
+<style>
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive { transition: all 0.2s ease-out; }
+.btn-interactive:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.btn-interactive:active { transform: scale(0.95); }
+.card-interactive {
+  transition: all 0.3s ease-out;
+  border: 1px solid transparent;
+  --border-lightness: 40%;
+}
+.dark .card-interactive { --border-lightness: 60%; }
+.card-interactive:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  filter: brightness(0.98);
+}
+.card-interactive[class*="primary"]:hover,
+.card-interactive[class*="white"]:hover,
+.card-interactive[class*="gray-"]:hover {
+  border-color: hsl(20, 90%, var(--border-lightness));
+}
+.card-interactive[class*="accent"]:hover {
+  border-color: hsl(30, 85%, var(--border-lightness));
+}
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid hsl(0, 0%, 90%);
+}
+.dark th, .dark td { border-bottom-color: hsl(0, 0%, 30%); }
+/* ===== moat-bar 评分条 ===== */
+.moat-bar {
+  height: 8px;
+  width: 100%;
+  border-radius: 9999px;
+  background: hsl(0, 0%, 90%);
+  overflow: hidden;
+}
+.dark .moat-bar { background: hsl(0, 0%, 25%); }
+.moat-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, hsl(20, 90%, 55%), hsl(30, 85%, 55%));
+  transition: width 1s ease-out;
+}
+/* ===== 移动端导航菜单 ===== */
+#mobileMenu { display: none; }
+#mobileMenu.mobile-menu-open { display: block; }
+@media (min-width: 768px) {
+  #mobileMenu { display: none !important; }
+}
+@media (max-width: 767px) {
+  header .max-w-7xl { padding-left: 1rem; padding-right: 1rem; }
+  header .flex.items-center.justify-between > h1 {
+    font-size: 1rem; line-height: 1.25rem; white-space: nowrap; margin-right: 0.5rem;
+  }
+  #mobileMenu {
+    margin-top: 1rem; padding-top: 1rem; padding-bottom: 0.5rem;
+    border-top: 1px solid rgba(20, 20, 20, 0.12);
+    max-height: calc(100vh - 90px); overflow-y: auto; -webkit-overflow-scrolling: touch;
+  }
+  .dark #mobileMenu { border-top-color: rgba(255, 255, 255, 0.15); }
+  #mobileMenu a { display: block; width: 100%; padding: 0.7rem 0.5rem; border-radius: 0.5rem; }
+  #mobileMenu a:active { background: rgba(20, 20, 20, 0.06); }
+  .dark #mobileMenu a:active { background: rgba(255, 255, 255, 0.08); }
+}
+@media (min-width: 768px) {
+  header nav[aria-label="桌面端导航"] a { color: #374151; }
+  .dark header nav[aria-label="桌面端导航"] a { color: #e5e7eb; }
+  header nav[aria-label="桌面端导航"] a:hover { color: hsl(20, 90%, 45%); }
+  .dark header nav[aria-label="桌面端导航"] a:hover { color: hsl(20, 90%, 55%); }
+}
+header { overflow: visible; }
+</style>
+<script>
+function toggleDarkMode() {
+document.documentElement.classList.toggle('dark');
+const isDark = document.documentElement.classList.contains('dark');
+document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+}
+</script>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+<!-- Floating Header -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-gray-50/90 dark:bg-gray-900/90 border-b border-primary-500/20 dark:border-primary-600/20">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<h1 class="text-xl font-bold text-primary-700 dark:text-primary-300">中国中铁体系全景解析</h1>
+    <!-- 桌面端导航 -->
+    <nav class="hidden md:flex space-x-6 flex-shrink-0" aria-label="桌面端导航">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#management" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+    <!-- 右侧按钮 -->
+    <div class="flex items-center space-x-2 flex-shrink-0">
+      <button type="button" onclick="toggleMobileMenu()"
+        class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="打开或关闭导航菜单" aria-controls="mobileMenu" aria-expanded="false" id="mobileMenuButton">
+        <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+      </button>
+      <button type="button" onclick="toggleDarkMode()"
+        class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="切换暗色模式">
+        <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none;"></i>
+        <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block;"></i>
+      </button>
+    </div>
+  </div>
+  <!-- 移动端导航菜单 -->
+  <div id="mobileMenu" aria-hidden="true">
+    <nav class="flex flex-col space-y-1">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#management" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+  </div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section id="overview" class="py-40 bg-primary-50/50 dark:bg-gray-900" data-aos="fade-up">
+<div class="max-w-5xl mx-auto px-6">
+<h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">中国中铁体系全景解析</h2>
+<p class="text-lg text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
+本页系统梳理围绕<strong>中国中铁股份有限公司（601390.SH / 00390.HK）</strong>的核心议题：央企沿革与核心管理层的战略演进、股本数量变化、股权结构与控制权、关联上市公司矩阵与关联交易，以及员工持股与激励机制。把公司治理、资本运作、经营表现与组织激励放在同一框架内，帮助你快速理解这家全球最大综合型建设集团之一的全貌。
+</p>
+<p class="text-sm text-gray-500 dark:text-gray-400 mb-8">
+数据截至 2026 年 12 月 11 日（北京时间）。财务数据以 2025 年年度报告、2026 年半年度报告及 2026 年第三季度报告为准；行情为 2026 年 12 月上旬公开数据。文中带圈数字为可点击的来源标注。
+</p>
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="user" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">核心管理层</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">从铁道部工程总局到“高质量中铁”：历任董事长与陈文健的“两全”转型</p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="database" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">股本与股权</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">A+H 整体上市、债转股、股权激励与回购注销下的控制权稳定性</p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="pie-chart" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">关联与激励</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">中铁工业 / 高铁电气 / 中铁装配上市矩阵与限制性股票激励的刚性兑现</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 1: 核心管理层发展 -->
+<section id="management" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">核心管理层发展与战略演进</h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        与海底捞不同，中国中铁没有自然人“创始人”，而是脱胎于计划经济体制的中央企业：其前身可追溯至 1950 年代的铁道部工程总局 / 基本建设总局，1989 年改制为中国铁路工程总公司，2000 年与铁道部“脱钩”，2003 年划归国务院国资委管理。2007 年 9 月 12 日，中国铁路工程集团有限公司（下称“中铁工”）独家发起设立中国中铁股份有限公司，并以“先 A 后 H”方式于同年 12 月实现主业整体上市。因此，公司的“战略重心迁移”主要由上级任命的董事长 / 总裁班子推动，呈现鲜明的央企治理特征。
+      </p>
+      <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed" data-ref="https://www.crecg.com/web/gywm46/gszl/dsh/2025021110080043782/index.html|12">
+          <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          关键转折：2025 年 3 月，原总裁陈文健升任董事长，成为建筑央企首位“70 后”董事长；2026 年 1 月，来自中国铁建系统的赵佃龙跨集团出任总裁，标志公司进入“高质量中铁”与“两全”转型的新阶段。
+        </p>
+      </div>
+
+      <!-- 历任董事长 -->
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">历任董事长与战略重心迁移</h3>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md overflow-x-auto">
+          <table class="text-sm">
+            <thead>
+              <tr class="text-primary-700 dark:text-primary-300">
+                <th>时期</th><th>董事长</th><th>阶段战略重心</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-700 dark:text-gray-300">
+              <tr><td>2007–2010</td><td>石大华</td><td>主业整体上市、建立现代企业制度</td></tr>
+              <tr><td>2010.6–2019.8</td><td>李长进</td><td>高铁建设黄金期、规模扩张、“走出去”</td></tr>
+              <tr><td>2019.8–2020.12</td><td>张宗言</td><td>去杠杆、PPP 规范、市场化债转股（2019）</td></tr>
+              <tr><td>2020.12–2025.3</td><td>陈云</td><td>国企改革三年行动、股权激励（2021）、“第二曲线”；2023 年利润见顶</td></tr>
+              <tr><td>2025.3–至今</td><td>陈文健</td><td>“高质量中铁”、“两全”转型、五大攻坚战、降负债三年行动</td></tr>
+            </tbody>
+          </table>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">注：董事长由上级党组织任命，体现央企干部管理与交流机制。来源：公司官网、公开公告。</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">陈文健：从“中建海外”到“高质量中铁”</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.crecg.com/web/gywm46/gszl/dsh/2025021110080043782/index.html|12">1972 年 7 月生，河南虞城人；清华大学土木工程系建筑结构工程专业（兼修环境工程）学士，英国牛津大学 SAID 商学院 MBA。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.crecg.com/web/gywm46/gszl/dsh/2025021110080043782/index.html|12">1996 年加入中国建筑，历任中建阿尔及利亚分公司总经理、中国建筑海外事业部总经理、中国建筑国际工程公司董事长；2020 年 3 月任中建三局党委书记、董事长。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.crecg.com/web/gywm46/gszl/dsh/2025021110080043782/index.html|12">2020 年 11 月加入中铁工任总经理，2020 年 12 月任中国中铁总裁，2025 年 3 月任董事长。</span></li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">赵佃龙：跨系统交流的总裁</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.crecg.com/web/gywm46/gszl/zcjgg/2026010916563952532/index.html|13">1973 年 6 月生，山西应县人；北方交通大学铁道工程专业硕士，正高级工程师，享受国务院政府特殊津贴。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.crecg.com/web/gywm46/gszl/zcjgg/2026010916563952532/index.html|13">长期在中国铁建系统任职：2019.4–2021.7 任中国土木工程集团（中土集团）党委书记、董事长；2021.8–2026.1 任中国铁建副总裁。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.crecg.com/web/gywm46/gszl/zcjgg/2026010916563952532/index.html|13">2026 年 1 月跨集团调任中国中铁总裁、党委副书记，中铁工总经理、董事；2026 年 2 月起任执行董事。</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">陈文健时代的管理哲学与近期战略重点</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4" data-ref="https://www.crecg.com/web/attachDir/2026/03/2026033108390191131.pdf|1">
+          在 2025 年年报董事长致辞中，陈文健将公司主线概括为“高质量中铁”建设，并提出“创造 质量 品牌”的企业价值观。面对基建行业深度调整，公司启动<strong>“大商务管理再提升暨降负债三年行动”</strong>，围绕“效益提升、价值创造”核心目标，推动管理理念与体制机制的系统性重塑，强调“源头优揽、履约精管、全程细算、快收足收、优化考核”，并以“财商法采”协同、财务集约化、现金管控与负债压降为抓手。
+        </p>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md mt-6">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">战略与组织变革要点</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=601390&amp;id=12572006|3"><strong>“两全”转型。</strong>2026 年公司明确“全域基建转型发展、全生命周期服务转型发展”，坚决打好“稳增长、调结构、改革创新、提质增效、党建引领”五大攻坚战，推进融合化发展。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.crecg.com/web/attachDir/2026/03/2026033108390191131.pdf|1"><strong>科技强企与数智化。</strong>打造“先锋大模型”创新体系，推动“人工智能 + 智慧建造”八大场景落地；世界最大直径竖井掘进机、全球首台原位可变径盾构机等大国重器批量下线。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=601390&amp;id=12572006|3"><strong>组织与人事。</strong>深化区域总部、投资公司改革与三项制度改革；推进产业工人队伍建设改革，加大自建专业化作业队及关键工序自建班组力度。2026 年董秘由马永红→陈文健代行→钟俊（10 月，原中铁八局董事长）接任，主管会计工作负责人由孙璀变更为任鸿鹏。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://companies.caixin.com/2025-07-19/102343075.html|32"><strong>服务国家战略。</strong>“十五五”开局之年（2026），深度参与雅鲁藏布江下游水电（总投资约 1.2 万亿元）、新藏铁路、中吉乌铁路、城市更新等超级工程，并布局人工智能、工业软件、工业母机、未来空间等战新产业。</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: 股本数量变化 -->
+<section id="capital" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">股本数量变化：从 A+H 整体上市到回购注销</h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        中国中铁的股本扩张主要发生在 2007 年 A+H 上市、2015 年定增、2019 年市场化债转股及 2022 年股权激励四个节点；2025–2026 年则转向“收缩”——因股权激励业绩未达标回购注销及二级市场回购注销，总股本由峰值约 247.54 亿股降至当前的 <strong>245.31 亿股</strong>。
+      </p>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md overflow-x-auto">
+        <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">股本演变关键节点</h3>
+        <table class="text-sm">
+          <thead><tr class="text-primary-700 dark:text-primary-300"><th>时间</th><th>事项</th><th>变动</th><th>总股本</th></tr></thead>
+          <tbody class="text-gray-700 dark:text-gray-300">
+            <tr data-ref="https://www.jiayuan-law.com/cn/news_content.aspx?Lan=CN&amp;MenuID=00000000000000000006&amp;KeyID=00000000000000001106&amp;Type=00000000000000000061|24"><td>2007.12</td><td>A 股 IPO 46.75 亿股 @4.80 元（募资 224.4 亿元）；H 股 IPO @5.78 港元（募资约 221 亿港元）+ 超额配售</td><td>+85.0 亿股</td><td>212.999 亿股</td></tr>
+            <tr><td>2009.9</td><td>国有股转持：中铁工将 4.675 亿股 A 股划转全国社保基金理事会</td><td>存量划转</td><td>不变</td></tr>
+            <tr data-ref="https://www.crecg.com/web/articleFileDir/2018-07/13/10146758.pdf|9"><td>2015.7</td><td>非公开发行 A 股 15.444 亿股 @7.77 元，募资 120 亿元（中铁工认购 3.089 亿股 / 24 亿元）</td><td>+15.444 亿股</td><td>228.443 亿股</td></tr>
+            <tr data-ref="https://www.crecg.com/web/articleFileDir/2019-04/23/10141459.pdf|10"><td>2019.9</td><td>发行股份购买资产（市场化债转股）：向 9 名投资者发行约 17.266 亿股 @6.75 元，对价约 116.5 亿元</td><td>+17.266 亿股</td><td>245.709 亿股</td></tr>
+            <tr data-ref="https://www.hkexnews.hk/listedco/listconews/sehk/2022/0224/2022022400973_c.pdf|4"><td>2022.2</td><td>股权激励首次授予登记 1.707 亿股 @3.55 元（697 人）</td><td>+1.707 亿股</td><td>247.417 亿股</td></tr>
+            <tr data-ref="https://www1.hkexnews.hk/listedco/listconews/sehk/2022/1201/2022120103563_c.pdf|8"><td>2022.11</td><td>预留授予登记 1,192.2 万股 @3.68 元（50 人）</td><td>+0.119 亿股</td><td>247.536 亿股（峰值）</td></tr>
+            <tr data-ref="https://www.hkexnews.hk/listedco/listconews/sehk/2025/1125/2025112501128_c.pdf|6"><td>2025.11</td><td>第三个解除限售期业绩未达标，回购注销 5,472.3 万股</td><td>-0.547 亿股</td><td>246.863 亿股</td></tr>
+            <tr data-ref="https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-07-02/242953_20260702_VF20.pdf|7"><td>2026.6</td><td>二级市场回购 1.549 亿股（耗资约 8 亿元、均价约 5.16 元）全部注销</td><td>-1.549 亿股</td><td><strong>245.313 亿股</strong></td></tr>
+          </tbody>
+        </table>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">当前总股本 24,531,310,329 股，其中 A 股 20,323,920,329 股、H 股 4,207,390,000 股。来源：公司历年公告。</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">当前市值与估值（2026.12 上旬）</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">A 股股价</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400" data-ref="https://trading.opitios.com/a-share/601390/|19">4.34 元</span></div>
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">A 股口径总市值</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400" data-ref="https://trading.opitios.com/a-share/601390/|19">约 1,064.65 亿元</span></div>
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">市盈率（TTM）</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400" data-ref="https://trading.opitios.com/a-share/601390/|19">约 6.0 倍</span></div>
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">市净率</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400" data-ref="https://trading.opitios.com/a-share/601390/|19">约 0.29 倍</span></div>
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">A 股股息率（近 12 月）</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400" data-ref="https://trading.opitios.com/a-share/601390/|19">约 5.34%</span></div>
+            <div class="flex justify-between items-center"><span class="text-sm text-gray-700 dark:text-gray-300">H 股股价 / 股息率</span><span class="text-base font-semibold text-primary-600 dark:text-primary-400">约 2.7 港元 / 6.4%–6.9%</span></div>
+          </div>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">回购与分红概览</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-07-02/242953_20260702_VF20.pdf|7">2025 年推出 8 亿–16 亿元回购计划（价格上限 8.50 元），2026.6.19 实施完成，实际回购 1.549 亿股、耗资约 8 亿元，全部注销以减少注册资本。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://q.stock.sohu.com/cn/601390/fhsp.shtml|18">2025 年度合计派现约 41.44 亿元（中期 0.082 元 + 末期 0.086 元 / 股），分红率 18.10%；2026 年中期再派 0.06374 元 / 股（约 15.64 亿元），占上半年归母净利 18.06%。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.cls.cn/detail/2024816|22">大股东增持方面：中国中铁于 2025.5–2026.5 增持控股子公司中铁工业 1.6 亿–3 亿元，持股升至 50.02%（注意：这是上市公司增持子公司，而非中铁工增持中国中铁）。</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed" data-ref="https://trading.opitios.com/a-share/601390/|19">
+          <i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          市场反应：尽管持续回购 + 中期分红，公司估值仍处历史低位——PB 约 0.29 倍处于 2017 年以来约 3.2% 分位，反映市场对基建盈利与现金流可持续性的谨慎定价；A 股较 H 股溢价约 75%（按 2026 年 12 月上旬价格粗略估算）。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: 股权结构变化 -->
+<section id="equity" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">股权结构变化：国有控股下的多元化与控制权稳定</h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        中国中铁的实际控制人为<strong>国务院国资委</strong>，控股股东为中铁工。与海底捞的家族信托 / BVI 架构完全不同，中国中铁是“国资委 → 中铁工 → 上市公司”的国有控股链条，不存在家族信托或特殊目的实体。历次股本变动中，中铁工持股始终保持在 46%–47% 以上，控制权高度稳定。
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">控股链条与实际控制人</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.fitchratings.com/research/zh-cn/corporate-finance/fitch-affirms-china-railway-group-at-bbb-outlook-stable-13-05-2026|11">国务院国资委持有中铁工 90% 股权，全国社会保障基金理事会持有 10%。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.crecg.com/web/articleFileDir/2026-10/30/ec1dd9c882b2419596693061004abcd2.pdf|2">截至 2026.9.30，中铁工直接持股 47.38%（11,623,119,890 股，其中 A 股 11,458,725,890 股 + H 股 164,394,000 股）。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.fitchratings.com/research/zh-cn/corporate-finance/fitch-affirms-china-railway-group-at-bbb-outlook-stable-13-05-2026|11">中铁工的营收、利润、债务和资产几乎全部来自中国中铁，两级管理层高度重合，国资委通过中铁工实施严格管控。</span></li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">股权演变时间线</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2007 年整体上市，中铁工绝对控股；2009 年社保基金转持入股。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.crecg.com/web/articleFileDir/2019-04/23/10141459.pdf|10">2019 年市场化债转股引入中国国新、中国长城、中国东方、结构调整基金、穗达投资、中银资产、中国信达、工银投资、交银投资 9 名投资者，股权阶段性多元化。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.crecg.com/web/articleFileDir/2026-10/30/ec1dd9c882b2419596693061004abcd2.pdf|2">2025–2026 年回购注销使总股本收缩，中铁工持股被动升至 47.38%，控制权进一步稳固。</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">前十大股东（截至 2026.9.30）</h3>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md overflow-x-auto">
+          <table class="text-sm">
+            <thead><tr class="text-accent-700 dark:text-accent-300"><th>股东名称</th><th>性质</th><th>持股数量（股）</th><th>比例</th></tr></thead>
+            <tbody class="text-gray-700 dark:text-gray-300" data-ref="https://www.crecg.com/web/articleFileDir/2026-10/30/ec1dd9c882b2419596693061004abcd2.pdf|2">
+              <tr><td>中国铁路工程集团有限公司</td><td>国有法人</td><td>11,623,119,890</td><td>47.38%</td></tr>
+              <tr><td>HKSCC NOMINEES LIMITED</td><td>H 股代理人</td><td>4,013,016,851</td><td>16.36%</td></tr>
+              <tr><td>国新发展投资管理有限公司（中国国新旗下）</td><td>国有法人</td><td>742,605,892</td><td>3.03%</td></tr>
+              <tr><td>香港中央结算有限公司（北向）</td><td>其他</td><td>247,477,920</td><td>1.01%</td></tr>
+              <tr><td>中央汇金资产管理有限责任公司</td><td>国有法人</td><td>230,435,700</td><td>0.94%</td></tr>
+              <tr><td>中国长城资产管理股份有限公司</td><td>国有法人</td><td>138,562,835</td><td>0.56%</td></tr>
+              <tr><td>中银金融资产投资有限公司</td><td>国有法人</td><td>48,200,000</td><td>0.20%</td></tr>
+              <tr><td>杨伟</td><td>境内自然人</td><td>45,100,600</td><td>0.18%</td></tr>
+              <tr><td>华泰柏瑞沪深 300 ETF</td><td>其他</td><td>42,963,890</td><td>0.18%</td></tr>
+              <tr><td>国新宏盛投资（北京）有限公司</td><td>国有法人</td><td>37,417,001</td><td>0.15%</td></tr>
+            </tbody>
+          </table>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">报告期末普通股股东总数 533,995 户。中铁工与其他股东不存在关联关系或一致行动关系。</p>
+        </div>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mt-4" data-ref="https://www.crecg.com/web/articleFileDir/2026-10/30/ec1dd9c882b2419596693061004abcd2.pdf|2">
+          值得注意的是，2019 年债转股的 9 名投资者中，多数（东方、信达、工银、交银等）已陆续退出或减持，目前仅国新系（国新发展 + 国新宏盛）、中国长城、中银资产仍留在前十大股东之列。中国国新副总经理房小兵出任公司非执行董事，体现了战略投资者在治理层面的参与；另有文利民（航天科技 / 中国一重外部董事）及独立非执行董事修龙、孙力实、屠海鸣，构成央企规范董事会结构。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: 关联上市公司/企业关系 -->
+<section id="companies" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">关联上市公司：上市矩阵、关联交易与业务协同</h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        中国中铁通过分拆上市与并购，形成了“主体 A+H + 高端装备 + 装配式建筑”的上市矩阵，并以参股矿业（华刚矿业等）构建资源版图。各主体通过股权、关联交易与产业链协同深度绑定。
+      </p>
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center"><i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i></div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">中国中铁 (601390 / 00390)</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">基建建造主体（A+H）</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li data-ref="https://www.crecg.com/web/attachDir/2026/03/2026033108390191131.pdf|1">2025 营收 10,906.26 亿元、归母净利 228.92 亿元</li>
+            <li data-ref="https://www.crecg.com/web/articleFileDir/2026-10/30/ec1dd9c882b2419596693061004abcd2.pdf|2">2026 前三季营收 7,151.54 亿元、归母净利 124.24 亿元</li>
+            <li>2025《财富》世界 500 强第 43 位、2026 年第 49 位</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center"><i data-lucide="cog" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i></div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">中铁工业 (600528)</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">盾构机 / 道岔 / 钢桥梁（持股 50.02%）</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li data-ref="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=600528&amp;id=12029170|14">2025 营收 276.90 亿元（-4.53%）、归母净利 13.67 亿元（-22.78%）</li>
+            <li data-ref="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=600528&amp;id=12029170|14">2025 新签 443.96 亿元；2026H1 营收 121.50 亿元、归母净利 6.15 亿元</li>
+            <li>2017 年由中铁二局重组而来，盾构机产销量全球领先</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center"><i data-lucide="zap" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i></div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">高铁电气 (688285)</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">接触网零部件 / 城轨供电（间接约 75%）</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li data-ref="https://www.cls.cn/detail/2324707|15">2025 营收 11.81 亿元（+17.16%）、归母净利 5,146.15 万元（+14.02%）</li>
+            <li data-ref="https://www.futunn.com/stock/688285-SH/news|15">2026 前三季营收 9.97 亿元（+23.11%）、归母净利 3,868.76 万元</li>
+            <li>2021.10 科创板分拆上市，中铁电气化局旗下</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-6">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center"><i data-lucide="home" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i></div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">中铁装配 (300374)：风险案例</h3>
+          </div>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li data-ref="https://www.thepaper.cn/newsDetail_forward_34100224|26">2019.5 董事会通过收购恒通科技控制权，2020.7 入主（实控人变更为国务院国资委），2021.12 划转中铁建工直接持股 26.51%。</li>
+            <li data-ref="https://finance.ifeng.com/c/8wXbfPkdpdS|16">2023–2025 分别亏损 1.63 / 0.64 / 1.21 亿元，五年累计亏损近 9.7 亿元；2026H1 营收 8.82 亿元、亏损 0.49 亿元。</li>
+            <li data-ref="https://finance.ifeng.com/c/8wXbfPkdpdS|16">2026.9.18 因涉嫌信息披露违法违规被证监会立案，问题或指向实控人变更前“旧账”。</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center"><i data-lucide="gem" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i></div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">资源版图：华刚矿业等</h3>
+          </div>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li data-ref="https://www.crecg.com/web/cyyfw/zykf72/2025021110095060096/index.html|17">刚果（金）华刚 SICOMINES 铜钴矿：中国中铁持股 41.72%（权益法），中国电建 25.28%、浙江华友 1%、刚果矿业总公司 20% 等，“资源换基建”代表。</li>
+            <li data-ref="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=601390&amp;id=12572006|3">另有鹿鸣钼矿（83%）、绿纱铜钴（67%）、MKM 铜钴（75.2%）、蒙古乌兰铅锌（100%）；2026H1 产阴极铜 15.82 万吨、钴 2,968 吨、钼 7,077 吨。</li>
+            <li data-ref="https://www.crecg.com/web/articleFileDir/2026-10/30/ec1dd9c882b2419596693061004abcd2.pdf|2">2026 前三季资源利用收入 86.09 亿元（+38.33%），毛利率高达 67.29%，是利润重要稳定器。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">关联交易与业务协同</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4" data-ref="https://www.crecg.com/web/attachDir/2026/03/2026033108390191131.pdf|1">
+          与控股股东中铁工的关联交易规模较小且规范：2025 年《房屋租赁协议》约 2,388.8 万元、《综合服务协议》约 8,521.7 万元，合计约 1.09 亿元，均为协议定价、三年期。更值得关注的是<strong>中铁财务有限责任公司</strong>（公司控股、中铁工参股）向中铁工及其附属公司提供存贷款金融服务——每日存款上限 200 亿元、贷款上限 35 亿元，2025 年末中铁工存款余额约 13.97 亿元、贷款余额约 16.81 亿元，均在框架协议上限内。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed" data-ref="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=601390&amp;id=12572006|3">
+          业务协同上，中铁工业 / 高铁电气的高端装备支撑基建主业，资源板块的高毛利对冲基建下行；但中铁装配的持续亏损与信披立案提示并购整合与合规风险，关联财务公司的资金往来也需持续关注。2026 年上半年公司金融资产及合同资产减值净损失 18.38 亿元，同比减少 11.3%。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: 员工持股与激励 -->
+<section id="employee" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">员工持股与激励机制：刚性考核下的“能上能下”</h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        作为央企，中国中铁的激励以<strong>2021 年限制性股票激励计划</strong>为核心，辅以超额利润分享、项目跟投、科技型企业分红等工具。与海底捞“师徒制虚拟分红”不同，中铁的激励是真实股权、强业绩对赌，且“未达标即回购注销、不得递延”，体现国资考核的刚性。
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">2021 年限制性股票计划要素</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.hkexnews.hk/listedco/listconews/sehk/2022/0224/2022022400973_c.pdf|4">首次授予日 2022.1.17、登记 2022.2.23，价格 3.55 元 / 股，实际 697 人 / 17,072.44 万股（原 732 人，35 人放弃）；预留授予 2022.11.30 登记，价格 3.68 元 / 股，50 人 / 1,192.2 万股。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.hkexnews.hk/listedco/listconews/sehk/2022/0224/2022022400973_c.pdf|4">高管孔遁、马江黔、李新生、何文各授 40 万股；其余 693 名中层及核心骨干合计 16,912.44 万股。股票来源为定向发行 A 股，募资约 6.06 亿元补流。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.hkexnews.hk/listedco/listconews/sehk/2022/0224/2022022400973_c.pdf|4">登记后 24 / 36 / 48 个月分三批各解锁 1/3；股份支付成本约 4.15 亿元，于 2022–2026 年摊销。</span></li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">解锁业绩条件（公司层面）</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.crecg.com/web/articleFileDir/2021-11/23/771864cee3a54b5bb0155e59c6da6361.pdf|5">以 2020 年为基准，2022 / 2023 / 2024 年扣非归母净利润复合增长率 ≥12%，且不低于同行业平均或对标企业 75 分位。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.crecg.com/web/articleFileDir/2021-11/23/771864cee3a54b5bb0155e59c6da6361.pdf|5">扣非加权平均 ROE 分别 ≥10.50% / 11.00% / 11.50%（剔除永续债影响），且不低于对标 75 分位；并完成国资委 EVA 考核。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://www.crecg.com/web/articleFileDir/2021-11/23/771864cee3a54b5bb0155e59c6da6361.pdf|5">子公司考核系数 A/B=1.0、C=0.8、D=0；个人优秀 / 良好 / 称职 =1.0 / 1.0 / 0.8、不称职 =0。未达标按授予价与市价孰低回购，不得递延。</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">实施结果：第三期解锁失败与刚性回购</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4" data-ref="https://www.hkexnews.hk/listedco/listconews/sehk/2025/1125/2025112501128_c.pdf|6">
+          第一、第二个解除限售期业绩达标并解锁；但<strong>第三个解除限售期（2024 年考核）未达标</strong>——2024 年扣非归母净利润复合增长率仅 2.74%（要求 ≥12%，对标企业 75 分位为 14.75%）。公司遂对 678 名激励对象已获授但未满足条件的 5,478.699 万股限制性股票回购注销，2025.11.24 实际注销 5,472.329 万股，剩余 6.37 万股因冻结延后至 2026.1.19 注销。这是央企股权激励“刚性兑现、能上能下”的典型案例。
+        </p>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md mt-6">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">多元激励工具与员工权益</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://static.cninfo.com.cn/finalpage/2024-08-31/1221090309.PDF|25">公司运用“激励、超额利润分享、跟投等激励工具，努力实现扩面提质”，并深化收入能增能减改革、规范薪酬分配秩序。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=600528&amp;id=10827377|14">中铁工业等“科改”“双百”企业探索科技型企业项目收益分红、超额利润分享等中长期激励；2025 年 3 家子公司获评国资委“科改”“双百”标杆 / 优秀。</span></li>
+            <li class="flex items-start space-x-3"><i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=601390&amp;id=12572006|3">推进产业工人队伍建设改革，加大自建专业化作业队及关键工序自建班组力度；员工权益方面开展定点帮扶、金秋助学等。2025 年末员工约 28.9 万人，其中研发人员 36,912 人（占 12.76%）。</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          激励效果与潜在矛盾：业绩下行导致第三期解锁失败、激励缩水，行业收缩期项目跟投回报与晋升空间承压。如何在“刚性考核”与“稳定核心队伍”之间取得平衡，是陈文健班子面临的管理课题。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: 综合研判 -->
+<section id="summary" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">综合研判与关键结论</h2>
+    <div class="space-y-6">
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">1. 组织与战略进入“价值驱动”新阶段</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed" data-ref="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=601390&amp;id=12572006|3">
+          中国中铁正从“规模扩张”转向“提质增效 / 价值创造”：以“两全”转型、五大攻坚战、大商务管理再提升暨降负债三年行动为主线，叠加央企市值管理（回购 + 中期分红）。2026 年作为“十五五”开局之年，公司把希望寄托于雅下水电、新藏铁路、城市更新等超级工程与战新产业，而非单纯铺摊子。
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">2. 财务核心矛盾：从“增收不增利”到“营收利润双降”</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4" data-ref="https://www.crecg.com/web/articleFileDir/2026-10/30/ec1dd9c882b2419596693061004abcd2.pdf|2">
+          2025 年营收 10,906.26 亿元（-5.77%）、归母净利 228.92 亿元（-17.91%）、扣非 176.64 亿元（-27.38%）；2026 年前三季营收 7,151.54 亿元（-7.58%）、归母净利 124.24 亿元（-28.97%）、扣非 106.86 亿元（-29.70%）。综合毛利率由 2024 年约 9.8% 降至 2026 前三季 8.78%，基建毛利率仅 7.08%。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed" data-ref="https://www.lanjinger.com/d/1775023958802890986|20">
+          结构上，基建主业收入占比升至 84.62%，但盈利空间被压缩；2025 年财务费用 89.83 亿元（+43.92%）、研发强度收缩至 2.05%。亮点在于资源板块——2026 前三季毛利率 67.29%，成为利润“压舱石”。惠誉预计 EBITDA 净杠杆将由 2025 年 9.8 倍升至 2026–2029 年 11–14 倍，自由现金流持续为负。
+        </p>
+      </div>
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">3. 关联公司与激励的“稳定器”作用</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed" data-ref="https://www.crecg.com/web/articleFileDir/2026-10/30/ec1dd9c882b2419596693061004abcd2.pdf|2">
+          资源（华刚 / 鹿鸣）与高端装备（中铁工业 / 高铁电气）对冲基建下行；持续回购与中期分红传递信心、支撑股息率。但股权激励第三期失效也提醒：考核刚性在行业下行期会削弱激励效果，需在约束与留人之间再平衡。
+        </p>
+      </div>
+
+      <!-- moat-bar 评分 -->
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-2">竞争力与治理评分（本研究主观评分，满分 10）</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-6">注：以下为分析师定性判断，非公司披露指标。</p>
+        <div class="space-y-5">
+          <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">订单与市场地位</span><span class="font-semibold text-primary-600 dark:text-primary-400">9 / 10</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:90%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">资源禀赋（铜钴钼）</span><span class="font-semibold text-primary-600 dark:text-primary-400">8 / 10</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:80%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">技术与高端装备</span><span class="font-semibold text-primary-600 dark:text-primary-400">9 / 10</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:90%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">现金流与回款质量</span><span class="font-semibold text-accent-600 dark:text-accent-400">4 / 10</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:40%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">公司治理与激励</span><span class="font-semibold text-accent-600 dark:text-accent-400">6 / 10</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:60%"></div></div></div>
+          <div><div class="flex justify-between text-sm mb-1"><span class="text-gray-700 dark:text-gray-300">估值与股东回报</span><span class="font-semibold text-primary-600 dark:text-primary-400">7 / 10</span></div><div class="moat-bar"><div class="moat-bar-fill" style="width:70%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">4. 风险提示</h3>
+        <div class="space-y-4">
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed" data-ref="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=601390&amp;id=12572006|3">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>行业深度调整。</strong>2026H1 全国固定资产投资同比 -5.7%、基建投资 -2.4%，市场从增量扩张转向存量竞争；公司 2026 前三季新签 13,783.5 亿元（-13.0%），其中境外新签 -26.0%（高基数回落）。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed" data-ref="https://www.fitchratings.com/research/zh-cn/corporate-finance/fitch-affirms-china-railway-group-at-bbb-outlook-stable-13-05-2026|11">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>杠杆与现金流。</strong>2026.9 末资产负债率 77.4%、应收账款 2,868.75 亿元；有息债务上升、自由现金流为负，惠誉预计净杠杆走高。2026 前三季经营现金流 -835.50 亿元（季节性）。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed" data-ref="https://finance.ifeng.com/c/8wXbfPkdpdS|16">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>子公司合规与减值。</strong>中铁装配持续亏损并被证监会立案；房地产 / 资产经营板块减值压力仍存；股权激励失效与人才激励矛盾需关注。
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="trending-up" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          一句话总结：中国中铁正从“规模驱动”转向“价值驱动”，资源与装备是穿越周期的压舱石，但基建主业的盈利修复与现金流改善，才是决定其能否走出“低估值陷阱”的关键。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+<div class="max-w-5xl mx-auto px-6">
+<div class="grid md:grid-cols-3 gap-8">
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本页面</h3>
+<p class="text-sm text-gray-400 leading-relaxed">本页综合中国中铁 2025 年年报、2026 年中报与三季报、公司公告、惠誉评级及公开市场数据，系统梳理其管理层演进、股本与股权变化、关联企业关系与员工激励机制。</p>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">研究范围</h3>
+<ul class="space-y-2 text-sm text-gray-400">
+<li>• 核心管理层与战略演进</li>
+<li>• 股本数量变化</li>
+<li>• 股权结构与控制权</li>
+<li>• 关联上市公司关系</li>
+<li>• 员工持股与激励</li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+<p class="text-sm text-gray-400 leading-relaxed">本页面仅供教育与信息参考，不构成投资建议。数据基于公开信息整理，分析观点（含评分）仅供参考。文件：中国中铁体系解析_2026-12-11.html。</p>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+<p>© 2026 中国中铁体系全景研究。保留所有权利。</p>
+</div>
+</div>
+</footer>
+<!-- Scripts -->
+<script>
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+  if (!menu) return;
+  const isOpen = menu.classList.toggle('mobile-menu-open');
+  menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+  if (button) button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  if (icon) { icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu'); lucide.createIcons(); }
+}
+function closeMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+  if (!menu) return;
+  menu.classList.remove('mobile-menu-open');
+  menu.setAttribute('aria-hidden', 'true');
+  if (button) button.setAttribute('aria-expanded', 'false');
+  if (icon) { icon.setAttribute('data-lucide', 'menu'); lucide.createIcons(); }
+}
+// Progress Bar
+window.addEventListener('scroll', () => {
+const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+const scrolled = (winScroll / height) * 100;
+document.getElementById('progressBar').style.width = scrolled + '%';
+});
+// Initialize AOS & Lucide
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  AOS.init({ duration: 800, once: true });
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => { closeMobileMenu(); });
+  });
+  // Citation System
+  let i = 1, map = new Map();
+  document.querySelectorAll('[data-ref]').forEach(el => {
+    if (el.dataset.citationProcessed) return;
+    const raw = (el.getAttribute('data-ref')||'').trim();
+    if (!raw) return;
+    const parts = raw.split('|');
+    const url = parts[0].trim();
+    const idx = (parts[1]||'').trim() || map.get(raw) || (map.set(raw, String(i)), String(i++));
+    if (!el.textContent || !el.textContent.trim()) { el.dataset.citationProcessed = 'true'; return; }
+    const btn = document.createElement('sup'); btn.textContent = String(idx);
+    Object.assign(btn.style, { fontSize:'8px', color:'#fff', cursor:'pointer', top: '1px', fontWeight:'bold', backgroundColor:'#0284c7', borderRadius:'50%', transition:'all .15s', userSelect:'none', minWidth:'19px', height:'19px', marginLeft:'6px', display:'inline-flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 3px rgba(0,0,0,.2)', lineHeight:'1'});
+    btn.addEventListener('mouseenter', ()=> Object.assign(btn.style, { backgroundColor:'#0369a1', transform:'scale(1.12)' }));
+    btn.addEventListener('mouseleave', ()=> Object.assign(btn.style, { backgroundColor:'#0284c7', transform:'scale(1)' }));
+    btn.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); window.open(url, '_blank'); });
+    el.appendChild(btn); el.dataset.citationProcessed = 'true';
+  });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
