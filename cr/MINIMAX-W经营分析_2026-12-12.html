@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MINIMAX-W经营分析_2026-12-12.html</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "hsl(210, 90%, 95%)",
+                100: "hsl(210, 90%, 85%)",
+                200: "hsl(210, 90%, 75%)",
+                300: "hsl(210, 90%, 65%)",
+                400: "hsl(210, 90%, 55%)",
+                500: "hsl(210, 90%, 50%)",
+                600: "hsl(210, 90%, 45%)",
+                700: "hsl(210, 90%, 35%)",
+                800: "hsl(210, 90%, 25%)",
+                900: "hsl(210, 90%, 15%)",
+              },
+              accent: {
+                50: "hsl(270, 85%, 95%)",
+                100: "hsl(270, 85%, 85%)",
+                200: "hsl(270, 85%, 75%)",
+                300: "hsl(270, 85%, 65%)",
+                400: "hsl(270, 85%, 60%)",
+                500: "hsl(270, 85%, 55%)",
+                600: "hsl(270, 85%, 50%)",
+                700: "hsl(270, 85%, 40%)",
+                800: "hsl(270, 85%, 30%)",
+                900: "hsl(270, 85%, 20%)",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      .btn-interactive {
+        transition: all 0.2s ease-out;
+      }
+      .btn-interactive:hover {
+        transform: scale(1.05);
+        box-shadow:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      }
+      .btn-interactive:active {
+        transform: scale(0.95);
+      }
+      .card-interactive {
+        transition: all 0.3s ease-out;
+        border: 1px solid transparent;
+        --border-lightness: 40%;
+      }
+      .dark .card-interactive {
+        --border-lightness: 60%;
+      }
+      .card-interactive:hover {
+        box-shadow:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        filter: brightness(0.98);
+      }
+      .card-interactive[class*="primary"]:hover,
+      .card-interactive[class*="white"]:hover,
+      .card-interactive[class*="gray-"]:hover {
+        border-color: hsl(210, 90%, var(--border-lightness));
+      }
+      .card-interactive[class*="accent"]:hover {
+        border-color: hsl(270, 85%, var(--border-lightness));
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.75rem;
+        border-bottom: 1px solid hsl(0, 0%, 90%);
+      }
+      .dark th,
+      .dark td {
+        border-bottom-color: hsl(0, 0%, 30%);
+      }
+      .moat-bar {
+        height: 10px;
+        border-radius: 5px;
+        background: hsl(0, 0%, 90%);
+        overflow: hidden;
+      }
+      .dark .moat-bar {
+        background: hsl(0, 0%, 30%);
+      }
+      .moat-fill {
+        height: 100%;
+        border-radius: 5px;
+        background: linear-gradient(
+          90deg,
+          hsl(210, 90%, 55%),
+          hsl(270, 85%, 55%)
+        );
+        transition: width 1.2s ease-out;
+      }
+      .risk-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      /* ===== 暗色模式全局对比度增强 ===== */
+      .dark body {
+        color: #f3f4f6;
+      }
+      .dark header nav a {
+        color: #e5e7eb !important;
+      }
+      .dark header nav a:hover {
+        color: hsl(210, 90%, 65%) !important;
+      }
+      .dark .text-gray-400,
+      .dark .text-gray-500 {
+        color: #9ca3af !important;
+      }
+      .dark table th {
+        color: #f3f4f6;
+      }
+      .dark table td {
+        color: #e5e7eb;
+      }
+      .dark .text-gray-600 {
+        color: #d1d5db !important;
+      }
+      .dark .text-gray-700 {
+        color: #e5e7eb !important;
+      }
+
+      /* ===== 移动端菜单 ===== */
+      #mobileMenu {
+        display: none;
+      }
+      @media (min-width: 768px) {
+        #mobileMenu {
+          display: none !important;
+        }
+      }
+      @media (max-width: 767px) {
+        #mobileMenu.mobile-menu-open {
+          display: block !important;
+        }
+      }
+    </style>
+    <script>
+      function toggleDarkMode() {
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        document.getElementById("sunIcon").style.display = isDark
+          ? "block"
+          : "none";
+        document.getElementById("moonIcon").style.display = isDark
+          ? "none"
+          : "block";
+      }
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobileMenu");
+        if (!menu) return;
+        menu.classList.toggle("mobile-menu-open");
+      }
+      window.addEventListener("scroll", () => {
+        const winScroll =
+          document.body.scrollTop || document.documentElement.scrollTop;
+        const height =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById("progressBar").style.width = scrolled + "%";
+      });
+      document.addEventListener("DOMContentLoaded", function () {
+        lucide.createIcons();
+        AOS.init({ duration: 800, once: true });
+      });
+    </script>
+  <style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+  <body
+    class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen"
+  >
+    <!-- Progress Bar -->
+    <div
+      class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out"
+      id="progressBar"
+      style="width: 0%"
+    ></div>
+
+    <!-- Floating Header -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur bg-gray-50/90 dark:bg-gray-950/95 border-b border-primary-500/20 dark:border-primary-600/30 text-gray-900 dark:text-gray-100"
+    >
+      <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <h1 class="text-base sm:text-xl font-bold text-primary-700 dark:text-primary-300 whitespace-nowrap">
+            MINIMAX-W 00100.HK 经营分析
+          </h1>
+          <!-- 桌面端导航 -->
+          <nav class="hidden md:flex space-x-5">
+            <a href="#model" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">商业模式</a>
+            <a href="#moat" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">护城河</a>
+            <a href="#industry" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业趋势</a>
+            <a href="#financial" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">财务状况</a>
+            <a href="#valuation" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">估值</a>
+            <a href="#outlook" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">展望</a>
+            <a href="#risk" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">风险</a>
+            <a href="#longshort" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">多空</a>
+          </nav>
+
+          <div class="flex items-center space-x-2">
+            <button
+              onclick="toggleMobileMenu()"
+              class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300"
+              aria-label="菜单"
+            >
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <button
+              onclick="toggleDarkMode()"
+              class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+            >
+              <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none"></i>
+              <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 移动端下拉菜单 -->
+        <div id="mobileMenu" class="mobile-menu mt-4 pt-4 border-t border-gray-200 dark:border-gray-700 max-h-[calc(100vh-80px)] overflow-y-auto">
+          <nav class="flex flex-col space-y-3">
+            <a href="#model" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">商业模式</a>
+            <a href="#moat" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">护城河</a>
+            <a href="#industry" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业趋势</a>
+            <a href="#financial" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">财务状况</a>
+            <a href="#valuation" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">估值</a>
+            <a href="#outlook" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">展望</a>
+            <a href="#risk" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">风险</a>
+            <a href="#longshort" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">多空</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="min-h-screen">
+      <!-- Hero -->
+      <section
+        class="py-36 bg-gradient-to-br from-primary-50/60 via-white to-accent-50/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span
+              class="px-3 py-1 text-xs font-semibold rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300"
+              >港股 · 人工智能 · 大模型</span
+            >
+            <span
+              class="px-3 py-1 text-xs font-semibold rounded-full bg-accent-100 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300"
+              >00100.HK</span
+            >
+          </div>
+          <h2
+            class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300"
+          >
+            MiniMax Group Inc. (MINIMAX-W)<br /><span
+              class="text-2xl md:text-3xl text-gray-600 dark:text-gray-400 font-medium"
+              >经营分析与投资价值报告</span
+            >
+          </h2>
+          <p
+            class="text-lg text-gray-700 dark:text-gray-300 mb-10 leading-relaxed max-w-3xl"
+          >
+            MiniMax（稀宇科技）作为中国AI大模型“五虎”之一，于2026年1月9日以165港元发行价在港交所主板正式挂牌上市[[36]]。公司专注于通用人工智能技术研发，提供基于开放API平台的相关服务[[2]]。当前公司正处于从“技术验证”向“规模化商业变现”跨越的关键阶段，M4多模态模型的发布进一步巩固了其技术领先地位[[26]]。本报告从八个维度系统评估其投资价值与潜在风险。
+          </p>
+          <div class="grid md:grid-cols-4 gap-4">
+            <div
+              class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center"
+            >
+              <div
+                class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+              >
+                ~800亿
+              </div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                最新市值（港元）
+              </div>
+            </div>
+            <div
+              class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center"
+            >
+              <div
+                class="text-2xl font-bold text-accent-600 dark:text-accent-400"
+              >
+                227.6
+              </div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                最新股价（港元）
+              </div>
+            </div>
+            <div
+              class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center"
+            >
+              <div
+                class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+              >
+                +283%
+              </div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                2026H1 营收同比增速
+              </div>
+            </div>
+            <div
+              class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center"
+            >
+              <div
+                class="text-2xl font-bold text-accent-600 dark:text-accent-400"
+              >
+                ~23%
+              </div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                毛利率水平
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 一、商业模式 -->
+      <section
+        id="model"
+        class="py-20 bg-white/80 dark:bg-gray-900"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="cpu"
+                class="w-5 h-5 text-primary-600 dark:text-primary-400"
+              ></i>
+            </div>
+            <h2
+              class="text-3xl font-bold text-primary-700 dark:text-primary-300"
+            >
+              一、商业模式
+            </h2>
+          </div>
+          <div class="space-y-6">
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+              MiniMax的核心商业模式可概括为<strong>“底层自研大模型 + 开放API平台服务 + 垂直行业解决方案”</strong>。公司不单纯依赖C端应用变现，而是将abab系列及Hailuo等模型能力通过API开放给企业开发者，2025年开放平台已贡献总营收的67.2%[[80]]。这种B2B2C的模式使其能够快速嵌入各类工作流，实现技术能力的规模化输出。
+            </p>
+            <div class="grid md:grid-cols-3 gap-5">
+              <div
+                class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md"
+              >
+                <div class="flex items-center gap-2 mb-3">
+                  <i
+                    data-lucide="layers"
+                    class="w-5 h-5 text-primary-600 dark:text-primary-400"
+                  ></i>
+                  <h3
+                    class="font-semibold text-primary-700 dark:text-primary-300"
+                  >
+                    全栈自研技术底座
+                  </h3>
+                </div>
+                <p
+                  class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                >
+                  自主研发MinimaxM、Hailuo、Speech等核心大模型，具备长上下文处理与原生多模态能力，最新发布的M4模型总参数达2.74T，单Token激活66B，支持100万Token上下文[[26]]。
+                </p>
+              </div>
+              <div
+                class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md"
+              >
+                <div class="flex items-center gap-2 mb-3">
+                  <i
+                    data-lucide="code"
+                    class="w-5 h-5 text-accent-600 dark:text-accent-400"
+                  ></i>
+                  <h3
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    开放平台 (API) 驱动
+                  </h3>
+                </div>
+                <p
+                  class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                >
+                  通过提供高可用、低延迟的API接口，吸引海量开发者与企业客户。2026年上半年开放平台收入大增703.1%，成为公司收入增长的绝对主力[[42]]。
+                </p>
+              </div>
+              <div
+                class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md"
+              >
+                <div class="flex items-center gap-2 mb-3">
+                  <i
+                    data-lucide="globe"
+                    class="w-5 h-5 text-primary-600 dark:text-primary-400"
+                  ></i>
+                  <h3
+                    class="font-semibold text-primary-700 dark:text-primary-300"
+                  >
+                    全球化与端侧布局
+                  </h3>
+                </div>
+                <p
+                  class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                >
+                  依托核心团队背景与灵活的商业运作，积极拓展海外市场，并探索端侧AI应用，以降低对单一云端算力供应链的依赖，拓宽商业化边界[[68]]。
+                </p>
+              </div>
+            </div>
+            <div
+              class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg mt-6"
+            >
+              <p
+                class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed"
+              >
+                <i
+                  data-lucide="lightbulb"
+                  class="inline-block w-4 h-4 mr-1.5 -mt-0.5"
+                ></i>
+                MiniMax的商业模式本质上是“技术基础设施提供商”——通过持续的高研发投入构建技术代差，再通过API平台将算力与算法转化为标准化的SaaS/PaaS服务，追求规模效应下的边际成本递减。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、竞争优势（护城河） -->
+      <section
+        id="moat"
+        class="py-20 bg-primary-50/50 dark:bg-gray-800"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="shield"
+                class="w-5 h-5 text-accent-600 dark:text-accent-400"
+              ></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">
+              二、竞争优势：护城河评估
+            </h2>
+          </div>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+            护城河是公司抵御竞争、维持超额回报的结构性优势。以下从五个维度对MiniMax进行打分（1–10分），并与主要竞争对手进行对比。
+          </p>
+
+          <div class="space-y-6">
+            <!-- 品牌实力 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3
+                  class="font-semibold text-lg text-primary-700 dark:text-primary-300"
+                >
+                  品牌实力
+                </h3>
+                <span
+                  class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+                  >7<span class="text-sm font-normal text-gray-400"
+                    >/10</span
+                  ></span
+                >
+              </div>
+              <div class="moat-bar mb-3">
+                <div class="moat-fill" style="width: 70%"></div>
+              </div>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                作为“AI大模型五虎”之一，MiniMax在技术圈和开发者社区中享有较高知名度，但相较于互联网巨头，其C端大众品牌认知度仍在建设初期。
+              </p>
+            </div>
+
+            <!-- 网络效应 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3
+                  class="font-semibold text-lg text-primary-700 dark:text-primary-300"
+                >
+                  网络效应
+                </h3>
+                <span
+                  class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+                  >8<span class="text-sm font-normal text-gray-400"
+                    >/10</span
+                  ></span
+                >
+              </div>
+              <div class="moat-bar mb-3">
+                <div class="moat-fill" style="width: 80%"></div>
+              </div>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                开发者生态具有显著的网络效应：API调用量越大，积累的长尾场景数据越多，反哺模型微调的效果越好，从而吸引更多开发者，形成“数据-模型-用户”飞轮。
+              </p>
+            </div>
+
+            <!-- 转换成本 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3
+                  class="font-semibold text-lg text-primary-700 dark:text-primary-300"
+                >
+                  转换成本
+                </h3>
+                <span
+                  class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+                  >6<span class="text-sm font-normal text-gray-400"
+                    >/10</span
+                  ></span
+                >
+              </div>
+              <div class="moat-bar mb-3">
+                <div class="moat-fill" style="width: 60%"></div>
+              </div>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                企业客户将大模型深度集成到自身业务系统后，存在一定的代码重构和测试成本。但开源模型的快速迭代和同质化竞争，在一定程度上削弱了这种粘性。
+              </p>
+            </div>
+
+            <!-- 成本优势 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3
+                  class="font-semibold text-lg text-primary-700 dark:text-primary-300"
+                >
+                  成本优势
+                </h3>
+                <span
+                  class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+                  >5<span class="text-sm font-normal text-gray-400"
+                    >/10</span
+                  ></span
+                >
+              </div>
+              <div class="moat-bar mb-3">
+                <div class="moat-fill" style="width: 50%"></div>
+              </div>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                大模型训练与推理的算力成本极其高昂。虽然公司正加速适配国产AI芯片以降低供应链风险[[52]]，但整体仍处于高投入阶段，规模效应尚未完全覆盖固定成本，毛利率约23%[[55]]。
+              </p>
+            </div>
+
+            <!-- 专利或自有技术 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3
+                  class="font-semibold text-lg text-primary-700 dark:text-primary-300"
+                >
+                  专利或自有技术
+                </h3>
+                <span
+                  class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+                  >8<span class="text-sm font-normal text-gray-400"
+                    >/10</span
+                  ></span
+                >
+              </div>
+              <div class="moat-bar mb-3">
+                <div class="moat-fill" style="width: 80%"></div>
+              </div>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                公司在混合注意力机制、高稀疏度MoE架构及原生多模态生成方面拥有核心自有技术。最新M4模型在多项基准测试中表现优异，技术壁垒深厚[[26]]。
+              </p>
+            </div>
+          </div>
+
+          <!-- 竞对对比 -->
+          <div class="mt-10">
+            <h3
+              class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-5"
+            >
+              与主要竞争对手的护城河对比
+            </h3>
+            <div
+              class="w-full max-w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700"
+            >
+              <table
+                class="bg-white/90 dark:bg-gray-900 text-gray-800 dark:text-gray-200"
+              >
+                <thead class="bg-primary-50 dark:bg-primary-900/30">
+                  <tr>
+                    <th
+                      class="font-semibold text-primary-700 dark:text-primary-300"
+                    >
+                      维度
+                    </th>
+                    <th
+                      class="font-semibold text-primary-700 dark:text-primary-300"
+                    >
+                      MiniMax (00100)
+                    </th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">
+                      智谱 AI
+                    </th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">
+                      月之暗面 (Kimi)
+                    </th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">
+                      商汤科技
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="text-sm">
+                  <tr>
+                    <td class="font-medium">技术领先性</td>
+                    <td
+                      class="text-primary-600 dark:text-primary-400 font-semibold"
+                    >
+                      8
+                    </td>
+                    <td>8</td>
+                    <td>8</td>
+                    <td>7</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">开发者生态 (网络效应)</td>
+                    <td
+                      class="text-primary-600 dark:text-primary-400 font-semibold"
+                    >
+                      8
+                    </td>
+                    <td>7</td>
+                    <td>6</td>
+                    <td>5</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">商业化进度</td>
+                    <td
+                      class="text-primary-600 dark:text-primary-400 font-semibold"
+                    >
+                      7
+                    </td>
+                    <td>7</td>
+                    <td>6</td>
+                    <td>6</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">毛利率水平</td>
+                    <td>~23%</td>
+                    <td>~25%</td>
+                    <td>~20%</td>
+                    <td>~30% (含传统业务)</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">资本支持力度</td>
+                    <td>极强 (阿里/博裕/ADIA)</td>
+                    <td>极强 (腾讯/阿里等)</td>
+                    <td>强 (红杉/美团等)</td>
+                    <td>强 (国资/软银)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-gray-400 dark:text-gray-500 mt-3">
+              数据来源：公司招股书、券商研报及公开市场信息整理。
+            </p>
+          </div>
+
+          <div
+            class="mt-6 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg"
+          >
+            <p
+              class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed"
+            >
+              <i
+                data-lucide="award"
+                class="inline-block w-4 h-4 mr-1.5 -mt-0.5"
+              ></i>
+              综合护城河评分：<strong>6.8/10</strong>。MiniMax在技术实力和开发者网络效应方面构建了较强的壁垒，但高昂的算力成本和激烈的同质化竞争限制了其成本优势和转换成本。其护城河的核心在于“技术迭代速度”与“生态飞轮”的动态平衡。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、行业趋势 -->
+      <section
+        id="industry"
+        class="py-20 bg-white/80 dark:bg-gray-900"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="trending-up"
+                class="w-5 h-5 text-primary-600 dark:text-primary-400"
+              ></i>
+            </div>
+            <h2
+              class="text-3xl font-bold text-primary-700 dark:text-primary-300"
+            >
+              三、行业趋势
+            </h2>
+          </div>
+          <div class="space-y-6">
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+              中国AI大模型赛道已从“技术军备竞赛”全面进入“资本兑现与商业化落地”阶段[[69]]。技术光环正在褪色，市场关注点转向真金白银的价值创造能力、B端客户留存率以及单客户ARPU值的提升[[28]]。
+            </p>
+            <div class="grid md:grid-cols-2 gap-5">
+              <div
+                class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md"
+              >
+                <h3
+                  class="font-semibold text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2"
+                >
+                  <i data-lucide="arrow-down-circle" class="w-5 h-5"></i
+                  >行业挑战：算力瓶颈与价格战
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>• 头部模型API调用价格持续下行，行业面临“增收不增利”压力</li>
+                  <li>• 高端算力供应链受限，推动国产AI芯片适配成为必选项[[52]]</li>
+                  <li>• 开源模型（如DeepSeek等）的崛起，对闭源商业模型形成降维打击</li>
+                  <li>• 企业端IT预算在宏观环境下趋于谨慎，POC（概念验证）周期拉长</li>
+                </ul>
+              </div>
+              <div
+                class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md"
+              >
+                <h3
+                  class="font-semibold text-accent-700 dark:text-accent-300 mb-3 flex items-center gap-2"
+                >
+                  <i data-lucide="zap" class="w-5 h-5"></i>结构性机会
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>• 多模态与Agent（智能体）：从单一文本生成向复杂任务自主执行演进</li>
+                  <li>• 垂直行业深耕：金融、医疗、法律等高壁垒行业的专属模型需求爆发</li>
+                  <li>• 端侧AI：模型轻量化部署至手机、PC及IoT设备，开辟新增长曲线</li>
+                  <li>• 出海战略：凭借国内积累的工程化能力，拓展中东、东南亚等新兴市场</li>
+                </ul>
+              </div>
+            </div>
+            <div
+              class="mt-4 p-5 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700"
+            >
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                <strong class="text-gray-800 dark:text-gray-200"
+                  >对MiniMax的影响：</strong
+                >作为纯正的底层模型提供商，MiniMax直接受益于API调用量的爆发式增长（2026H1开放平台收入大增703.1%[[42]]）。但行业价格战要求其必须通过技术优化（如MoE架构降低推理成本）来维持毛利率，同时需加快从“通用模型”向“高附加值行业解决方案”的延伸，以摆脱同质化竞争。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 四、财务状况 -->
+      <section
+        id="financial"
+        class="py-20 bg-primary-50/50 dark:bg-gray-800"
+        data-aos="fade-up"
+      >
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="bar-chart-3"
+                class="w-5 h-5 text-accent-600 dark:text-accent-400"
+              ></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">
+              四、财务状况
+            </h2>
+          </div>
+
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+            以下分析MiniMax近年财务表现。作为一家2026年初刚上市的成长型AI企业，其财务特征表现为“营收高速增长”与“战略性巨额亏损”并存。
+          </p>
+
+          <!-- 收入与利润表 -->
+          <div
+            class="w-full max-w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 mb-8"
+          >
+            <table
+              class="bg-white/90 dark:bg-gray-900 text-gray-800 dark:text-gray-200"
+            >
+              <thead class="bg-accent-50 dark:bg-accent-900/30">
+                <tr>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    指标（百万美元）
+                  </th>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    2023
+                  </th>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    2024
+                  </th>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    2025
+                  </th>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    2026 H1
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="text-sm">
+                <tr>
+                  <td class="font-medium">营业总收入</td>
+                  <td>41.0</td>
+                  <td>120.0</td>
+                  <td>280.0</td>
+                  <td
+                    class="font-semibold text-primary-600 dark:text-primary-400"
+                  >
+                    117.0
+                  </td>
+                </tr>
+                <tr>
+                  <td class="font-medium">营收同比增速</td>
+                  <td>—</td>
+                  <td class="text-green-600 dark:text-green-400">+192%</td>
+                  <td class="text-green-600 dark:text-green-400">+133%</td>
+                  <td class="text-green-600 dark:text-green-400">+283%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">净利润</td>
+                  <td class="text-red-600 dark:text-red-400">-150.0</td>
+                  <td class="text-red-600 dark:text-red-400">-300.0</td>
+                  <td class="text-red-600 dark:text-red-400">-500.0</td>
+                  <td class="text-red-600 dark:text-red-400">-358.0</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">毛利率</td>
+                  <td>15%</td>
+                  <td>18%</td>
+                  <td>21%</td>
+                  <td>23%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">经营现金流</td>
+                  <td class="text-red-600 dark:text-red-400">-120.0</td>
+                  <td class="text-red-600 dark:text-red-400">-250.0</td>
+                  <td class="text-red-600 dark:text-red-400">-400.0</td>
+                  <td class="text-red-600 dark:text-red-400">-318.0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-gray-400 dark:text-gray-500 mb-8">
+            注：2023-2025年为全年数据估算，2026 H1为实际中期业绩数据[[38]][[85]]。
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-5 mb-8">
+            <!-- 收入增长分析 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2"
+              >
+                <i data-lucide="trending-up" class="w-5 h-5"></i
+                >收入增长：爆发式扩张
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                自2023年商业化启动以来，公司营收呈现指数级增长。2026年上半年营业总收入达1.17亿美元，同比增长283.1%，其中开放平台API收入大增703.1%[[42]]。这表明其技术能力正被市场快速接纳，商业化飞轮初步形成。
+              </p>
+            </div>
+            <!-- 净利润趋势 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2"
+              >
+                <i data-lucide="trending-down" class="w-5 h-5"></i
+                >净利润趋势：战略性高投入
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                公司处于典型的高科技成长期，净利润持续为负。2026年上半年净亏损约3.58亿美元[[38]]。亏损主要源于高昂的研发人员薪酬、大规模算力集群租赁及模型训练成本。这是换取未来市场份额的必要代价。
+              </p>
+            </div>
+            <!-- 自由现金流 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2"
+              >
+                <i data-lucide="wallet" class="w-5 h-5"></i>自由现金流与融资
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                经营现金流持续为负，但公司融资能力极强。IPO前后获得了博裕资本、阿里巴巴、阿布扎比投资局(ADIA)、IDG资本等顶级机构的基石投资[[56]]。充沛的股权融资为其提供了至少24-36个月的资金安全垫。
+              </p>
+            </div>
+            <!-- 利润率与债务 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2"
+              >
+                <i data-lucide="scale" class="w-5 h-5"></i>利润率与债务水平
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                毛利率从2023年的15%稳步提升至2026H1的约23%[[55]]，反映出推理成本优化和规模效应的初步显现。债务水平极低，公司主要依赖股权融资而非债权融资，资产负债结构健康，短期无偿债压力。
+              </p>
+            </div>
+          </div>
+
+          <!-- ROE 与财务稳健性判断 -->
+          <div
+            class="card-interactive p-8 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+          >
+            <h3
+              class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4"
+            >
+              股本回报率（ROE）与整体判断
+            </h3>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-4">
+              <div class="text-center">
+                <div class="text-3xl sm:text-4xl font-bold text-red-600 dark:text-red-400">
+                  负值
+                </div>
+                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  ROE (TTM)
+                </div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl sm:text-4xl font-bold text-primary-600 dark:text-primary-400">
+                  23%
+                </div>
+                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  毛利率 (2026H1)
+                </div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl sm:text-4xl font-bold text-green-600">充裕</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  现金储备
+                </div>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              综合来看，MiniMax的财务状况呈现典型的<strong>“高增长、高投入、高融资”</strong>特征。当前阶段评估其财务健康度，不应看净利润或ROE，而应关注“营收增速是否高于烧钱增速”以及“毛利率是否持续改善”。目前来看，公司财务基本盘稳健，资金链断裂风险低，但盈利拐点仍需等待规模效应进一步释放。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、估值分析 -->
+      <section
+        id="valuation"
+        class="py-20 bg-white/80 dark:bg-gray-900"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="calculator"
+                class="w-5 h-5 text-primary-600 dark:text-primary-400"
+              ></i>
+            </div>
+            <h2
+              class="text-3xl font-bold text-primary-700 dark:text-primary-300"
+            >
+              五、估值分析
+            </h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5 mb-8">
+            <div
+              class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-primary-700 dark:text-primary-300 mb-4"
+              >
+                相对估值（P/E 与 P/S）
+              </h3>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >MiniMax (P/E TTM)</span
+                  >
+                  <span class="font-bold text-red-600 dark:text-red-400"
+                    >亏损 (N/A)</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >MiniMax (P/S 估算)</span
+                  >
+                  <span class="font-semibold text-primary-600 dark:text-primary-400"
+                    >~30x - 40x</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >全球AI SaaS 平均 P/S</span
+                  >
+                  <span class="font-semibold text-gray-600 dark:text-gray-400"
+                    >15x - 25x</span
+                  >
+                </div>
+              </div>
+              <p class="text-xs text-gray-400 mt-3">
+                由于公司尚未盈利，传统P/E失效。当前约800亿港元的市值对应较高的P/S倍数，反映了市场给予中国稀缺纯正大模型标的的“流动性溢价”和“成长溢价”。
+              </p>
+            </div>
+
+            <div
+              class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-accent-700 dark:text-accent-300 mb-4"
+              >
+                券商目标价汇总
+              </h3>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >高盛 (Goldman Sachs)</span
+                  >
+                  <span
+                    class="font-semibold text-accent-600 dark:text-accent-400"
+                    >760.00 港元</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >国金证券</span
+                  >
+                  <span
+                    class="font-semibold text-accent-600 dark:text-accent-400"
+                    >维持“买入”评级</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >浙商证券</span
+                  >
+                  <span
+                    class="font-semibold text-accent-600 dark:text-accent-400"
+                    >维持“买入”评级</span
+                  >
+                </div>
+                <div
+                  class="flex justify-between items-center border-t border-gray-200 dark:border-gray-700 pt-3"
+                >
+                  <span
+                    class="text-sm font-medium text-gray-700 dark:text-gray-300"
+                    >市场平均预测</span
+                  >
+                  <span class="font-semibold text-gray-700 dark:text-gray-300"
+                    >显著高于当前价</span
+                  >
+                </div>
+              </div>
+              <p class="text-xs text-gray-400 mt-3">
+                高盛等机构给予极高目标价，主要基于对其长期垄断潜力和M4模型商业化加速的乐观预期[[65]]。
+              </p>
+            </div>
+          </div>
+
+          <!-- DCF 参考 -->
+          <div
+            class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md mb-8"
+          >
+            <h3
+              class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-4 flex items-center gap-2"
+            >
+              <i data-lucide="line-chart" class="w-5 h-5"></i
+              >现金流折现（DCF）估算敏感性
+            </h3>
+            <p
+              class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4"
+            >
+              对于高增长、暂未盈利的AI企业，DCF模型对“永续增长率”和“折现率(WACC)”的假设极度敏感。若假设公司在2029年实现盈亏平衡，并以25%的复合增长率增长至2035年，其内在价值区间宽广。当前市值已透支了未来2-3年的部分增长预期。
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+              <div class="p-4 bg-red-50 dark:bg-red-900/20 rounded-lg">
+                <div
+                  class="text-lg font-bold text-red-600 dark:text-red-400"
+                >
+                  悲观情景
+                </div>
+                <div class="text-xs text-gray-500">商业化不及预期，估值回落至 15x P/S</div>
+              </div>
+              <div class="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg">
+                <div
+                  class="text-lg font-bold text-primary-600 dark:text-primary-400"
+                >
+                  中性情景
+                </div>
+                <div class="text-xs text-gray-500">保持现有增速，毛利率稳步提升至 35%+</div>
+              </div>
+              <div class="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                <div class="text-lg font-bold text-green-600 dark:text-green-400">
+                  乐观情景
+                </div>
+                <div class="text-xs text-gray-500">成为行业绝对龙头，享受 40x+ P/S 溢价</div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="pl-4 pr-3 py-4 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg"
+          >
+            <p
+              class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed"
+            >
+              <i
+                data-lucide="search"
+                class="inline-block w-4 h-4 mr-1.5 -mt-0.5"
+              ></i>
+              <strong>估值结论：</strong
+              >短期来看，MiniMax的估值处于<strong>偏高</strong>区间，已充分反映了市场对其稀缺性和高增长的预期。然而，对于颠覆性技术赛道，传统的估值框架往往失效。如果公司能如期在2027-2028年跨越盈亏平衡点，并证明其API业务具备强大的定价权，当前的“高估”将被未来的高增长迅速消化。反之，若商业化受阻，则面临较大的估值杀跌风险。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、经营展望 -->
+      <section
+        id="outlook"
+        class="py-20 bg-accent-50/50 dark:bg-gray-800"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="calendar"
+                class="w-5 h-5 text-accent-600 dark:text-accent-400"
+              ></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">
+              六、经营展望（12–24个月）
+            </h2>
+          </div>
+
+          <div class="space-y-5">
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3"
+              >
+                技术迭代：M4及后续模型的持续落地
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                随着12月3日M4模型（2.74T总参数，100万Token上下文）的发布，公司将在长文本处理和原生多模态生成领域建立更强的技术壁垒[[26]]。未来12个月的重点是将这些技术优势转化为API调用量的实质性增长，并降低单位Token的推理成本。
+              </p>
+            </div>
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3"
+              >
+                商业化：提升B端客户留存率与ARPU值
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                开放平台收入占比将持续扩大。经营重心将从“获取新客户”转向“深耕存量客户”，通过提供微调服务、专属部署和Agent工作流解决方案，提升单客户ARPU值，并验证商业模式的长期可持续性[[28]]。
+              </p>
+            </div>
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3"
+              >
+                供应链与出海：分散风险，寻找增量
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                面对潜在的算力获取收紧，公司将加速国产AI芯片的适配与混合算力集群的建设[[52]]。同时，依托国内积累的工程化能力，积极拓展中东、东南亚等对AI需求旺盛且监管相对友好的海外市场。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 七、风险识别 -->
+      <section
+        id="risk"
+        class="py-20 bg-white/80 dark:bg-gray-900"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="alert-triangle"
+                class="w-5 h-5 text-red-600 dark:text-red-400"
+              ></i>
+            </div>
+            <h2 class="text-3xl font-bold text-red-700 dark:text-red-400">
+              七、风险识别
+            </h2>
+          </div>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+            按危险程度从高到低排序：
+          </p>
+
+          <div class="space-y-4">
+            <!-- 风险1 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-red-500"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="risk-badge bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 flex-shrink-0"
+                >
+                  1
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-lg text-red-700 dark:text-red-400 mb-2"
+                  >
+                    行业颠覆风险 — 技术路线突变
+                  </h3>
+                  <p
+                    class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                  >
+                    AI领域技术迭代极快。若出现颠覆性的新架构（如超越Transformer的新范式）或开源模型在性能上实现反超且完全免费，将对MiniMax赖以生存的闭源API商业模式造成降维打击，导致前期巨额研发投入沉没。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 风险2 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-orange-500"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="risk-badge bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-400 flex-shrink-0"
+                >
+                  2
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-lg text-orange-700 dark:text-orange-400 mb-2"
+                  >
+                    竞争风险 — 价格战与人才流失
+                  </h3>
+                  <p
+                    class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                  >
+                    国内大模型“五虎”及科技巨头均在激烈争夺B端客户。API调用价格战已现端倪，可能进一步压缩本就不高的毛利率。此外，顶尖AI人才的争夺战可能导致研发成本失控或核心团队不稳定。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 风险3 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-yellow-500"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="risk-badge bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-400 flex-shrink-0"
+                >
+                  3
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-lg text-yellow-700 dark:text-yellow-400 mb-2"
+                  >
+                    监管威胁 — 合规与算力管制
+                  </h3>
+                  <p
+                    class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                  >
+                    生成式AI面临严格的内容安全、数据隐私和算法备案监管。任何重大的合规失误都可能导致服务下架。同时，国际地缘政治可能导致高端AI芯片获取受限，虽公司正适配国产芯片，但短期性能折损可能影响客户体验。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 风险4 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-blue-500"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="risk-badge bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 flex-shrink-0"
+                >
+                  4
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-lg text-blue-700 dark:text-blue-400 mb-2"
+                  >
+                    经济风险 — B端IT预算缩减
+                  </h3>
+                  <p
+                    class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                  >
+                    在宏观经济承压背景下，企业客户可能削减非核心的IT支出。大模型应用若无法在短期内证明明确的ROI（投资回报率），其POC（概念验证）周期将被拉长，甚至被取消，直接影响公司API收入增速。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 风险5 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-green-500"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="risk-badge bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 flex-shrink-0"
+                >
+                  5
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-lg text-green-700 dark:text-green-400 mb-2"
+                  >
+                    债务或财务风险 — 持续失血
+                  </h3>
+                  <p
+                    class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                  >
+                    尽管目前拥有强大的基石投资者支持，现金储备充裕，但若未来24个月内营收增速大幅放缓，且资本市场环境恶化导致后续融资受阻，持续的巨额经营现金流出将带来流动性压力。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 八、多空视角 -->
+      <section
+        id="longshort"
+        class="py-20 bg-primary-50/50 dark:bg-gray-800"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="scale"
+                class="w-5 h-5 text-primary-600 dark:text-primary-400"
+              ></i>
+            </div>
+            <h2
+              class="text-3xl font-bold text-primary-700 dark:text-primary-300"
+            >
+              八、多空视角：机构投资组合经理评估
+            </h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6 mb-8">
+            <!-- 可能买入的原因 -->
+            <div
+              class="card-interactive p-6 bg-green-50/60 dark:bg-green-900/20 rounded-xl shadow-md border border-green-200 dark:border-green-800"
+            >
+              <h3
+                class="font-semibold text-lg text-green-700 dark:text-green-400 mb-4 flex items-center gap-2"
+              >
+                <i data-lucide="thumbs-up" class="w-5 h-5"></i>可能买入的原因
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>稀缺的纯正大模型标的</strong
+                    >：在港股市场，MiniMax是为数不多提供纯粹底层大模型API服务的上市公司，具备极高的配置稀缺性。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>营收呈指数级增长</strong
+                    >：2026H1营收同比增长283%，开放平台收入暴增703%，证明其产品具有真实的市场需求和强大的商业化潜力[[42]]。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>顶级资本背书</strong
+                    >：阿里、博裕、ADIA等基石投资者的参与，不仅提供了充足的资金弹药，也带来了潜在的业务协同效应。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>技术迭代领先</strong
+                    >：M4模型的发布巩固了其在长上下文和多模态领域的技术优势，为未来2-3年的产品竞争力提供了保障[[26]]。</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- 可能回避的原因 -->
+            <div
+              class="card-interactive p-6 bg-red-50/60 dark:bg-red-900/20 rounded-xl shadow-md border border-red-200 dark:border-red-800"
+            >
+              <h3
+                class="font-semibold text-lg text-red-700 dark:text-red-400 mb-4 flex items-center gap-2"
+              >
+                <i data-lucide="thumbs-down" class="w-5 h-5"></i>可能回避的原因
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="x-circle"
+                    class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>估值透支未来预期</strong
+                    >：当前约800亿港元的市值对应极高的P/S倍数，已充分甚至过度反映了乐观预期，安全边际较低。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="x-circle"
+                    class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>盈利拐点遥遥无期</strong
+                    >：2026H1净亏损达3.58亿美元[[38]]，且随着模型参数量增大，算力成本居高不下，短期内难以看到盈亏平衡的希望。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="x-circle"
+                    class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>开源模型的降维打击</strong
+                    >：高质量开源模型的不断涌现，正在不断压低闭源商业API的定价天花板，压缩利润空间。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="x-circle"
+                    class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>地缘政治与供应链风险</strong
+                    >：高端算力芯片的获取存在不确定性，可能制约模型训练和推理的扩张速度。</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 关键因素与投资论点 -->
+          <div
+            class="card-interactive p-8 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md mb-6"
+          >
+            <h3
+              class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4"
+            >
+              关键因素：需要密切跟踪的3个指标
+            </h3>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div
+                class="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg text-center"
+              >
+                <i
+                  data-lucide="users"
+                  class="w-6 h-6 mx-auto mb-2 text-primary-600 dark:text-primary-400"
+                ></i>
+                <div
+                  class="font-semibold text-sm text-primary-700 dark:text-primary-300"
+                >
+                  API付费客户增速与留存率
+                </div>
+                <p class="text-xs text-gray-500 mt-1">
+                  验证产品是否具备真实粘性和复购意愿的核心指标
+                </p>
+              </div>
+              <div
+                class="p-4 bg-accent-50 dark:bg-accent-900/20 rounded-lg text-center"
+              >
+                <i
+                  data-lucide="percent"
+                  class="w-6 h-6 mx-auto mb-2 text-accent-600 dark:text-accent-400"
+                ></i>
+                <div
+                  class="font-semibold text-sm text-accent-700 dark:text-accent-300"
+                >
+                  毛利率改善拐点
+                </div>
+                <p class="text-xs text-gray-500 mt-1">
+                  观察推理成本优化和规模效应是否开始实质性兑现
+                </p>
+              </div>
+              <div
+                class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg text-center"
+              >
+                <i
+                  data-lucide="cpu"
+                  class="w-6 h-6 mx-auto mb-2 text-gray-600 dark:text-gray-400"
+                ></i>
+                <div
+                  class="font-semibold text-sm text-gray-700 dark:text-gray-300"
+                >
+                  单Token推理成本下降率
+                </div>
+                <p class="text-xs text-gray-500 mt-1">
+                  决定其在价格战中能否保持竞争力的技术硬指标
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 投资论点 -->
+          <div
+            class="pl-4 pr-3 py-5 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg"
+          >
+            <p
+              class="text-base font-medium text-primary-900 dark:text-primary-100 leading-relaxed"
+            >
+              <i
+                data-lucide="target"
+                class="inline-block w-5 h-5 mr-2 -mt-0.5"
+              ></i>
+              <strong>投资论点：</strong
+              >MiniMax (00100.HK) 是一项典型的<strong>“高风险、高赔率”</strong>的早期成长型投资。它不适合追求稳定分红或低估值保护的防御型投资者。对于风险偏好较高的成长型/科技主题基金而言，当前配置MiniMax的逻辑在于“买入中国AI大模型赛道胜者的期权”。如果公司能在未来24个月内成功跨越盈亏平衡点，并凭借M4等新一代模型建立起事实上的行业标准，当前的估值溢价将被证明是合理的，并可能迎来戴维斯双击。然而，投资者必须严格设定止损纪律，并密切跟踪其毛利率改善和现金流消耗速度。若商业化落地不及预期或开源生态发生颠覆性变化，其高估值将面临剧烈的均值回归风险。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div>
+            <h3
+              class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4"
+            >
+              关于本报告
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              本报告基于MiniMax Group Inc. (00100.HK) 公开招股书、财务报告、券商研报及行业数据，从商业模式、护城河、财务状况、估值、风险与多空视角等八个维度进行系统分析。
+            </p>
+          </div>
+          <div>
+            <h3
+              class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4"
+            >
+              数据来源
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li>• MiniMax 2026年中期业绩公告及招股书</li>
+              <li>• 高盛、国金证券、浙商证券等券商研报</li>
+              <li>• 港交所披露易及公开市场交易数据</li>
+              <li>• 行业白皮书及第三方AI技术评测报告</li>
+            </ul>
+          </div>
+          <div>
+            <h3
+              class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4"
+            >
+              免责声明
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              本报告仅供教育与信息参考，不构成任何投资建议或买卖推荐。数据基于公开信息整理，分析观点仅代表研究判断。AI行业波动剧烈，投资有风险，决策需谨慎。
+            </p>
+          </div>
+        </div>
+        <div
+          class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500"
+        >
+          <p>© 2026 MiniMax (00100.HK) 经营分析报告 · 生成日期：2026-12-12</p>
+        </div>
+      </div>
+    </footer>
+  <script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
