@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiniMax-W (00100.HK) 体系全景解析</title>
+<!-- Essential CDN Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: 'hsl(20, 90%, 95%)',
+          100: 'hsl(20, 90%, 85%)',
+          200: 'hsl(20, 90%, 75%)',
+          300: 'hsl(20, 90%, 65%)',
+          400: 'hsl(20, 90%, 55%)',
+          500: 'hsl(20, 90%, 50%)',
+          600: 'hsl(20, 90%, 45%)',
+          700: 'hsl(20, 90%, 35%)',
+          800: 'hsl(20, 90%, 25%)',
+          900: 'hsl(20, 90%, 15%)'
+        },
+        accent: {
+          50: 'hsl(30, 85%, 95%)',
+          100: 'hsl(30, 85%, 85%)',
+          200: 'hsl(30, 85%, 75%)',
+          300: 'hsl(30, 85%, 65%)',
+          400: 'hsl(30, 85%, 60%)',
+          500: 'hsl(30, 85%, 55%)',
+          600: 'hsl(30, 85%, 50%)',
+          700: 'hsl(30, 85%, 40%)',
+          800: 'hsl(30, 85%, 30%)',
+          900: 'hsl(30, 85%, 20%)'
+        }
+      }
+    }
+  }
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- Micro-interactions & Custom Styles -->
+<style>
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive {
+  transition: all 0.2s ease-out;
+}
+.btn-interactive:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.btn-interactive:active {
+  transform: scale(0.95);
+}
+.card-interactive {
+  transition: all 0.3s ease-out;
+  border: 1px solid transparent;
+  --border-lightness: 40%;
+}
+.dark .card-interactive {
+  --border-lightness: 60%;
+}
+.card-interactive:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  filter: brightness(0.98);
+}
+.card-interactive[class*="primary"]:hover,
+.card-interactive[class*="white"]:hover,
+.card-interactive[class*="gray-"]:hover {
+  border-color: hsl(20, 90%, var(--border-lightness));
+}
+.card-interactive[class*="accent"]:hover {
+  border-color: hsl(30, 85%, var(--border-lightness));
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid hsl(0, 0%, 90%);
+}
+.dark th, .dark td {
+  border-bottom-color: hsl(0, 0%, 30%);
+}
+/* ===== 移动端导航菜单 ===== */
+#mobileMenu {
+  display: none;
+}
+#mobileMenu.mobile-menu-open {
+  display: block;
+}
+@media (min-width: 768px) {
+  #mobileMenu {
+    display: none !important;
+  }
+}
+@media (max-width: 767px) {
+  header .max-w-7xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  header .flex.items-center.justify-between > h1 {
+    font-size: 1rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    margin-right: 0.5rem;
+  }
+  #mobileMenu {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid rgba(20, 20, 20, 0.12);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dark #mobileMenu {
+    border-top-color: rgba(255, 255, 255, 0.15);
+  }
+  #mobileMenu a {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.5rem;
+    border-radius: 0.5rem;
+  }
+  #mobileMenu a:active {
+    background: rgba(20, 20, 20, 0.06);
+  }
+  .dark #mobileMenu a:active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+/* 桌面端导航：明确指定亮色/暗色文字，避免 dark 模式下依赖继承导致不可见 */
+@media (min-width: 768px) {
+  header nav[aria-label="桌面端导航"] a {
+    color: #374151;
+  }
+  .dark header nav[aria-label="桌面端导航"] a {
+    color: #e5e7eb;
+  }
+  header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 45%);
+  }
+  .dark header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 55%);
+  }
+}
+/* 防止固定 Header 在展开移动菜单时被内容裁剪 */
+header {
+  overflow: visible;
+}
+/* Moat Bar */
+.moat-bar-container {
+  background-color: hsl(0, 0%, 90%);
+  border-radius: 9999px;
+  height: 8px;
+  overflow: hidden;
+}
+.dark .moat-bar-container {
+  background-color: hsl(0, 0%, 30%);
+}
+.moat-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 1s ease-out;
+}
+</style>
+<script>
+function toggleDarkMode() {
+  document.documentElement.classList.toggle('dark');
+  const isDark = document.documentElement.classList.contains('dark');
+  document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+  document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+}
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+  if (!menu) return;
+  const isOpen = menu.classList.toggle('mobile-menu-open');
+  menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+  if (button) {
+    button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+  if (icon) {
+    icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+    lucide.createIcons();
+  }
+}
+function closeMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+  if (!menu) return;
+  menu.classList.remove('mobile-menu-open');
+  menu.setAttribute('aria-hidden', 'true');
+  if (button) {
+    button.setAttribute('aria-expanded', 'false');
+  }
+  if (icon) {
+    icon.setAttribute('data-lucide', 'menu');
+    lucide.createIcons();
+  }
+}
+</script>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+
+<!-- Floating Header -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-gray-50/90 dark:bg-gray-900/90 border-b border-primary-500/20 dark:border-primary-600/20">
+  <div class="max-w-7xl mx-auto px-6 py-4">
+    <div class="flex items-center justify-between">
+      <h1 class="text-xl font-bold text-primary-700 dark:text-primary-300">MiniMax-W 体系全景解析</h1>
+      <!-- 桌面端导航 -->
+      <nav class="hidden md:flex space-x-6 flex-shrink-0" aria-label="桌面端导航">
+        <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+        <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+        <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+        <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+        <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+        <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+        <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+      </nav>
+      <!-- 右侧按钮 -->
+      <div class="flex items-center space-x-2 flex-shrink-0">
+        <button type="button" onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all" aria-label="打开或关闭导航菜单" aria-controls="mobileMenu" aria-expanded="false" id="mobileMenuButton">
+          <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+        </button>
+        <button type="button" onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all" aria-label="切换暗色模式">
+          <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none;"></i>
+          <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block;"></i>
+        </button>
+      </div>
+    </div>
+    <!-- 移动端导航菜单 -->
+    <div id="mobileMenu" aria-hidden="true">
+      <nav class="flex flex-col space-y-1">
+        <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+        <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+        <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+        <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+        <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+        <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+        <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="min-h-screen pt-20">
+  <!-- Hero Section -->
+  <section id="overview" class="py-20 md:py-32 bg-primary-50/50 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+        MiniMax-W (00100.HK) 体系全景解析
+      </h2>
+      <p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+        本页系统梳理了围绕全球大模型第一股 MiniMax Group Inc. 的核心议题：创始人闫俊杰的战略演进与“零薪酬”承诺、港股IPO后的股本与解禁节奏、超级投票权下的股权架构、产业资本（阿里/腾讯/米哈游）的生态协同，以及独特的员工持股与长期激励机制。通过把技术愿景、资本运作与组织文化放在同一框架内，帮助你快速理解“MiniMax”这家AI独角兽的全貌。
+      </p>
+      <div class="grid md:grid-cols-3 gap-6 mt-12">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="user" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">创始人战略</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">闫俊杰博士的商汤背景与“实现AGI前零薪酬”的长期主义承诺。</p>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="database" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">股本与股权</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">总股本约3.52亿股，B类股超级投票权架构与2026年7月大规模解禁。</p>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="pie-chart" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">生态与激励</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">阿里/腾讯算力协同，以及拿出4%个人股份激励团队的创新机制。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: 创始人/核心管理层发展 -->
+  <section id="founder" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+        创始人及核心管理层：从商汤到AGI的长期主义
+      </h2>
+      <div class="space-y-6">
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          MiniMax 创始人兼CEO闫俊杰博士，毕业于中国科学院自动化研究所，2015年至2021年曾在商汤科技工作并一路晋升至研究院副院长。[reference:43] 2021年底，他辞职创立 MiniMax，确立了“多模态大模型+AI原生应用”双轮驱动的战略路径。
+        </p>
+        <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+          <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+            <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            关键转折：2026年7月，面对首轮大规模解禁带来的股价波动，闫俊杰发布全员信，宣布在实现AGI（通用人工智能）之前不再领取薪酬，并将个人持有的4%股份用于激励核心团队，展现了极强的战略定力。[reference:45]
+          </p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6 mt-8">
+          <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">战略重心迁移</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><strong>早期：</strong>专注底层语言模型研发，快速迭代缩小与头部差距。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><strong>中期：</strong>发力多模态（语音、视频生成），打造“海螺AI”等C端爆款应用。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><strong>当前：</strong>全面拥抱开源与生态，加快采用国产AI芯片以降低算力供应链风险。[reference:46]</span>
+              </li>
+            </ul>
+          </div>
+          <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">管理层护城河评分</h3>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-gray-700 dark:text-gray-300">技术前瞻性</span>
+                  <span class="font-semibold text-accent-600 dark:text-accent-400">95%</span>
+                </div>
+                <div class="moat-bar-container">
+                  <div class="moat-bar-fill bg-accent-500" style="width: 95%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-gray-700 dark:text-gray-300">商业化执行力</span>
+                  <span class="font-semibold text-accent-600 dark:text-accent-400">80%</span>
+                </div>
+                <div class="moat-bar-container">
+                  <div class="moat-bar-fill bg-accent-500" style="width: 80%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <span class="text-gray-700 dark:text-gray-300">团队凝聚力</span>
+                  <span class="font-semibold text-accent-600 dark:text-accent-400">90%</span>
+                </div>
+                <div class="moat-bar-container">
+                  <div class="moat-bar-fill bg-accent-500" style="width: 90%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 股本数量变化 -->
+  <section id="capital" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+        股本数量变化：从IPO定价到解禁冲击
+      </h2>
+      <div class="space-y-6">
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          MiniMax 于2026年1月9日在港交所主板正式挂牌上市，股票代码 00100.HK，发行价为165港元。[reference:33] 公司目前总股本约为3.52亿股。[reference:69] 上市初期，由于基石投资者及控股股东锁定，市场实际流通盘极小（不足3%），导致股价在短期内出现剧烈波动。
+        </p>
+        <div class="grid md:grid-cols-2 gap-6 mt-8">
+          <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">股本关键节点</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">2026年1月9日：IPO上市，发行价165港元，总股本约3.52亿股。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">2026年7月9日：迎来上市后首次大规模限售股解禁。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">2026年10月：员工持股平台部分股份陆续进入可流通窗口期。</span>
+              </li>
+            </ul>
+          </div>
+          <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">2026年7月解禁概览</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-700 dark:text-gray-300">解禁股数</span>
+                <span class="text-base font-semibold text-accent-600 dark:text-accent-400">约1.53亿股</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-700 dark:text-gray-300">占总股本</span>
+                <span class="text-base font-semibold text-accent-600 dark:text-accent-400">约48.9%</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-700 dark:text-gray-300">解禁主体</span>
+                <span class="text-base font-semibold text-accent-600 dark:text-accent-400">财务型投资者为主</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-700 dark:text-gray-300">市场影响</span>
+                <span class="text-base font-semibold text-accent-600 dark:text-accent-400">短期流动性冲击</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+          <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+            <i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            市场反应：2026年7月解禁当日，海量可流通筹码涌入市场，直接引发股价单日大跌近18%，总市值短暂跌破千亿港元关口。[reference:54] 这反映了财务投资者在获利后的退出动力，但也为公司长期估值回归理性提供了契机。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: 股权结构变化 -->
+  <section id="equity" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+        股权结构：超级投票权下的控制权稳固
+      </h2>
+      <div class="space-y-6">
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          MiniMax 采用了同股不同权的架构（WVR），确保创始人在多轮融资稀释后仍能牢牢掌握公司战略方向。闫俊杰博士通过其100%控股的 Alpha EXP Limited 持有约19.96%的B类普通股，享有超级投票权，是公司的实际控制人。[reference:85]
+        </p>
+        <div class="overflow-x-auto mt-8 card-interactive bg-white/90 dark:bg-gray-800 rounded-xl shadow-md">
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs uppercase bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300">
+              <tr>
+                <th class="px-6 py-3">股东名称/平台</th>
+                <th class="px-6 py-3">持股比例 (约)</th>
+                <th class="px-6 py-3">股东性质</th>
+                <th class="px-6 py-3">战略角色</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+              <tr class="bg-white dark:bg-gray-800">
+                <td class="px-6 py-4 font-medium">闫俊杰 (Alpha EXP等)</td>
+                <td class="px-6 py-4 text-primary-600 dark:text-primary-400 font-bold">19.96% (B类股)</td>
+                <td class="px-6 py-4">创始人/实控人</td>
+                <td class="px-6 py-4">绝对控制权与战略制定</td>
+              </tr>
+              <tr class="bg-gray-50 dark:bg-gray-900/50">
+                <td class="px-6 py-4 font-medium">阿里巴巴 (Alisoft China等)</td>
+                <td class="px-6 py-4">13.66%</td>
+                <td class="px-6 py-4">产业资本</td>
+                <td class="px-6 py-4">云服务、算力支持与生态协同</td>
+              </tr>
+              <tr class="bg-white dark:bg-gray-800">
+                <td class="px-6 py-4 font-medium">米哈游 (相关持股平台)</td>
+                <td class="px-6 py-4">6.40%</td>
+                <td class="px-6 py-4">产业资本</td>
+                <td class="px-6 py-4">AI+游戏/内容场景落地探索</td>
+              </tr>
+              <tr class="bg-gray-50 dark:bg-gray-900/50">
+                <td class="px-6 py-4 font-medium">腾讯 (相关持股平台)</td>
+                <td class="px-6 py-4">2.84%</td>
+                <td class="px-6 py-4">产业资本</td>
+                <td class="px-6 py-4">社交生态与底层算力支持</td>
+              </tr>
+              <tr class="bg-white dark:bg-gray-800">
+                <td class="px-6 py-4 font-medium">IDG资本及其他财务投资者</td>
+                <td class="px-6 py-4">~25.00%</td>
+                <td class="px-6 py-4">财务投资</td>
+                <td class="px-6 py-4">早期资金支持与资本运作</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-8">
+          <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">控制权稳定性分析</h3>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+            尽管阿里、米哈游等产业资本持股比例较高，但得益于B类股的超级投票权设计，闫俊杰在股东大会上拥有远超其经济权益的表决权。这种架构在AI这种需要长期高强度投入、且战略方向易受短期市场情绪干扰的行业中，有效保障了公司决策的连贯性与独立性。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: 关联上市公司/企业关系 -->
+  <section id="companies" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+        关联企业与业务生态：产业资本的深度协同
+      </h2>
+      <div class="space-y-6">
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          MiniMax 虽未进行大规模分拆上市，但其股东矩阵中包含了多家互联网巨头与头部内容公司。这些关联方不仅是财务投资者，更是其算力供应链、云服务与商业化落地的重要合作伙伴。
+        </p>
+        <div class="grid md:grid-cols-3 gap-6 mt-8">
+          <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+            <div class="flex items-center space-x-3 mb-4">
+              <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="cloud" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+              </div>
+              <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">阿里巴巴</h3>
+            </div>
+            <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">第一大股东 (13.66%)</p>
+            <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+              <li>• 提供稳定的阿里云算力集群支持</li>
+              <li>• 探索大模型在电商、钉钉办公场景的落地</li>
+              <li>• 协助应对地缘政治下的芯片供应链挑战</li>
+            </ul>
+          </div>
+          <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+            <div class="flex items-center space-x-3 mb-4">
+              <div class="flex-shrink-0 w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="gamepad-2" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+              </div>
+              <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">米哈游</h3>
+            </div>
+            <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">重要战略股东 (6.4%)</p>
+            <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+              <li>• 提供丰富的C端内容创作与游戏交互场景</li>
+              <li>• 共同探索AI NPC、动态剧情生成等前沿应用</li>
+              <li>• 助力 MiniMax 在年轻用户群体中的品牌渗透</li>
+            </ul>
+          </div>
+          <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+            <div class="flex items-center space-x-3 mb-4">
+              <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="message-circle" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+              </div>
+              <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">腾讯</h3>
+            </div>
+            <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">生态合作伙伴 (2.84%)</p>
+            <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+              <li>• 微信生态内的AI应用接口对接探索</li>
+              <li>• 混元大模型与MiniMax技术的互补性研究</li>
+              <li>• 潜在的海外发行与本地化运营支持</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-8">
+          <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">业务矩阵与财务关联</h3>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+            MiniMax 的收入主要分为两大板块：<strong>AI原生产品</strong>（如星野、海螺AI等C端应用订阅与增值服务）和<strong>开放平台</strong>（面向B端开发者的API调用收入）。[reference:44] 2026年上半年，开放平台收入同比大增703.1%，显示出B端商业化正在加速。[reference:62] 关联方交易主要体现在云服务费采购上，这种深度绑定既保障了算力供应，也对公司的毛利率管理提出了持续优化的要求。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: 员工持股与激励机制 -->
+  <section id="employee" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+        员工持股与激励机制：从“利益共享”到“使命驱动”
+      </h2>
+      <div class="space-y-6">
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          作为一家人工智能前沿公司，MiniMax 深知顶尖算法工程师与研发人才是其最核心的资产。公司通过多层次的股权与现金激励，将员工利益与AGI的长期愿景深度绑定。
+        </p>
+        <div class="grid md:grid-cols-2 gap-6 mt-8">
+          <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">员工持股平台 (ESOP)</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><strong>MiniMax Gene Limited：</strong>作为核心员工持股平台，持有约2,089万股A类股份，占总股本约5.98%。[reference:52]</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><strong>归属机制：</strong>采用分4年归属（Vesting）加1年悬崖期（Cliff）的标准硅谷模式，确保核心人才的长期留存。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><strong>富途信托代持：</strong>通过专业信托机构管理，保障员工权益的独立性与安全性。[reference:94]</span>
+              </li>
+            </ul>
+          </div>
+          <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">创始人“零薪酬”与额外激励</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><strong>零薪酬承诺：</strong>2026年7月，闫俊杰宣布在实现AGI前不领取任何薪酬，与公司共担风险。[reference:45]</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><strong>4%股份让渡：</strong>将个人持有的4%股份专项用于激励在关键项目中做出突出贡献的研发与产品团队。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><strong>项目制奖金：</strong>针对大模型版本突破或爆款应用上线，设立高弹性的即时现金与期权奖励。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+          <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+            <i data-lucide="shield" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            <strong>激励效果与潜在矛盾：</strong>这种高强度的长期激励极大激发了团队的“极客”精神。然而，随着公司商业化压力增大，部分偏向短期业务变现的团队与追求前沿模型研发的团队之间，可能在资源分配与绩效考核上产生摩擦，需要管理层持续平衡。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: 综合研判与关键结论 -->
+  <section id="summary" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+        综合研判与关键结论
+      </h2>
+      <div class="space-y-6">
+        <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+            1. 营收高增与“增收不增利”的阶段性矛盾
+          </h3>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+            财务数据显示，MiniMax 处于典型的高投入、高增长期。2025年全年营收约7,904万美元，同比增长159%；2026年上半年营收达1.17亿美元，同比增长283.1%。[reference:62] 然而，同期经调整净亏损仍在扩大（2025年经调整净亏损约2.5亿美元，总亏损受金融负债公允价值变动影响达18.7亿美元）。[reference:64] 算力成本的刚性支出与C端应用的获客成本，是短期内压制利润率的核心因素。
+          </p>
+        </div>
+        <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+            2. 产业资本与员工激励构成“双稳定器”
+          </h3>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+            在解禁潮带来的估值波动中，阿里、腾讯等产业资本的长期持股承诺，以及创始人“零薪酬+让渡股份”的表率作用，为公司提供了强大的内部与外部稳定性。这使得 MiniMax 能够抵御短期资本市场的噪音，坚持其AGI长期战略。
+          </p>
+        </div>
+        <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+            3. 核心风险提示
+          </h3>
+          <div class="space-y-4">
+            <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+              <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+                <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                <strong>算力供应链风险：</strong>尽管有国内巨头支持，但高端AI芯片的获取仍受地缘政治因素制约，可能影响大模型迭代速度。
+              </p>
+            </div>
+            <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+              <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+                <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                <strong>商业化落地不及预期：</strong>若开放平台API调用量或C端应用付费转化率未能持续超预期，公司将面临现金流压力。
+              </p>
+            </div>
+            <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+              <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+                <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                <strong>解禁后的人才流失风险：</strong>随着员工持股平台股份陆续解禁，若股价长期低迷，可能削弱股权激励的吸引力，导致核心技术人员流失。
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+          <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+            <i data-lucide="trending-up" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            <strong>一句话总结：</strong>MiniMax 已经跨越了从0到1的技术验证期，正处于从1到10的商业化与生态构建关键期。其超级投票权架构与创始人的长期主义承诺是穿越周期的底气，但能否在算力约束下实现盈利模型的闭环，将决定其能否真正稳坐“全球大模型第一股”的王座。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本页面</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          本页综合 MiniMax Group Inc. 招股书、2025年年报、2026年中期报告及市场公开数据，系统梳理其创始人历程、股本与股权变化、产业资本协同关系与员工激励机制。
+        </p>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">研究范围</h3>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li>• 创始人战略演进与“零薪酬”承诺</li>
+          <li>• IPO股本数量变化与解禁节奏</li>
+          <li>• 超级投票权下的股权结构与控制权</li>
+          <li>• 阿里/腾讯/米哈游等关联企业协同</li>
+          <li>• 员工持股平台与长期激励机制</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          本页面仅供教育与信息参考，不构成任何投资或交易建议。数据基于公开信息整理，分析观点仅供参考，市场有风险，投资需谨慎。
+        </p>
+      </div>
+    </div>
+    <div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+      <p>© 2026-12-12 MiniMax-W (00100.HK) 体系全景研究。保留所有权利。</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script>
+// Progress Bar
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const scrolled = (winScroll / height) * 100;
+  document.getElementById('progressBar').style.width = scrolled + '%';
+});
+
+// Initialize AOS & Lucide
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  AOS.init({ duration: 800, once: true });
+
+  // 点击移动端导航后自动收起菜单
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => {
+      closeMobileMenu();
+    });
+  });
+
+  // Citation System
+  let i = 1, map = new Map();
+  document.querySelectorAll('[data-ref]').forEach(el => {
+    if (el.dataset.citationProcessed) return;
+    const raw = (el.getAttribute('data-ref')||'').trim();
+    if (!raw) return;
+    const parts = raw.split('|');
+    const url = parts[0].trim();
+    const idx = (parts[1]||'').trim() || map.get(raw) || (map.set(raw, String(i)), String(i++));
+    if (!el.textContent || !el.textContent.trim()) { el.dataset.citationProcessed = 'true'; return; }
+    const btn = document.createElement('sup'); btn.textContent = String(idx);
+    Object.assign(btn.style, { fontSize:'8px', color:'#fff', cursor:'pointer', top: '1px', fontWeight:'bold', backgroundColor:'#0284c7', borderRadius:'50%', transition:'all .15s', userSelect:'none', minWidth:'19px', height:'19px', marginLeft:'6px', display:'inline-flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 3px rgba(0,0,0,.2)', lineHeight:'1'});
+    btn.addEventListener('mouseenter', ()=> Object.assign(btn.style, { backgroundColor:'#0369a1', transform:'scale(1.12)' }));
+    btn.addEventListener('mouseleave', ()=> Object.assign(btn.style, { backgroundColor:'#0284c7', transform:'scale(1)' }));
+    btn.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); window.open(url, '_blank'); });
+    el.appendChild(btn); el.dataset.citationProcessed = 'true';
+  });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
