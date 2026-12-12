@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINIMAX-W（00100.HK）最新动态全景追踪 · 截至 2026-12-12</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+primary: {
+50: 'hsl(20, 90%, 95%)',
+100: 'hsl(20, 90%, 85%)',
+200: 'hsl(20, 90%, 75%)',
+300: 'hsl(20, 90%, 65%)',
+400: 'hsl(20, 90%, 55%)',
+500: 'hsl(20, 90%, 50%)',
+600: 'hsl(20, 90%, 45%)',
+700: 'hsl(20, 90%, 35%)',
+800: 'hsl(20, 90%, 25%)',
+900: 'hsl(20, 90%, 15%)',
+950: 'hsl(20, 90%, 10%)'
+},
+accent: {
+50: 'hsl(30, 85%, 95%)',
+100: 'hsl(30, 85%, 85%)',
+200: 'hsl(30, 85%, 75%)',
+300: 'hsl(30, 85%, 65%)',
+400: 'hsl(30, 85%, 60%)',
+500: 'hsl(30, 85%, 55%)',
+600: 'hsl(30, 85%, 50%)',
+700: 'hsl(30, 85%, 40%)',
+800: 'hsl(30, 85%, 30%)',
+900: 'hsl(30, 85%, 20%)',
+950: 'hsl(30, 85%, 10%)'
+}
+}
+}
+}
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>
+html { scroll-behavior: smooth; }
+section[id], article[id], div[id^="card-"] { scroll-margin-top: 84px; }
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+animation-duration: 0.01ms !important;
+transition-duration: 0.01ms !important;
+}
+html { scroll-behavior: auto; }
+}
+.btn-interactive { transition: all 0.2s ease-out; }
+.btn-interactive:hover { transform: scale(1.05); }
+.btn-interactive:active { transform: scale(0.95); }
+.card-interactive {
+transition: all 0.28s ease-out;
+}
+.card-interactive:hover {
+transform: translateY(-2px);
+box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.14);
+}
+.dark .card-interactive:hover {
+box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.48);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.75rem 0.85rem; border-bottom: 1px solid hsl(0, 0%, 90%); }
+.dark th, .dark td { border-bottom-color: rgba(255, 255, 255, 0.08); }
+.impact-bar {
+height: 8px;
+border-radius: 999px;
+background: hsl(0, 0%, 90%);
+overflow: hidden;
+}
+.dark .impact-bar { background: rgba(255, 255, 255, 0.12); }
+.impact-fill {
+height: 100%;
+border-radius: 999px;
+background: linear-gradient(90deg, hsl(20, 90%, 55%), hsl(30, 85%, 55%));
+transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#mobileMenu { display: none; }
+@media (min-width: 768px) {
+#mobileMenu { display: none !important; }
+}
+@media (max-width: 767px) {
+#mobileMenu.mobile-menu-open { display: block !important; }
+}
+</style>
+<script>
+(function initTheme() {
+const inIframe = window.self !== window.top;
+if (inIframe || window.matchMedia('(prefers-color-scheme: dark)').matches) {
+document.documentElement.classList.add('dark');
+}
+})();
+    function syncThemeIcons() {
+        const isDark = document.documentElement.classList.contains('dark');
+        const sun = document.getElementById('sunIcon');
+        const moon = document.getElementById('moonIcon');
+        if (sun) sun.style.display = isDark ? 'block' : 'none';
+        if (moon) moon.style.display = isDark ? 'none' : 'block';
+    }
+    function toggleDarkMode() {
+        document.documentElement.classList.toggle('dark');
+        syncThemeIcons();
+    }
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobileMenu');
+        if (menu) menu.classList.toggle('mobile-menu-open');
+    }
+</script>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+<body class="bg-gray-50 dark:bg-[#0f1419] text-gray-900 dark:text-gray-100 min-h-screen transition-colors duration-200">
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+<!-- Header -->
+<header class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur-md bg-white/90 dark:bg-[#111827]/90 border-b border-primary-500/20 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary-500 shrink-0"></span>
+                <h1 class="text-sm sm:text-lg font-bold text-primary-700 dark:text-primary-300 truncate">MINIMAX-W · 最新动态</h1>
+            </div>
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+                <a href="#company" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">公司Top3</a>
+                <a href="#industry" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业Top3</a>
+                <a href="#macro" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">宏观政策Top3</a>
+                <a href="#matrix" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">催化矩阵</a>
+            </nav>
+            <div class="flex items-center space-x-2">
+                <button onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="菜单">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+                <button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="切换暗色模式">
+                    <i data-lucide="sun" id="sunIcon" class="w-4 h-4" style="display:none"></i>
+                    <i data-lucide="moon" id="moonIcon" class="w-4 h-4" style="display:block"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-800 max-h-[calc(100vh-80px)] overflow-y-auto">
+            <nav class="flex flex-col space-y-2.5">
+                <a href="#overview" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">总览</a>
+                <a href="#company" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">公司Top3</a>
+                <a href="#industry" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">行业Top3</a>
+                <a href="#macro" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">宏观政策Top3</a>
+                <a href="#matrix" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">催化矩阵</a>
+            </nav>
+        </div>
+    </div>
+</header>
+<main class="pt-20 sm:pt-24 pb-16">
+    <!-- ========== HERO / OVERVIEW ========== -->
+    <section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+        <div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-10 shadow-sm border border-primary-100 dark:border-gray-800">
+            <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                <span class="px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-xs font-semibold font-mono">00100.HK</span>
+                <span class="px-3 py-1 rounded-full bg-accent-100 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300 text-xs font-semibold">人工智能 · AGI大模型</span>
+                <span class="px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-semibold flex items-center gap-1 border border-transparent dark:border-gray-700">
+                    <i data-lucide="calendar" class="w-3 h-3"></i>
+                    近30日 · 截至 2026-12-12
+                </span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">MiniMax稀宇科技有限公司</h2>
+            <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-6 max-w-4xl">
+                近30日消息面呈<strong class="text-primary-600 dark:text-primary-400">"技术突破驱动估值修复，商业化压力与现金流担忧并存"</strong>的剧烈波动格局。旗舰模型M4的发布与MFlashKV技术开源成为股价强催化剂，11月25日低点至12月11日反弹超160%；但公司高亏损模式（累计亏损约13.2亿美元）与每月约2.8亿美元现金消耗仍是核心压制因素。技术领先性与财务可持续性的博弈决定短期股价方向。
+            </p>
+            <!-- 核心指标卡片 -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+                    <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">2025全年营收</div>
+                    <div class="text-lg sm:text-xl font-bold font-mono text-gray-900 dark:text-white">7900万 <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">+159%</span></div>
+                </div>
+                <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+                    <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">2025毛利率</div>
+                    <div class="text-lg sm:text-xl font-bold font-mono text-primary-600 dark:text-primary-400">25.4% <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">转正提升</span></div>
+                </div>
+                <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+                    <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">累计亏损</div>
+                    <div class="text-lg sm:text-xl font-bold font-mono text-amber-600 dark:text-amber-400">约13.2亿 <span class="text-xs font-normal text-gray-500 dark:text-gray-400">美元</span></div>
+                </div>
+                <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+                    <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">现金储备</div>
+                    <div class="text-lg sm:text-xl font-bold font-mono text-cyan-600 dark:text-cyan-400">10.46亿 <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">美元</span></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-gray-50 dark:bg-gray-800/70 rounded-xl p-5 border border-gray-200 dark:border-gray-700 card-interactive">
+                    <div class="flex items-center gap-2 mb-2.5">
+                        <i data-lucide="gauge" class="w-4 h-4 text-primary-500"></i>
+                        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">消息面总体基调</span>
+                    </div>
+                    <p class="text-xl font-bold text-primary-600 dark:text-primary-300">中性偏多</p>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">技术突破提供强支撑，但亏损模式与现金流消耗约束上行空间</p>
+                </div>
+                <div class="bg-emerald-50/70 dark:bg-emerald-950/30 rounded-xl p-5 border border-emerald-200 dark:border-emerald-800/60 card-interactive">
+                    <div class="flex items-center gap-2 mb-2.5">
+                        <i data-lucide="zap" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+                        <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide">本月最强单一催化剂</span>
+                    </div>
+                    <p class="text-sm font-bold text-emerald-800 dark:text-emerald-200 leading-snug">12月3日M4模型发布：2.74万亿参数，27/30基准测试国产开源第一，股价单日一度涨超40%</p>
+                    <p class="text-xs text-emerald-700/70 dark:text-emerald-400/80 mt-2">2026-12-03 模型发布 / 2026-12-11 股价大涨22.1%</p>
+                </div>
+                <div class="bg-rose-50/70 dark:bg-rose-950/30 rounded-xl p-5 border border-rose-200 dark:border-rose-800/60 card-interactive">
+                    <div class="flex items-center gap-2 mb-2.5">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-500"></i>
+                        <span class="text-xs font-semibold text-rose-700 dark:text-rose-300 uppercase tracking-wide">本月最需警惕信号</span>
+                    </div>
+                    <p class="text-sm font-bold text-rose-800 dark:text-rose-200 leading-snug">2025年预计每月现金消耗约2.8亿美元，现有现金仅能支撑约37个月运营</p>
+                    <p class="text-xs text-rose-700/70 dark:text-rose-400/80 mt-2">2025-12-31 招股书披露 / 2026-01-09 上市</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== COMPANY TOP 3 ========== -->
+    <section id="company" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+                <i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold">一、公司最近一个月 Top 3 核心动态</h2>
+        </div>
+        <!-- TOP 1 -->
+        <article id="card-company-1" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500 card-interactive" data-aos="fade-up">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 1</span>
+                    <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-12-03</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">重大利好</span>
+                </div>
+                <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 9.5 / 10</span>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">发布旗舰模型M4：2.74万亿参数，国产开源第一，股价单日一度涨超40%</h3>
+            <!-- 结构化数字胶囊 -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4 text-xs">
+                <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+                    <span class="text-gray-500 dark:text-gray-400 block">总参数</span>
+                    <span class="font-bold font-mono text-sm text-emerald-600 dark:text-emerald-400">2.74万亿</span>
+                </div>
+                <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+                    <span class="text-gray-500 dark:text-gray-400 block">单Token激活</span>
+                    <span class="font-bold font-mono text-sm text-gray-900 dark:text-white">660亿</span>
+                </div>
+                <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+                    <span class="text-gray-500 dark:text-gray-400 block">上下文窗口</span>
+                    <span class="font-bold font-mono text-sm text-primary-600 dark:text-primary-400">100万 Token</span>
+                </div>
+                <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+                    <span class="text-gray-500 dark:text-gray-400 block">基准测试</span>
+                    <span class="font-bold font-mono text-sm text-gray-700 dark:text-gray-300">27/30 国产开源第一</span>
+                </div>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                12月3日，MiniMax正式发布新一代原生多模态旗舰模型M4。该模型总参数达2.74万亿，单Token激活660亿参数，支持100万Token超长上下文，从预训练阶段即实现文本、图像与视频的联合处理。在官方公布的30项基准测试中，27项位列国产开源模型第一。创始人闫俊杰称M4"应该是现在国内最好的模型"，但公司内部仅给出50分，强调"只是在模型进步的一个小的起点之上"。
+            </p>
+            <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-700/60">
+                <div class="flex items-start gap-2.5">
+                    <i data-lucide="trending-up" class="w-4 h-4 text-primary-500 mt-0.5 shrink-0"></i>
+                    <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                        <strong>影响深度：</strong>该事件是股价的强催化剂。M4发布次日（12月4日），股价盘中一度涨超40%。12月11日收盘大涨22.1%至227.6港元，较11月25日86.8港元的低点，反弹幅度超过160%。技术突破验证了公司的研发能力，短期极大提振市场情绪，扭转了此前对国产开源大模型的悲观预期。
+                    </p>
+                </div>
+            </div>
+            <div class="impact-bar"><div class="impact-fill" style="width: 95%;"></div></div>
+        </article>
+        <!-- TOP 2 -->
+        <article id="card-company-2" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-sky-500 card-interactive" data-aos="fade-up" data-aos-delay="80">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 2</span>
+                    <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-12-07</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 text-xs font-bold">中性偏多（技术降本）</span>
+                </div>
+                <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 8.5 / 10</span>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">开源MFlashKV技术：全国产SSD方案降低KV缓存成本约99.4%</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                12月7日，MiniMax开源了M4模型依赖的高性能加速基础组件MFlashKV。该技术允许AI算力芯片直接读写存放在固态硬盘（SSD）里的KV缓存，从而省下价格昂贵的高速显存（HBM）。在MiniMax M4上的实测显示，采用全国产SSD方案可降低约99.4%的成本，显著减轻行业对高速显存和内存的依赖。该技术已适配华为昇腾950DT。
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <div class="bg-emerald-50/60 dark:bg-emerald-950/25 rounded-xl p-3.5 border border-emerald-200/70 dark:border-emerald-800/40">
+                    <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300 mb-1 flex items-center gap-1"><i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> 正面传导（降本增效）</div>
+                    <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">直接降低大模型推理的硬件成本，提升公司毛利率与现金流可持续性，并强化与国产算力厂商的协同生态。</p>
+                </div>
+                <div class="bg-amber-50/60 dark:bg-amber-950/25 rounded-xl p-3.5 border border-amber-200/70 dark:border-amber-800/40">
+                    <div class="text-xs font-bold text-amber-700 dark:text-amber-300 mb-1 flex items-center gap-1"><i data-lucide="minus-circle" class="w-3.5 h-3.5"></i> 潜在约束（技术验证周期）</div>
+                    <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">技术效果需第三方验证及实际业务场景大规模部署后才能确认降本幅度，短期对财务报表改善有限。</p>
+                </div>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-700/60">
+                <div class="flex items-start gap-2.5">
+                    <i data-lucide="scale" class="w-4 h-4 text-primary-500 mt-0.5 shrink-0"></i>
+                    <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                        <strong>影响深度：</strong>该开源技术是M4发布的重要配套，展示了公司在模型架构与基础设施协同创新的工程能力。它不仅是技术展示，更是应对美国出口管制导致的先进芯片（HBM）短缺的实用解决方案，对提升公司长期竞争力和成本结构有积极意义。
+                    </p>
+                </div>
+            </div>
+            <div class="impact-bar"><div class="impact-fill" style="width: 85%;"></div></div>
+        </article>
+        <!-- TOP 3 -->
+        <article id="card-company-3" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-amber-500 card-interactive" data-aos="fade-up" data-aos-delay="120">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 3</span>
+                    <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-25 ~ 12-11</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性分歧（估值重构）</span>
+                </div>
+                <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 7.5 / 10</span>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">股价剧烈波动：从低点反弹超160%，机构估值分歧巨大</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-4 text-xs">
+                <div class="rounded-lg p-3 bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/50">
+                    <div class="font-bold text-emerald-700 dark:text-emerald-300">高盛 · 买入</div>
+                    <div class="text-gray-600 dark:text-gray-300 mt-1">目标价760港元，看好技术突破与现金储备</div>
+                </div>
+                <div class="rounded-lg p-3 bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/50">
+                    <div class="font-bold text-amber-700 dark:text-amber-300">摩根士丹利 · 增持</div>
+                    <div class="text-gray-600 dark:text-gray-300 mt-1">目标价300港元，关注商业化痛点与亏损</div>
+                </div>
+                <div class="rounded-lg p-3 bg-sky-50/70 dark:bg-sky-950/25 border border-sky-200 dark:border-sky-800/50">
+                    <div class="font-bold text-sky-700 dark:text-sky-300">东方证券 · 看好</div>
+                    <div class="text-gray-600 dark:text-gray-300 mt-1">M4发布是情绪扭转关键拐点</div>
+                </div>
+                <div class="rounded-lg p-3 bg-rose-50/70 dark:bg-rose-950/25 border border-rose-200 dark:border-rose-800/50">
+                    <div class="font-bold text-rose-700 dark:text-rose-300">市场共识 · 谨慎</div>
+                    <div class="text-gray-600 dark:text-gray-300 mt-1">累计亏损13.2亿美元，现金流消耗快</div>
+                </div>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                股价在近一个月经历了剧烈波动。11月25日盘中最低触及86.80港元，较3月1330港元的高点回撤逾93%。随后受M4发布等利好催化，股价开启反弹：12月11日收盘大涨22.1%至227.6港元，较低点反弹幅度超过160%。同期，外资大行对公司的估值存在显著分歧。
+            </p>
+            <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-700/60">
+                <div class="flex items-start gap-2.5">
+                    <i data-lucide="scale" class="w-4 h-4 text-primary-500 mt-0.5 shrink-0"></i>
+                    <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                        <strong>影响深度：</strong>股价波动本质是市场对"技术领先性"与"财务可持续性"两大叙事的博弈。多头（高盛）认为公司具备显著折价、现金储备充足（约30亿美元）足以覆盖研发投入；空头（大摩）则担忧商业化落地初期存在的"过度思考"、token消耗偏高等痛点，以及持续亏损对估值的压制。这种分歧导致股价波动加剧，短期方向更依赖边际利好催化。
+                    </p>
+                </div>
+            </div>
+            <div class="impact-bar"><div class="impact-fill" style="width: 75%;"></div></div>
+        </article>
+    </section>
+    <!-- ========== INDUSTRY TOP 3 ========== -->
+    <section id="industry" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+        <div class="flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center">
+                <i data-lucide="layers" class="w-5 h-5 text-accent-600 dark:text-accent-300"></i>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold">二、所属行业最近一个月 Top 3 关键动态</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-6 pl-13">细分赛道界定：<strong>通用人工智能（AGI）大模型研发与商业化</strong>，兼顾开源生态、国产算力适配与AI应用落地。</p>
+        <div class="space-y-5 mb-8">
+            <!-- 行业 TOP 1 -->
+            <div id="card-industry-1" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+                <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                    <span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 1</span>
+                    <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-12-03</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">结构性利好</span>
+                </div>
+                <h3 class="font-bold text-gray-900 dark:text-white mb-2">大模型竞争焦点从参数规模转向推理效率与工程优化</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+                    MiniMax M4的发布不仅是一场模型发布，更是一次行业性的工程能力展示。其核心创新在于通过自研稀疏注意力机制（MSA）和KV缓存下沉至SSD的MFlashKV系统，大幅降低了对昂贵HBM的依赖，在国产芯片上实现了推理吞吐量2-3倍的提升。这标志着行业竞争正从单纯堆砌参数转向更现实的"如何用有限算力释放更多智能"的效率比拼。
+                </p>
+                <div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40">
+                    <p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>属于行业贝塔直接受益。MiniMax在效率优化上的突破为整个行业提供了可借鉴的路径，有助于缓解全行业因算力短缺带来的发展瓶颈。作为技术领先者，公司有望在效率竞赛中持续获得先发优势与品牌溢价。</p>
+                </div>
+            </div>
+            <!-- 行业 TOP 2 -->
+            <div id="card-industry-2" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+                <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                    <span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 2</span>
+                    <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-12-11</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性偏多（生态扩张）</span>
+                </div>
+                <h3 class="font-bold text-gray-900 dark:text-white mb-2">开源生态与安全分级发布成为头部厂商共同策略</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+                    MiniMax在12月11日宣布，其内部模型（MiniMax Internal Model，MIM）即日起面向受信任的机构、企业和研究人员开放小范围内测，以支持前沿研究。公司采取"分级发布"策略：面向公众的M4正式版限制部分前沿能力，而内部模型保留部分前沿能力供受控研究。此举旨在平衡技术开放与安全风险，是头部大模型厂商在探索前沿能力时的共同选择。
+                </p>
+                <div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40">
+                    <p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>此举有助于MiniMax建立与学术和研究机构的深度合作，加速技术迭代并挖掘前沿能力在专业领域的潜在价值。同时，通过控制技术扩散节奏，公司也能更好地管理声誉风险与合规压力，巩固其在负责任AI发展方面的品牌形象。</p>
+                </div>
+            </div>
+            <!-- 行业 TOP 3 -->
+            <div id="card-industry-3" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+                <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                    <span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 3</span>
+                    <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-12-07</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性（基础设施演进）</span>
+                </div>
+                <h3 class="font-bold text-gray-900 dark:text-white mb-2">AI基础设施成本重构：从"HBM依赖"到"软硬协同创新"</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+                    MFlashKV技术的开源揭示了AI基础设施成本结构的重大演变。传统方案中，大模型推理严重依赖高带宽显存（HBM），成本高昂且供给受限。MiniMax的方案通过算法（稀疏注意力）与存储（国产SSD）的协同设计，用成本低约176倍的SSD承载大量冷数据，实现了成本的大幅优化。这预示着行业正从单纯依赖硬件升级，转向模型架构与基础设施的软硬协同创新。
+                </p>
+                <div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40">
+                    <p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>这一趋势对所有大模型公司都有深远影响。对于MiniMax而言，率先实现工程化落地意味着更低的边际成本和更强的价格竞争力；对于行业而言，这降低了初创公司进入的硬件门槛，可能加速应用层繁荣，但也要求所有厂商必须持续在算法与系统层面进行深度创新。</p>
+                </div>
+            </div>
+        </div>
+        <!-- 行业对比表 -->
+        <div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-800">
+            <h3 class="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2 text-sm sm:text-base"><i data-lucide="table-2" class="w-4 h-4 text-accent-500"></i> 行业动态对标影响对比表</h3>
+            <div class="overflow-x-auto">
+                <table class="text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-gray-50 dark:bg-gray-800/80">
+                            <th class="font-semibold text-gray-700 dark:text-gray-300">行业事件</th>
+                            <th class="font-semibold text-gray-700 dark:text-gray-300">涉及主体</th>
+                            <th class="font-semibold text-gray-700 dark:text-gray-300">对MINIMAX-W利弊传导</th>
+                            <th class="font-semibold text-gray-700 dark:text-gray-300 whitespace-nowrap">影响周期</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-600 dark:text-gray-300">
+                        <tr>
+                            <td class="font-medium text-gray-900 dark:text-gray-100">大模型竞争焦点转向推理效率与工程优化</td>
+                            <td>MiniMax、智谱、DeepSeek、月之暗面等</td>
+                            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold">利大于弊。</span>MiniMax在效率竞赛中占据先机，M4成为技术标杆，有助于提升品牌估值与定价权。</td>
+                            <td class="whitespace-nowrap font-mono">2026Q4—2027</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium text-gray-900 dark:text-gray-100">开源生态与安全分级发布成为共识</td>
+                            <td>MiniMax、Meta、Mistral、智谱等</td>
+                            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold">偏利好。</span>强化开发者生态与学术合作，加速技术迭代，但需平衡安全与开放。</td>
+                            <td class="whitespace-nowrap">短期—中期</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium text-gray-900 dark:text-gray-100">AI基础设施成本从HBM依赖转向软硬协同</td>
+                            <td>MiniMax、华为、曙光、全国产SSD厂商</td>
+                            <td><span class="text-amber-600 dark:text-amber-400 font-semibold">中性偏多。</span>降低对稀缺HBM的依赖，直接改善成本结构，但技术优势需持续投入以维持。</td>
+                            <td class="whitespace-nowrap font-mono">2027—2028</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <!-- ========== MACRO TOP 3 ========== -->
+    <section id="macro" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+                <i data-lucide="globe" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold">三、强相关国内与国际宏观政策/态势 Top 3</h2>
+        </div>
+        <div class="space-y-5">
+            <!-- MACRO 1 -->
+            <div id="card-macro-1" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-rose-500 card-interactive">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="px-3 py-1 rounded-lg bg-rose-500 text-white text-xs font-bold">国际 · 出口管制</span>
+                        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 持续生效</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-bold">利空（成本）/ 利好（替代）</span>
+                    </div>
+                    <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 9.0 / 10</span>
+                </div>
+                <h3 class="font-bold text-gray-900 dark:text-white mb-3">美国对华先进AI芯片与HBM出口管制持续收紧</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+                        <strong class="text-gray-900 dark:text-white block mb-1.5">1. 政策要点（美国商务部BIS）</strong>
+                        美国持续限制向中国出口高性能AI芯片及高带宽内存（HBM）。这直接导致国内算力供给紧张，大模型训练与推理成本高企。管制是MiniMax等公司必须长期面对的核心外部约束。
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+                        <strong class="text-gray-900 dark:text-white block mb-1.5">2. 市场反向传导（成本与替代）</strong>
+                        短期推高MiniMax的算力获取成本，但中长期强化了其通过架构创新（如MFlashKV）和国产算力适配（昇腾）来突破瓶颈的战略必要性。公司应对管制的工程能力已成为其估值的一部分。
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+                        <strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>
+                        影响所有需要大规模算力的大模型公司。MiniMax通过自研稀疏注意力、KV缓存下沉至国产SSD、异构算力调度等方案，已部分缓解压力。其能否持续在软硬协同上突破，是应对管制的核心。
+                    </div>
+                </div>
+            </div>
+            <!-- MACRO 2 -->
+            <div id="card-macro-2" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500 card-interactive">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">国内 · 产业政策</span>
+                        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2025-12-17</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">利好（中长期）</span>
+                    </div>
+                    <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 7.0 / 10</span>
+                </div>
+                <h3 class="font-bold text-gray-900 dark:text-white mb-3">国内"人工智能+"政策体系加速构建，数据要素市场培育</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+                        <strong class="text-gray-900 dark:text-white block mb-1.5">1. 政策要点（国家发改委等）</strong>
+                        国家持续出台政策推动"人工智能+"行动，构建面向未来的教育体系、医疗体系等。12月17日有消息称，智谱等企业通过港交所聆讯，显示监管层对AGI企业上市持支持态度。
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+                        <strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（需求与融资）</strong>
+                        政策推动各行业AI应用落地，直接扩大大模型的市场需求。同时，支持符合条件的企业上市融资，为MiniMax等公司提供了更畅通的资本市场通道。
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+                        <strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>
+                        利好MiniMax的To B和To G业务拓展，特别是在教育、医疗、城市治理等政策强推领域。公司已推出MiniMax Agent、海螺AI等产品，可受益于政策驱动的行业数字化。
+                    </div>
+                </div>
+            </div>
+            <!-- MACRO 3 -->
+            <div id="card-macro-3" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-amber-500 card-interactive">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="px-3 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold">全球 · 资本市场</span>
+                        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-12-11</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性偏多（情绪催化）</span>
+                    </div>
+                    <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 6.5 / 10</span>
+                </div>
+                <h3 class="font-bold text-gray-900 dark:text-white mb-3">港股AI板块波动加剧，AGI第一股效应显现</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+                        <strong class="text-gray-900 dark:text-white block mb-1.5">1. 态势要点（港股市场）</strong>
+                        MiniMax于2026年1月9日上市，成为"全球AGI第一股"。其股价波动剧烈（发行价165港元，3月高点1330港元，11月低点86.8港元），对整个AI板块情绪有风向标作用。
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+                        <strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（估值锚与流动性）</strong>
+                        作为稀缺的AGI标的，其估值水平（高盛目标价760港元 vs 大摩300港元）为后续上市或估值参考提供了巨大区间。股价反弹也带动了市场对AI板块的整体关注度。
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+                        <strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>
+                        公司自身受市场情绪影响大，股价波动可能影响其通过增发、股权激励等方式进行再融资的能力和成本。同时，高市值也为其并购整合产业链公司提供了潜在筹码。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== MATRIX & CALENDAR ========== -->
+    <section id="matrix" class="max-w-7xl mx-auto px-4 sm:px-6 mb-10" data-aos="fade-up">
+        <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+                <i data-lucide="grid-3x3" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold">四、九大动态催化矩阵与未来 30 天跟踪日历</h2>
+        </div>
+        <!-- 九大动态催化矩阵 -->
+        <div x-data="{ filter: 'all' }" class="bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800 mb-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h3 class="font-bold text-gray-900 dark:text-white flex items-center gap-2 text-sm sm:text-base">
+                    <i data-lucide="list" class="w-4 h-4 text-primary-500"></i>
+                    九大动态催化矩阵（点击行可跳转详情）
+                </h3>
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                    <button @click="filter = 'all'" :class="filter === 'all' ? 'bg-primary-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">全部 (9)</button>
+                    <button @click="filter = 'company'" :class="filter === 'company' ? 'bg-primary-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">公司 (3)</button>
+                    <button @click="filter = 'industry'" :class="filter === 'industry' ? 'bg-accent-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">行业 (3)</button>
+                    <button @click="filter = 'macro'" :class="filter === 'macro' ? 'bg-rose-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">宏观 (3)</button>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-gray-50 dark:bg-gray-800/80">
+                            <th class="font-semibold text-gray-700 dark:text-gray-300">类别</th>
+                            <th class="font-semibold text-gray-700 dark:text-gray-300">日期</th>
+                            <th class="font-semibold text-gray-700 dark:text-gray-300">核心事件</th>
+                            <th class="font-semibold text-gray-700 dark:text-gray-300">影响方向</th>
+                            <th class="font-semibold text-gray-700 dark:text-gray-300">强度</th>
+                            <th class="font-semibold text-gray-700 dark:text-gray-300">核心投资含义</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-600 dark:text-gray-300">
+                        <tr x-show="filter === 'all' || filter === 'company'" onclick="(document.getElementById('card-company-1') && document.getElementById('card-company-1').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+                            <td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td>
+                            <td class="whitespace-nowrap font-mono">2026-12-03</td>
+                            <td class="font-medium text-gray-900 dark:text-gray-100">发布旗舰模型M4，多项基准测试国产开源第一</td>
+                            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">重大利好</span></td>
+                            <td class="font-bold font-mono">9.5</td>
+                            <td>技术领先性验证，情绪与估值双修复，短期股价强催化</td>
+                        </tr>
+                        <tr x-show="filter === 'all' || filter === 'company'" onclick="(document.getElementById('card-company-2') && document.getElementById('card-company-2').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+                            <td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td>
+                            <td class="whitespace-nowrap font-mono">2026-12-07</td>
+                            <td class="font-medium text-gray-900 dark:text-gray-100">开源MFlashKV技术，国产SSD降低KV缓存成本约99.4%</td>
+                            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">利好</span></td>
+                            <td class="font-bold font-mono">8.5</td>
+                            <td>工程能力展示，直接改善成本结构，强化国产算力协同</td>
+                        </tr>
+                        <tr x-show="filter === 'all' || filter === 'company'" onclick="(document.getElementById('card-company-3') && document.getElementById('card-company-3').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+                            <td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td>
+                            <td class="whitespace-nowrap font-mono">2026-11-25~12-11</td>
+                            <td class="font-medium text-gray-900 dark:text-gray-100">股价剧烈波动：较低点反弹超160%，机构估值分歧巨大</td>
+                            <td><span class="text-sky-600 dark:text-sky-400 font-semibold whitespace-nowrap">中性分歧</span></td>
+                            <td class="font-bold font-mono">7.5</td>
+                            <td>市场对技术叙事与财务叙事的博弈，短期波动加大</td>
+                        </tr>
+                        <tr x-show="filter === 'all' || filter === 'industry'" onclick="(document.getElementById('card-industry-1') && document.getElementById('card-industry-1').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+                            <td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td>
+                            <td class="whitespace-nowrap font-mono">2026-12-03</td>
+                            <td class="font-medium text-gray-900 dark:text-gray-100">大模型竞争焦点从参数规模转向推理效率与工程优化</td>
+                            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">结构利好</span></td>
+                            <td class="font-bold font-mono">8.0</td>
+                            <td>MiniMax在效率竞赛中占据先机，行业贝塔受益</td>
+                        </tr>
+                        <tr x-show="filter === 'all' || filter === 'industry'" onclick="(document.getElementById('card-industry-2') && document.getElementById('card-industry-2').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+                            <td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td>
+                            <td class="whitespace-nowrap font-mono">2026-12-11</td>
+                            <td class="font-medium text-gray-900 dark:text-gray-100">头部厂商采取开源生态与安全分级发布策略</td>
+                            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">偏利好</span></td>
+                            <td class="font-bold font-mono">7.0</td>
+                            <td>加速技术迭代与生态合作，管理前沿能力风险</td>
+                        </tr>
+                        <tr x-show="filter === 'all' || filter === 'industry'" onclick="(document.getElementById('card-industry-3') && document.getElementById('card-industry-3').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+                            <td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td>
+                            <td class="whitespace-nowrap font-mono">2026-12-07</td>
+                            <td class="font-medium text-gray-900 dark:text-gray-100">AI基础设施成本从HBM依赖转向软硬协同创新</td>
+                            <td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">中性</span></td>
+                            <td class="font-bold font-mono">6.5</td>
+                            <td>降低硬件门槛，加速应用层繁荣，要求持续系统创新</td>
+                        </tr>
+                        <tr x-show="filter === 'all' || filter === 'macro'" onclick="(document.getElementById('card-macro-1') && document.getElementById('card-macro-1').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+                            <td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td>
+                            <td class="whitespace-nowrap font-mono">持续</td>
+                            <td class="font-medium text-gray-900 dark:text-gray-100">美国对华先进AI芯片与HBM出口管制持续收紧</td>
+                            <td><span class="text-rose-600 dark:text-rose-400 font-semibold whitespace-nowrap">压成本/促替代</span></td>
+                            <td class="font-bold font-mono">9.0</td>
+                            <td>推高算力成本，但强化工程创新与国产替代必要性</td>
+                        </tr>
+                        <tr x-show="filter === 'all' || filter === 'macro'" onclick="(document.getElementById('card-macro-2') && document.getElementById('card-macro-2').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+                            <td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td>
+                            <td class="whitespace-nowrap font-mono">2025-12-17</td>
+                            <td class="font-medium text-gray-900 dark:text-gray-100">国内"人工智能+"政策体系加速构建</td>
+                            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">利好</span></td>
+                            <td class="font-bold font-mono">7.0</td>
+                            <td>扩大AI应用需求，支持AGI企业上市融资</td>
+                        </tr>
+                        <tr x-show="filter === 'all' || filter === 'macro'" onclick="(document.getElementById('card-macro-3') && document.getElementById('card-macro-3').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+                            <td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td>
+                            <td class="whitespace-nowrap font-mono">2026-12-11</td>
+                            <td class="font-medium text-gray-900 dark:text-gray-100">港股AI板块波动加剧，"AGI第一股"效应显著</td>
+                            <td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">情绪影响</span></td>
+                            <td class="font-bold font-mono">6.5</td>
+                            <td>估值锚定与流动性影响，板块情绪风向标</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- Forward calendar -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" data-aos="fade-up" data-aos-delay="80">
+            <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+                <div class="flex items-center gap-2 mb-2.5">
+                    <i data-lucide="file-text" class="w-4 h-4 text-primary-500"></i>
+                    <span class="text-xs font-bold text-primary-600 dark:text-primary-300 font-mono">2026年12月下旬</span>
+                </div>
+                <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">M4商业化数据与用户反馈跟踪</h4>
+                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">关注M4 API调用数据、ARR（年度经常性收入）增长情况，以及市场对"过度思考"、token消耗等痛点的改进反馈。</p>
+            </div>
+            <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+                <div class="flex items-center gap-2 mb-2.5">
+                    <i data-lucide="wrench" class="w-4 h-4 text-accent-500"></i>
+                    <span class="text-xs font-bold text-accent-600 dark:text-accent-300">未来30日持续跟踪</span>
+                </div>
+                <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">国产算力生态合作进展</h4>
+                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">跟踪与华为昇腾、曙光等在异构算力调度、MFlashKV适配方面的深化合作，以及新一代国产芯片的适配测试结果。</p>
+            </div>
+            <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+                <div class="flex items-center gap-2 mb-2.5">
+                    <i data-lucide="shield-alert" class="w-4 h-4 text-rose-500"></i>
+                    <span class="text-xs font-bold text-rose-600 dark:text-rose-400">未来30日持续跟踪</span>
+                </div>
+                <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">现金消耗率与再融资动态</h4>
+                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">监控月度现金消耗情况（约2.8亿美元/月），关注公司是否通过增发、债务融资或战略合作等方式补充资金，以维持研发投入。</p>
+            </div>
+        </div>
+        <p class="text-xs text-gray-400 dark:text-gray-500 mt-4">注：近30日内无MINIMAX-W限售解禁事件。下一个解禁日为 <strong class="text-gray-600 dark:text-gray-300">2027-07-09</strong>（上市前股份锁定到期），不在当前跟踪窗口内。</p>
+    </section>
+</main>
+<footer class="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0b0f15] py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <div>
+                <h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">数据来源</h4>
+                <ul class="text-xs text-gray-500 dark:text-gray-400 space-y-1.5 leading-relaxed">
+                    <li>MiniMax稀宇科技招股书及聆讯后资料集（2025-12-21 / 12-31）</li>
+                    <li>MiniMax 2026伙伴日（2026-12-06）及官方技术报告</li>
+                    <li>澎湃新闻、腾讯新闻、新浪财经、东方财富等财经媒体报道（2026-12-01~12-12）</li>
+                    <li>高盛、摩根士丹利、东方证券等券商研报（2026-12-07~12-11）</li>
+                    <li>恒生指数公司检讨结果公告（2026-11-20）</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">覆盖时间区间</h4>
+                <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">主窗口为 2026-11-13 至 2026-12-12（30个自然日）。其中行业TOP 1事件（M4发布）与公司TOP 1事件为同一天（2026-12-03），但作为行业里程碑事件单独列出。所有实际发生日期均已明确标注。</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">免责声明</h4>
+                <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">本报告基于公开信息整理，仅供研究参考，不构成任何投资建议。人工智能行业受技术迭代、地缘政治、市场竞争与资本情绪多重影响，请独立判断并承担风险。</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-100 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-gray-400 dark:text-gray-500">MiniMax稀宇科技（00100.HK）· 最新动态全景追踪 · 截至 2026-12-12</p>
+            <p class="text-xs text-gray-400 dark:text-gray-500">Generated for event-driven research purposes</p>
+        </div>
+    </div>
+</footer>
+<script>
+    window.addEventListener('scroll', () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        document.getElementById('progressBar').style.width = (height > 0 ? (winScroll / height) * 100 : 0) + '%';
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+        syncThemeIcons();
+        if (window.lucide) lucide.createIcons();
+        if (window.AOS) AOS.init({ duration: 450, offset: 30, once: true });
+    });
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
