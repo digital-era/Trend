@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>台积电（TSM）经营分析报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "hsl(20, 90%, 95%)",
+                100: "hsl(20, 90%, 85%)",
+                200: "hsl(20, 90%, 75%)",
+                300: "hsl(20, 90%, 65%)",
+                400: "hsl(20, 90%, 55%)",
+                500: "hsl(20, 90%, 50%)",
+                600: "hsl(20, 90%, 45%)",
+                700: "hsl(20, 90%, 35%)",
+                800: "hsl(20, 90%, 25%)",
+                900: "hsl(20, 90%, 15%)",
+              },
+              accent: {
+                50: "hsl(30, 85%, 95%)",
+                100: "hsl(30, 85%, 85%)",
+                200: "hsl(30, 85%, 75%)",
+                300: "hsl(30, 85%, 65%)",
+                400: "hsl(30, 85%, 60%)",
+                500: "hsl(30, 85%, 55%)",
+                600: "hsl(30, 85%, 50%)",
+                700: "hsl(30, 85%, 40%)",
+                800: "hsl(30, 85%, 30%)",
+                900: "hsl(30, 85%, 20%)",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      .btn-interactive {
+        transition: all 0.2s ease-out;
+      }
+      .btn-interactive:hover {
+        transform: scale(1.05);
+        box-shadow:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      }
+      .btn-interactive:active {
+        transform: scale(0.95);
+      }
+      .card-interactive {
+        transition: all 0.3s ease-out;
+        border: 1px solid transparent;
+        --border-lightness: 40%;
+      }
+      .dark .card-interactive {
+        --border-lightness: 60%;
+      }
+      .card-interactive:hover {
+        box-shadow:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        filter: brightness(0.98);
+      }
+      .card-interactive[class*="primary"]:hover,
+      .card-interactive[class*="white"]:hover,
+      .card-interactive[class*="gray-"]:hover {
+        border-color: hsl(20, 90%, var(--border-lightness));
+      }
+      .card-interactive[class*="accent"]:hover {
+        border-color: hsl(30, 85%, var(--border-lightness));
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.75rem;
+        border-bottom: 1px solid hsl(0, 0%, 90%);
+      }
+      .dark th,
+      .dark td {
+        border-bottom-color: hsl(0, 0%, 30%);
+      }
+      .moat-bar {
+        height: 10px;
+        border-radius: 5px;
+        background: hsl(0, 0%, 90%);
+        overflow: hidden;
+      }
+      .dark .moat-bar {
+        background: hsl(0, 0%, 30%);
+      }
+      .moat-fill {
+        height: 100%;
+        border-radius: 5px;
+        background: linear-gradient(
+          90deg,
+          hsl(20, 90%, 55%),
+          hsl(30, 85%, 55%)
+        );
+        transition: width 1.2s ease-out;
+      }
+      .risk-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      /* ===== 暗色模式全局对比度增强 ===== */
+      .dark body {
+        color: #f3f4f6;
+      }
+      .dark header nav a {
+        color: #e5e7eb !important;
+      }
+      .dark header nav a:hover {
+        color: hsl(20, 90%, 65%) !important;
+      }
+      /* 辅助灰色文字在暗色下调亮 */
+      .dark .text-gray-400,
+      .dark .text-gray-500 {
+        color: #9ca3af !important;
+      }
+      /* 表格文字强制可见 */
+      .dark table th {
+        color: #f3f4f6;
+      }
+      .dark table td {
+        color: #e5e7eb;
+      }
+      /* 卡片内灰色说明文字 */
+      .dark .text-gray-600 {
+        color: #d1d5db !important;
+      }
+      .dark .text-gray-700 {
+        color: #e5e7eb !important;
+      }
+
+      /* ===== 移动端菜单 ===== */
+      #mobileMenu {
+        display: none;
+      }
+      
+      @media (min-width: 768px) {
+        #mobileMenu {
+          display: none !important;
+        }
+      }
+      
+      @media (max-width: 767px) {
+        #mobileMenu.mobile-menu-open {
+          display: block !important;
+        }
+      }
+    </style>
+    <script>
+      function toggleDarkMode() {
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        document.getElementById("sunIcon").style.display = isDark
+          ? "block"
+          : "none";
+        document.getElementById("moonIcon").style.display = isDark
+          ? "none"
+          : "block";
+      }
+    </script>
+  <style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+  <body
+    class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen"
+  >
+    <!-- Progress Bar -->
+    <div
+      class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out"
+      id="progressBar"
+      style="width: 0%"
+    ></div>
+
+    <!-- Floating Header -->
+      <header
+       class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur bg-gray-50/90 dark:bg-gray-950/95 border-b border-primary-500/20 dark:border-primary-600/30 text-gray-900 dark:text-gray-100"
+      >
+      <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <h1 class="text-base sm:text-xl font-bold text-primary-700 dark:text-primary-300 whitespace-nowrap">
+            台积电 TSM 经营分析
+          </h1>
+          <!-- 桌面端导航 -->
+          <nav class="hidden md:flex space-x-5">
+            <a href="#model" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">商业模式</a>
+            <a href="#moat" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">护城河</a>
+            <a href="#industry" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业趋势</a>
+            <a href="#financial" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">财务状况</a>
+            <a href="#valuation" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">估值</a>
+            <a href="#outlook" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">展望</a>
+            <a href="#risk" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">风险</a>
+            <a href="#longshort" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">多空</a>
+          </nav>
+
+          <div class="flex items-center space-x-2">
+            <!-- 移动端汉堡菜单按钮 -->
+            <button
+              onclick="toggleMobileMenu()"
+              class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300"
+              aria-label="菜单"
+            >
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+
+            <!-- 暗色模式切换 -->
+            <button
+              onclick="toggleDarkMode()"
+              class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+            >
+              <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none"></i>
+              <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 移动端下拉菜单（初始由内联 style 隐藏，JS 直接切换 display） -->
+        <div   id="mobileMenu"  class="mobile-menu mt-4 pt-4 border-t border-gray-200 dark:border-gray-700 max-h-[calc(100vh-80px)] overflow-y-auto">
+          <nav class="flex flex-col space-y-3">
+            <a href="#model" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">商业模式</a>
+            <a href="#moat" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">护城河</a>
+            <a href="#industry" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">护城河</a>
+            <a href="#financial" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">财务状况</a>
+            <a href="#valuation" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">估值</a>
+            <a href="#outlook" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">展望</a>
+            <a href="#risk" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">风险</a>
+            <a href="#longshort" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">多空</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="min-h-screen">
+      <!-- Hero -->
+      <section
+        class="py-36 bg-gradient-to-br from-primary-50/60 via-white to-accent-50/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span
+              class="px-3 py-1 text-xs font-semibold rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300"
+              >美股 · 半导体 · 晶圆代工</span
+            >
+            <span
+              class="px-3 py-1 text-xs font-semibold rounded-full bg-accent-100 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300"
+              >TSM / 2330.TW</span
+            >
+          </div>
+          <h2
+            class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300"
+          >
+            台湾积体电路制造股份有限公司<br /><span
+              class="text-2xl md:text-3xl text-gray-600 dark:text-gray-400 font-medium"
+              >经营分析报告</span
+            >
+          </h2>
+          <p
+            class="text-lg text-gray-700 dark:text-gray-300 mb-10 leading-relaxed max-w-3xl"
+          >
+            台积电是全球纯晶圆代工绝对龙头，以领先的制程技术、规模化产能与先进封装生态构建了难以逾越的护城河。在AI加速器与高性能计算需求爆发下，公司市占率进一步提升至约74%-75%，财务表现持续强劲。本报告从八个维度系统评估其投资价值。
+          </p>
+          <div class="grid md:grid-cols-4 gap-4">
+            <div
+              class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center"
+            >
+              <div
+                class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+              >
+                ≈1214亿
+              </div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                2025年营收（美元）
+              </div>
+            </div>
+            <div
+              class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center"
+            >
+              <div
+                class="text-2xl font-bold text-accent-600 dark:text-accent-400"
+              >
+                ≈540亿
+              </div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                2025年净利润（美元）
+              </div>
+            </div>
+            <div
+              class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center"
+            >
+              <div
+                class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+              >
+                74-75%
+              </div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                全球晶圆代工市占率
+              </div>
+            </div>
+            <div
+              class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center"
+            >
+              <div
+                class="text-2xl font-bold text-accent-600 dark:text-accent-400"
+              >
+                ≈21x
+              </div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                TTM市盈率
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 一、商业模式 -->
+      <section
+        id="model"
+        class="py-20 bg-white/80 dark:bg-gray-900"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="cpu"
+                class="w-5 h-5 text-primary-600 dark:text-primary-400"
+              ></i>
+            </div>
+            <h2
+              class="text-3xl font-bold text-primary-700 dark:text-primary-300"
+            >
+              一、商业模式
+            </h2>
+          </div>
+          <div class="space-y-6">
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+              台积电的核心商业模式是<strong>“纯晶圆代工（Pure-Play Foundry）+先进制程与封装一体化平台”</strong>。公司不设计、不销售自有品牌芯片，仅专注为客户（Apple、Nvidia、AMD、Broadcom、高通等）提供从先进逻辑制程到CoWoS/SoIC先进封装的完整制造服务，以中立身份赢得全球最顶尖设计公司的长期信任与订单。
+            </p>
+            <div class="grid md:grid-cols-3 gap-5">
+              <div
+                class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md"
+              >
+                <div class="flex items-center gap-2 mb-3">
+                  <i
+                    data-lucide="layers"
+                    class="w-5 h-5 text-primary-600 dark:text-primary-400"
+                  ></i>
+                  <h3
+                    class="font-semibold text-primary-700 dark:text-primary-300"
+                  >
+                    纯代工中立模式
+                  </h3>
+                </div>
+                <p
+                  class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                >
+                  与Samsung、Intel不同，台积电完全不与客户竞争终端芯片市场，消除利益冲突，成为Nvidia、Apple等公司首选合作伙伴，形成高客户粘性与定价权。
+                </p>
+              </div>
+              <div
+                class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md"
+              >
+                <div class="flex items-center gap-2 mb-3">
+                  <i
+                    data-lucide="zap"
+                    class="w-5 h-5 text-accent-600 dark:text-accent-400"
+                  ></i>
+                  <h3
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    先进制程+封装平台
+                  </h3>
+                </div>
+                <p
+                  class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                >
+                  7nm及以下先进制程贡献约79%晶圆收入，2nm已量产并快速贡献份额；CoWoS先进封装成为AI加速器关键瓶颈，形成“制程+封装”双重平台优势。
+                </p>
+              </div>
+              <div
+                class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md"
+              >
+                <div class="flex items-center gap-2 mb-3">
+                  <i
+                    data-lucide="globe"
+                    class="w-5 h-5 text-primary-600 dark:text-primary-400"
+                  ></i>
+                  <h3
+                    class="font-semibold text-primary-700 dark:text-primary-300"
+                  >
+                    全球化产能布局
+                  </h3>
+                </div>
+                <p
+                  class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                >
+                  台湾为先进制程核心，同时在美国亚利桑那、日本熊本、德国等地建设海外工厂，平衡地缘风险与客户本地化需求，同时保持最先进节点仍以台湾为主。
+                </p>
+              </div>
+            </div>
+            <div
+              class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg mt-6"
+            >
+              <p
+                class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed"
+              >
+                <i
+                  data-lucide="lightbulb"
+                  class="inline-block w-4 h-4 mr-1.5 -mt-0.5"
+                ></i>
+                台积电的商业模式本质是“技术领先+规模壁垒+中立信任”的复合平台——用持续巨额资本开支维持制程与封装领先，用纯代工身份锁定顶级客户，用产能稀缺性实现定价权与高利润率。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、竞争优势（护城河） -->
+      <section
+        id="moat"
+        class="py-20 bg-primary-50/50 dark:bg-gray-800"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="shield"
+                class="w-5 h-5 text-accent-600 dark:text-accent-400"
+              ></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">
+              二、竞争优势：护城河评估
+            </h2>
+          </div>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+            护城河是公司抵御竞争、维持超额回报的结构性优势。以下从五个维度对台积电进行打分（1–10分），并与主要竞争对手进行对比。
+          </p>
+
+          <div class="space-y-6">
+            <!-- 品牌实力 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3
+                  class="font-semibold text-lg text-primary-700 dark:text-primary-300"
+                >
+                  品牌实力
+                </h3>
+                <span
+                  class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+                  >9.5<span class="text-sm font-normal text-gray-400"
+                    >/10</span
+                  ></span
+                >
+              </div>
+              <div class="moat-bar mb-3">
+                <div class="moat-fill" style="width: 95%"></div>
+              </div>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                “台积电”已成为先进半导体制造的代名词。全球几乎所有顶级AI与高性能计算设计公司均深度依赖其产能与工艺，品牌信任度与技术口碑形成极高心智占位。
+              </p>
+            </div>
+
+            <!-- 网络效应 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3
+                  class="font-semibold text-lg text-primary-700 dark:text-primary-300"
+                >
+                  网络效应
+                </h3>
+                <span
+                  class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+                  >8<span class="text-sm font-normal text-gray-400"
+                    >/10</span
+                  ></span
+                >
+              </div>
+              <div class="moat-bar mb-3">
+                <div class="moat-fill" style="width: 80%"></div>
+              </div>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                客户越多、设计规则与IP生态越丰富，越能吸引更多客户与第三方工具/IP提供商，形成正向飞轮。先进封装与HBM整合进一步强化平台网络效应。
+              </p>
+            </div>
+
+            <!-- 转换成本 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3
+                  class="font-semibold text-lg text-primary-700 dark:text-primary-300"
+                >
+                  转换成本
+                </h3>
+                <span
+                  class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+                  >9<span class="text-sm font-normal text-gray-400"
+                    >/10</span
+                  ></span
+                >
+              </div>
+              <div class="moat-bar mb-3">
+                <div class="moat-fill" style="width: 90%"></div>
+              </div>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                芯片设计与特定制程高度绑定，迁移需重新设计、验证、重新认证，周期长、成本极高。客户通常提前数年锁定产能，转换成本极高。
+              </p>
+            </div>
+
+            <!-- 成本优势 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3
+                  class="font-semibold text-lg text-primary-700 dark:text-primary-300"
+                >
+                  成本优势
+                </h3>
+                <span
+                  class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+                  >8.5<span class="text-sm font-normal text-gray-400"
+                    >/10</span
+                  ></span
+                >
+              </div>
+              <div class="moat-bar mb-3">
+                <div class="moat-fill" style="width: 85%"></div>
+              </div>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                规模效应显著：高产能利用率、学习曲线与良率优势带来单位成本领先。尽管海外建厂成本较高，但核心台湾先进节点仍保持极强成本竞争力。
+              </p>
+            </div>
+
+            <!-- 专利或自有技术 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3
+                  class="font-semibold text-lg text-primary-700 dark:text-primary-300"
+                >
+                  专利或自有技术
+                </h3>
+                <span
+                  class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+                  >9.5<span class="text-sm font-normal text-gray-400"
+                    >/10</span
+                  ></span
+                >
+              </div>
+              <div class="moat-bar mb-3">
+                <div class="moat-fill" style="width: 95%"></div>
+              </div>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                在FinFET到GAA（Nanosheet）制程、背侧供电、CoWoS/SoIC先进封装等领域持续领先。技术迭代速度与良率执行力构成核心技术壁垒。
+              </p>
+            </div>
+          </div>
+
+          <!-- 竞对对比 -->
+          <div class="mt-10">
+            <h3
+              class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-5"
+            >
+              与主要竞争对手的护城河对比
+            </h3>
+            <div
+              class="w-full max-w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700"
+            >
+              <table
+                class="bg-white/90 dark:bg-gray-900 text-gray-800 dark:text-gray-200"
+              >
+                <thead class="bg-primary-50 dark:bg-primary-900/30">
+                  <tr>
+                    <th
+                      class="font-semibold text-primary-700 dark:text-primary-300"
+                    >
+                      维度
+                    </th>
+                    <th
+                      class="font-semibold text-primary-700 dark:text-primary-300"
+                    >
+                      台积电
+                    </th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">
+                      三星Foundry
+                    </th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">
+                      Intel Foundry
+                    </th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">
+                      SMIC
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="text-sm">
+                  <tr>
+                    <td class="font-medium">品牌/信任</td>
+                    <td
+                      class="text-primary-600 dark:text-primary-400 font-semibold"
+                    >
+                      9.5
+                    </td>
+                    <td>6</td>
+                    <td>5.5</td>
+                    <td>4</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">技术领先</td>
+                    <td
+                      class="text-primary-600 dark:text-primary-400 font-semibold"
+                    >
+                      9.5
+                    </td>
+                    <td>7</td>
+                    <td>7</td>
+                    <td>5</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">转换成本</td>
+                    <td
+                      class="text-primary-600 dark:text-primary-400 font-semibold"
+                    >
+                      9
+                    </td>
+                    <td>6</td>
+                    <td>6</td>
+                    <td>5</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">成本/规模</td>
+                    <td
+                      class="text-primary-600 dark:text-primary-400 font-semibold"
+                    >
+                      8.5
+                    </td>
+                    <td>6.5</td>
+                    <td>5.5</td>
+                    <td>6</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">市占率（Q3'26）</td>
+                    <td>74-75%</td>
+                    <td>≈5.4%</td>
+                    <td>较低（外部）</td>
+                    <td>≈5.1%</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">纯代工中立</td>
+                    <td>是</td>
+                    <td>否</td>
+                    <td>否</td>
+                    <td>是</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-gray-400 dark:text-gray-500 mt-3">
+              数据来源：TrendForce、Counterpoint、公司公告及公开研报整理。
+            </p>
+          </div>
+
+          <div
+            class="mt-6 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg"
+          >
+            <p
+              class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed"
+            >
+              <i
+                data-lucide="award"
+                class="inline-block w-4 h-4 mr-1.5 -mt-0.5"
+              ></i>
+              综合护城河评分：<strong>9.0/10</strong>。台积电在技术领先、客户信任、转换成本与规模效应上均拥有显著优势，形成“宽且深”的护城河。主要风险来自地缘政治与潜在技术追赶，但短期内难以被实质性侵蚀。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、行业趋势 -->
+      <section
+        id="industry"
+        class="py-20 bg-white/80 dark:bg-gray-900"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="trending-up"
+                class="w-5 h-5 text-primary-600 dark:text-primary-400"
+              ></i>
+            </div>
+            <h2
+              class="text-3xl font-bold text-primary-700 dark:text-primary-300"
+            >
+              三、行业趋势
+            </h2>
+          </div>
+          <div class="space-y-6">
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+              全球晶圆代工行业在AI驱动下进入高景气周期。2026年第三季度前十大代工厂合计营收创纪录，达到约609.4亿美元，环比增长13.9%。台积电凭借先进制程与先进封装优势，市占率进一步提升至约74%-75%，与第二名差距扩大。高性能计算（HPC）已成为最大收入来源。
+            </p>
+            <div class="grid md:grid-cols-2 gap-5">
+              <div
+                class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md"
+              >
+                <h3
+                  class="font-semibold text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2"
+                >
+                  <i data-lucide="brain" class="w-5 h-5"></i
+                  >AI与HPC主导增长
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>• HPC贡献台积电约三分之二收入，AI加速器需求远超供给</li>
+                  <li>• 先进节点（7nm及以下）占晶圆收入约79%，2nm快速爬坡</li>
+                  <li>• CoWoS先进封装成为关键瓶颈，供给缺口仍存</li>
+                  <li>• 客户需求从GPU扩展至CPU与网络芯片</li>
+                </ul>
+              </div>
+              <div
+                class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md"
+              >
+                <h3
+                  class="font-semibold text-accent-700 dark:text-accent-300 mb-3 flex items-center gap-2"
+                >
+                  <i data-lucide="map" class="w-5 h-5"></i>地缘与产能重构
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>• 美国、日本、欧洲推动本地化先进产能建设</li>
+                  <li>• 台积电海外建厂加速，但最先进节点仍以台湾为主</li>
+                  <li>• 供应链安全与“友岸外包”成为长期主题</li>
+                  <li>• 成熟制程竞争加剧，但先进制程高度集中</li>
+                </ul>
+              </div>
+            </div>
+            <div
+              class="mt-4 p-5 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700"
+            >
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                <strong class="text-gray-800 dark:text-gray-200"
+                  >对台积电的影响：</strong
+                >AI驱动的结构性需求使台积电成为最大受益者，市占率与利润率同步提升。产能扩张（2026年资本开支约600-640亿美元）将支撑未来增长，但同时也带来折旧压力与海外工厂毛利率稀释风险。行业高度集中于台积电，短期内竞争格局难以改变。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 四、财务状况 -->
+      <section
+        id="financial"
+        class="py-20 bg-primary-50/50 dark:bg-gray-800"
+        data-aos="fade-up"
+      >
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="bar-chart-3"
+                class="w-5 h-5 text-accent-600 dark:text-accent-400"
+              ></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">
+              四、财务状况
+            </h2>
+          </div>
+
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+            以下分析台积电2021–2025年五年财务表现（数据主要基于公司财报及公开财务数据库，单位为新台币百万），并辅以TTM最新数据。整体财务状况极为稳健且持续改善。
+          </p>
+
+          <!-- 收入与利润表 -->
+          <div
+            class="w-full max-w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 mb-8"
+          >
+            <table
+              class="bg-white/90 dark:bg-gray-900 text-gray-800 dark:text-gray-200"
+            >
+              <thead class="bg-accent-50 dark:bg-accent-900/30">
+                <tr>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    指标（新台币百万）
+                  </th>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    2021
+                  </th>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    2022
+                  </th>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    2023
+                  </th>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    2024
+                  </th>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    2025
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="text-sm">
+                <tr>
+                  <td class="font-medium">营业收入</td>
+                  <td>1,587,415</td>
+                  <td>2,263,891</td>
+                  <td>2,161,736</td>
+                  <td>2,894,308</td>
+                  <td
+                    class="font-semibold text-primary-600 dark:text-primary-400"
+                  >
+                    3,809,054
+                  </td>
+                </tr>
+                <tr>
+                  <td class="font-medium">营收同比</td>
+                  <td>—</td>
+                  <td class="text-green-600 dark:text-green-400">+42.6%</td>
+                  <td class="text-red-600 dark:text-red-400">-4.5%</td>
+                  <td class="text-green-600 dark:text-green-400">+33.9%</td>
+                  <td class="text-green-600 dark:text-green-400">+31.6%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">净利润</td>
+                  <td>592,359</td>
+                  <td>992,923</td>
+                  <td>851,740</td>
+                  <td>1,158,380</td>
+                  <td
+                    class="font-semibold text-primary-600 dark:text-primary-400"
+                  >
+                    1,697,604
+                  </td>
+                </tr>
+                <tr>
+                  <td class="font-medium">净利润同比</td>
+                  <td>—</td>
+                  <td class="text-green-600 dark:text-green-400">+67.6%</td>
+                  <td class="text-red-600 dark:text-red-400">-14.2%</td>
+                  <td class="text-green-600 dark:text-green-400">+36.0%</td>
+                  <td class="text-green-600 dark:text-green-400">+46.6%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">毛利率</td>
+                  <td>51.6%</td>
+                  <td>59.6%</td>
+                  <td>54.4%</td>
+                  <td>56.1%</td>
+                  <td>59.9%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">营业利润率</td>
+                  <td>41.0%</td>
+                  <td>49.6%</td>
+                  <td>42.6%</td>
+                  <td>45.7%</td>
+                  <td>50.9%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">净利率</td>
+                  <td>37.3%</td>
+                  <td>43.9%</td>
+                  <td>39.4%</td>
+                  <td>40.0%</td>
+                  <td>44.6%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">自由现金流</td>
+                  <td>272,965</td>
+                  <td>527,927</td>
+                  <td>292,151</td>
+                  <td>870,171</td>
+                  <td>1,002,565</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5 mb-8">
+            <!-- 收入增长分析 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2"
+              >
+                <i data-lucide="trending-up" class="w-5 h-5"></i
+                >收入增长：AI驱动高速扩张
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                2023年因行业库存调整出现短暂下滑后，2024-2025年连续强劲反弹，2025年营收同比增长约31.6%至约3.81万亿新台币（约1214亿美元）。TTM数据进一步显示持续加速，HPC/AI贡献主导增长。
+              </p>
+            </div>
+            <!-- 净利润趋势 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2"
+              >
+                <i data-lucide="trending-up" class="w-5 h-5"></i
+                >净利润趋势：利润率同步提升
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                净利润从2021年的约5923亿新台币增长至2025年的约1.70万亿新台币，复合增速强劲。净利率从37%左右提升至44%以上，TTM进一步接近51%，显示规模与制程优势带来的盈利能力扩张。
+              </p>
+            </div>
+            <!-- 自由现金流 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2"
+              >
+                <i data-lucide="wallet" class="w-5 h-5"></i>自由现金流与资本开支
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                尽管资本开支维持高位（支撑先进产能与海外建厂），自由现金流仍持续改善，2025年超过1万亿新台币，TTM进一步提升。公司在高增长与高资本开支并存下仍保持强劲现金生成能力。
+              </p>
+            </div>
+            <!-- 利润率与债务 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2"
+              >
+                <i data-lucide="scale" class="w-5 h-5"></i>利润率与债务水平
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                毛利率、营业利润率与净利率均处于历史高位区间并持续改善。债务/权益比率约0.2倍，净现金头寸充裕，财务杠杆极低，资产负债表极为健康。
+              </p>
+            </div>
+          </div>
+
+          <!-- ROE 与财务稳健性判断 -->
+          <div
+            class="card-interactive p-8 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+          >
+            <h3
+              class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4"
+            >
+              股本回报率（ROE）与整体判断
+            </h3>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-4">
+              <div class="text-center">
+                <div class="text-3xl sm:text-4xl font-bold text-primary-600 dark:text-primary-400">
+                  ≈35.8%
+                </div>
+                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  ROE (2025)
+                </div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl sm:text-4xl font-bold text-accent-600 dark:text-accent-400">
+                  ≈36%+
+                </div>
+                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  ROIC (2025)
+                </div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl sm:text-4xl font-bold text-green-600">净现金</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  债务水平极低
+                </div>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              ROE与ROIC均处于高位并持续改善，反映高利润率与高效资本运用。综合来看，台积电的财务状况<strong>极为稳健且处于上升通道</strong>——收入与利润高速增长、利润率扩张、自由现金流强劲、资产负债表接近“净现金”状态。公司当前问题不是“财务是否安全”，而是“如何在高增长中管理资本开支与海外工厂稀释”。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、估值分析 -->
+      <section
+        id="valuation"
+        class="py-20 bg-white/80 dark:bg-gray-900"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="calculator"
+                class="w-5 h-5 text-primary-600 dark:text-primary-400"
+              ></i>
+            </div>
+            <h2
+              class="text-3xl font-bold text-primary-700 dark:text-primary-300"
+            >
+              五、估值分析
+            </h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5 mb-8">
+            <div
+              class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-primary-700 dark:text-primary-300 mb-4"
+              >
+                市盈率（P/E）对比
+              </h3>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >台积电（TTM）</span
+                  >
+                  <span class="font-bold text-primary-600 dark:text-primary-400"
+                    >≈21x</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >台积电（Forward）</span
+                  >
+                  <span class="font-semibold text-gray-600 dark:text-gray-400"
+                    >≈14-18x</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >科技/半导体同业中位数</span
+                  >
+                  <span class="font-semibold text-gray-600 dark:text-gray-400"
+                    >约28-32x</span
+                  >
+                </div>
+                <div
+                  class="flex justify-between items-center border-t border-gray-200 dark:border-gray-700 pt-3"
+                >
+                  <span
+                    class="text-sm font-medium text-gray-700 dark:text-gray-300"
+                    >历史中枢参考</span
+                  >
+                  <span class="font-semibold text-gray-700 dark:text-gray-300"
+                    >约20-25x</span
+                  >
+                </div>
+              </div>
+              <p class="text-xs text-gray-400 mt-3">
+                当前TTM P/E显著低于多数科技与半导体同业，也处于自身历史区间中低位置，反映市场对高基数与地缘风险的定价。
+              </p>
+            </div>
+
+            <div
+              class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-accent-700 dark:text-accent-300 mb-4"
+              >
+                关键估值指标
+              </h3>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >EV/EBITDA（TTM）</span
+                  >
+                  <span
+                    class="font-semibold text-accent-600 dark:text-accent-400"
+                    >≈14-17x</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >P/S（TTM）</span
+                  >
+                  <span
+                    class="font-semibold text-accent-600 dark:text-accent-400"
+                    >≈10-12x</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >市值（约）</span
+                  >
+                  <span
+                    class="font-semibold text-accent-600 dark:text-accent-400"
+                    >1.6-1.7万亿美元</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >PEG（参考）</span
+                  >
+                  <span
+                    class="font-semibold text-accent-600 dark:text-accent-400"
+                    >较低</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DCF 参考 -->
+          <div
+            class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md mb-8"
+          >
+            <h3
+              class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-4 flex items-center gap-2"
+            >
+              <i data-lucide="line-chart" class="w-5 h-5"></i
+              >现金流折现（DCF）与目标价参考
+            </h3>
+            <p
+              class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4"
+            >
+              不同机构与模型给出的公允价值区间差异较大，但多数指向当前价格存在一定上行空间。部分DCF与综合估值显示公允价值在约350-550美元（ADR）区间，具体取决于长期增长率、利润率假设与折现率。分析师目标价普遍高于当前水平。
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+              <div class="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg">
+                <div
+                  class="text-lg font-bold text-primary-600 dark:text-primary-400"
+                >
+                  ≈21x TTM
+                </div>
+                <div class="text-xs text-gray-500">当前市盈率水平</div>
+              </div>
+              <div class="p-4 bg-accent-50 dark:bg-accent-900/20 rounded-lg">
+                <div
+                  class="text-lg font-bold text-accent-600 dark:text-accent-400"
+                >
+                  14-18x
+                </div>
+                <div class="text-xs text-gray-500">Forward P/E参考</div>
+              </div>
+              <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div class="text-lg font-bold text-gray-700 dark:text-gray-300">
+                  相对同业折价
+                </div>
+                <div class="text-xs text-gray-500">低于多数科技/半导体中位数</div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="pl-4 pr-3 py-4 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg"
+          >
+            <p
+              class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed"
+            >
+              <i
+                data-lucide="search"
+                class="inline-block w-4 h-4 mr-1.5 -mt-0.5"
+              ></i>
+              <strong>估值结论：</strong
+              >以约21倍TTM市盈率与更低的Forward市盈率来看，台积电相对自身成长性与同业处于合理偏低位置。市场已部分消化高增长预期与地缘风险。若AI需求持续、利润率维持高位，当前估值存在修复与重估空间。综合判断：<strong
+                >股票整体估值合理偏低估，具备长期配置价值，但短期波动受宏观与地缘情绪影响较大。</strong
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、经营展望 -->
+      <section
+        id="outlook"
+        class="py-20 bg-accent-50/50 dark:bg-gray-800"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="calendar"
+                class="w-5 h-5 text-accent-600 dark:text-accent-400"
+              ></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">
+              六、经营展望（12–24个月）
+            </h2>
+          </div>
+
+          <div class="space-y-5">
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3"
+              >
+                AI需求持续，产能仍紧张
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                公司管理层明确表示AI相关需求仍远超当前供给能力。2nm产能计划在2027年大幅扩张，3nm新增产线持续投产。CoWoS等先进封装仍是瓶颈，短期内供需缺口难以完全消除，有利于维持高利用率与定价权。
+              </p>
+            </div>
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3"
+              >
+                资本开支维持高位
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                2026年资本开支指引约600-640亿美元，2026-2028年累计投入将显著高于前三年。资金主要用于先进制程与先进封装产能扩张，以及美国、日本、欧洲等海外工厂建设。高资本开支将支撑长期增长，但短期可能带来折旧压力。
+              </p>
+            </div>
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3"
+              >
+                利润率高位运行，海外有稀释
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                先进制程与规模效应支撑毛利率与营业利润率处于高位。海外工厂初期成本较高，预计对毛利率形成约3-4个百分点的稀释，但整体盈利能力仍有望维持在较高水平。
+              </p>
+            </div>
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3"
+              >
+                收入增长动能强劲
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                在AI与高性能计算持续驱动下，2026年收入有望继续实现高双位数甚至更高增长。客户锁定长期产能与价格调整空间，为收入与利润提供可见性。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 七、风险识别 -->
+      <section
+        id="risk"
+        class="py-20 bg-white/80 dark:bg-gray-900"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="alert-triangle"
+                class="w-5 h-5 text-red-600 dark:text-red-400"
+              ></i>
+            </div>
+            <h2 class="text-3xl font-bold text-red-700 dark:text-red-400">
+              七、风险识别
+            </h2>
+          </div>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+            按危险程度从高到低排序：
+          </p>
+
+          <div class="space-y-4">
+            <!-- 风险1 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-red-500"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="risk-badge bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 flex-shrink-0"
+                >
+                  1
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-lg text-red-700 dark:text-red-400 mb-2"
+                  >
+                    地缘政治与监管风险
+                  </h3>
+                  <p
+                    class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                  >
+                    台海局势与中美科技竞争是最大的系统性风险。任何地缘冲突或出口管制升级都可能影响产能、供应链与客户订单。美国对先进芯片出口限制、本地化要求也增加了运营复杂度与成本。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 风险2 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-orange-500"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="risk-badge bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-400 flex-shrink-0"
+                >
+                  2
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-lg text-orange-700 dark:text-orange-400 mb-2"
+                  >
+                    经济与需求波动风险
+                  </h3>
+                  <p
+                    class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                  >
+                    AI投资周期若放缓或出现阶段性调整，高资本开支下的产能利用率与利润率可能承压。宏观经济衰退或终端需求疲软也会影响整体半导体景气。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 风险3 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-yellow-500"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="risk-badge bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-400 flex-shrink-0"
+                >
+                  3
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-lg text-yellow-700 dark:text-yellow-400 mb-2"
+                  >
+                    竞争与技术追赶风险
+                  </h3>
+                  <p
+                    class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                  >
+                    Samsung与Intel持续投入先进制程与先进封装，长期可能缩小差距。虽然短期内难以撼动台积电主导地位，但任何技术或良率突破都可能影响市场份额与定价权。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 风险4 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-blue-500"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="risk-badge bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 flex-shrink-0"
+                >
+                  4
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-lg text-blue-700 dark:text-blue-400 mb-2"
+                  >
+                    行业颠覆与客户集中风险
+                  </h3>
+                  <p
+                    class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                  >
+                    AI芯片架构或封装技术出现重大变化可能改变竞争格局。同时，客户高度集中于少数超大型科技公司，单一客户需求波动可能带来收入波动。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 风险5 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-green-500"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="risk-badge bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 flex-shrink-0"
+                >
+                  5
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-lg text-green-700 dark:text-green-400 mb-2"
+                  >
+                    债务或财务风险 — 低风险
+                  </h3>
+                  <p
+                    class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                  >
+                    公司债务水平极低，净现金头寸充裕，自由现金流强劲。财务风险在当前阶段并非主要威胁。主要关注点在于高资本开支周期下的自由现金流波动与海外工厂对利润率的短期稀释。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 八、多空视角 -->
+      <section
+        id="longshort"
+        class="py-20 bg-primary-50/50 dark:bg-gray-800"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="scale"
+                class="w-5 h-5 text-primary-600 dark:text-primary-400"
+              ></i>
+            </div>
+            <h2
+              class="text-3xl font-bold text-primary-700 dark:text-primary-300"
+            >
+              八、多空视角：机构投资组合经理评估
+            </h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6 mb-8">
+            <!-- 可能买入的原因 -->
+            <div
+              class="card-interactive p-6 bg-green-50/60 dark:bg-green-900/20 rounded-xl shadow-md border border-green-200 dark:border-green-800"
+            >
+              <h3
+                class="font-semibold text-lg text-green-700 dark:text-green-400 mb-4 flex items-center gap-2"
+              >
+                <i data-lucide="thumbs-up" class="w-5 h-5"></i>可能买入的原因
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>结构性护城河深厚</strong>：纯代工中立、技术领先、转换成本高与规模优势共同构成宽护城河，市占率持续提升。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>AI长期需求确定性高</strong
+                    >：高性能计算与AI加速器需求远超供给，公司作为核心瓶颈受益最大。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>财务极为稳健</strong
+                    >：高利润率、强自由现金流、低杠杆与净现金头寸，抗风险能力强。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>估值相对合理</strong
+                    >：TTM与Forward市盈率低于多数同业，成长性与质量匹配度较高。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>定价权与产能锁定</strong
+                    >：客户提前锁定长期产能，公司具备一定提价空间。</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- 可能回避的原因 -->
+            <div
+              class="card-interactive p-6 bg-red-50/60 dark:bg-red-900/20 rounded-xl shadow-md border border-red-200 dark:border-red-800"
+            >
+              <h3
+                class="font-semibold text-lg text-red-700 dark:text-red-400 mb-4 flex items-center gap-2"
+              >
+                <i data-lucide="thumbs-down" class="w-5 h-5"></i>可能回避的原因
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="x-circle"
+                    class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>地缘政治尾部风险</strong
+                    >：台海与中美科技博弈是无法完全对冲的系统性风险，可能引发剧烈波动。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="x-circle"
+                    class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>高资本开支周期</strong
+                    >：持续大规模投入可能压制短期自由现金流与利润率，海外工厂稀释效应需观察。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="x-circle"
+                    class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>估值已反映部分乐观预期</strong
+                    >：虽相对同业不贵，但绝对估值与增长预期已较高，若需求不及预期可能回调。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="x-circle"
+                    class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>客户与行业集中度高</strong
+                    >：高度依赖少数超大型客户与AI投资周期，波动可能放大。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="x-circle"
+                    class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>竞争长期不确定性</strong
+                    >：Samsung与Intel持续追赶，若技术差距显著缩小，定价权可能弱化。</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 关键因素与投资论点 -->
+          <div
+            class="card-interactive p-8 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md mb-6"
+          >
+            <h3
+              class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4"
+            >
+              关键因素：需要密切跟踪的3个指标
+            </h3>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div
+                class="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg text-center"
+              >
+                <i
+                  data-lucide="activity"
+                  class="w-6 h-6 mx-auto mb-2 text-primary-600 dark:text-primary-400"
+                ></i>
+                <div
+                  class="font-semibold text-sm text-primary-700 dark:text-primary-300"
+                >
+                  先进节点与封装利用率
+                </div>
+                <p class="text-xs text-gray-500 mt-1">
+                  2nm爬坡进度与CoWoS供需缺口变化，直接决定增长与利润率
+                </p>
+              </div>
+              <div
+                class="p-4 bg-accent-50 dark:bg-accent-900/20 rounded-lg text-center"
+              >
+                <i
+                  data-lucide="percent"
+                  class="w-6 h-6 mx-auto mb-2 text-accent-600 dark:text-accent-400"
+                ></i>
+                <div
+                  class="font-semibold text-sm text-accent-700 dark:text-accent-300"
+                >
+                  毛利率与海外稀释
+                </div>
+                <p class="text-xs text-gray-500 mt-1">
+                  海外工厂对毛利率的实际影响是否可控
+                </p>
+              </div>
+              <div
+                class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg text-center"
+              >
+                <i
+                  data-lucide="globe-2"
+                  class="w-6 h-6 mx-auto mb-2 text-gray-600 dark:text-gray-400"
+                ></i>
+                <div
+                  class="font-semibold text-sm text-gray-700 dark:text-gray-300"
+                >
+                  地缘与出口政策
+                </div>
+                <p class="text-xs text-gray-500 mt-1">
+                  台海局势与中美出口管制变化是最大尾部风险
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 投资论点 -->
+          <div
+            class="pl-4 pr-3 py-5 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg"
+          >
+            <p
+              class="text-base font-medium text-primary-900 dark:text-primary-100 leading-relaxed"
+            >
+              <i
+                data-lucide="target"
+                class="inline-block w-5 h-5 mr-2 -mt-0.5"
+              ></i>
+              <strong>投资论点：</strong
+              >台积电是全球半导体制造与AI基础设施中最核心的“卖铲人”，拥有深厚且持续扩大的护城河。在AI需求结构性爆发、公司技术与产能双领先的背景下，其长期成长性与盈利能力具备高度可见性。当前估值相对同业与成长性处于合理偏低水平，适合作为长期核心配置。主要风险集中于地缘政治与AI投资周期波动。对于能够承受波动、看好AI长期趋势的投资者而言，台积电仍是优质的长期持有标的。投资前提是：<strong>AI需求不出现系统性崩塌，且地缘风险不演变为实质性冲突。</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div>
+            <h3
+              class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4"
+            >
+              关于本报告
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              本报告基于台湾积体电路制造股份有限公司（TSM / 2330.TW）公开财务报告、行业数据及市场信息，从商业模式、护城河、财务状况、估值、风险与多空视角等八个维度进行系统分析。
+            </p>
+          </div>
+          <div>
+            <h3
+              class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4"
+            >
+              数据来源
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li>• 台积电年度及季度业绩公告</li>
+              <li>• TrendForce、Counterpoint等行业数据</li>
+              <li>• 公开财务数据库与券商研报</li>
+              <li>• 公司官方指引与市场公开信息</li>
+            </ul>
+          </div>
+          <div>
+            <h3
+              class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4"
+            >
+              免责声明
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              本报告仅供教育与信息参考，不构成投资建议或买卖推荐。数据基于公开信息整理，分析观点仅代表研究判断。投资有风险，决策需谨慎。
+            </p>
+          </div>
+        </div>
+        <div
+          class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500"
+        >
+          <p>© 2026 台积电经营分析报告 · 生成日期：2026-12-13</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobileMenu");
+        if (!menu) return;
+      
+        menu.classList.toggle("mobile-menu-open");
+      }
+
+      window.addEventListener("scroll", () => {
+        const winScroll =
+          document.body.scrollTop || document.documentElement.scrollTop;
+        const height =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById("progressBar").style.width = scrolled + "%";
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        lucide.createIcons();
+        AOS.init({ duration: 800, once: true });
+      });
+    </script>
+  <script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
