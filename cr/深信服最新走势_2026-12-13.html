@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深信服最新走势归因与操作指引_2026-12-13</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={
+ darkMode:'class',
+ theme:{extend:{colors:{
+ primary:{50:'hsl(20,90%,95%)',100:'hsl(20,90%,85%)',200:'hsl(20,90%,75%)',300:'hsl(20,90%,65%)',400:'hsl(20,90%,55%)',500:'hsl(20,90%,50%)',600:'hsl(20,90%,45%)',700:'hsl(20,90%,35%)',800:'hsl(20,90%,25%)',900:'hsl(20,90%,15%)',950:'hsl(20,90%,10%)'},
+ accent:{50:'hsl(30,85%,95%)',100:'hsl(30,85%,85%)',200:'hsl(30,85%,75%)',300:'hsl(30,85%,65%)',400:'hsl(30,85%,60%)',500:'hsl(30,85%,55%)',600:'hsl(30,85%,50%)',700:'hsl(30,85%,40%)',800:'hsl(30,85%,30%)',900:'hsl(30,85%,20%)',950:'hsl(30,85%,10%)'}
+ }}
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>
+html{scroll-behavior:smooth}
+body{font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif}
+section[id]{scroll-margin-top:90px}
+.card-interactive{transition:all .25s ease}
+.card-interactive:hover{transform:translateY(-3px);box-shadow:0 16px 32px -12px rgba(0,0,0,.16)}
+.dark .card-interactive:hover{box-shadow:0 16px 32px -12px rgba(0,0,0,.5)}
+.btn-interactive{transition:all .2s}
+.btn-interactive:hover{transform:scale(1.04)}
+.btn-interactive:active{transform:scale(.96)}
+.driver-bar{height:9px;border-radius:999px;background:#e5e7eb;overflow:hidden}
+.dark .driver-bar{background:#374151}
+.driver-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,hsl(20,90%,55%),hsl(30,85%,55%))}
+.price-tag{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse}
+th{white-space:nowrap;text-align:left;padding:12px;border-bottom:1px solid #d1d5db}
+td{padding:12px;border-bottom:1px solid #e5e7eb;vertical-align:top;line-height:1.6}
+.dark th,.dark td{border-color:#475569;color:#e5e7eb}
+.dark th{background:#202b3a}
+.dark td{background:rgba(22,31,44,.5)}
+#mobileMenu{display:none}
+#mobileMenu.mobile-menu-open{display:block}
+@media(min-width:768px){#mobileMenu{display:none!important}}
+.bg-grid{background-image:radial-gradient(circle at 1px 1px,rgba(0,0,0,.055) 1px,transparent 0);background-size:24px 24px}
+.dark .bg-grid{background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.055) 1px,transparent 0)}
+.ref-tag{font-size:10px;color:#9ca3af;margin-left:3px}
+.price-level{font-variant-numeric:tabular-nums}
+canvas{width:100%;height:300px;display:block}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<script>
+(function(){
+ if(window.self!==window.top||window.matchMedia('(prefers-color-scheme: dark)').matches)
+ document.documentElement.classList.add('dark');
+})();
+function toggleDarkMode(){
+ document.documentElement.classList.toggle('dark');
+ syncThemeIcons();
+ if(window.drawMarketChart)drawMarketChart();
+}
+function syncThemeIcons(){
+ const d=document.documentElement.classList.contains('dark');
+ const s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+ if(s)s.style.display=d?'block':'none';
+ if(m)m.style.display=d?'none':'block';
+}
+function toggleMobileMenu(){
+ document.getElementById('mobileMenu')?.classList.toggle('mobile-menu-open');
+}
+</script>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+<body class="min-h-screen bg-gray-50 dark:bg-[#0f1419] text-gray-900 dark:text-gray-100 bg-grid transition-colors">
+<div id="progressBar" class="fixed top-0 left-0 h-1 bg-primary-500 z-[70]" style="width:0"></div>
+
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/90 dark:bg-[#111827]/95 border-b border-primary-500/20 dark:border-gray-700">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+  <div class="flex items-center justify-between gap-3">
+   <div class="flex items-center gap-2">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+    <h1 class="font-bold text-primary-700 dark:text-primary-300 text-sm sm:text-lg whitespace-nowrap">深信服 <span class="text-xs font-mono text-gray-400">300454.SZ</span></h1>
+   </div>
+   <nav class="hidden md:flex gap-6 text-sm font-medium text-gray-700 dark:text-gray-200">
+    <a href="#overview" class="hover:text-primary-500">走势总览</a>
+    <a href="#phases" class="hover:text-primary-500">阶段复盘</a>
+    <a href="#drivers" class="hover:text-primary-500">涨跌根因</a>
+    <a href="#technicals" class="hover:text-primary-500">量价技术</a>
+    <a href="#strategy" class="hover:text-primary-500">操作指引</a>
+    <a href="#sources" class="hover:text-primary-500">数据来源</a>
+   </nav>
+   <div class="flex gap-2">
+    <button onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300" aria-label="菜单"><i data-lucide="menu" class="w-4 h-4"></i></button>
+    <button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300" aria-label="切换暗色模式">
+     <i data-lucide="sun" id="sunIcon" class="w-4 h-4" style="display:none"></i>
+     <i data-lucide="moon" id="moonIcon" class="w-4 h-4"></i>
+    </button>
+   </div>
+  </div>
+  <div id="mobileMenu" class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+   <nav class="flex flex-col gap-3 text-sm text-gray-700 dark:text-gray-200">
+    <a href="#overview" onclick="toggleMobileMenu()">走势总览</a>
+    <a href="#phases" onclick="toggleMobileMenu()">阶段复盘</a>
+    <a href="#drivers" onclick="toggleMobileMenu()">涨跌根因</a>
+    <a href="#technicals" onclick="toggleMobileMenu()">量价技术</a>
+    <a href="#strategy" onclick="toggleMobileMenu()">操作指引</a>
+    <a href="#sources" onclick="toggleMobileMenu()">数据来源</a>
+   </nav>
+  </div>
+ </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 pt-24 pb-16 space-y-10">
+
+<section id="overview" data-aos="fade-up">
+ <div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800">
+  <div class="flex flex-wrap justify-between gap-4">
+   <div>
+    <div class="flex flex-wrap gap-2 mb-3">
+     <span class="text-xs font-bold tracking-wider text-primary-600 dark:text-primary-400">量价归因 · 买方视角</span>
+     <span class="text-xs px-2 py-1 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300">A股 · 创业板</span>
+     <span class="text-xs px-2 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300">2026-11-13 → 2026-12-11</span>
+    </div>
+    <h2 class="text-3xl sm:text-4xl font-black">深信服 <span class="text-gray-400 text-xl font-mono">300454.SZ</span></h2>
+    <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">深信服科技股份有限公司 · 软件与信息技术服务 / 网络安全 / 云计算与AI基础设施</p>
+   </div>
+   <div class="flex flex-col gap-2 sm:items-end">
+    <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">强势反弹 · 高位震荡分歧</span>
+    <span class="text-xs text-gray-500 dark:text-gray-400">最近交易日：2026-12-11（周五）</span>
+   </div>
+  </div>
+
+  <p class="mt-5 text-sm sm:text-base leading-8 text-gray-600 dark:text-gray-300">
+   深信服近一个月走出<strong class="text-gray-900 dark:text-white">“先跌破百元附近、随后连续放量急涨、再高位宽幅震荡”</strong>的强反转结构。11月13日至11月26日由114.28元回落至102.02元，11月27日起随科技成长风格修复快速反弹，12月3日盘中最高触及142.51元；12月11日收于138.00元。区间涨幅约20.75%，显著跑赢同期沪深300。当前股价仍处于中短期均线上方，但距离12月初高点不远，且12月4日出现放量回撤，交易重点由低位反转转为高位换手与支撑确认。
+  </p>
+
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+   <div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
+    <p class="text-xs text-gray-500 dark:text-gray-400">最新收盘价</p>
+    <p class="text-2xl font-black mt-2 price-tag">138.00 <span class="text-xs font-normal">元</span></p>
+    <p class="text-xs text-rose-500 mt-2">12-11 · -0.67%</p>
+   </div>
+   <div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
+    <p class="text-xs text-gray-500 dark:text-gray-400">近一月区间涨跌幅</p>
+    <p class="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-2">+20.75%</p>
+    <p class="text-xs text-emerald-600 dark:text-emerald-400 mt-2">沪深300 Alpha ≈ +21.42pct</p>
+   </div>
+   <div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
+    <p class="text-xs text-gray-500 dark:text-gray-400">区间最高 / 最低</p>
+    <p class="text-xl sm:text-2xl font-black mt-2 price-tag">142.51 <span class="text-gray-400">/</span> 99.50</p>
+    <p class="text-xs text-gray-500 mt-2">12-03 高点 / 11-26 低点</p>
+   </div>
+   <div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
+    <p class="text-xs text-gray-500 dark:text-gray-400">趋势定位</p>
+    <p class="text-xl font-black text-amber-600 dark:text-amber-400 mt-2">高位分歧</p>
+    <p class="text-xs text-gray-500 mt-2">均线偏多 · 上方压力密集</p>
+   </div>
+  </div>
+  <div class="mt-5 p-4 rounded-xl bg-primary-50 dark:bg-primary-950/30 border border-primary-200 dark:border-primary-900">
+   <div class="flex items-center gap-2 text-primary-800 dark:text-primary-200 text-sm font-bold"><i data-lucide="lightbulb" class="w-4 h-4"></i>核心判断</div>
+   <p class="mt-2 text-sm leading-7 text-primary-900 dark:text-primary-100">本轮上涨同时受益于三季报盈利改善、机构研究覆盖强化以及11月底科技成长股集体修复，但股价短期涨幅明显快于指数和基本面兑现节奏。138元附近不属于低风险左侧位置；更重要的是观察134—135元短均线支撑能否守住，以及141.66—142.51元能否在有效放量下突破。</p>
+  </div>
+  <p class="mt-3 text-xs text-gray-400">价格及成交量按公开历史行情整理；统计区间含21个交易日。2026-12-13为周日，故以最近交易日12-11收盘为最新价。</p>
+ </div>
+</section>
+
+<section id="phases" data-aos="fade-up">
+ <div class="flex items-center gap-3 mb-5">
+  <span class="w-9 h-9 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center"><i data-lucide="layers" class="w-4 h-4 text-primary-600 dark:text-primary-300"></i></span>
+  <h2 class="text-xl font-bold">一、近一月量价全景与阶段拆解</h2>
+ </div>
+
+ <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800 mb-5">
+  <h3 class="font-bold text-sm mb-4">标的 vs 市场基准：2026-11-13 至 2026-12-11</h3>
+  <div class="overflow-x-auto">
+   <table class="text-xs sm:text-sm">
+    <thead><tr><th>指标</th><th>深信服 300454</th><th>沪深300</th><th>相对表现</th></tr></thead>
+    <tbody>
+     <tr><td class="font-semibold">区间起点</td><td>114.28元（11-13）</td><td>4,016.29点（11-13）</td><td>—</td></tr>
+     <tr><td class="font-semibold">区间终点</td><td>138.00元（12-11）</td><td>3,989.75点（12-11）</td><td>—</td></tr>
+     <tr><td class="font-semibold">区间涨跌幅</td><td class="font-bold text-emerald-600">+20.75%</td><td class="font-bold text-rose-500">-0.66%</td><td class="font-bold text-emerald-600">+21.42pct</td></tr>
+     <tr><td class="font-semibold">区间最高</td><td>142.51元（12-03）</td><td>4,119.38点（11-30）</td><td>—</td></tr>
+     <tr><td class="font-semibold">区间最低</td><td>99.50元（11-26）</td><td>3,877.82点（11-26）</td><td>—</td></tr>
+     <tr><td class="font-semibold">量能特征</td><td>低位缩量后急剧放量，12月初高位换手</td><td>11月底放量反弹，12月初回归震荡</td><td>个股弹性明显高于宽基</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="mt-3 text-xs text-gray-500 dark:text-gray-400 leading-6">说明：区间涨跌幅按起止收盘价计算；Alpha为个股区间涨跌幅减去沪深300区间涨跌幅的算术差。个股区间振幅按（最高价－最低价）/最低价计算，约43.23%。指数最高、最低为区间内盘中点位。<a class="text-primary-600 underline" href="https://cn.investing.com/equities/sangfor-tech-a-historical-data" target="_blank">个股历史行情</a> · <a class="text-primary-600 underline" href="https://cn.investing.com/indices/csi300-historical-data" target="_blank">沪深300历史行情</a></p>
+ </div>
+
+ <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 border border-gray-200 dark:border-gray-800 mb-5">
+  <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+   <h3 class="font-bold text-sm">近21个交易日收盘价与成交量</h3>
+   <span class="text-xs text-gray-400">收盘价：元 · 成交量：万股</span>
+  </div>
+  <canvas id="marketChart" height="300" aria-label="深信服近21个交易日收盘价和成交量图表"></canvas>
+  <div class="flex flex-wrap gap-4 text-xs text-gray-500 dark:text-gray-400 mt-2">
+   <span class="flex items-center gap-2"><span class="w-3 h-1 bg-primary-500 rounded"></span>收盘价</span>
+   <span class="flex items-center gap-2"><span class="w-3 h-3 bg-accent-400 rounded-sm"></span>成交量</span>
+  </div>
+ </div>
+
+ <div class="grid md:grid-cols-3 gap-4">
+  <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 border border-gray-200 dark:border-gray-800 border-l-4 border-l-rose-500">
+   <div class="flex justify-between items-center mb-3"><span class="text-xs font-bold text-rose-600 dark:text-rose-400">波段一 · 回撤寻底</span><span class="text-xs text-gray-400">11-13 → 11-26</span></div>
+   <p class="text-2xl font-black text-rose-500">-10.73%</p>
+   <p class="text-xs text-gray-500 mt-1">114.28元 → 102.02元</p>
+   <p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mt-3">11月13日下跌4.01%，随后11月17日再跌3.56%，11月20日下跌3.35%，11月25日跌4.80%，11月26日盘中触及99.50元。阶段成交量大致处于735万—1,040万股区间，低位抛压释放与成长风格回撤共同作用，尚未出现持续放量承接的充分证据。</p>
+  </div>
+  <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500">
+   <div class="flex justify-between items-center mb-3"><span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">波段二 · 放量反转</span><span class="text-xs text-gray-400">11-27 → 12-03</span></div>
+   <p class="text-2xl font-black text-emerald-600 dark:text-emerald-400">+35.29%</p>
+   <p class="text-xs text-gray-500 mt-1">102.02元 → 138.02元</p>
+   <p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mt-3">11月27日上涨9.20%，11月30日上涨9.95%，12月2日再涨7.34%。成交量从11月26日约735万股放大至12月2日约2,006万股。同期创业板与科技成长板块大幅修复，机构对公司三季报及云计算、AI基础设施业务的研究持续发酵，形成基本面预期与市场风格共振。</p>
+  </div>
+  <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 border border-gray-200 dark:border-gray-800 border-l-4 border-l-amber-500">
+   <div class="flex justify-between items-center mb-3"><span class="text-xs font-bold text-amber-600 dark:text-amber-400">波段三 · 高位换手</span><span class="text-xs text-gray-400">12-04 → 12-11</span></div>
+   <p class="text-2xl font-black text-emerald-600 dark:text-emerald-400">+3.77%</p>
+   <p class="text-xs text-gray-500 mt-1">132.99元 → 138.00元</p>
+   <p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mt-3">12月4日股价下跌3.64%，成交量约1,915万股，形成明显放量回撤；12月7日继续回落，12月8日至10日连续修复，12月10日上涨2.85%，但12月11日回落0.67%。股价仍在MA5与MA10上方，短线由单边上涨转为高位多空交换。</p>
+  </div>
+ </div>
+
+ <div class="mt-5 bg-white dark:bg-[#161f2c] rounded-xl p-5 border border-gray-200 dark:border-gray-800">
+  <h3 class="font-bold text-sm mb-3">关键异动日核对表</h3>
+  <div class="overflow-x-auto">
+   <table class="text-xs sm:text-sm">
+    <thead><tr><th>日期</th><th>收盘价</th><th>涨跌幅</th><th>成交量</th><th>客观盘面与解释</th></tr></thead>
+    <tbody>
+     <tr><td>11-25</td><td>102.90元</td><td class="text-rose-500">-4.80%</td><td>约965万股</td><td>阶段回撤延续，低位尚未确认止跌。</td></tr>
+     <tr><td>11-26</td><td>102.02元</td><td class="text-rose-500">-0.86%</td><td>约735万股</td><td>盘中最低99.50元，成交收缩，出现阶段低位。</td></tr>
+     <tr><td>11-27</td><td>111.41元</td><td class="text-emerald-600">+9.20%</td><td>约1,182万股</td><td>放量反转，与创业板指数单日大涨4.17%同步。</td></tr>
+     <tr><td>11-30</td><td>122.49元</td><td class="text-emerald-600">+9.95%</td><td>约1,563万股</td><td>市场普涨、科技成长和半导体走强，个股继续放量上攻。</td></tr>
+     <tr><td>12-02</td><td>135.08元</td><td class="text-emerald-600">+7.34%</td><td>约2,006万股</td><td>强势放量，但主力资金统计净流出约1.70亿元，涨势并非单一主力净买入推动。</td></tr>
+     <tr><td>12-03</td><td>138.02元</td><td class="text-emerald-600">+2.18%</td><td>约1,727万股</td><td>盘中高点142.51元，冲高后收窄涨幅，出现高位分歧。</td></tr>
+     <tr><td>12-04</td><td>132.99元</td><td class="text-rose-500">-3.64%</td><td>约1,915万股</td><td>放量回撤，显示获利盘兑现与高位筹码交换。</td></tr>
+     <tr><td>12-10</td><td>138.93元</td><td class="text-emerald-600">+2.85%</td><td>约1,302万股</td><td>反弹修复，收盘接近阶段高位，但尚未突破前高。</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="text-xs text-gray-400 mt-3">成交量为股数口径，部分数字按万股展示；12月2日资金流向采用公开资金流统计口径，不能等同于交易所逐笔资金事实。</p>
+ </div>
+</section>
+
+<section id="drivers" data-aos="fade-up">
+ <div class="flex items-center gap-3 mb-5">
+  <span class="w-9 h-9 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center"><i data-lucide="git-branch" class="w-4 h-4 text-accent-600 dark:text-accent-300"></i></span>
+  <h2 class="text-xl font-bold">二、上涨与下跌的深层根因剖析</h2>
+ </div>
+
+ <div class="grid lg:grid-cols-2 gap-5">
+  <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800">
+   <h3 class="font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-2 mb-4"><i data-lucide="trending-up" class="w-4 h-4"></i>多头根因 · 上涨驱动</h3>
+   <div class="space-y-5 text-sm text-gray-600 dark:text-gray-300">
+    <div class="pl-3 border-l-2 border-emerald-500">
+     <p class="font-bold text-gray-900 dark:text-white mb-1">① 三季报盈利改善，主营业务增长的确定性增强</p>
+     <p class="leading-7">公司2026年前三季度营业收入67.79亿元，同比增长32.27%；归母净利润5.76亿元，同比增长814.77%；扣非归母净利润3.65亿元，同比增长368.88%。单Q3营业收入27.82亿元，同比增长31.45%；单季归母净利润3.45亿元，同比增长134.31%，扣非净利润同比增长50.81%。收入增长与扣非盈利改善同时发生，有助于降低市场对盈利质量的担忧。<span class="ref-tag">[2026三季报]</span></p>
+    </div>
+    <div class="pl-3 border-l-2 border-emerald-500">
+     <p class="font-bold text-gray-900 dark:text-white mb-1">② 云计算、AI基础设施与网络安全业务的成长预期</p>
+     <p class="leading-7">中信建投11月27日发布的研究报告指出，云计算及AI基础设施是公司重要增长来源，超融合产品受益于VMware替换，统一存储受益于AI场景需求；公司围绕Agent部署完善算力调度、应用开发及安全治理能力。上述判断强化了市场对公司云与安全产品交叉销售、AI安全商业化的预期，但属于机构研究观点，不应直接当作已兑现订单或利润。<span class="ref-tag">[中信建投 11-27]</span></p>
+    </div>
+    <div class="pl-3 border-l-2 border-emerald-500">
+     <p class="font-bold text-gray-900 dark:text-white mb-1">③ 11月底科技成长风格反转，形成高Beta放大效应</p>
+     <p class="leading-7">11月27日沪深300上涨4.17%，创业板及科技成长方向显著反弹；11月30日沪深300上涨1.26%，创业板指上涨4.02%，市场成交额约2.32万亿元，半导体、软件、通信设备等板块普遍走强。深信服同期分别上涨9.20%和9.95%，反映其高弹性成长股属性被集中定价。<span class="ref-tag">[市场复盘]</span></p>
+    </div>
+    <div class="pl-3 border-l-2 border-emerald-500">
+     <p class="font-bold text-gray-900 dark:text-white mb-1">④ 机构研究覆盖增加，基本面预期扩散</p>
+     <p class="leading-7">11月17日东方证券发布公司点评，11月27日中信建投发布Q3点评。机构观点集中讨论业绩改善、云计算及AI基础设施业务，有利于市场重新评估公司中期增长空间。但研报发布日期与股价上涨并不构成单一因果，仍需结合行业行情与成交量共同判断。</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800">
+   <h3 class="font-bold text-rose-600 dark:text-rose-400 flex items-center gap-2 mb-4"><i data-lucide="trending-down" class="w-4 h-4"></i>空头根因 · 回调与压制</h3>
+   <div class="space-y-5 text-sm text-gray-600 dark:text-gray-300">
+    <div class="pl-3 border-l-2 border-rose-500">
+     <p class="font-bold text-gray-900 dark:text-white mb-1">① 11月中下旬成长风格承压，个股回撤先于反转</p>
+     <p class="leading-7">11月13日深信服下跌4.01%，11月17日下跌3.56%，11月20日下跌3.35%，11月25日下跌4.80%。11月26日盘中最低99.50元，表明在月底科技股普涨之前，市场仍对成长资产风险溢价、盈利兑现节奏及估值进行了压缩。不能将这段下跌简单归因于公司基本面突然恶化。</p>
+    </div>
+    <div class="pl-3 border-l-2 border-rose-500">
+     <p class="font-bold text-gray-900 dark:text-white mb-1">② 急涨幅度显著，短线获利盘集中兑现</p>
+     <p class="leading-7">11月26日收盘102.02元至12月3日收盘138.02元，短短数个交易日累计上涨约35.29%；12月3日盘中最高142.51元，收盘涨幅仅2.18%。12月4日股价下跌3.64%，成交量约1,915万股，明显高于前期常态水平，说明高位兑现与换手压力上升。</p>
+    </div>
+    <div class="pl-3 border-l-2 border-rose-500">
+     <p class="font-bold text-gray-900 dark:text-white mb-1">③ 12月2日上涨与主力资金净流出背离</p>
+     <p class="leading-7">12月2日股价上涨7.34%，成交额约26.98亿元；公开资金统计显示主力资金净流出约1.70亿元，游资资金净流出约0.36亿元，散户资金净流入约2.06亿元。这意味着当日强势上涨不能简单解释为机构主力持续净买入，筹码交换中可能包含短线追涨资金承接。<span class="ref-tag">[证券之星]</span></p>
+    </div>
+    <div class="pl-3 border-l-2 border-rose-500">
+     <p class="font-bold text-gray-900 dark:text-white mb-1">④ 盈利高增长的持续性与估值仍需验证</p>
+     <p class="leading-7">前三季度归母净利润增速较高，但同比基数较低，不能简单外推未来季度持续维持数倍增长。公司Q3扣非净利润增速低于归母净利润增速，也提示投资者需要持续观察主营利润、费用率、回款和经营现金流。股价快速反弹后，市场对2027年增长预期的要求同步抬升。</p>
+    </div>
+    <div class="pl-3 border-l-2 border-rose-500">
+     <p class="font-bold text-gray-900 dark:white mb-1">⑤ 前高142.51元构成短期供给压力</p>
+     <p class="leading-7">12月3日最高142.51元、12月10日最高141.66元，连续两次在142元附近遇到抛压。若后续反弹无法伴随成交量有效放大，前高附近的套现盘与短线获利盘可能共同限制股价继续上行。</p>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800 mt-5">
+  <h3 class="font-bold text-sm mb-5 flex items-center gap-2"><i data-lucide="pie-chart" class="w-4 h-4 text-accent-500"></i>近一月走势归因权重矩阵</h3>
+  <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">以下权重是对股价走势解释力的研究判断，不是统计回归结果，也不是资金占比。</p>
+  <div class="space-y-5">
+   <div>
+    <div class="flex justify-between text-sm mb-2"><span class="font-semibold">个股基本面与公司事件驱动</span><b class="text-primary-600 dark:text-primary-400">35%</b></div>
+    <div class="driver-bar"><div class="driver-fill" style="width:35%"></div></div>
+    <p class="text-xs text-gray-500 mt-1">三季报主营收入、扣非利润改善，机构研究覆盖及云计算、AI基础设施增长预期。</p>
+   </div>
+   <div>
+    <div class="flex justify-between text-sm mb-2"><span class="font-semibold">行业景气度与板块情绪轮动</span><b class="text-primary-600 dark:text-primary-400">45%</b></div>
+    <div class="driver-bar"><div class="driver-fill" style="width:45%"></div></div>
+    <p class="text-xs text-gray-500 mt-1">11月底科技成长股集体反弹、软件与半导体风险偏好修复，是短期急涨的重要放大器。</p>
+   </div>
+   <div>
+    <div class="flex justify-between text-sm mb-2"><span class="font-semibold">宏观利率、汇率与大盘Beta冲击</span><b class="text-primary-600 dark:text-primary-400">20%</b></div>
+    <div class="driver-bar"><div class="driver-fill" style="width:20%"></div></div>
+    <p class="text-xs text-gray-500 mt-1">宽基指数区间整体略跌，但月底反弹日提供风险偏好支撑；市场环境并未持续单边向好。</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="mt-5 grid md:grid-cols-2 gap-4">
+  <div class="bg-gray-100 dark:bg-gray-800/70 rounded-xl p-5">
+   <p class="text-xs text-gray-500 mb-2">基本面判断</p>
+   <p class="font-bold text-gray-900 dark:text-white">经营改善方向得到财报数据支持</p>
+   <p class="text-sm text-gray-600 dark:text-gray-300 mt-2 leading-7">收入、归母净利润及扣非净利润同比均增长，意味着主营经营状况较此前改善。后续应重点跟踪订单兑现、扣非利润率、经营现金流与应收账款变化。</p>
+  </div>
+  <div class="bg-gray-100 dark:bg-gray-800/70 rounded-xl p-5">
+   <p class="text-xs text-gray-500 mb-2">交易情绪判断</p>
+   <p class="font-bold text-gray-900 dark:text-white">短期涨幅已提前反映一部分乐观预期</p>
+   <p class="text-sm text-gray-600 dark:text-gray-300 mt-2 leading-7">从99.50元盘中低点至142.51元高点，价格弹性极大。若没有新的业绩或订单验证，继续上行更依赖市场风格和增量资金，波动与回撤风险相应提高。</p>
+  </div>
+ </div>
+</section>
+
+<section id="technicals" data-aos="fade-up">
+ <div class="flex items-center gap-3 mb-5">
+  <span class="w-9 h-9 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center"><i data-lucide="activity" class="w-4 h-4 text-primary-600 dark:text-primary-300"></i></span>
+  <h2 class="text-xl font-bold">三、资金行为与技术面关键位诊断</h2>
+ </div>
+
+ <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5">
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-4 border border-gray-200 dark:border-gray-800"><p class="text-xs text-gray-500">MA5</p><p class="text-lg font-bold mt-2">134.92</p><p class="text-xs text-emerald-600 mt-1">现价上方</p></div>
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-4 border border-gray-200 dark:border-gray-800"><p class="text-xs text-gray-500">MA10</p><p class="text-lg font-bold mt-2">132.90</p><p class="text-xs text-emerald-600 mt-1">现价上方</p></div>
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-4 border border-gray-200 dark:border-gray-800"><p class="text-xs text-gray-500">MA20</p><p class="text-lg font-bold mt-2">120.29</p><p class="text-xs text-emerald-600 mt-1">中期支撑</p></div>
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-4 border border-gray-200 dark:border-gray-800"><p class="text-xs text-gray-500">MA60</p><p class="text-lg font-bold mt-2">128.43</p><p class="text-xs text-emerald-600 mt-1">趋势支撑</p></div>
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-4 border border-gray-200 dark:border-gray-800 col-span-2 sm:col-span-1"><p class="text-xs text-gray-500">12-11收盘</p><p class="text-lg font-bold mt-2">138.00</p><p class="text-xs text-amber-600 mt-1">高位震荡区</p></div>
+ </div>
+
+ <div class="grid lg:grid-cols-2 gap-4 mb-5">
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 border border-gray-200 dark:border-gray-800">
+   <h3 class="font-bold text-sm mb-3">均线结构与趋势判断</h3>
+   <p class="text-sm text-gray-600 dark:text-gray-300 leading-7">12月11日收盘价138.00元，高于MA5（134.92）、MA10（132.90）、MA20（120.29）及MA60（128.43）。短中期均线整体位于现价下方，说明趋势修复仍然有效。MA5高于MA10，MA10高于MA60，MA60高于MA20的结构并非标准的全周期多头排列，因此不宜将其描述为无条件的趋势加速阶段。</p>
+   <div class="mt-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg text-xs leading-6">
+    <b>技术结论：</b>短线偏强，中期修复；138—142元为前高供给区，134—133元是第一层均线防守，跌破后应观察128—125元区域承接。
+   </div>
+  </div>
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 border border-gray-200 dark:border-gray-800">
+   <h3 class="font-bold text-sm mb-3">量价与资金结构</h3>
+   <p class="text-sm text-gray-600 dark:text-gray-300 leading-7">11月26日至12月2日成交量由约735万股放大至约2,006万股，伴随股价快速上升，属于典型的放量上涨与高换手结构。12月4日成交量仍达约1,915万股但股价下跌3.64%，属于需要警惕的放量回撤。12月7日至11日成交量回落至约1,031万—1,302万股，股价在131—139元附近整理，显示追涨热度下降，但尚未出现连续放量破位。</p>
+   <div class="mt-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg text-xs leading-6">
+    <b>筹码判断：</b>高位换手与分歧并存，暂时不能确认机构持续吸筹，也没有足够证据断言已完成派发。观察134元附近缩量承接及突破142.51元时的增量成交。
+   </div>
+  </div>
+ </div>
+
+ <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800 mb-5">
+  <h3 class="font-bold text-sm mb-4">价格水位空间标尺</h3>
+  <div class="space-y-2 text-xs sm:text-sm">
+   <div class="flex flex-wrap justify-between gap-2 px-4 py-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800">
+    <b class="text-rose-700 dark:text-rose-300">▲ 强阻力区：141.66—142.51元</b><span class="text-rose-600 dark:text-rose-300">前高双重压力</span>
+   </div>
+   <div class="flex flex-wrap justify-between gap-2 px-4 py-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+    <b class="text-amber-700 dark:text-amber-300">▲ 第一压力：138.93—140.11元</b><span class="text-amber-600 dark:text-amber-300">12-10收盘及12-11日内高点附近</span>
+   </div>
+   <div class="flex flex-wrap justify-between gap-2 px-4 py-3 rounded-lg bg-primary-100 dark:bg-primary-900/50 border-2 border-primary-500">
+    <b class="text-primary-800 dark:text-primary-200">● 当前收盘：138.00元</b><span class="text-primary-700 dark:text-primary-300">12-11收盘</span>
+   </div>
+   <div class="flex flex-wrap justify-between gap-2 px-4 py-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+    <b class="text-emerald-700 dark:text-emerald-300">▼ 第一支撑：132.00—135.00元</b><span class="text-emerald-600 dark:text-emerald-300">MA5 / MA10附近</span>
+   </div>
+   <div class="flex flex-wrap justify-between gap-2 px-4 py-3 rounded-lg bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800">
+    <b class="text-emerald-800 dark:text-emerald-200">▼ 第二支撑：125.50—130.00元</b><span class="text-emerald-700 dark:text-emerald-300">12月初平台及12-08低点</span>
+   </div>
+   <div class="flex flex-wrap justify-between gap-2 px-4 py-3 rounded-lg bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700">
+    <b class="text-gray-800 dark:text-gray-200">⛨ 中期防守：119.00—122.00元</b><span class="text-gray-600 dark:text-gray-400">MA20附近及11月底启动平台</span>
+   </div>
+  </div>
+  <p class="text-xs text-gray-400 mt-3">以上区间是基于已观察到的前高、日内低点、均线及成交密集区域构建的交易观察区，并非交易所公布的支撑阻力价。</p>
+ </div>
+
+ <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 border border-gray-200 dark:border-gray-800">
+  <h3 class="font-bold text-sm mb-3">关键价格锚点明细</h3>
+  <div class="overflow-x-auto">
+   <table class="text-xs sm:text-sm">
+    <thead><tr><th>层级</th><th>价格区间（元）</th><th>依据</th><th>交易含义</th></tr></thead>
+    <tbody>
+     <tr><td class="font-bold text-rose-600">强阻力</td><td class="font-mono">141.66—142.51</td><td>12月10日最高141.66元；12月3日最高142.51元</td><td>放量站稳才构成有效突破</td></tr>
+     <tr><td class="font-bold text-amber-600">第一压力</td><td class="font-mono">138.93—140.11</td><td>12月10日收盘138.93元；12月11日最高140.11元</td><td>短线反弹容易遇到抛压</td></tr>
+     <tr><td class="font-bold text-primary-600">最新收盘</td><td class="font-mono">138.00</td><td>2026-12-11收盘</td><td>当前位置不宜盲目追高</td></tr>
+     <tr><td class="font-bold text-emerald-600">第一支撑</td><td class="font-mono">132.00—135.00</td><td>MA5 134.92、MA10 132.90及近期价格平台</td><td>缩量回踩企稳可观察</td></tr>
+     <tr><td class="font-bold text-emerald-700">第二支撑</td><td class="font-mono">125.50—130.00</td><td>12月1日最低125.60、12月8日最低125.50及短期整理区</td><td>失守第一支撑后的承接区</td></tr>
+     <tr><td class="font-bold text-gray-700 dark:text-gray-200">中期防守</td><td class="font-mono">119.00—122.00</td><td>MA20 120.29及11月底上涨前价格平台</td><td>跌破意味着本轮中期修复明显转弱</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section id="strategy" x-data="{role:'all'}" data-aos="fade-up">
+ <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+  <div class="flex items-center gap-3">
+   <span class="w-9 h-9 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center"><i data-lucide="target" class="w-4 h-4 text-accent-600 dark:text-accent-300"></i></span>
+   <h2 class="text-xl font-bold">四、未来情景推演与实战操作指引</h2>
+  </div>
+  <div class="flex gap-1.5 text-xs">
+   <button @click="role='all'" :class="role==='all'?'bg-primary-500 text-white':'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700'" class="px-3 py-2 rounded-full">全部指引</button>
+   <button @click="role='hold'" :class="role==='hold'?'bg-emerald-600 text-white':'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700'" class="px-3 py-2 rounded-full">我是持仓者</button>
+   <button @click="role='wait'" :class="role==='wait'?'bg-primary-500 text-white':'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700'" class="px-3 py-2 rounded-full">我是观望者</button>
+  </div>
+ </div>
+
+ <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800 mb-5">
+  <h3 class="font-bold text-sm mb-3">未来2—4周三情景推演矩阵</h3>
+  <div class="overflow-x-auto">
+   <table class="text-xs sm:text-sm">
+    <thead><tr><th>情景</th><th>触发条件（价格+量能）</th><th>主观概率</th><th>潜在目标区间</th><th>仓位动作</th></tr></thead>
+    <tbody>
+     <tr>
+      <td class="font-bold text-emerald-600">乐观突破</td>
+      <td>日收盘有效站上142.51元，成交量达到近5日均量的1.3倍以上，且次日不迅速跌回突破位下方。</td>
+      <td class="font-bold">30%</td>
+      <td class="font-mono">148—155元</td>
+      <td>持仓者以持有为主；观望者仅在突破确认、回踩不破时小仓跟进。</td>
+     </tr>
+     <tr>
+      <td class="font-bold text-amber-600">中性震荡</td>
+      <td>股价在132—142.5元区间整理，成交量逐步回归常态，未出现连续放量破位。</td>
+      <td class="font-bold">45%</td>
+      <td class="font-mono">132—142元</td>
+      <td>持仓者保留核心仓位，在上沿滞涨时分批锁利；观望者等待回踩支撑。</td>
+     </tr>
+     <tr>
+      <td class="font-bold text-rose-600">悲观破位</td>
+      <td>放量跌破132元，且连续收盘无法收复；若进一步跌破125.5元，调整级别扩大。</td>
+      <td class="font-bold">25%</td>
+      <td class="font-mono">120—125元</td>
+      <td>短线仓主动降低风险；中线仓等待MA20附近企稳，不在下跌过程中盲目补仓。</td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="text-xs text-gray-400 mt-3">概率为主观情景权重，合计100%，不是统计模型预测；目标区间是情景推演而非价格承诺。</p>
+ </div>
+
+ <div class="grid md:grid-cols-2 gap-4 mb-5">
+  <div x-show="role==='all'||role==='hold'" class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-emerald-200 dark:border-emerald-900">
+   <h3 class="font-bold text-emerald-700 dark:text-emerald-300 mb-4 flex items-center gap-2"><i data-lucide="briefcase" class="w-4 h-4"></i>已持仓投资者操作指南</h3>
+   <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-300 leading-7">
+    <li><b class="text-emerald-600">第一层：持仓保护。</b>若股价回踩134—135元并缩量企稳，可保留核心仓位；若收盘有效跌破132元且次日无法收复，优先降低短线仓位。</li>
+    <li><b class="text-emerald-600">第二层：分批止盈。</b>138.93—140.11元出现放量滞涨、长上影或冲高回落，可先兑现约15%—20%的交易仓；141.66—142.51元若再次受阻，可继续分批锁定利润。</li>
+    <li><b class="text-amber-600">第三层：趋势跟随。</b>若放量站稳142.51元且回踩不破，可保留核心仓位，观察148—155元潜在空间；不因单日大涨而一次性加满仓位。</li>
+    <li><b class="text-rose-600">风险纪律。</b>跌破125.50元且放量，说明12月初平台失守，应进一步降低仓位；收盘跌破119元，视为中期修复结构显著破坏，重新评估持仓逻辑。</li>
+   </ul>
+  </div>
+  <div x-show="role==='all'||role==='wait'" class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-primary-200 dark:border-primary-900">
+   <h3 class="font-bold text-primary-700 dark:text-primary-300 mb-4 flex items-center gap-2"><i data-lucide="eye" class="w-4 h-4"></i>未持仓 / 观望者操作指南</h3>
+   <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-300 leading-7">
+    <li><b class="text-primary-600">左侧观察区：132—135元。</b>需要同时满足回踩缩量、盘中不持续创新低、收盘重新站回MA5附近；否则只观察，不因触及价位机械买入。</li>
+    <li><b class="text-primary-600">第二观察区：125.50—130元。</b>若第一支撑失守，可观察前期平台和12月初低点区域是否出现止跌K线与成交量收敛。</li>
+    <li><b class="text-emerald-600">右侧确认点：142.51元上方。</b>日收盘有效突破前高，成交量至少达到近5日均量的1.3倍，并在后续交易日维持突破有效性，才考虑轻仓参与。</li>
+    <li><b class="text-rose-600">不宜追高区域：140—142.51元。</b>若没有有效放量突破，处于前高压力区追涨的风险收益比不佳。避免因单日涨幅较大而追买。</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="bg-rose-50/80 dark:bg-rose-950/30 rounded-xl p-5 sm:p-6 border border-rose-200 dark:border-rose-800">
+  <h3 class="font-bold text-rose-700 dark:text-rose-300 mb-3 flex items-center gap-2"><i data-lucide="shield-alert" class="w-4 h-4"></i>核心证伪与风控红线</h3>
+  <div class="grid sm:grid-cols-2 gap-5 text-sm text-rose-900 dark:text-rose-200 leading-7">
+   <div>
+    <b>1. 价格结构证伪</b>
+    <p>收盘有效跌破132元且连续不能收复，短期多头结构转弱；进一步放量跌破125.50元，12月初反弹平台被破坏；若跌破119元，MA20附近防守失效，中期反转逻辑需重新评估。</p>
+   </div>
+   <div>
+    <b>2. 基本面证伪</b>
+    <p>后续季度收入增速显著回落、扣非利润无法维持增长、应收账款与回款恶化，或云计算及AI基础设施业务订单兑现不及预期，都可能使当前估值承压。不能仅凭AI概念延续就认定成长预期必然兑现。</p>
+   </div>
+   <div>
+    <b>3. 资金与量价证伪</b>
+    <p>若反弹阶段持续放量但股价不能创新高，或连续出现放量长阴、跌破关键均线后反抽无力，应视为筹码供给占优，降低交易仓位。</p>
+   </div>
+   <div>
+    <b>4. 市场环境证伪</b>
+    <p>若软件、网络安全及AI基础设施板块整体转弱，创业板持续下跌，且个股同步跌破MA20，说明此前推动估值修复的板块Beta正在消退。</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="sources" data-aos="fade-up">
+ <div class="flex items-center gap-3 mb-5">
+  <span class="w-9 h-9 rounded-xl bg-gray-200 dark:bg-gray-800 flex items-center justify-center"><i data-lucide="book-open" class="w-4 h-4"></i></span>
+  <h2 class="text-xl font-bold">五、数据来源与研究口径</h2>
+ </div>
+ <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 border border-gray-200 dark:border-gray-800">
+  <div class="space-y-4 text-sm text-gray-600 dark:text-gray-300 leading-7">
+   <div>
+    <b class="text-gray-900 dark:text-white">1. 个股历史行情</b>
+    <p>深信服（300454）2026-11-13至2026-12-11的开盘、收盘、最高、最低、成交量及涨跌幅，参考Investing.com历史行情，并与老财富、万方量化公开行情进行交叉核验。</p>
+    <a class="text-primary-600 dark:text-primary-400 underline break-all" href="https://cn.investing.com/equities/sangfor-tech-a-historical-data" target="_blank">Investing.com：深信服历史行情</a> ·
+    <a class="text-primary-600 dark:text-primary-400 underline" href="https://www.laocaifu.com/stock/300454/lishi/" target="_blank">老财富历史行情</a> ·
+    <a class="text-primary-600 dark:text-primary-400 underline" href="https://wanfang888.com/cn/stock/sz/300454" target="_blank">万方量化行情</a>
+   </div>
+   <div>
+    <b class="text-gray-900 dark:text-white">2. 市场基准指数</b>
+    <p>沪深300指数区间数据参考Investing.com历史行情。区间起点为11月13日4,016.29点，终点为12月11日3,989.75点。</p>
+    <a class="text-primary-600 dark:text-primary-400 underline" href="https://cn.investing.com/indices/csi300-historical-data" target="_blank">沪深300历史行情</a>
+   </div>
+   <div>
+    <b class="text-gray-900 dark:text-white">3. 公司基本面与公告</b>
+    <p>2026年第三季度报告，公告日期2026-10-29；前三季度营业收入67.79亿元、归母净利润5.76亿元、扣非归母净利润3.65亿元。公司公告可通过巨潮资讯网核验。</p>
+    <a class="text-primary-600 dark:text-primary-400 underline" href="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12669461&stockid=300454" target="_blank">2026年第三季度报告全文</a> ·
+    <a class="text-primary-600 dark:text-primary-400 underline" href="https://www.cninfo.com.cn/new/disclosure/stock?orgId=9900035739&stockCode=300454" target="_blank">巨潮资讯网公司公告</a>
+   </div>
+   <div>
+    <b class="text-gray-900 dark:text-white">4. 机构研究与资金流向</b>
+    <p>中信建投2026-11-27公司研究报告；证券之星2026-12-02资金流向报道。机构研究观点与第三方资金流向统计均作为辅助信息，不替代公司公告和交易所数据。</p>
+    <a class="text-primary-600 dark:text-primary-400 underline" href="https://stock.finance.sina.com.cn/stock/go.php?vReport_Show/kind/search/rptid/849114067582/index.phtml" target="_blank">中信建投深信服Q3点评</a> ·
+    <a class="text-primary-600 dark:text-primary-400 underline" href="https://stock.stockstar.com/RB2026120300008422.shtml" target="_blank">12月2日资金流向报道</a>
+   </div>
+   <div>
+    <b class="text-gray-900 dark:text-white">5. 市场环境与异动归因</b>
+    <p>2026-11-30市场复盘、创业板及半导体相关板块表现，参考同花顺、中新经纬及每日经济新闻公开报道。</p>
+    <a class="text-primary-600 dark:text-primary-400 underline" href="https://news.10jqka.com.cn/20261130/c682354098.shtml" target="_blank">同花顺11月30日行情复盘</a> ·
+    <a class="text-primary-600 dark:text-primary-400 underline" href="https://www.chinanews.com/cj/2026/11-30/10740088.shtml" target="_blank">中新经纬11月30日A股收评</a>
+   </div>
+  </div>
+  <div class="mt-5 p-4 bg-gray-50 dark:bg-gray-800/70 rounded-lg text-xs text-gray-500 dark:text-gray-400 leading-6">
+   <b class="text-gray-700 dark:text-gray-200">数据口径说明：</b>
+   <ul class="list-disc pl-5 mt-2 space-y-1">
+    <li>分析区间：2026-11-13至2026-12-11，共21个交易日；报告生成日为2026-12-13。</li>
+    <li>个股区间涨跌幅：（138.00÷114.28－1）×100%≈20.75%。</li>
+    <li>沪深300区间涨跌幅：（3989.75÷4016.29－1）×100%≈-0.66%。Alpha约为+21.42个百分点。</li>
+    <li>区间最高价142.51元、最低价99.50元，振幅按最低价为基数计算约43.23%。</li>
+    <li>均线数据采用公开行情页面截至12月11日展示的MA5、MA10、MA20、MA60；指标随交易日变化。</li>
+    <li>部分网站成交量展示单位存在万股、万手或百万股差异，报告统一换算为万股；对第三方资金流向仅作辅助判断。</li>
+    <li>未取得可核验的逐笔机构交易数据，故不把第三方主力资金净额视为真实机构持仓变化；未证实的单日异动原因不作确定性归因。</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0b0f15]">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-xs text-gray-500 dark:text-gray-400 leading-7">
+  <p><b class="text-gray-700 dark:text-gray-300">深信服（300454.SZ）最新走势归因与操作指引</b> · 2026-12-13</p>
+  <p>分析基准：2026-11-13至2026-12-11；价格单位：人民币元；成交量统一为万股。</p>
+  <p>本报告基于可获得的公开行情、公司披露及研究资料，部分技术位与情景概率属于分析判断。历史表现不代表未来收益，市场数据可能因数据商复权、统计口径和更新时间不同而存在差异。</p>
+  <p class="mt-2"><b class="text-gray-700 dark:text-gray-300">风险免责声明：</b>本报告仅用于金融研究、市场观察与策略讨论，不构成任何证券买卖建议或收益承诺。投资者应结合自身风险承受能力、持仓成本及实时行情独立决策。</p>
+  <p class="mt-3">© 2026 深信服量价研究报告 · 数据截止2026-12-11收盘</p>
+ </div>
+</footer>
+
+<script>
+const marketData=[
+ ['11-13',114.28,1040],['11-16',113.02,807],['11-17',109.00,1025],
+ ['11-18',109.89,819],['11-19',107.60,766],['11-20',104.00,836],
+ ['11-23',108.77,1036],['11-24',108.09,901],['11-25',102.90,965],
+ ['11-26',102.02,735],['11-27',111.41,1182],['11-30',122.49,1563],
+ ['12-01',125.84,1965],['12-02',135.08,2006],['12-03',138.02,1727],
+ ['12-04',132.99,1915],['12-07',131.08,1084],['12-08',131.52,1031],
+ ['12-09',135.08,1281],['12-10',138.93,1302],['12-11',138.00,1156]
+];
+function drawMarketChart(){
+ const canvas=document.getElementById('marketChart');
+ if(!canvas)return;
+ const rect=canvas.getBoundingClientRect();
+ const dpr=window.devicePixelRatio||1;
+ canvas.width=Math.max(320,rect.width)*dpr;
+ canvas.height=300*dpr;
+ const ctx=canvas.getContext('2d');
+ ctx.scale(dpr,dpr);
+ const w=canvas.width/dpr,h=300;
+ const dark=document.documentElement.classList.contains('dark');
+ const text=dark?'#cbd5e1':'#64748b';
+ const grid=dark?'#334155':'#e2e8f0';
+ const left=42,right=12,top=18,bottom=34;
+ const cw=w-left-right,ch=h-top-bottom;
+ const pmin=95,pmax=150,vmax=2200;
+ const x=i=>left+i*cw/(marketData.length-1);
+ const y=v=>top+(pmax-v)/(pmax-pmin)*ch;
+ const base=top+ch;
+ ctx.clearRect(0,0,w,h);
+ ctx.font='10px sans-serif';
+ for(let v=100;v<=150;v+=10){
+  const yy=y(v);
+  ctx.strokeStyle=grid;ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(w-right,yy);ctx.stroke();
+  ctx.fillStyle=text;ctx.textAlign='right';ctx.fillText(v, left-7, yy+3);
+ }
+ marketData.forEach((d,i)=>{
+  const bh=d[2]/vmax*ch*.36;
+  ctx.fillStyle=dark?'rgba(251,146,60,.42)':'rgba(249,115,22,.35)';
+  ctx.fillRect(x(i)-Math.max(2,cw/marketData.length*.28),base-bh,Math.max(4,cw/marketData.length*.56),bh);
+ });
+ ctx.beginPath();
+ marketData.forEach((d,i)=>{if(i===0)ctx.moveTo(x(i),y(d[1]));else ctx.lineTo(x(i),y(d[1]));});
+ ctx.strokeStyle=dark?'#fb923c':'#ea580c';ctx.lineWidth=2.5;ctx.stroke();
+ marketData.forEach((d,i)=>{
+  if(i===0||i===9||i===10||i===14||i===15||i===20){
+   ctx.beginPath();ctx.arc(x(i),y(d[1]),3.5,0,Math.PI*2);
+   ctx.fillStyle=dark?'#fdba74':'#c2410c';ctx.fill();
+   ctx.fillStyle=text;ctx.textAlign='center';
+   ctx.fillText(d[1].toFixed(1),x(i),y(d[1])-10);
+  }
+ });
+ const ticks=[0,3,6,9,12,15,18,20];
+ ticks.forEach(i=>{
+  ctx.fillStyle=text;ctx.textAlign='center';ctx.fillText(marketData[i][0],x(i),h-9);
+ });
+}
+window.addEventListener('resize',drawMarketChart);
+window.addEventListener('scroll',()=>{
+ const s=document.documentElement.scrollTop||document.body.scrollTop;
+ const max=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+ document.getElementById('progressBar').style.width=(max>0?s/max*100:0)+'%';
+});
+document.addEventListener('DOMContentLoaded',()=>{
+ syncThemeIcons();
+ if(window.lucide)lucide.createIcons();
+ if(window.AOS)AOS.init({duration:450,once:true,offset:30});
+ drawMarketChart();
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
