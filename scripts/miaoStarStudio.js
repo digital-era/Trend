@@ -569,57 +569,124 @@
                         });
                     }
 
-                    // ⭐ 若非数据驱动型，则按普通静态 HTML DOM 段落提取
+                    // ⭐ 若非数据驱动型，则按块级/行内混合 DOM 结构完整提取（兼容 Tailwind 卡片/div/span/strong 排版）
                     if (segments.length === 0 && doc.body) {
-                        doc.body.querySelectorAll('script, style, noscript, svg, iframe, button').forEach(n => n.remove());
-                        const blocks = Array.from(doc.body.querySelectorAll('h1, h2, h3, h4, p, li, blockquote, tr'));
-                        const filtered = blocks.filter(node => {
-                            if (node.closest && node.closest('pre')) return false;
-                            const parentBlk = node.parentElement ? node.parentElement.closest('blockquote, li') : null;
-                            return !parentBlk || parentBlk === node;
-                        });
+                        doc.body.querySelectorAll('script, style, noscript, svg, iframe, button, template, nav, #mobileMenu, [aria-hidden="true"]').forEach(n => n.remove());
+
+                        const BLOCK_TAGS = new Set([
+                            'ADDRESS', 'ARTICLE', 'ASIDE', 'BLOCKQUOTE', 'DD', 'DETAILS', 'DIALOG',
+                            'DIV', 'DL', 'DT', 'FIELDSET', 'FIGCAPTION', 'FIGURE', 'FOOTER', 'FORM',
+                            'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'HEADER', 'HGROUP', 'HR', 'LI',
+                            'MAIN', 'NAV', 'OL', 'P', 'PRE', 'SECTION', 'SUMMARY', 'TABLE', 'TR', 'UL'
+                        ]);
 
                         let curHeading = reportTitle;
-                        filtered.forEach(node => {
-                            const tag = node.tagName;
-                            if (/^H[1-4]$/.test(tag)) {
-                                const hTxt = cleanTextForMiaoStarTTS(node.textContent);
-                                if (hTxt) {
-                                    curHeading = hTxt.slice(0, 28);
-                                    splitTextForMiaoStarTTS(hTxt).forEach(chunk => {
-                                        segments.push({
-                                            speaker: masterName,
-                                            role: 'master',
-                                            rate: 1.0,
-                                            pauseMs: 360,
-                                            visualCue: curHeading,
-                                            text: chunk
-                                        });
-                                    });
-                                }
-                                return;
-                            }
 
-                            let rawBlockText = '';
-                            if (tag === 'TR') {
-                                rawBlockText = Array.from(node.querySelectorAll('th, td'))
-                                    .map(td => td.textContent.replace(/\s+/g, ' ').trim())
-                                    .filter(Boolean)
-                                    .join('，');
-                            } else {
-                                rawBlockText = node.textContent || '';
-                            }
-                            splitTextForMiaoStarTTS(rawBlockText).forEach(chunk => {
+                        const pushChunks = (rawStr, pauseMs, cue) => {
+                            splitTextForMiaoStarTTS(rawStr).forEach(chunk => {
                                 segments.push({
                                     speaker: masterName,
                                     role: 'master',
                                     rate: 1.0,
-                                    pauseMs: 260,
-                                    visualCue: curHeading,
+                                    pauseMs: pauseMs,
+                                    visualCue: cue,
                                     text: chunk
                                 });
                             });
-                        });
+                        };
+
+                        const isFlexOrGridEl = (el) => {
+                            const cls = typeof el.className === 'string' ? el.className : '';
+                            return /(?:^|\s)(?:[a-z]+:)?(?:inline-)?(?:flex|grid)(?:\s|$)/.test(cls);
+                        };
+
+                        const collectInlineText = (nodes, isFlexOrGrid) => {
+                            let out = '';
+                            for (const n of nodes) {
+                                if (n.nodeType === 3) {
+                                    const raw = n.nodeValue || '';
+                                    if (!raw.trim()) {
+                                        if (!isFlexOrGrid && out && !/\s$/.test(out)) out += ' ';
+                                        continue;
+                                    }
+                                    out += raw.replace(/\s+/g, ' ');
+                                } else if (n.nodeType === 1) {
+                                    if (n.tagName === 'BR') {
+                                        if (out && !/[，。！？.!?;；,、：:\s]$/.test(out)) out += '，';
+                                        else if (out && !/\s$/.test(out)) out += ' ';
+                                        continue;
+                                    }
+                                    const t = (n.textContent || '').replace(/\s+/g, ' ').trim();
+                                    if (!t) continue;
+                                    if (out) {
+                                        const prevTrim = out.trimEnd();
+                                        const lastCh = prevTrim.slice(-1);
+                                        const firstCh = t[0];
+                                        const hasPunct = /[，。！？.!?;；,、：:（(\[【]/.test(lastCh) || /[，。！？.!?;；,、：:）)\]】]/.test(firstCh);
+                                        if (isFlexOrGrid && !hasPunct) {
+                                            out = prevTrim + '，';
+                                        } else if (!hasPunct && !/\s$/.test(out) && /[A-Za-z0-9]$/.test(lastCh) && /^[A-Za-z0-9]/.test(firstCh)) {
+                                            out += ' ';
+                                        }
+                                    }
+                                    out += t;
+                                }
+                            }
+                            return out.trim();
+                        };
+
+                        const walkElement = (el) => {
+                            if (!el || el.nodeType !== 1) return;
+                            const tag = el.tagName;
+                            if (tag === 'PRE') return;
+
+                            const styleAttr = (el.getAttribute('style') || '').replace(/\s+/g, '').toLowerCase();
+                            if (el.hasAttribute('hidden') || styleAttr.includes('display:none')) return;
+
+                            if (/^H[1-6]$/.test(tag)) {
+                                const hTxt = cleanTextForMiaoStarTTS(collectInlineText(Array.from(el.childNodes), isFlexOrGridEl(el)));
+                                if (hTxt) {
+                                    curHeading = hTxt.slice(0, 28);
+                                    pushChunks(hTxt, 360, curHeading);
+                                }
+                                return;
+                            }
+
+                            if (tag === 'TR') {
+                                const rowTxt = Array.from(el.querySelectorAll('th, td'))
+                                    .map(td => td.textContent.replace(/\s+/g, ' ').trim())
+                                    .filter(Boolean)
+                                    .join('，');
+                                if (rowTxt) pushChunks(rowTxt, 260, curHeading);
+                                return;
+                            }
+
+                            const isFlexOrGrid = isFlexOrGridEl(el);
+                            let inlineBuf = [];
+
+                            const flushInline = () => {
+                                if (!inlineBuf.length) return;
+                                const txt = collectInlineText(inlineBuf, isFlexOrGrid);
+                                inlineBuf = [];
+                                if (txt) {
+                                    const pause = txt.length <= 16 ? 180 : 260;
+                                    pushChunks(txt, pause, curHeading);
+                                }
+                            };
+
+                            for (const child of Array.from(el.childNodes)) {
+                                if (child.nodeType === 1 && BLOCK_TAGS.has(child.tagName)) {
+                                    if (!child.textContent || !child.textContent.trim()) continue;
+                                    flushInline();
+                                    walkElement(child);
+                                } else {
+                                    inlineBuf.push(child);
+                                }
+                            }
+                            flushInline();
+                        };
+
+                        walkElement(doc.body);
                     }
                 } catch (e) {}
             }
@@ -1005,28 +1072,32 @@
     return s;
   }
 
-function populateVoiceSelectors() {
+  var curHostChoice = DATA.defaultHostVoice || '';
+  var curMasterChoice = DATA.defaultMasterVoice || '';
+
+  function voiceMatchesLang(v, preferZh) {
+    var l = ((v && v.lang) || '').toLowerCase();
+    return preferZh ? (l.indexOf('zh') === 0 || l.indexOf('cmn') >= 0) : (l.indexOf('en') === 0);
+  }
+
+ function populateVoiceSelectors() {
     if (!window.speechSynthesis) return;
     var rawVoices = window.speechSynthesis.getVoices() || [];
     if (!rawVoices.length) return;
 
     var allText = segments.map(function(s){ return s.text || ''; }).join('');
-    var preferZh = /[\\u4e00-\\u9fff]/.test(allText);
+    var preferZh = /[\u4e00-\u9fff]/.test(allText);
 
     sortedVoices = rawVoices.slice().sort(function(a, b){
       return scoreVoice(b, preferZh) - scoreVoice(a, preferZh);
     });
 
-    var savedHost = DATA.syncCanvasUserVoice
+    var savedHost = curHostChoice || (DATA.syncCanvasUserVoice
       ? (readPref('ms_canvas_user_voice') || readPref('ms_host_voice'))
-      : (readPref('ms_host_voice') || readPref('ms_canvas_user_voice'));
-    var savedMaster = readPref('ms_master_voice');
+      : (readPref('ms_host_voice') || readPref('ms_canvas_user_voice')));
+    var savedMaster = curMasterChoice || readPref('ms_master_voice');
 
-    // 自动为双人挑选不同声线（大师偏沉稳男声/女声错开）
-    var zhPool = sortedVoices.filter(function(v){
-      var l = (v.lang || '').toLowerCase();
-      return preferZh ? l.indexOf('zh') === 0 : l.indexOf('en') === 0;
-    });
+    var zhPool = sortedVoices.filter(function(v){ return voiceMatchesLang(v, preferZh); });
     if (!zhPool.length) zhPool = sortedVoices;
 
     var defaultHost = (zhPool[0] && zhPool[0].name) || '';
@@ -1036,8 +1107,11 @@ function populateVoiceSelectors() {
     }) || zhPool[1] || zhPool[0];
     var defaultMaster = (defaultMasterObj && defaultMasterObj.name) || defaultHost;
 
-    var validSavedHost = (savedHost && sortedVoices.some(function(v){ return v.name === savedHost; })) ? savedHost : '';
-    var validSavedMaster = (savedMaster && sortedVoices.some(function(v){ return v.name === savedMaster; })) ? savedMaster : '';
+    // 校验已保存声线是否存在，且语种与当前文本一致
+    var hostObj = savedHost && sortedVoices.find(function(v){ return v.name === savedHost; });
+    var masterObj = savedMaster && sortedVoices.find(function(v){ return v.name === savedMaster; });
+    var validSavedHost = (hostObj && voiceMatchesLang(hostObj, preferZh)) ? hostObj.name : '';
+    var validSavedMaster = (masterObj && voiceMatchesLang(masterObj, preferZh)) ? masterObj.name : '';
 
     [
       { el: hostVoiceSel, saved: validSavedHost || defaultHost },
@@ -1141,7 +1215,7 @@ function stopPlayback() {
     duckBgm(false);
 }
 
-function playSegment(idx, token, forceLocalFallback) {
+function playSegment(idx, token, isRetryLocal) {
     if (token !== playToken) return;
     if (idx >= segments.length) {
         stopPlayback();
@@ -1156,50 +1230,55 @@ function playSegment(idx, token, forceLocalFallback) {
     if (window.speechSynthesis && window.speechSynthesis.paused) {
       try { window.speechSynthesis.resume(); } catch(e){}
     }
-    
+
     var seg = segments[idx];
     var text = String(seg.text || '').trim();
     var pause = Math.max(180, Math.min(2000, Number(seg.pauseMs) || 350));
-    
+
     if (!window.speechSynthesis || !text) {
-      fallbackTimer = setTimeout(function(){ playSegment(idx + 1, token, forceLocalFallback); }, Math.max(1500, text.length * 160));
+      fallbackTimer = setTimeout(function(){ playSegment(idx + 1, token, false); }, Math.max(1500, text.length * 160));
       return;
     }
-    
+
     if (!sortedVoices.length) populateVoiceSelectors();
     var v = null;
-    if (forceLocalFallback) {
-      var preferZh = /[\\u4e00-\\u9fff]/.test(text);
+    if (isRetryLocal) {
+      var preferZh = /[\u4e00-\u9fff]/.test(text);
       v = sortedVoices.find(function(item){
-        return item.localService && ((item.lang || '').toLowerCase().indexOf(preferZh ? 'zh' : 'en') === 0);
+        return item.localService && voiceMatchesLang(item, preferZh);
       }) || sortedVoices.find(function(item){ return item.localService; }) || null;
     } else {
       v = pickVoice(seg.role);
     }
-    
+
     var utter = new SpeechSynthesisUtterance(text);
     if (v) utter.voice = v;
-    utter.lang = (v && v.lang) || (/[\\u4e00-\\u9fff]/.test(text) ? 'zh-CN' : 'en-US');
-    
+    utter.lang = (v && v.lang) || (/[\u4e00-\u9fff]/.test(text) ? 'zh-CN' : 'en-US');
+
     var baseSpeed = parseFloat(speedSel.value) || 1;
     utter.rate = Math.max(0.6, Math.min(1.8, (Number(seg.rate) || 1) * baseSpeed));
     var isNeural = v && /natural|neural|online/i.test(v.name || '');
     var defaultPitch = isNeural ? (seg.role === 'host' ? 1.02 : 0.98) : (seg.role === 'host' ? 1.05 : 0.95);
     utter.pitch = Math.max(0.7, Math.min(1.4, Number(seg.pitch) ? ((Number(seg.pitch) + defaultPitch) / 2) : defaultPitch));
     activeUtterance = utter;
-    
+
     utter.onend = function(){
       if (token !== playToken) return;
       duckBgm(false);
-      fallbackTimer = setTimeout(function(){ playSegment(idx + 1, token, forceLocalFallback); }, pause);
+      // ⭐ 关键修复：下一段必须传 false，恢复用户设置的原声线，绝不把临时回退传给后续段落
+      fallbackTimer = setTimeout(function(){ playSegment(idx + 1, token, false); }, pause);
     };
-    utter.onerror = function(){
+    utter.onerror = function(ev){
       if (token !== playToken) return;
-      if (!forceLocalFallback && v && !v.localService) {
-        fallbackTimer = setTimeout(function(){ playSegment(idx, token, true); }, 80);
+      var errCode = ev && ev.error;
+      // cancel/interrupted 通常是手动切换引起，不降级
+      if (errCode === 'canceled' || errCode === 'interrupted') return;
+      if (!isRetryLocal && v && !v.localService) {
+        // 仅对当前失败片段临时用本地语音重读一次
+        fallbackTimer = setTimeout(function(){ playSegment(idx, token, true); }, 100);
         return;
       }
-      fallbackTimer = setTimeout(function(){ playSegment(idx + 1, token, forceLocalFallback); }, 350);
+      fallbackTimer = setTimeout(function(){ playSegment(idx + 1, token, false); }, 350);
     };
     window.speechSynthesis.speak(utter);
 }
@@ -1208,11 +1287,13 @@ function playFrom(idx) {
     var wasActive = !!(window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending || window.speechSynthesis.paused));
     stopPlayback();
     if (!segments.length) return;
+    if (!sortedVoices.length) populateVoiceSelectors();
     isPlaying = true;
     btnPlay.textContent = '⏸ 暂停';
     var tk = ++playToken;
+    // cancel 后给浏览器 TTS 引擎留足 120ms 清理缓冲，防止首句被误判 interrupted
     if (wasActive) {
-        fallbackTimer = setTimeout(function(){ playSegment(idx, tk, false); }, 60);
+        fallbackTimer = setTimeout(function(){ playSegment(idx, tk, false); }, 120);
     } else {
         playSegment(idx, tk, false);
     }
@@ -1233,16 +1314,18 @@ function playFrom(idx) {
   speedSel.addEventListener('change', function(){ if (isPlaying) playFrom(curIdx); });
 
   hostVoiceSel.addEventListener('change', function(){
-    savePref('ms_host_voice', hostVoiceSel.value);
-    if (DATA.syncCanvasUserVoice) {
-      savePref('ms_canvas_user_voice', hostVoiceSel.value);
-    }
+    curHostChoice = hostVoiceSel.value;
+    savePref('ms_host_voice', curHostChoice);
+    if (DATA.syncCanvasUserVoice) savePref('ms_canvas_user_voice', curHostChoice);
     if (isPlaying) playFrom(curIdx);
   });
   masterVoiceSel.addEventListener('change', function(){
-    savePref('ms_master_voice', masterVoiceSel.value);
+    curMasterChoice = masterVoiceSel.value;
+    savePref('ms_master_voice', curMasterChoice);
     if (isPlaying) playFrom(curIdx);
   });
+
+  window.addEventListener('pagehide', stopPlayback);
 
   populateVoiceSelectors();
   if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
@@ -1558,6 +1641,15 @@ function isOriginalAudioSelected() {
         if (activeFormat === 'audio') {
             const parsedJson = extractJsonPayload(raw);
             if (parsedJson && Array.isArray(parsedJson.segments) && parsedJson.segments.length > 0) {
+                try {
+                    const doc = els.stageFrame && els.stageFrame.contentDocument;
+                    const hostEl = doc && doc.getElementById('hostVoiceSel');
+                    const masterEl = doc && doc.getElementById('masterVoiceSel');
+                    const hVal = (hostEl && hostEl.value) || localStorage.getItem('ms_host_voice') || '';
+                    const mVal = (masterEl && masterEl.value) || localStorage.getItem('ms_master_voice') || '';
+                    if (hVal && !parsedJson.defaultHostVoice) parsedJson.defaultHostVoice = hVal;
+                    if (mVal && !parsedJson.defaultMasterVoice) parsedJson.defaultMasterVoice = mVal;
+                } catch (e) {}
                 return { html: buildAudioPlayerHtml(parsedJson, currentCtx), json: parsedJson };
             }
             const htmlDoc = extractHtmlDocument(raw);
@@ -1568,12 +1660,30 @@ function isOriginalAudioSelected() {
         return { html: injectDarkScrollbarPatch(htmlDoc, activeFormat), json: null };
     }
 
+    function stopStageFrameSpeech() {
+        try {
+            if (!els.stageFrame) return;
+            const win = els.stageFrame.contentWindow;
+            if (win && win.speechSynthesis &&
+                (win.speechSynthesis.speaking || win.speechSynthesis.pending || win.speechSynthesis.paused)) {
+                win.speechSynthesis.cancel();
+            }
+        } catch (e) {}
+        try {
+            if (els.stageFrame && els.stageFrame.hasAttribute('srcdoc') && window.speechSynthesis &&
+                (window.speechSynthesis.speaking || window.speechSynthesis.pending || window.speechSynthesis.paused)) {
+                window.speechSynthesis.cancel();
+            }
+        } catch (e) {}
+    }
+
     function renderStagePreview() {
         const raw = els.codeInput.value.trim();
         els.draftLen.textContent = raw.length.toLocaleString('en-US') + ' 字';
         nodeDraftCache.set(getCacheKey(activeFormat), raw);
 
         if (!raw) {
+            stopStageFrameSpeech(); // ⬅️ 加在这里：清空预览卸载前先停掉语音
             els.stageFrame.classList.remove('is-visible');
             els.stageFrame.removeAttribute('srcdoc');
             els.stageEmpty.style.display = 'flex';
@@ -1585,6 +1695,7 @@ function isOriginalAudioSelected() {
         els.exportJsonBtn.style.display = (activeFormat === 'audio' && built.json) ? 'inline-flex' : 'none';
 
         if (!built.html) {
+            stopStageFrameSpeech(); // ⬅️ 加在这里：隐藏无效预览前先停掉语音
             els.stageFrame.classList.remove('is-visible');
             els.stageEmpty.style.display = 'flex';
             els.emptyTitle.textContent = activeFormat === 'audio'
@@ -1594,6 +1705,7 @@ function isOriginalAudioSelected() {
             return;
         }
 
+        stopStageFrameSpeech(); // ⬅️ 加在这里：重载新的 srcdoc 前先停掉旧页面语音
         els.stageEmpty.style.display = 'none';
         els.stageFrame.classList.add('is-visible');
         els.stageFrame.srcdoc = built.html;
@@ -1834,6 +1946,7 @@ function isOriginalAudioSelected() {
                 delete els.codeInput.dataset.autoOriginal;
             }
             if (els.stageFrame) {
+                stopStageFrameSpeech(); // ⬅️ 加在这里
                 els.stageFrame.classList.remove('is-visible');
                 els.stageFrame.srcdoc = '';
                 els.stageFrame.removeAttribute('srcdoc');
@@ -1940,6 +2053,7 @@ function isOriginalAudioSelected() {
             overlayEl.classList.remove('is-open');
             if (els.codeInput) els.codeInput.value = '';
             if (els.stageFrame) {
+                stopStageFrameSpeech(); // ⬅️ 加在这里
                 els.stageFrame.classList.remove('is-visible');
                 els.stageFrame.srcdoc = '';
                 els.stageFrame.removeAttribute('srcdoc'); // 关闭时卸载音频/动画播放
