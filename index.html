@@ -576,13 +576,49 @@
     }
 
     // 获取某个目录下的所有 .html 文件
+    
+    // 获取某个目录下的所有 .html 文件
+    // 改为通过 Cloudflare Pages Functions 服务端代理请求 GitHub
     async function fetchDirFiles(dir) {
-      const url = `https://api.github.com/repos/${REPO}/contents/${dir}?ref=${BRANCH}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`目录 ${dir} 加载失败 (${res.status})`);
+      const url = `/api/github/contents/${encodeURIComponent(dir)}`;
+    
+      const res = await fetch(url, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+    
+      if (!res.ok) {
+        let detail = '';
+    
+        try {
+          const errorData = await res.json();
+          detail = errorData.detail || errorData.message || '';
+        } catch (_) {
+          detail = await res.text().catch(() => '');
+        }
+    
+        throw new Error(
+          `目录 ${dir} 加载失败 (${res.status})` +
+          (detail ? `：${detail}` : '')
+        );
+      }
+    
       const data = await res.json();
-      return data.filter(item => item.type === 'file' && /\.html$/i.test(item.name));
+    
+      if (!Array.isArray(data)) {
+        throw new Error(`目录 ${dir} 返回的数据格式异常`);
+      }
+    
+      return data.filter(item =>
+        item &&
+        item.type === 'file' &&
+        /\.html$/i.test(item.name)
+      );
     }
+
 
     function isOnlyHotTopics() {
       const user = window.__TRADE_AGENT_USER__ || {};
