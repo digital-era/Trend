@@ -1201,6 +1201,9 @@
   }
 
 var activeUtterance = null;
+var lastCancelAt = 0;
+var needVoiceRefresh = false;
+
 function stopPlayback() {
     playToken++;
     isPlaying = false;
@@ -1210,12 +1213,17 @@ function stopPlayback() {
     try {
         if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending || window.speechSynthesis.paused)) {
             window.speechSynthesis.cancel();
+            lastCancelAt = Date.now(); // ⭐ 记录真实 cancel 时间
         }
     } catch(e){}
     duckBgm(false);
+    if (needVoiceRefresh) {
+        needVoiceRefresh = false;
+        populateVoiceSelectors();
+    }
 }
 
-function playSegment(idx, token, isRetryLocal) {
+function playSegment(idx, token, retryStage) {
     if (token !== playToken) return;
     if (idx >= segments.length) {
         stopPlayback();
@@ -1223,6 +1231,7 @@ function playSegment(idx, token, isRetryLocal) {
         updateHighlight();
         return;
     }
+    retryStage = retryStage || 0;
     curIdx = idx;
     updateHighlight();
     ensureBgm();
@@ -1236,13 +1245,13 @@ function playSegment(idx, token, isRetryLocal) {
     var pause = Math.max(180, Math.min(2000, Number(seg.pauseMs) || 350));
 
     if (!window.speechSynthesis || !text) {
-      fallbackTimer = setTimeout(function(){ playSegment(idx + 1, token, false); }, Math.max(1500, text.length * 160));
+      fallbackTimer = setTimeout(function(){ playSegment(idx + 1, token, 0); }, Math.max(1500, text.length * 160));
       return;
     }
 
     if (!sortedVoices.length) populateVoiceSelectors();
     var v = null;
-    if (isRetryLocal) {
+    if (retryStage >= 2) {
       var preferZh = /[\u4e00-\u9fff]/.test(text);
       v = sortedVoices.find(function(item){
         return item.localService && voiceMatchesLang(item, preferZh);
@@ -1265,37 +1274,41 @@ function playSegment(idx, token, isRetryLocal) {
     utter.onend = function(){
       if (token !== playToken) return;
       duckBgm(false);
-      // ⭐ 关键修复：下一段必须传 false，恢复用户设置的原声线，绝不把临时回退传给后续段落
-      fallbackTimer = setTimeout(function(){ playSegment(idx + 1, token, false); }, pause);
+      fallbackTimer = setTimeout(function(){ playSegment(idx + 1, token, 0); }, pause);
     };
     utter.onerror = function(ev){
       if (token !== playToken) return;
       var errCode = ev && ev.error;
-      // cancel/interrupted 通常是手动切换引起，不降级
       if (errCode === 'canceled' || errCode === 'interrupted') return;
-      if (!isRetryLocal && v && !v.localService) {
-        // 仅对当前失败片段临时用本地语音重读一次
-        fallbackTimer = setTimeout(function(){ playSegment(idx, token, true); }, 100);
+      // ⭐ 第 1 次失败先延迟 250ms 用原声线重读，绝不直接换声音
+      if (retryStage === 0 && v) {
+        fallbackTimer = setTimeout(function(){ playSegment(idx, token, 1); }, 250);
         return;
       }
-      fallbackTimer = setTimeout(function(){ playSegment(idx + 1, token, false); }, 350);
+      // 同一段原声线连续失败两次，才仅对当前段临时本地兜底
+      if (retryStage === 1 && v && !v.localService) {
+        fallbackTimer = setTimeout(function(){ playSegment(idx, token, 2); }, 100);
+        return;
+      }
+      fallbackTimer = setTimeout(function(){ playSegment(idx + 1, token, 0); }, 350);
     };
     window.speechSynthesis.speak(utter);
 }
 
 function playFrom(idx) {
-    var wasActive = !!(window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending || window.speechSynthesis.paused));
     stopPlayback();
     if (!segments.length) return;
     if (!sortedVoices.length) populateVoiceSelectors();
     isPlaying = true;
     btnPlay.textContent = '⏸ 暂停';
     var tk = ++playToken;
-    // cancel 后给浏览器 TTS 引擎留足 120ms 清理缓冲，防止首句被误判 interrupted
-    if (wasActive) {
-        fallbackTimer = setTimeout(function(){ playSegment(idx, tk, false); }, 120);
+    // ⭐ 无论单点还是连续快速点击，距上次 cancel() 不足 180ms 一律补足冷却时间
+    var elapsed = Date.now() - lastCancelAt;
+    var waitMs = (lastCancelAt > 0 && elapsed < 180) ? (180 - elapsed) : 0;
+    if (waitMs > 0) {
+        fallbackTimer = setTimeout(function(){ playSegment(idx, tk, 0); }, waitMs);
     } else {
-        playSegment(idx, tk, false);
+        playSegment(idx, tk, 0);
     }
 }
 
@@ -1328,10 +1341,23 @@ function playFrom(idx) {
   window.addEventListener('pagehide', stopPlayback);
 
   populateVoiceSelectors();
-  if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
-    window.speechSynthesis.onvoiceschanged = populateVoiceSelectors;
-  }
-  updateHighlight();
+  if (window.speechSynthesis) {
+    var onVoicesUpdate = function() {
+      if (isPlaying && masterVoiceSel.options.length > 0) {
+        needVoiceRefresh = true; // 播放期间不重绘下拉框，防止声线中途跳变
+        return;
+      }
+      needVoiceRefresh = false;
+      populateVoiceSelectors();
+    };
+    if (typeof window.speechSynthesis.addEventListener === 'function') {
+      window.speechSynthesis.addEventListener('voiceschanged', onVoicesUpdate);
+    } else if (window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = onVoicesUpdate;
+    }
+  } 
+
+  updateHighlight();  
 
   // 星辰波形画布动画
   var canvas = document.getElementById('waveCanvas');
