@@ -452,6 +452,125 @@
         return '';
     }
 
+    function buildVideoSeekableFixScript() {
+        return '<script>(function(){'
+            + 'if(window.__msVideoSeekPatch)return;window.__msVideoSeekPatch=true;'
+            + 'var OrigMR=window.MediaRecorder;'
+            + 'var lastDurMs=0;'
+            + 'var blobUrlMap=new Map();'
+            + 'if(OrigMR){'
+            + '  var PatchedMR=function(stream,opts){'
+            + '    var mr=opts?new OrigMR(stream,opts):new OrigMR(stream);'
+            + '    var origStart=mr.start.bind(mr),origStop=mr.stop.bind(mr);'
+            + '    var t0=0;'
+            + '    mr.start=function(){t0=performance.now();return origStart();};'
+            + '    mr.stop=function(){if(t0)lastDurMs=Math.max(1000,performance.now()-t0);return origStop();};'
+            + '    mr.addEventListener("stop",function(){if(t0)lastDurMs=Math.max(1000,performance.now()-t0);});'
+            + '    return mr;'
+            + '  };'
+            + '  PatchedMR.prototype=OrigMR.prototype;'
+            + '  PatchedMR.isTypeSupported=OrigMR.isTypeSupported?OrigMR.isTypeSupported.bind(OrigMR):function(){return false;};'
+            + '  window.MediaRecorder=PatchedMR;'
+            + '}'
+            + 'var origCreateObj=URL.createObjectURL.bind(URL);'
+            + 'var origRevokeObj=URL.revokeObjectURL.bind(URL);'
+            + 'URL.createObjectURL=function(obj){'
+            + '  var u=origCreateObj(obj);'
+            + '  if(obj&&obj instanceof Blob&&/webm/i.test(obj.type||"")){blobUrlMap.set(u,obj);}'
+            + '  return u;'
+            + '};'
+            + 'URL.revokeObjectURL=function(u){'
+            + '  setTimeout(function(){blobUrlMap.delete(u);},6000);'
+            + '  return origRevokeObj(u);'
+            + '};'
+            + 'function readVint(b,p,keep){'
+            + '  if(p>=b.length)return null;'
+            + '  var f=b[p],len=1,m=0x80;'
+            + '  while(len<=8&&!(f&m)){m>>=1;len++;}'
+            + '  if(len>8||p+len>b.length)return null;'
+            + '  var v=keep?f:(f&(m-1)),all1=true;'
+            + '  if(!keep&&v!==(m-1))all1=false;'
+            + '  for(var i=1;i<len;i++){if(!keep&&b[p+i]!==0xff)all1=false;v=v*256+b[p+i];}'
+            + '  return{len:len,val:(!keep&&all1)?-1:v};'
+            + '}'
+            + 'function writeUint64Vint(n){'
+            + '  var out=new Uint8Array(8);out[0]=0x01;'
+            + '  var v=n;for(var i=7;i>=1;i--){out[i]=v&0xff;v=Math.floor(v/256);}'
+            + '  return out;'
+            + '}'
+            + 'function fixWebmDuration(blob,durMs){'
+            + '  return blob.arrayBuffer().then(function(ab){'
+            + '    try{'
+            + '      var b=new Uint8Array(ab);'
+            + '      var ebmlId=readVint(b,0,true);if(!ebmlId||ebmlId.val!==0x1a45dfa3)return blob;'
+            + '      var ebmlSz=readVint(b,ebmlId.len,false);if(!ebmlSz||ebmlSz.val<0)return blob;'
+            + '      var p=ebmlId.len+ebmlSz.len+ebmlSz.val;'
+            + '      var segId=readVint(b,p,true);if(!segId||segId.val!==0x18538067)return blob;'
+            + '      var segSz=readVint(b,p+segId.len,false);if(!segSz)return blob;'
+            + '      var segBodyStart=p+segId.len+segSz.len;'
+            + '      var segBodyEnd=(segSz.val<0)?b.length:Math.min(b.length,segBodyStart+segSz.val);'
+            + '      var c=segBodyStart,infoStart=-1,infoSzStart=0,infoSzLen=0,infoBodyStart=0,infoBodyEnd=0,hasSeekHead=false;'
+            + '      while(c<segBodyEnd){'
+            + '        var id=readVint(b,c,true);if(!id)break;'
+            + '        var sz=readVint(b,c+id.len,false);if(!sz)break;'
+            + '        var bStart=c+id.len+sz.len;'
+            + '        var bEnd=(sz.val<0)?segBodyEnd:Math.min(segBodyEnd,bStart+sz.val);'
+            + '        if(id.val===0x114d9b74)hasSeekHead=true;'
+            + '        if(id.val===0x1549a966){infoStart=c;infoSzStart=c+id.len;infoSzLen=sz.len;infoBodyStart=bStart;infoBodyEnd=bEnd;break;}'
+            + '        if(sz.val<0)break;c=bEnd;'
+            + '      }'
+            + '      if(infoStart<0)return blob;'
+            + '      var scale=1000000,durPos=-1,durSz=0,ic=infoBodyStart;'
+            + '      while(ic<infoBodyEnd){'
+            + '        var iid=readVint(b,ic,true);if(!iid)break;'
+            + '        var isz=readVint(b,ic+iid.len,false);if(!isz||isz.val<0)break;'
+            + '        var ib=ic+iid.len+isz.len;'
+            + '        if(iid.val===0x2ad7b1&&isz.val<=8){var sv=0;for(var k=0;k<isz.val;k++)sv=sv*256+b[ib+k];if(sv>0)scale=sv;}'
+            + '        if(iid.val===0x4489){durPos=ib;durSz=isz.val;}'
+            + '        ic=ib+isz.val;'
+            + '      }'
+            + '      var ticks=(durMs*1000000)/scale;'
+            + '      if(durPos>=0&&(durSz===4||durSz===8)){'
+            + '        var dv=new DataView(ab);'
+            + '        var cur=(durSz===8)?dv.getFloat64(durPos,false):dv.getFloat32(durPos,false);'
+            + '        if(cur>0&&isFinite(cur))return blob;'
+            + '        if(durSz===8)dv.setFloat64(durPos,ticks,false);else dv.setFloat32(durPos,ticks,false);'
+            + '        return new Blob([ab],{type:blob.type||"video/webm"});'
+            + '      }'
+            + '      if(hasSeekHead)return blob;'
+            + '      var durElem=new Uint8Array(11);durElem[0]=0x44;durElem[1]=0x89;durElem[2]=0x88;'
+            + '      new DataView(durElem.buffer).setFloat64(3,ticks,false);'
+            + '      var oldInfoLen=infoBodyEnd-infoBodyStart;'
+            + '      var newInfoVint=writeUint64Vint(oldInfoLen+11);'
+            + '      var delta=11+(8-infoSzLen);'
+            + '      if(segSz.val>=0){'
+            + '        if(segSz.len!==8)return blob;'
+            + '        var newSegVint=writeUint64Vint(segSz.val+delta);'
+            + '        b.set(newSegVint,p+segId.len);'
+            + '      }'
+            + '      return new Blob([b.subarray(0,infoSzStart),newInfoVint,b.subarray(infoBodyStart,infoBodyEnd),durElem,b.subarray(infoBodyEnd)],{type:blob.type||"video/webm"});'
+            + '    }catch(e){return blob;}'
+            + '  });'
+            + '}'
+            + 'var origClick=HTMLAnchorElement.prototype.click;'
+            + 'HTMLAnchorElement.prototype.click=function(){'
+            + '  var a=this,href=a.getAttribute("href")||"";'
+            + '  if(a.download&&blobUrlMap.has(href)&&!a.__msFixed){'
+            + '    var rawBlob=blobUrlMap.get(href);'
+            + '    var dur=lastDurMs||1000;'
+            + '    fixWebmDuration(rawBlob,dur).then(function(fixedBlob){'
+            + '      var fixedUrl=origCreateObj(fixedBlob);'
+            + '      a.__msFixed=true;a.href=fixedUrl;'
+            + '      origClick.call(a);'
+            + '      setTimeout(function(){try{origRevokeObj(fixedUrl);}catch(_){}},5000);'
+            + '    });'
+            + '    return;'
+            + '  }'
+            + '  return origClick.apply(a,arguments);'
+            + '};'
+            + '})();<\/script>';
+    }
+
     function injectDarkScrollbarPatch(htmlStr, format) {
         let html = String(htmlStr || '');
         if (!html) return '';
@@ -468,14 +587,24 @@
             + '::-webkit-scrollbar-thumb:hover{background:rgba(0,229,255,.55);}'
             + '</style>';
         if (/<\/head>/i.test(html)) {
-            return html.replace(/<\/head>/i, patch + '</head>');
+            html = html.replace(/<\/head>/i, patch + '</head>');
+        } else if (/<body[^>]*>/i.test(html)) {
+            html = html.replace(/<body([^>]*)>/i, patch + '<body$1>');
+        } else {
+            html = patch + html;
         }
-        if (/<body[^>]*>/i.test(html)) {
-            return html.replace(/<body([^>]*)>/i, patch + '<body$1>');
-        }
-        return patch + html;
-    }
 
+        if (format === 'video') {
+            const videoFix = buildVideoSeekableFixScript();
+            if (/<head[^>]*>/i.test(html)) {
+                html = html.replace(/<head([^>]*)>/i, '<head$1>' + videoFix);
+            } else {
+                html = videoFix + html;
+            }
+        }
+        return html;
+    }
+    
     function extractJsonPayload(rawInput) {
         let text = String(rawInput || '').trim();
         if (!text) return null;
@@ -494,11 +623,34 @@
     // 原文朗读：文本清洗与切片 + 自动生成播放器剧本 JSON
     // --------------------------------------------------------
     function cleanTextForMiaoStarTTS(rawText) {
-        return String(rawText || '')
+        let s = String(rawText || '').replace(/\r\n?/g, '\n');
+        // 若存在全局源头净化工具，先走一遍（清理 favicon / 来源+2 / 纯域名引用块）
+        if (window.NorthStarTextUtils && typeof window.NorthStarTextUtils.sanitizeRawMarkdown === 'function') {
+            s = window.NorthStarTextUtils.sanitizeRawMarkdown(s);
+        }
+
+        const isImgOrFav = (u) => {
+            const url = String(u || '').trim().replace(/\\&/g, '&');
+            return /^data:image\//i.test(url)
+                || /^https?:\/\/(?:www\.)?google\.com\/s2\/favicons/i.test(url)
+                || /\.(?:png|jpe?g|webp|gif|avif|bmp|svg)(?:[?#].*)?$/i.test(url)
+                || /^https?:\/\/images\.openai\.com\/static-rsc/i.test(url)
+                || /[?&]purpose=(?:inline|fullsize)\b/i.test(url);
+        };
+
+        return s
+            .replace(/<svg\b[\s\S]*?<\/svg>/gi, ' ')
+            .replace(/<img\b[^>]*>/gi, ' ')
             .replace(/```[\s\S]*?```/g, ' ')
             .replace(/\$\$[\s\S]*?\$\$/g, ' ')
-            .replace(/\$[^$\n]+\$/g, ' ')
-            .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+            .replace(/\$(?!\s)[^\s$\n\u4e00-\u9fff，。；：、](?:[^$\n\u4e00-\u9fff，。；：、]{0,78}[^\s$\n\u4e00-\u9fff，。；：、])?\$(?![\dA-Za-z])/g, ' ')
+            // 兼容 URL 含一层圆括号的 Markdown 图片，整块删除
+            .replace(/!\[[^\]]*\]\((?:[^\s()<>]+|\([^\s()<>]*\))+\)/g, ' ')
+            // 兜底：无 '!' 的图片/小图标超链接整段删除，不读背后标题；普通超链接仅留文字
+            .replace(/\[([^\]]*)\]\(((?:https?:\/\/|data:image\/)(?:[^\s()<>]+|\([^\s()<>]*\))+)\)/gi, (_, txt, url) => {
+                if (isImgOrFav(url)) return ' ';
+                return txt || ' ';
+            })
             .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
             .replace(/`([^`]+)`/g, '$1')
             .replace(/\|/g, '，')
@@ -908,10 +1060,10 @@
             '3. **中英文排版安全铁律**：',
             '   - 必须内置 `wrapText(ctx, text, x, y, maxWidth, lineHeight)` 自动换行工具，所有主标题、要点与底部电影级字幕条**绝不能超出画布左右边界或互相遮挡**；',
             '   - 视觉延续深空黑金+极光青（`#0b111e`、`#c5a059`、`#00E5FF`、`#e7e9ea`），背景有优雅缓慢流动的星尘粒子与高光暗角；',
-            '4. **Web Audio 程序化配乐 + 一键导出真实视频**：',
+            '4. **Web Audio 程序化配乐 + 一键导出可拖动视频**：',
             '   - 用 Web Audio API 合成柔和空灵的环境和弦（`AudioContext` + `OscillatorNode` + 低通滤波），并同时接到 `ctx.destination` 与 `MediaStreamAudioDestinationNode`；',
             '   - 底部悬浮极简控制条：**播放/暂停、时间轴滑块、时间码 (`00:12 / 00:' + totalSec + '`)、全屏按钮、以及「🎬 导出视频」按钮**；',
-            '   - 「🎬 导出视频」按钮逻辑：从 `t=0` 重新播放，通过 `stage.captureStream(30)` 合并音频流喂给 `MediaRecorder`（优先检测支持 `video/mp4` 否则 `video/webm;codecs=vp9,opus`），播放至 `' + totalSec + 's` 自动结束并触发下载视频文件；',
+            '   - 「🎬 导出视频」铁律：必须按 `["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"]` 顺序通过 `MediaRecorder.isTypeSupported` 选择格式（**优先原生 MP4**，下载文件名后缀随 MIME 自动用 `.mp4` 或 `.webm`）；从 `t=0` 重新播放，调用 `recorder.start()` 时**严禁传 `timeslice` 分片参数**，播至 `' + totalSec + 's` 自动 `recorder.stop()` 并在 `onstop` 生成完整文件下载；',
             '5. **零外部依赖 · 无报错**：禁止引用外部字体/图片/CDN，所有变量与函数完整闭合，直接输出纯正 HTML 代码（`<!DOCTYPE html>` 开头，`</html>` 结尾），不要额外解释。'
         ].join('\n');
     }
