@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="壁仞科技 06082.HK 产品服务深度研究：壁砺GPGPU系统架构、BOM成本构成、国产化供应链依赖、BR20X/BR30X演进路标、同业竞争力及近30日产品动态分析">
+<title>壁仞科技（06082.HK）产品服务分析_2026-12-22</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: {
+    colors: {
+      primary: {
+        50:'hsl(20,90%,96%)',100:'hsl(20,90%,90%)',
+        200:'hsl(20,90%,80%)',300:'hsl(20,90%,65%)',
+        400:'hsl(20,90%,55%)',500:'hsl(20,90%,45%)',
+        600:'hsl(20,90%,38%)',700:'hsl(20,90%,30%)',
+        800:'hsl(20,90%,22%)',900:'hsl(20,90%,15%)'
+      },
+      accent: {
+        50:'hsl(30,85%,96%)',100:'hsl(30,85%,90%)',
+        200:'hsl(30,85%,80%)',300:'hsl(30,85%,65%)',
+        400:'hsl(30,85%,55%)',500:'hsl(30,85%,45%)',
+        600:'hsl(30,85%,38%)',700:'hsl(30,85%,30%)',
+        800:'hsl(30,85%,22%)',900:'hsl(30,85%,15%)'
+      }
+    }
+  }}
+};
+</script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+#progressBar{transition:width .1s ease-out}
+.card-interactive{transition:all .3s cubic-bezier(.4,0,.2,1)}
+.card-interactive:hover{transform:translateY(-4px);box-shadow:0 20px 25px -5px rgb(0 0 0/.1),0 8px 10px -6px rgb(0 0 0/.1)}
+.dark .card-interactive:hover{box-shadow:0 20px 25px -5px rgb(0 0 0/.4)}
+.impact-bar{height:8px;border-radius:5px;background:linear-gradient(90deg,#f97316,#ea580c)}
+.bar-blue{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.bar-green{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.bar-purple{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.bar-amber{background:linear-gradient(90deg,#d97706,#fbbf24)}
+.dark .border-gray-200{border-color:#374151}
+.dark table{color:#e5e7eb}
+.dark th,.dark td{border-color:#4b5563}
+.dark .text-gray-600{color:#cbd5e1}
+.dark .text-gray-500{color:#aebaca}
+.dark .text-gray-700{color:#e2e8f0}
+.dark .bg-gray-50{background-color:#111827}
+.dark .bg-white{background-color:#1f2937}
+.badge-major-positive{background:#15803d;color:white}
+.badge-mild-positive{background:#16a34a;color:white}
+.badge-neutral{background:#64748b;color:white}
+.badge-short-pressure{background:#d97706;color:white}
+.badge-major-negative{background:#dc2626;color:white}
+.section-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ea580c;font-weight:700}
+.architecture-node{border:1px solid #d1d5db;border-radius:10px;padding:13px;text-align:center;background:#fff}
+.dark .architecture-node{background:#1f2937;border-color:#4b5563}
+.architecture-arrow{text-align:center;color:#f97316;font-size:22px;font-weight:bold}
+.source-link{color:#ea580c;text-decoration:underline;text-underline-offset:3px}
+.source-link:hover{color:#c2410c}
+table th{white-space:nowrap}
+table td{vertical-align:top;line-height:1.65}
+.timeline-line{border-left:2px solid #f97316;padding-left:22px}
+.timeline-dot{width:12px;height:12px;background:#f97316;border-radius:50%;position:absolute;left:-7px;top:5px}
+@media print{
+ nav,#progressBar,#mobileMenuBtn,.no-print{display:none!important}
+ main{padding-top:0!important}
+ .card-interactive{break-inside:avoid}
+}
+</style>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+<div id="progressBar" class="fixed top-0 left-0 h-1 bg-primary-500 z-50" style="width:0%"></div>
+
+<nav class="fixed top-0 left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 z-40">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center gap-2">
+<div class="bg-primary-600 text-white rounded-lg p-2 font-black text-sm">BIREN</div>
+<span class="font-bold text-base md:text-lg">壁仞科技 <span class="text-primary-500">06082.HK</span></span>
+</div>
+<div class="hidden xl:flex items-center space-x-5 text-sm font-medium">
+<a href="#overview" class="hover:text-primary-500">总览</a>
+<a href="#architecture" class="hover:text-primary-500">系统架构</a>
+<a href="#bom" class="hover:text-primary-500">BOM构成</a>
+<a href="#supplychain" class="hover:text-primary-500">供应链</a>
+<a href="#roadmap" class="hover:text-primary-500">演进路标</a>
+<a href="#competitiveness" class="hover:text-primary-500">竞争力</a>
+<a href="#latest" class="hover:text-primary-500">最新动态</a>
+</div>
+<div class="flex items-center gap-2">
+<button onclick="toggleDarkMode()" aria-label="切换暗色模式" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+<i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+<i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+</button>
+<button id="mobileMenuBtn" class="xl:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="打开菜单">
+<i data-lucide="menu" class="w-5 h-5"></i>
+</button>
+</div>
+</div>
+</div>
+<div id="mobileMenu" class="hidden xl:hidden border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
+<div class="px-4 py-3 grid grid-cols-2 gap-3 text-sm">
+<a href="#overview">总览</a>
+<a href="#architecture">系统架构</a>
+<a href="#bom">BOM构成</a>
+<a href="#supplychain">供应链</a>
+<a href="#roadmap">演进路标</a>
+<a href="#competitiveness">竞争力</a>
+<a href="#latest">最新动态</a>
+</div>
+</div>
+</nav>
+
+<main class="pt-24 pb-16">
+
+<!-- HERO -->
+<section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="flex flex-wrap gap-2 items-center mb-5">
+<span class="px-3 py-1 rounded-full bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-200 text-xs font-bold">HKEX: 06082</span>
+<span class="px-3 py-1 rounded-full bg-accent-100 text-accent-800 dark:bg-accent-900 dark:text-accent-200 text-xs">半导体 · 国产通用GPU / 智算集群</span>
+<span class="px-3 py-1 rounded-full bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs">近30日 · 截至 2026-12-22</span>
+</div>
+
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
+壁仞科技 <span class="text-primary-600 dark:text-primary-400">Biren Technology</span>
+</h1>
+
+<p class="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-5">
+以“Chiplet通用GPU + 光互连超节点 + BIRENSUPA软件栈”打造全栈国产智算底座
+</p>
+
+<p class="text-base md:text-lg text-gray-600 dark:text-gray-300 leading-8 max-w-5xl mb-8">
+壁仞科技主打基于自主原创“壁立仞”Chiplet架构的“壁砺™”系列通用GPU加速卡（BR106/BR110/BR166及新一代BR20X）、“光跃”光互连超节点集群与BIRENSUPA™计算软件平台。产品核心定位为大模型训练与推理一体化的国产算力基础设施，当前BR106/166处于规模放量成长期，新一代旗舰BR20X已点亮送测且开箱性能对标英伟达H200。
+</p>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="activity" class="w-4 h-4"></i>产品生命周期阶段
+</div>
+<div class="text-2xl font-bold text-primary-600 dark:text-primary-400">成长期</div>
+<p class="text-xs text-gray-500 mt-2">首代BR106/166放量交付（26H1收入暴增20倍），二代BR20X处于送测导入期</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="shield-check" class="w-4 h-4"></i>核心技术壁垒
+</div>
+<div class="text-2xl font-bold text-green-600">高</div>
+<p class="text-xs text-gray-500 mt-2">1,006项授权专利、原创Chiplet双芯互连与2,048卡光交换超节点方案</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="network" class="w-4 h-4"></i>供应链自主可控
+</div>
+<div class="text-2xl font-bold text-amber-600">中高</div>
+<p class="text-xs text-gray-500 mt-2">已全面转产国内晶圆与2.5D封测链，但先进节点良率与国产HBM仍紧平衡</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="trending-up" class="w-4 h-4"></i>近30日消息面基调
+</div>
+<div class="text-2xl font-bold text-green-600">偏多</div>
+<p class="text-xs text-gray-500 mt-2">BR20X送测表现超预期、恒科指数纳入生效、宝兰德认证落地，仅美法案略扰动情绪</p>
+</div>
+</div>
+
+<div class="grid md:grid-cols-3 gap-4">
+<div class="bg-primary-900 text-white rounded-xl p-5">
+<div class="text-xs text-orange-200 mb-2">2026 H1 · 中期报告（2026-08-28）</div>
+<div class="text-3xl font-extrabold">¥11.68亿</div>
+<div class="text-sm text-orange-100 mt-2">智能计算解决方案收入，占总营收94.50%，同比暴增1,909%</div>
+</div>
+<div class="bg-gray-900 text-white rounded-xl p-5">
+<div class="text-xs text-gray-300 mb-2">2026 H1 · 生态变现里程碑</div>
+<div class="text-3xl font-extrabold">¥6,517万</div>
+<div class="text-sm text-gray-300 mt-2">BIRENSUPA软件平台首次录得独立商业化营收（占总收入5.27%）</div>
+</div>
+<div class="bg-accent-700 text-white rounded-xl p-5">
+<div class="text-xs text-amber-100 mb-2">新一代旗舰 BR20X · 2026-12-17披露</div>
+<div class="text-3xl font-extrabold">144GB HBM3E</div>
+<div class="text-sm text-amber-100 mt-2">原生FP8/FP4 + BLink™ 2.0超900GB/s互连（1024卡），对标H200</div>
+</div>
+</div>
+
+<p class="text-xs text-gray-500 mt-4">
+数据来源：壁仞科技2025年报（2026-03-30）、2026年中期报告（2026-08-28）、CFM闪存市场（2026-12-17）。
+</p>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="mb-6">
+<div class="section-label mb-2">01 / SYSTEM ARCHITECTURE</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3">
+<i data-lucide="layers" class="w-7 h-7 text-primary-500"></i>
+一、系统架构深度解析
+</h2>
+<p class="text-sm text-gray-500 mt-2">核心逻辑：多模态大模型需求 → 自研GPGPU芯片与Chiplet架构 → BLink™/光互连超节点 → BIRENSUPA软件调度 → 集群商用交付</p>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-5">壁仞科技“芯片—协议—超节点—软件栈”全栈系统架构</h3>
+
+<div class="grid md:grid-cols-3 gap-3">
+<div class="architecture-node">
+<i data-lucide="cloud" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>头部云厂与大模型客户</strong>
+<p class="text-xs text-gray-500 mt-2">互联网CSP（2026H1完成准入）、AI大模型公司（DeepSeek/Qwen/阶跃星辰适配）</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="server" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>运营商与国家级智算</strong>
+<p class="text-xs text-gray-500 mt-2">三大电信运营商、上海仪电、京津冀智算集群、昆仑领奕智算中心</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="building-2" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>政企与行业算力用户</strong>
+<p class="text-xs text-gray-500 mt-2">金融科技、能源电力、工业制造、航空航天及高校科研院所</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="rounded-xl bg-gray-900 text-white p-5 text-center">
+<div class="text-xs tracking-widest text-orange-300 mb-2">SOFTWARE &amp; ORCHESTRATION LAYER</div>
+<div class="text-xl font-bold">BIRENSUPA™ 计算软件平台（自研全栈生态）</div>
+<p class="text-sm text-gray-200 mt-2">底层驱动、B-CUDA迁移工具、算子库（BBLAS/BDNN）、通信库（BCCL）、推理引擎（vLLM/SGLang）及强化学习框架（RLinf），实现主流大模型Day 0适配</p>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="grid md:grid-cols-4 gap-3">
+<div class="architecture-node">
+<i data-lucide="cpu" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>壁立仞™ GPGPU核心</strong>
+<p class="text-xs text-gray-500 mt-2">SPC/EU（4/8/16细粒度动态调度）、T-Core张量核、256MB片上L2缓存</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="grid" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>Chiplet 2.5D封装</strong>
+<p class="text-xs text-gray-500 mt-2">双计算裸晶共封装（BR166/BR20X），D2D双向带宽最高896GB/s</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="git-merge" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>BLink™ 1.0/2.0互连</strong>
+<p class="text-xs text-gray-500 mt-2">内存语义共享、在网计算与拥塞控制；BR20X达900GB/s+（1024卡）</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="zap" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>NPO与dOCS光互连</strong>
+<p class="text-xs text-gray-500 mt-2">携手曦智科技硅光OCS，突破铜缆3米衰减瓶颈，支持2048卡弹性重构</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="grid md:grid-cols-3 gap-3">
+<div class="architecture-node">
+<strong class="text-primary-600">通用加速卡与OAM模组</strong>
+<p class="text-xs text-gray-500 mt-2">壁砺™106M/106B（PCIe）、壁砺™110E（边缘）、壁砺™166L（液冷OAM）、BR20X</p>
+</div>
+<div class="architecture-node">
+<strong class="text-primary-600">海玄™ 高密度智算服务器</strong>
+<p class="text-xs text-gray-500 mt-2">8卡OAM形态整机与风/液冷机柜（联合中兴通讯、浪潮等整机生态）</p>
+</div>
+<div class="architecture-node">
+<strong class="text-primary-600">光跃 LightSphere X 超节点</strong>
+<p class="text-xs text-gray-500 mt-2">128卡商用版落地、1024–2048卡Token工厂级解耦集群，传输延迟降90%+</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-xl p-4 text-center">
+<strong class="text-green-800 dark:text-green-300">系统效能闭环：用“Chiplet良率 + 光互连超节点 + 软硬协同”弥补单制程代差</strong>
+<p class="text-xs text-gray-600 dark:text-gray-300 mt-2">实测数据（2026-03-12 AWE及2026-07 WAIC披露）：光跃128卡商用版训练DeepSeek V3 671B较非超节点集群性能提升超30%，传输延迟降低90%以上。</p>
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-3 flex items-center gap-2"><i data-lucide="cpu" class="text-primary-500"></i>核心模块技术来源与规格拆解</h3>
+<div class="space-y-4 text-sm">
+<div>
+<div class="flex justify-between font-semibold"><span>自研指令集与“壁立仞”GPGPU计算核心</span><span class="text-green-600">100%自研</span></div>
+<p class="text-gray-500 mt-1">完全自主设计微架构与指令集（不依赖第三方GPU IP授权），SPC内支持4/8/16 EU细粒度动态复用，并配备远超同代际产品的256MB超大L2片上缓存，大幅降低数据搬移功耗。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>2.5D Chiplet互连与BLink™ 2.0协议</span><span class="text-green-600">100%自研</span></div>
+<p class="text-gray-500 mt-1">BR166将两颗BR106裸晶与四颗DRAM共封装，D2D双向带宽达896GB/s；BR20X升级至BLink™ 2.0协议，卡间互连超900GB/s且支持最高1,024卡Scale-up统一内存语义共享。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>BIRENSUPA™计算软件平台</span><span class="text-green-600">自研 + 开源生态兼容</span></div>
+<p class="text-gray-500 mt-1">兼容PyTorch/vLLM/SGLang及主流国产中间件（如2026年12月完成宝兰德认证），2026H1已单列实现6,517万元软件服务收入。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>光跃超节点（dOCS光交换+AI服务器）</span><span class="text-blue-600">深度联合生态</span></div>
+<p class="text-gray-500 mt-1">壁仞提供GPU液冷模组壁砺™166L与软件调度，集成曦智科技全球首创硅光dOCS光交换芯片及中兴通讯高性能AI服务器，实现机柜间百米级低损耗光互连。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>晶圆制造、HBM显存与先进封测</span><span class="text-amber-600">外部代工/采购</span></div>
+<p class="text-gray-500 mt-1">典型Fabless模式，2023年10月后切换至国内先进节点晶圆厂与国内2.5D先进封装厂，通过中芯、长鑫及参股封测平台协同推进。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-3 flex items-center gap-2"><i data-lucide="workflow" class="text-primary-500"></i>架构差异化：如何破解物理与地缘瓶颈</h3>
+<div class="space-y-3 text-sm">
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>① Chiplet破解EUV与良率诅咒</strong>
+<p class="text-gray-500 mt-1">受限于出口管制，国内只能依赖DUV多重曝光生产先进制程，单颗超大Die良率极易崩盘。壁仞是国内最早跑通Chiplet双Die共封装的GPU厂商，缩小单个裸晶面积显著拉升晶圆有效产出率并支持“一次流片、高低搭配”。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>② 光互连超节点突破铜缆物理墙</strong>
+<p class="text-gray-500 mt-1">当单卡互连速率奔向1TB/s，铜缆在3米内信号即严重衰减，且单机柜供电存在天花板。光跃方案以硅光OCS实现分布式全光直连，跨机柜组建1024–2048卡“一台逻辑超级计算机”，在故障下可秒级切换拓扑。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>③ 顺应Agentic AI低精度高带宽浪潮</strong>
+<p class="text-gray-500 mt-1">BR20X原生支持FP8/FP4精度及144GB HBM3E显存，直击百万Token超长上下文推理与MoE多专家模型通信瓶颈，单位Token能耗与延迟较初代产品大幅优化。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-primary-50 dark:bg-primary-950/30 border border-primary-200 dark:border-primary-800 rounded-xl p-5">
+<h3 class="font-bold text-primary-800 dark:text-primary-300 mb-2">核心架构买方判断</h3>
+<p class="text-sm leading-7">壁仞科技的技术路线极具务实性：<strong>放弃与英伟达在单卡绝对制程上硬碰硬，而是用“Chiplet多芯粒良率工程 + 光互连跨柜超节点”的系统级创新来换取集群有效算力（MFU）</strong>。但硬币的另一面是，系统级交付高度依赖光交换、服务器与网络协同，短期将业务拉向重资本集成总包模式，长期软件生态（BIRENSUPA）的开发者易用性仍是决定其能否脱离低毛利硬件集成的关键变量。</p>
+</div>
+
+<p class="text-xs text-gray-500 mt-4">来源：壁仞科技招股书（2025-12-22）、2026年中期报告（2026-08-28）、WAIC 2026技术发布（2026-07-20）、曦智科技AWE联合公告（2026-03-12）。</p>
+</section>
+
+<!-- BOM -->
+<section id="bom" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">02 / BOM &amp; COST STRUCTURE</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-3">
+<i data-lucide="package" class="w-7 h-7 text-primary-500"></i>
+二、BOM构成与价值占比
+</h2>
+
+<div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl p-5 mb-6">
+<div class="flex gap-3">
+<i data-lucide="info" class="text-amber-600 flex-shrink-0"></i>
+<div>
+<strong class="text-amber-800 dark:text-amber-300">重要口径说明（严防数据混用）：</strong>
+<p class="text-sm text-gray-700 dark:text-gray-300 mt-2 leading-6">1）壁仞科技招股书及2025/2026年报未逐项公开单卡芯片BOM采购金额明细；2）公司对外交付以“智能计算解决方案（整机及集群总包，占2026H1营收94.50%）”为主，其成本包含自研GPU加速卡及外购服务器/交换机/光模块等整机硬件。因此，下文同时列示<strong>“公司财报真实销售成本率（2026H1为57.3%）”</strong>与基于**招股书硬件构型（Chiplet双裸晶+2.5D封装+DRAM/HBM）及行业AI GPU/服务器拆解（TrendForce、2026年AI算力硬件BOM研究）**测算的<strong>单张OAM/PCIe智算加速卡核心BOM价值区间</strong>。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">壁仞“单张高端GPGPU加速卡/OAM模组”核心硬件BOM价值分布（行业典型估算）</h3>
+
+<div class="grid md:grid-cols-2 gap-6">
+<div>
+<div class="text-sm text-gray-500 mb-2">2026H1 集团综合毛利率 / 销售成本率（实际财报口径）</div>
+<div class="text-3xl font-extrabold text-primary-600">42.7% <span class="text-base font-normal text-gray-500">/ 成本率 57.3%</span></div>
+<div class="text-xs text-gray-500 mt-1">2026H1营业成本约7.09亿元（对应营收12.36亿元，包含整机硬件集成成本）</div>
+<div class="mt-6 space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-1.5"><strong>HBM / 堆叠DRAM高带宽显存</strong><strong>40% – 50%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:45%"></div></div>
+<div class="text-xs text-gray-500 mt-1">BR166搭4颗DRAM；BR20X升至144GB HBM3E，高价值量核心黑洞</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1.5"><strong>2.5D Chiplet先进封装与ABF载板</strong><strong>18% – 25%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-blue h-3 rounded-full" style="width:22%"></div></div>
+<div class="text-xs text-gray-500 mt-1">含硅中介层Interposer与双裸晶共封装，工艺良率直接决定单卡成本</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1.5"><strong>GPGPU核心逻辑裸晶（晶圆代工）</strong><strong>15% – 20%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-purple h-3 rounded-full" style="width:17.5%"></div></div>
+<div class="text-xs text-gray-500 mt-1">双BR106裸晶/BR20X逻辑芯粒，DUV多重曝光推高晶圆单价</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1.5"><strong>高多层PCB/OAM基板、供电与液冷模组</strong><strong>10% – 15%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-green h-3 rounded-full" style="width:12.5%"></div></div>
+<div class="text-xs text-gray-500 mt-1">含高速板材、钛金级供电VRM及壁砺166L冷板式液冷组件</div>
+</div>
+</div>
+</div>
+
+<div>
+<div class="text-sm text-gray-500 mb-3">单张高端AI加速卡核心BOM中枢结构（按中值测算）</div>
+<div class="relative w-full max-w-sm mx-auto">
+<svg viewBox="0 0 300 220" class="w-full">
+<circle cx="150" cy="110" r="77" fill="none" stroke="#374151" stroke-width="27"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#f97316" stroke-width="27" stroke-dasharray="218 484" stroke-dashoffset="0" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#3b82f6" stroke-width="27" stroke-dasharray="106 484" stroke-dashoffset="-218" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#8b5cf6" stroke-width="27" stroke-dasharray="85 484" stroke-dashoffset="-324" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#22c55e" stroke-width="27" stroke-dasharray="75 484" stroke-dashoffset="-409" transform="rotate(-90 150 110)"/>
+<text x="150" y="103" text-anchor="middle" font-size="13" fill="currentColor" font-weight="bold">加速卡BOM</text>
+<text x="150" y="125" text-anchor="middle" font-size="17" fill="currentColor" font-weight="bold">100% 测算</text>
+</svg>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-orange-500 rounded-sm"></span>HBM / 高带宽显存芯片（中值 ~45%）</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-blue-500 rounded-sm"></span>2.5D Chiplet先进封装与载板（中值 ~22%）</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-purple-500 rounded-sm"></span>GPGPU核心逻辑晶圆代工（中值 ~17.5%）</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-green-500 rounded-sm"></span>高多层PCB、电源及液冷散热等（中值 ~15.5%）</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 mb-6">
+<h3 class="font-bold mb-4">主打产品与整机智算方案详细BOM拆解表</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">部件名称</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">功能描述</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">估算价值占比（单卡 / 整机）</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">主要供应商类型</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">可替代性评估</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">GPGPU核心逻辑裸晶</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">承担FP16/FP8/FP4矩阵计算与BLink™互连逻辑（BR106/BR166双Die/BR20X）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">单卡约 <strong>15%–20%</strong><br><span class="text-xs text-gray-500">（整机约10%–14%）</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">架构100%自研 + <strong>国内晶圆厂</strong>代工</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-semibold">极低（国内先进节点产能极稀缺）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">HBM / 堆叠DRAM显存</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">大模型权重与KV Cache高速缓存（BR166配4颗DRAM；BR20X配144GB HBM3E）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-primary-600">单卡约 <strong>40%–50%</strong><br><span class="text-xs text-gray-500">（整机约25%–35%）</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">早期海外原厂为主，加速导入<strong>国内存储链（长鑫/佰维等）</strong></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-semibold">低（2026年HBM供需缺口显著）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">2.5D Chiplet封装与ABF载板</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">硅中介层实现多芯粒与HBM超高密度互连，配合大尺寸ABF封装基板</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">单卡约 <strong>18%–25%</strong><br><span class="text-xs text-gray-500">（整机约12%–16%）</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><strong>国内先进封测厂</strong>（含参股广东芯成汉奇）+ 载板厂</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-semibold">低（国产2.5D产能需提前长约锁定）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">高速PCB / OAM底板及板卡组件</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">PCIe 5.0/OAM UBB高速载板、多相大电流供电芯片与MLCC电容</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">单卡约 <strong>8%–12%</strong><br><span class="text-xs text-gray-500">（整机约5%–8%）</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><strong>国内PCB及辅料厂商</strong>为主，部分高端板材日系</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">中高（国内供应链相对完善）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">整机配套：服务器主机、网络与液冷（集群口径）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">Host CPU、DDR5内存、高速光模块/dOCS交换机、冷板式液冷机柜</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">单卡不适用；<strong>整机/超节点方案占总BOM约 25%–38%</strong></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><strong>国内整机与光电伙伴</strong>（中兴通讯、曦智科技等）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">高（通用配件与整机多源可选）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3">注：以上占比依据壁仞科技招股书硬件构型披露（2025-12-22）、2026H1中报毛利率（42.7%）及行业公开AI加速卡/服务器拆解研究（2026年6月AI服务器成本拆解报告、TrendForce研究）综合估算。</p>
+</div>
+
+<div class="bg-gray-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-3">BOM结构对壁仞科技毛利率与议价能力的深层影响</h3>
+<div class="grid md:grid-cols-3 gap-5 text-sm">
+<div>
+<div class="text-orange-400 font-bold mb-2">01 · “HBM+先进封装”双黑洞压制芯片毛利</div>
+<p class="text-gray-300 leading-6">单卡中HBM与2.5D封装合计占去约60%–75%的物料成本。在2026年全球“Chipflation”周期下，存储与封测卖方议价权极强，壁仞出货规模尚在十万片以下量级，成本下降依赖BR20X上量后的摊薄。</p>
+</div>
+<div>
+<div class="text-blue-400 font-bold mb-2">02 · 整机总包摊薄公司报表毛利率至42.7%</div>
+<p class="text-gray-300 leading-6">纯卖加速卡毛利率可达60%以上，但壁仞2026H1 94.5%收入来自包含第三方服务器、CPU与网络设备的“智能计算解决方案”，大量外购硬件几乎按微利过手，将公司综合毛利率由2023年的76.4%拉低至2026H1的42.7%。</p>
+</div>
+<div>
+<div class="text-green-400 font-bold mb-2">03 · 资金前置：70%配售资金直指锁单备货</div>
+<p class="text-gray-300 leading-6">截至2026年6月30日，壁仞存货达12.15亿元、预付款飙升230%至15.34亿元；2026年10月配售净筹40.2亿港元中高达70%明确投向BR20X供应链采购，印证上游BOM成本锁单已成为决定出货与毛利的核心胜负手。</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SUPPLY CHAIN -->
+<section id="supplychain" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">03 / SUPPLY CHAIN DEPENDENCIES</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="network" class="w-7 h-7 text-primary-500"></i>
+三、供应链依赖分析
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-5">
+壁仞科技的供应链演进是一部典型的<strong>“被动断链—主动重构”</strong>样本。2022年发布的初代旗舰BR100重度依赖台积电7nm制程、CoWoS-S封装与SK海力士HBM2e；2023年10月被美国BIS列入实体清单并加挂“脚注4”后，海外代工与美系EDA通道被彻底封死，倒逼壁仞用两年时间完成了晶圆制造、2.5D Chiplet封测、存储及光互连整机的全面国产化切换。
+</p>
+
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">关键依赖项</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">依赖程度</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">主要供应商 / 区域敞口</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">替代进展与自主布局</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">风险等级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">先进节点逻辑晶圆代工</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-red-600">极高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><strong>100%境内晶圆代工</strong>（2023年10月后切断台积电通道）；公开未披露单一厂份额</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">已导入国内双晶圆厂备份方案（投研显示接洽华虹等拓展产线），Chiplet缩小单Die面积提升DUV多重曝光良率</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-bold">高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">HBM / 高带宽显存颗粒</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-red-600">极高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">全球产能集中于韩/美三强，受HBM对华出口管制限制；国内存储协同加速</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">BR166采用国产化适配DRAM方案；BR20X配备144GB HBM3E，依赖国内HBM配套与长期预付款锁单（15.34亿元预付）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-bold">高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">2.5D Chiplet先进封装与载板</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-amber-600">高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><strong>国内头部封测大厂</strong>（长电/通富/盛合晶微系）及新锐晶圆级封测</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026年10月全资子公司珠海壁仞参股佰维存储旗下<strong>广东芯成汉奇（0.96%）</strong>，与佰维1亿元入股壁仞形成双向产能锁定闭环</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">硅光OCS交换芯片（光跃超节点）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-amber-600">中高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><strong>上海曦智科技</strong>（01879.HK）独家联合研发硅光dOCS芯片</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">关键亮点：硅光芯片设计与制造<strong>完全不依赖先进半导体光刻节点</strong>，从物理底层绕开EUV卡脖子风险</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-bold">中低</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">EDA工具、高端IP与服务器整机</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">EDA原受美新思/楷登管制；整机合作为国内中兴通讯、浪潮等</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">GPGPU微架构与指令集100%自研无海外IP断供风险，EDA逐步向华大九天等国产工具链过渡</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-4">来源：壁仞科技招股书（2025-12-22）、2026年中期报告（2026-08-28）、佰维存储增资公告（2026-10）、曦智科技AWE公告（2026-03-12）及机构产业调研。</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold flex items-center gap-2 mb-4"><i data-lucide="shield-alert" class="text-primary-500"></i>地缘政治与出口管制最新敞口</h3>
+<div class="space-y-4 text-sm">
+<div>
+<strong>美国实体清单及2026年12月最新立法冲击</strong>
+<p class="text-gray-500 mt-1">壁仞自2023年10月起即位列实体清单（脚注4）。美东时间<strong>2026年12月20日</strong>，美国参议院通过《2026年出口管制现代化法案》（S.6088），并送交众议院快审，旨在进一步收紧对中国获取先进AI芯片、半导体制造设备及闭源模型的管制。该法案虽未直接新增壁仞断供面（早已转产国内），但会间接掣肘国内晶圆厂先进设备维护与扩产速度。</p>
+</div>
+<div>
+<strong>HBM与上游辅材结构性短缺</strong>
+<p class="text-gray-500 mt-1">随着BR20X引入144GB HBM3E，高带宽显存与ABF载板、高频高速M9铜箔（2026年行业缺口达37%）仍面临全球性涨价与产能挤兑，海外材料份额管控若外溢至日系载板/树脂材料，将拉长国内封测交付周期。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold flex items-center gap-2 mb-4"><i data-lucide="check-circle" class="text-primary-500"></i>供应链安全与国产替代成效评估</h3>
+<div class="space-y-3 text-sm">
+<div class="p-3 bg-green-50 dark:bg-green-950/30 rounded-lg">
+<strong class="text-green-700 dark:text-green-300">成效1：实现端到端国内产线闭环</strong>
+<p class="text-gray-500 mt-1">在“四小龙”均面临同样外部约束的背景下，壁仞2025年实现10.35亿、2026H1实现12.36亿营收交付，证明其国产晶圆+国产2.5D封测已跑通规模化量产。</p>
+</div>
+<div class="p-3 bg-blue-50 dark:bg-blue-950/30 rounded-lg">
+<strong class="text-blue-700 dark:text-blue-300">成效2：资本出海反哺本土产业链卡位</strong>
+<p class="text-gray-500 mt-1">港股18C上市后年内募资172.6亿港元，通过预付款锁产能+股权参股封测平台（广东芯成汉奇），构建了优于非上市同业的资金安全垫。</p>
+</div>
+<div class="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-lg">
+<strong class="text-amber-700 dark:text-amber-300">待解难点：先进产能排产优先级与良率</strong>
+<p class="text-gray-500 mt-1">国内最稀缺的先进代工产能优先向头部通信/终端巨头倾斜，壁仞BR20X明年能否拿满对应7–10万片晶圆/封测配额，是2027年业绩最大胜负手。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-gray-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-2">供应链核心结论</h3>
+<p class="text-sm text-gray-300 leading-7">
+壁仞科技已成功跨越“海外代工断供即停摆”的生存危机，其底层架构原创性与硅光超节点路径具备高度自主可控性；当前供应链矛盾已从“有无替代”转变为<strong>“国内先进节点的产能分配权、DUV多重曝光良率经济性以及国产HBM供应稳定性”</strong>。
+</p>
+</div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">04 / PRODUCT ROADMAP</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="map" class="w-7 h-7 text-primary-500"></i>
+四、演进路标与技术迭代
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-6">壁仞科技核心产品与技术演进时间轴（2022–2028E）</h3>
+<div class="timeline-line space-y-7 ml-3">
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2022-08-09 · 初代架构破局</div>
+<h4 class="font-bold">发布初代旗舰 BR100 / BR104、壁砺100/104及海玄OAM服务器</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">基于7nm工艺+CoWoS封装，集成770亿晶体管与64GB HBM2e，FP16算力超1000 TFLOPS、INT8超2000 TOPS，获2022 WAIC“SAIL大奖”；同期发布BIRENSUPA软件平台。同年10月遇美BIS ECCN 3A090新规限制。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2023-01 至 2025 · 国产转产与全形态量产</div>
+<h4 class="font-bold">BR106、边缘卡BR110及双芯Chiplet旗舰BR166全面量产</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">2023年1月迅速量产合规版BR106；2023年10月列入实体清单后切换国内晶圆/封装产线，2024年BR106销量达9,344片；2025年实现BR106/BR110/BR166全形态量产交付，全年营收首破10亿元（10.35亿元），并于2025年7月WAIC联合上海仪电、曦智、中兴发布光跃LightSphere X 2048卡光互连方案，再获SAIL大奖。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-03-12 &amp; 2026-07-18 · 超节点商用落地</div>
+<h4 class="font-bold">光跃128卡商用版正式落地；WAIC 2026首发NPO光互连1024卡架构</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">3月AWE展会发布光跃128商用版（搭载壁砺™166L液冷模组），DeepSeek V3 671B训练性能显著提升、通信延迟降90%以上，截至目前光跃超节点累计已实现数千卡部署；7月WAIC首次发布NPO光互连分布式解耦1024卡超节点与BLink™ 2.0架构。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-10-08 · 二代架构回片点亮</div>
+<h4 class="font-bold">新一代训推一体旗舰 BR20X 成功点亮，募资40.2亿港元锁产能</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">公告披露BR20X完成启动测试并进入流片后硅后验证阶段，配144GB HBM3E、原生支持FP8/FP4及BLink™ 2.0超900GB/s卡间带宽（支持1024卡Scale-up）。公司同步完成1.3亿股配售，70%资金用于BR20X备货。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-11-25 至 2026-12-17 · 头部客户送测对标H200</div>
+<h4 class="font-bold">BR20X向头部客户送测表现获认可，明确2027年Q1扩大集群送测</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">11月25日披露BR20X已向头部客户送测，开箱性能达英伟达H200水平；12月17日壁仞战略投融资VP刘扬确认：2027年Q1起扩大面向重点大客户的集群送测，随后开启规模化出货（券商预测2027Q2起逐步起量）。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2027–2028E · 未来1–3年产品与营收跃迁路标</div>
+<h4 class="font-bold">BR20X放量冲击200亿元收入指引；BR30X / BR31X预计2028年商业化</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">2027年为BR20X商业收获大年，星展/大和/财通预测支撑营收向百亿级迈进（公司指引200亿元）；招股书及2025年报同时规划了面向云端训推的下一代<strong>BR30X</strong>与面向边缘高能效推理的<strong>BR31X</strong>，预计于2028年前后实现商业化上市。</p>
+</div>
+
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">未来1–3年三大产品升级重点</h3>
+<div class="space-y-4 text-sm">
+<div>
+<div class="flex justify-between mb-1"><strong>低精度推理极致优化（FP8/FP4）</strong><span class="text-green-600">核心优先级</span></div>
+<p class="text-gray-500">顺应2026–2029年推理算力占76%+的趋势，通过原生FP4/FP8与144GB超大显存降低百亿/万亿模型单Token推理成本。</p>
+</div>
+<div>
+<div class="flex justify-between mb-1"><strong>光互连SuperPod超节点标准化</strong><span class="text-green-600">核心优先级</span></div>
+<p class="text-gray-500">从128卡商用版向1024–2048卡“Token工厂”整机柜扩展，将壁仞卡绑定进运营商及CSP基础集群建设标准。</p>
+</div>
+<div>
+<div class="flex justify-between mb-1"><strong>BIRENSUPA软件生态与独立付费</strong><span class="text-amber-600">持续深化</span></div>
+<p class="text-gray-500">持续强化vLLM/SGLang、RLinf强化学习及AI Agent工具链调度能力，提升软件独立收入比重（26H1已起步至5.3%）。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">产品路标对财务指标的潜在传导</h3>
+<div class="space-y-4 text-sm">
+<div class="p-3 rounded-lg bg-green-50 dark:bg-green-950/30">
+<strong class="text-green-700 dark:text-green-300">ASP（单卡/集群均价）大幅上移</strong>
+<p class="text-gray-500 mt-1">BR20X算力与144GB HBM3E显存跨代跃升至H200档位，单卡ASP与超节点单笔订单体量预计较BR106/BR166显著抬升。</p>
+</div>
+<div class="p-3 rounded-lg bg-blue-50 dark:bg-blue-950/30">
+<strong class="text-blue-700 dark:text-blue-300">市场份额突破CSP主力防线</strong>
+<p class="text-gray-500 mt-1">BR166敲开互联网大客户准入门槛后，BR20X的FP8/FP4与千卡BLink 2.0有望承接国内CSP对H20/H200的替代转单，扩大市占率。</p>
+</div>
+<div class="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30">
+<strong class="text-amber-700 dark:text-amber-300">毛利率先承压后结构性修复</strong>
+<p class="text-gray-500 mt-1">若2027年头部云厂商采购更多纯加速卡/OAM模组（而非全套第三方服务器整机）且软件授权放量，综合毛利率有望脱离42.7%谷底并向50%+回升。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-primary-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-2">路标研判：2027年Q2是“从送测预期走向业绩验证”的试金石</h3>
+<p class="text-sm text-orange-100 leading-7">
+对于买方而言，BR20X点亮送测只是完成“技术可行性”第一步；真正的财务兑现取决于2027年一季度扩大集群送测后的<strong>良率稳定度、长鑫等存储链配套节奏，以及互联网大厂二季度的复购下单体量</strong>。
+</p>
+</div>
+</section>
+
+<!-- COMPETITIVENESS -->
+<section id="competitiveness" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">05 / COMPETITIVE POSITION</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="trophy" class="w-7 h-7 text-primary-500"></i>
+五、竞争力评估
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">主力产品与国产核心竞品横向对比</h3>
+<p class="text-sm text-gray-500 mb-4">对比标的：华为昇腾（国产绝对龙头）、沐曦股份（A股千亿纯GPGPU竞品）、摩尔线程（A股全功能GPU竞品）。注：国内各厂新代际芯片部分参数基于官方披露或公开评测。</p>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">对比维度</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">壁仞科技（BR166 / BR20X）</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">华为昇腾（910C / 950）</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">沐曦股份（曦云C500 / C600）</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">摩尔线程（MTT S5000）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">芯片路线与定位</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold text-primary-600">Chiplet GPGPU（纯云/边智算，无图形包袱）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">达芬奇架构NPU（全栈封闭/半开放生态）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">全栈GPGPU（XCORE架构训推为主）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">全功能GPU（图形渲染+AI智算并重）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">旗舰算力与精度</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">BR20X原生支持FP8/FP4，开箱推理/算力对标英伟达H200</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">910C FP16 ~752-800 TFLOPS；950系列对标H200档位</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">C600公开FP8达1600T（实测约500T FP16），C700待放量</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">第四代平湖架构支持FP8，S6000支持FP4商用</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">显存与互联带宽</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">BR20X配144GB HBM3E；BLink 2.0超900GB/s（1024卡Scale-up）+ 硅光OCS超节点</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">910C配96GB HBM（HCCS 400GB/s）；CloudMatrix384灵衢超节点最成熟</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">C600配144GB HBM3e，MetaXLink支持32–64卡超节点扩展</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">S5000互联带宽~800GB/s，夸娥KUAE2集群支持万卡扩展</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">软件生态兼容性</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">BIRENSUPA兼容PyTorch/vLLM/SGLang；DeepSeek等Day 0适配</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">CANN生态国产装机量最大，DeepSeek等原生协同最深</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">MXMACA高度兼容CUDA，客户代码迁移成本相对较低</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">MUSA架构强调CUDA平滑兼容，兼顾图形与计算</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">专利与技术壁垒</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">全球授权专利1,006项（中国通用GPU第一），两度获SAIL大奖</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">海思全栈底层专利与系统工程壁垒极高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">自研XCORE统一IP架构，核心团队AMD背景深厚</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">MUSA全功能统一架构专利积累深厚</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">商业化与财务现状</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">26H1营收12.36亿（+1,998%），未盈利（经调整亏3.37亿）；毛利42.7%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国产市场份额逾20%（绝对第一），体量断层领先</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">26前三季营收28.24亿，26Q3实现扣非扭亏为盈（+2.59亿）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">26前三季营收32.89亿（居四小龙第一），26Q3单季扣非微盈</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">多维度产品竞争力评分（满分10分）</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>硬件微架构与Chiplet创新力</strong><strong>8.6/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:86%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>超节点与光互连系统扩展力</strong><strong>8.8/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:88%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>专利护城河与权威认可度</strong><strong>8.5/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:85%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>商业交付与营收增速爆发力</strong><strong>8.2/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:82%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>客户结构与大厂准入深度</strong><strong>7.6/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:76%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>软件栈成熟度与开发者生态</strong><strong>6.8/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="bar-amber h-2 rounded-full" style="width:68%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>成本控制与商业毛利质量</strong><strong>6.2/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="bar-amber h-2 rounded-full" style="width:62%"></div></div>
+</div>
+</div>
+<p class="text-xs text-gray-500 mt-4">注：以上为买方研究团队基于产品参数、财务毛利及生态进展的主观量化评分。</p>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">犀利点评：最大优势 vs 最大短板</h3>
+<div class="p-4 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-lg mb-4">
+<div class="font-bold text-green-700 dark:text-green-300 flex gap-2 items-center"><i data-lucide="trending-up"></i>最大优势：“Chiplet + 硅光超节点 + 百亿资本”三位一体</div>
+<p class="text-sm mt-2 leading-6">在四小龙中，壁仞凭借Chiplet双芯架构率先实现大算力国产良率闭环，联合曦智科技卡位“不依赖先进制程”的光互连超节点赛道，并依托港股再融资握有全行业最充裕的172亿港元弹药，有实力在芯片通胀期抢先锁死HBM与2.5D封装配额。</p>
+</div>
+<div class="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-lg mb-4">
+<div class="font-bold text-red-700 dark:text-red-300 flex gap-2 items-center"><i data-lucide="trending-down"></i>最大短板：软件生态追赶与整机总包低毛利</div>
+<p class="text-sm mt-2 leading-6">BIRENSUPA在外部独立开发者数量、长尾算子库覆盖度上不仅远逊于英伟达CUDA，与国内装机量最大的华为CANN及沐曦MXMACA相比也仍需持续烧钱适配；同时，摩尔线程与沐曦已于2026Q3率先实现单季扣非盈利，而壁仞仍受困于42.7%总包毛利率与高额研发，尚未跨越盈亏平衡线。</p>
+</div>
+<div class="p-4 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-lg">
+<div class="font-bold text-blue-700 dark:text-blue-300 flex gap-2 items-center"><i data-lucide="zap"></i>破局胜负手：BR20X 2027年对标H200批量交付</div>
+<p class="text-sm mt-2 leading-6">若BR20X在2027年H1顺利完成多家互联网大厂集群验证并如期放量，壁仞有望在国产H200级替代潮中迅速拉近与沐曦、摩尔的盈利身位差距。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">综合竞争力评分</h3>
+<div class="grid md:grid-cols-3 gap-4">
+<div class="bg-primary-900 text-white rounded-xl p-5 text-center">
+<div class="text-sm text-orange-200">综合产品竞争力</div>
+<div class="text-5xl font-black my-3">8.1</div>
+<div class="text-sm text-orange-200">/ 10</div>
+<div class="mt-3 text-xs text-orange-100">国产GPU第一梯队 · 超节点与架构专利领先</div>
+</div>
+<div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
+<strong class="text-green-600">核心加分项</strong>
+<ul class="text-sm mt-3 space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 1,006项授权专利居国产通用GPU前列</li>
+<li>• BR20X开箱对标H200，卡位FP8/FP4</li>
+<li>• 光跃超节点解决跨柜带宽与功耗瓶颈</li>
+<li>• 2026H1营收+1,998%且打入CSP准入</li>
+<li>• 年内港股募资172亿港元强力锁产能</li>
+</ul>
+</div>
+<div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
+<strong class="text-red-600">核心扣分项</strong>
+<ul class="text-sm mt-3 space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 整机总包占比94.5%拉低毛利率至42.7%</li>
+<li>• 尚未盈利，晚于沐曦/摩尔单季扭亏</li>
+<li>• BIRENSUPA开源生态仍弱于CUDA/CANN</li>
+<li>• 实体清单下国内先进节点良率与排产受限</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LATEST -->
+<section id="latest" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">06 / LATEST DEVELOPMENTS</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-3">
+<i data-lucide="newspaper" class="w-7 h-7 text-primary-500"></i>
+六、最近30天主打产品与服务最新动态
+</h2>
+<p class="text-sm text-gray-500 mb-6">统计区间：<strong>2026-11-22 至 2026-12-22</strong>。严格核验日期与权威信源，按对产品竞争力及商业价值影响由高到低排序。</p>
+
+<div class="space-y-5 mb-8">
+
+<!-- EVENT 1 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-11-25 ～ 2026-12-17</span>
+<span class="badge-major-positive text-xs px-2 py-1 rounded-full">重大利好</span>
+<span class="text-xs text-gray-500">旗舰新品验证与量产时间表</span>
+</div>
+<h3 class="text-lg font-bold mb-3">新一代旗舰BR20X向头部客户送测对标H200，明确2027年Q1扩大集群送测并量产</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+11月25日壁仞科技向《科创板日报》回应证实，新一代旗舰AI芯片<strong>BR20X</strong>已向头部客户送测，开箱性能达到英伟达H200水平，在多个大模型实测中效果突出；12月17日公司战略投融资副总裁刘扬进一步披露，BR20X已成功回片点亮并推进量产工程验证，计划自<strong>2027年第一季度起扩大面向重点大客户的集群送测，并随后开启规模化出货</strong>。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">显存配置</div>
+<div class="text-2xl font-bold text-primary-600">144GB HBM3E</div>
+<div class="text-xs text-gray-500">原生支持FP8/FP4低精度计算</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">超节点互连</div>
+<div class="text-2xl font-bold text-primary-600">&gt;900GB/s</div>
+<div class="text-xs text-gray-500">BLink 2.0支持1,024卡内存共享</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">商业化节点</div>
+<div class="text-lg font-bold">2027 Q1扩大送测</div>
+<div class="text-xs text-gray-500">随后规模化出货，对标H200</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>深度商业影响：</strong>这是过去30天决定壁仞2027年基本面弹性的核心事件。国产通用GPU首次公开宣称在大模型实测中开箱达到H200档位，不仅大幅拉高壁仞单卡ASP与在CSP推理/训推一体招标中的议价能力，更直接支撑市场对公司2027年营收冲刺百亿至两百亿元指引的置信度。后续需重点跟踪明年Q1集群稳定性与国内2.5D/HBM产能配套良率。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:96%"></div></div>
+<strong class="text-sm">9.6/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：科创板日报（2026-11-25）、集微网（2026-11-27）、CFM闪存市场（2026-12-17）。</p>
+</div>
+
+<!-- EVENT 2 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-20</span>
+<span class="badge-short-pressure text-xs px-2 py-1 rounded-full">短期承压</span>
+<span class="text-xs text-gray-500">外部出口管制立法升级</span>
+</div>
+<h3 class="text-lg font-bold mb-3">美国参议院通过《2026年出口管制现代化法案》，收紧AI芯片与制造设备监管</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+美东时间2026年12月20日凌晨，美国参议院以“一致同意”方式通过《2026年出口管制现代化法案》（S.6088），一揽子纳入《人工智能监管法案》《芯片安全法案》等条款，旨在进一步限制中国等受关注国家获取美国先进AI芯片、半导体制造设备及闭源模型技术，法案已送交众议院快速表决。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<strong>需求端：倒逼内循环</strong>
+<p class="text-xs text-gray-500 mt-1">彻底打消部分云厂商观望进口芯片的幻想，长期利好国产替代份额。</p>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<strong>供给端：设备扩产承压</strong>
+<p class="text-xs text-gray-500 mt-1">进一步封堵上游先进制造设备与零部件，可能延缓国内先进晶圆厂扩产节奏。</p>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<strong>市场估值：地缘风险溢价</strong>
+<p class="text-xs text-gray-500 mt-1">压制外资对港股18C国产半导体供应链交付确定性的短期风险偏好。</p>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>深度商业影响：</strong>该法案对壁仞具有明显的“需求端利好、供给端承压”双面效应。由于壁仞自2023年10月已转产国内晶圆链，该法案不会造成新的直接断供；但国内先进节点晶圆厂若因设备维保与扩产受限而无法快速放量，将直接影响BR20X明年下半年大规模爬坡的天花板，短期对股价与交付预期构成压力。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:88%"></div></div>
+<strong class="text-sm">8.8/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：CFM闪存市场快讯及公开外媒报道（2026-12-20）。</p>
+</div>
+
+<!-- EVENT 3 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-11-26 &amp; 2026-12-14</span>
+<span class="badge-major-positive text-xs px-2 py-1 rounded-full">重大利好</span>
+<span class="text-xs text-gray-500">下游区域规划与运营商超节点集采放量</span>
+</div>
+<h3 class="text-lg font-bold mb-3">广东“十五五”算力规划落地 + 中国移动超节点二批集采单批扩至5.2万卡</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+11月26日，广东省印发《算力发展“十五五”规划》，明确到2028年智算规模突破1,000 EFlops（FP16），并鼓励算力中心<strong>优先使用国产算力芯片</strong>；12月14日，中国移动2026–2027年新一代人工智能超节点设备第二批集中采购正式开标，单批采购规模跃升至<strong>52,160卡</strong>，较第一批20,480卡大幅扩容<strong>2.55倍</strong>，中标供应商预计扩容至6至7家。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">中移动单批超节点集采</div>
+<div class="text-2xl font-bold text-primary-600">52,160卡</div>
+<div class="text-xs text-gray-500">较第一批规模扩容2.55倍</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">广东2028年算力目标</div>
+<div class="text-2xl font-bold text-primary-600">1,000+ EFlops</div>
+<div class="text-xs text-gray-500">全链优先部署国产芯片</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">壁仞卡位优势</div>
+<div class="text-lg font-bold">华南子公司+光超节点</div>
+<div class="text-xs text-gray-500">珠海/广州主体+运营商深耕</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>深度商业影响：</strong>电信运营商超节点招标从2万卡骤增至5.2万卡且中标方扩围，从订单侧直接证实了“超节点集群”已成为2027年国内智算建设标配。壁仞科技与中兴通讯、曦智科技联合打造的“光跃”超节点已实现数千卡商用部署，且公司在粤港澳大湾区设有珠海、广州全资子公司并获珠海格力/大横琴国资加持，有望充分承接区域智算与运营商扩容红利。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:86%"></div></div>
+<strong class="text-sm">8.6/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：集微网（2026-11-27）、华福证券研报及公开招标信息（2026-12-15）。</p>
+</div>
+
+<!-- EVENT 4 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-18</span>
+<span class="badge-mild-positive text-xs px-2 py-1 rounded-full">温和利好</span>
+<span class="text-xs text-gray-500">行业生态与软件兼容认证</span>
+</div>
+<h3 class="text-lg font-bold mb-3">宝兰德AI智算平台与壁砺™166/106系列完成兼容性认证，联合颁证</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+12月18日，电信/政企中间件龙头宝兰德宣布其自主研发的AI智算平台V2.0与壁仞科技人工智能加速卡<strong>壁砺™166系列、壁砺™106系列</strong>顺利完成联合兼容性测试验证，双方联合颁发生态兼容性认证证书，打通异构算力资源池纳管、算力中间件调度与模型微调全链路。
+</p>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>深度商业影响：</strong>政企、金融与电信客户采购国产GPU最大的卡点之一在于底层驱动调试周期长、异构卡池运维割裂及算力碎片化闲置。此次与在电信国产中间件市占率领先的宝兰德完成认证，将大幅压缩壁仞产品在电信与金融政企现场的交付与部署周期，助力BIRENSUPA软件生态进一步提高在B端客户中的粘性与软件附加值。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:82%"></div></div>
+<strong class="text-sm">8.2/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：金融界、同花顺7x24快讯及搜狐财经（2026-12-17 / 2026-12-18）。</p>
+</div>
+
+<!-- EVENT 5 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-02 ～ 2026-12-09</span>
+<span class="badge-mild-positive text-xs px-2 py-1 rounded-full">温和利好</span>
+<span class="text-xs text-gray-500">行业标杆获奖与旗舰指数纳入</span>
+</div>
+<h3 class="text-lg font-bold mb-3">正式纳入恒生科技指数及港交所AI/半导体指数；BR20X首获EDGE AWARDS大奖</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+12月2日壁仞科技公告获纳入<strong>恒生科技指数</strong>成份股（12月7日正式生效），并同步入选港交所人工智能指数、半导体指数；12月9日，新一代产品BR20X在2026 EDGE AWARDS榜单中首次获奖，获评“最佳AI算力与国产芯片”奖。
+</p>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>深度商业影响：</strong>进入恒科指数与港交所科技双指数虽属资本市场事件，但在产业层面上强化了壁仞作为“香港离岸市场唯一硬核通用GPU旗舰代表”的行业公信力，有助于吸引国际及南向长线产业配置资金关注，间接为其后续大客户授信与生态伙伴合作提供品牌背书。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:79%"></div></div>
+<strong class="text-sm">7.9/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：壁仞科技官网公告（2026-12-02）、集微网官方发布（2026-12-09）。</p>
+</div>
+
+</div>
+
+<!-- SUMMARY TABLE -->
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+<h3 class="font-bold text-lg mb-4">最近30日主打产品与服务动态影响汇总表（2026-11-22 ～ 2026-12-22）</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">日期</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">动态事件</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">影响方向</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">核心商业影响</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">评分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">11-25 ～ 12-17</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">BR20X送测对标H200，明年Q1扩大集群送测</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><span class="badge-major-positive text-xs px-2 py-0.5 rounded">重大利好</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">拉升单卡ASP与2027年百亿级放量置信度</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">9.6</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">12-20</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">美参议院通过《2026年出口管制现代化法案》</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><span class="badge-short-pressure text-xs px-2 py-0.5 rounded">短期承压</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">倒逼内需但加剧国内晶圆设备扩产紧平衡预期</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.8</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">11-26 ～ 12-14</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">广东算力规划+中移动5.2万卡超节点集采扩容</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><span class="badge-major-positive text-xs px-2 py-0.5 rounded">重大利好</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">印证超节点成为标配，利好光跃超节点订单拓展</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.6</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">12-18</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">宝兰德AI智算平台完成壁砺166/106兼容认证</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><span class="badge-mild-positive text-xs px-2 py-0.5 rounded">温和利好</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">打通电信/政企异构算力纳管与软件生态落地</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.2</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">12-02 ～ 12-09</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">纳入恒生科技指数；BR20X首获EDGE AWARDS</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><span class="badge-mild-positive text-xs px-2 py-0.5 rounded">温和利好</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">巩固港股算力龙头标签与产业链客户信心</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">7.9</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3">注：影响力评分为买方产品分析维度主观评估，不构成对二级市场股价涨跌幅的承诺。</p>
+</div>
+</section>
+
+<!-- FINAL VIEW -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+<div class="rounded-2xl bg-gradient-to-br from-gray-900 via-primary-900 to-accent-900 text-white p-6 md:p-9">
+<div class="text-xs tracking-widest text-orange-300 font-bold mb-3">FINAL PRODUCT RESEARCH VIEW</div>
+<h2 class="text-2xl md:text-3xl font-extrabold mb-6">买方产品结论：用“Chiplet + 光超节点 + 资本锁单”换算力突围</h2>
+
+<div class="grid md:grid-cols-3 gap-5">
+<div>
+<div class="text-orange-300 font-bold mb-2">核心产品壁垒</div>
+<p class="text-sm text-gray-200 leading-7">100%自主GPGPU微架构专利（1,006项授权）、国内领先的双芯Chiplet量产经验，以及与曦智科技共创的硅光OCS超节点架构，有效弥补了国内单一先进光刻节点的不足。</p>
+</div>
+<div>
+<div class="text-orange-300 font-bold mb-2">2027年核心看点</div>
+<p class="text-sm text-gray-200 leading-7">BR20X于2027Q1扩大集群送测后的实际良率、144GB HBM3E交付稳定性，以及能否斩获头部互联网CSP万卡级别纯加速卡/超节点复购订单。</p>
+</div>
+<div>
+<div class="text-orange-300 font-bold mb-2">核心商业隐忧</div>
+<p class="text-sm text-gray-200 leading-7">94.5%收入依赖整机总包压低毛利率至42.7%，HBM与2.5D封装挤占超27亿存货/预付款现金流，且软件生态普及度与同业相比仍处于持续投入爬坡期。</p>
+</div>
+</div>
+
+<div class="border-t border-gray-600 mt-7 pt-6">
+<h3 class="font-bold mb-3">未来四个季度重点验证指标</h3>
+<div class="grid sm:grid-cols-2 gap-3 text-sm">
+<div class="p-3 rounded-lg bg-white/10">01 · BR20X 2027Q1集群送测通过率及CSP大厂批量订单落地节奏</div>
+<div class="p-3 rounded-lg bg-white/10">02 · 综合毛利率能否由26H1的42.7%逐步向50%以上结构性修复</div>
+<div class="p-3 rounded-lg bg-white/10">03 · BIRENSUPA软件平台收入（26H1 6,517万）能否保持翻倍级独立放量</div>
+<div class="p-3 rounded-lg bg-white/10">04 · 国内2.5D封测（芯成汉奇等）与HBM库存周转能否驱动OCF改善</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SOURCES -->
+<footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-gray-200 dark:border-gray-700">
+
+<h3 class="font-bold text-lg mb-4">数据来源与研究依据</h3>
+<div class="grid md:grid-cols-2 gap-4 text-sm mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">公司官方公告与财报披露</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 上海壁仞科技股份有限公司港股招股章程，2025-12-22。</li>
+<li>• 壁仞科技2025年年度报告，2026-03-30。</li>
+<li>• 壁仞科技2026年半年度报告，2026-08-28。</li>
+<li>• 壁仞科技第二次H股配售公告（BR20X点亮），2026-10-08。</li>
+<li>• 恒生科技指数纳入公告及官网新闻，2026-12-02。</li>
+</ul>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">最近30日产品动态权威信源</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 科创板日报 / 集微网《BR20X向头部客户送测对标H200》，2026-11-25/27。</li>
+<li>• CFM闪存市场《BR20X回片点亮，明年Q1扩大集群送测》，2026-12-17。</li>
+<li>• 金融界 / 同花顺《宝兰德与壁仞完成产品兼容性认证》，2026-12-18。</li>
+<li>• 华福证券 / 公开招投标《中国移动5.2万卡超节点集采》，2026-12-15。</li>
+<li>• 美参议院《2026年出口管制现代化法案》(S.6088)报道，2026-12-20。</li>
+</ul>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">生态伙伴及行业拆解参考</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 曦智科技《光跃128卡商用版正式落地》公告，2026-03-12。</li>
+<li>• 壁仞科技 WAIC 2026 NPO光互连1024卡方案发布，2026-07-20。</li>
+<li>• 佰维存储《向广东芯成汉奇增资及珠海壁仞参股》公告，2026-10。</li>
+<li>• TrendForce及行业AI服务器/HBM BOM成本拆解研报，2026年。</li>
+</ul>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">数据口径与客观声明</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 集团营收、毛利率、存货及预付款严格采自港交所披露财报。</li>
+<li>• 单张加速卡BOM占比为结合招股书构型与行业拆解之合理估算区间。</li>
+<li>• 未获公开披露的单一晶圆厂/存储厂采购占比均已明确标示“未披露”。</li>
+<li>• 竞争力及事件影响力评分属买方研究主观判断，非外部机构评级。</li>
+</ul>
+</div>
+</div>
+
+<div class="bg-gray-100 dark:bg-gray-800 rounded-xl p-5 text-sm text-gray-600 dark:text-gray-300 leading-7">
+<strong>覆盖时间区间：</strong>产品架构、财务及路标分析基于截至 <strong>2026-12-22</strong> 已公开之招股书、2025年报、2026年中报及券商研报；最近30日产品服务动态严格覆盖 <strong>2026-11-22 至 2026-12-22</strong>。
+
+<br><br>
+<strong>免责声明：</strong>本报告仅供金融研究、行业学习与信息参考，不构成任何证券买入、卖出或投资建议。半导体芯片流片验证、国产先进产能良率及出口管制政策存在较高不确定性，投资决策请独立评估风险。
+</div>
+
+<div class="flex flex-wrap justify-between items-center gap-3 py-6 text-xs text-gray-500">
+<span>BIREN TECHNOLOGY · PRODUCT &amp; SERVICES RESEARCH</span>
+<span>生成日期：2026-12-22（北京时间）</span>
+<span>HKEX: 06082</span>
+</div>
+
+</footer>
+</main>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:650,once:true,offset:60});
+lucide.createIcons();
+
+window.addEventListener('scroll',()=>{
+ const h=document.documentElement;
+ const max=h.scrollHeight-h.clientHeight;
+ const pct=max>0?(h.scrollTop/max)*100:0;
+ document.getElementById('progressBar').style.width=pct+'%';
+});
+
+function toggleDarkMode(){
+ document.documentElement.classList.toggle('dark');
+ try{
+  localStorage.setItem('theme',
+   document.documentElement.classList.contains('dark')?'dark':'light');
+ }catch(e){}
+}
+
+try{
+ const saved=localStorage.getItem('theme');
+ if(saved==='dark'||(!saved&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+  document.documentElement.classList.add('dark');
+ }
+}catch(e){}
+
+document.getElementById('mobileMenuBtn').addEventListener('click',()=>{
+ document.getElementById('mobileMenu').classList.toggle('hidden');
+});
+
+document.querySelectorAll('#mobileMenu a').forEach(a=>{
+ a.addEventListener('click',()=>{
+  document.getElementById('mobileMenu').classList.add('hidden');
+ });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
