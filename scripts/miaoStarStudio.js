@@ -23,6 +23,137 @@
         { label: '自定义 URL...', url: 'custom' }
     ];
 
+    const TTS_CONFIG_KEY = 'qgr_ms_tts_config_v1';
+    const DEFAULT_TTS_ENDPOINT = 'https://voiceflow.aivibeinvestment.com/v1/audio/speech';
+    
+function voiceEntry(id, desc, gender, alias, styles, roles) {
+        const gLabel = gender === 'Female' ? '女' : (gender === 'Male' ? '男' : '');
+        const localeMatch = String(id || '').match(/^([a-z]{2}-[A-Z]{2})/);
+        const locale = localeMatch ? localeMatch[1] : '';
+        const isHot = /最热门|多风格|阳光|专业|激情|沉稳/.test(desc || '');
+        const tag = [gLabel, locale].filter(Boolean).join(' · ');
+        return {
+            id: id,
+            name: desc,
+            gender: gender || '',
+            alias: alias || '',
+            styles: styles ? String(styles).trim().split(/\s+/).filter(Boolean) : [],
+            roles: roles ? String(roles).trim().split(/\s+/).filter(Boolean) : [],
+            label: (isHot ? '✨ ' : '') + desc + (tag ? (' [' + tag + ']') : '')
+        };
+    }
+
+    const CLOUD_TTS_VOICES = [
+        voiceEntry('zh-CN-XiaoxiaoNeural', '晓晓（多风格 · 最热门）', 'Female', 'coral', 'affectionate angry assistant calm chat chat-casual cheerful customerservice disgruntled excited fearful friendly gentle lyrical newscast poetry-reading sad serious sorry whispering'),
+        voiceEntry('zh-CN-XiaoyiNeural', '晓伊（活泼）', 'Female', 'nova', 'affectionate angry cheerful disgruntled embarrassed fearful gentle sad serious'),
+        voiceEntry('zh-CN-XiaochenNeural', '晓辰（开朗）', 'Female', '', 'livecommercial'),
+        voiceEntry('zh-CN-XiaohanNeural', '晓涵（轻松）', 'Female', 'ballad', 'affectionate angry calm cheerful disgruntled embarrassed fearful gentle sad serious'),
+        voiceEntry('zh-CN-XiaorouNeural', '晓柔（温柔）', 'Female'),
+        voiceEntry('zh-CN-XiaoyanNeural', '晓颜（专业）', 'Female', 'marin'),
+        voiceEntry('zh-CN-XiaoqiuNeural', '晓秋（沉稳）', 'Female', 'cedar'),
+        voiceEntry('zh-CN-XiaozhenNeural', '晓甄（激情）', 'Female', '', 'angry cheerful disgruntled fearful sad serious'),
+        voiceEntry('zh-CN-XiaomengNeural', '晓梦（甜美清新）', 'Female', '', 'chat'),
+        voiceEntry('zh-CN-XiaomoNeural', '晓墨（多变表现力）', 'Female', 'verse', 'affectionate angry calm cheerful depressed disgruntled embarrassed envious fearful gentle sad serious', 'Boy Girl OlderAdultFemale OlderAdultMale SeniorFemale SeniorMale YoungAdultFemale YoungAdultMale'),
+        voiceEntry('zh-CN-XiaoruiNeural', '晓睿（年长）', 'Female', 'shimmer', 'angry calm fearful sad'),
+        voiceEntry('zh-CN-XiaoshuangNeural', '晓双（儿童）', 'Female', '', 'chat'),
+        voiceEntry('zh-CN-XiaoyouNeural', '晓悠（儿童）', 'Female'),
+        voiceEntry('zh-CN-XiaoxuanNeural', '晓萱', 'Female', 'sage'),
+        voiceEntry('zh-CN-YunyangNeural', '云扬（专业 · 最热门）', 'Male', 'alloy', 'customerservice narration-professional newscast-casual'),
+        voiceEntry('zh-CN-YunxiNeural', '云希（阳光）', 'Male', 'ash', 'angry assistant chat cheerful depressed disgruntled embarrassed fearful narration-relaxed newscast sad serious', 'Boy Narrator YoungAdultMale'),
+        voiceEntry('zh-CN-YunjianNeural', '云健（激情）', 'Male', 'fable', 'angry cheerful depressed disgruntled documentary-narration narration-relaxed sad serious sports-commentary sports-commentary-excited'),
+        voiceEntry('zh-CN-YunjieNeural', '云杰（自然随性）', 'Male'),
+        voiceEntry('zh-CN-YunfengNeural', '云枫（沉稳磁性）', 'Male', '', 'angry cheerful depressed disgruntled fearful sad serious'),
+        voiceEntry('zh-CN-YunhaoNeural', '云皓（阳光活力）', 'Male', '', 'advertisement-upbeat'),
+        voiceEntry('zh-CN-YunzeNeural', '云泽（浑厚）', 'Male', 'onyx', 'angry calm cheerful depressed disgruntled documentary-narration fearful sad serious', 'OlderAdultMale SeniorMale'),
+        voiceEntry('zh-CN-YunyeNeural', '云野（豪迈粗犷）', 'Male', '', 'angry calm cheerful depressed disgruntled embarrassed fearful sad serious', 'Boy Girl OlderAdultFemale OlderAdultMale SeniorFemale SeniorMale YoungAdultFemale YoungAdultMale'),
+        voiceEntry('zh-CN-YunxiaNeural', '云夏（儿童）', 'Male', '', 'angry calm cheerful fearful sad'),
+
+        voiceEntry('zh-CN-liaoning-XiaobeiNeural', '晓北（辽宁 · 女）', 'Female', 'echo'),
+        voiceEntry('zh-CN-liaoning-YunbiaoNeural', '云彪（辽宁 · 男）', 'Male'),
+        voiceEntry('zh-CN-shaanxi-XiaoniNeural', '晓妮（陕西 · 女）', 'Female'),
+        voiceEntry('zh-CN-henan-YundengNeural', '云登（河南 · 男）', 'Male'),
+        voiceEntry('zh-CN-shandong-YunxiangNeural', '云翔（山东 · 男）', 'Male'),
+        voiceEntry('zh-CN-sichuan-YunxiNeural', '云希（四川 · 男）', 'Male'),
+        voiceEntry('zh-CN-guangxi-YunqiNeural', '云琦（广西 · 男）', 'Male'),
+
+        voiceEntry('zh-TW-HsiaoChenNeural', '曉臻（女）', 'Female'),
+        voiceEntry('zh-TW-HsiaoYuNeural', '曉雨（女）', 'Female'),
+        voiceEntry('zh-TW-YunJheNeural', '雲哲（男）', 'Male'),
+
+        voiceEntry('zh-HK-HiuMaanNeural', '曉曼（女）', 'Female'),
+        voiceEntry('zh-HK-HiuGaaiNeural', '曉佳（女）', 'Female'),
+        voiceEntry('zh-HK-WanLungNeural', '雲龍（男）', 'Male'),
+
+        voiceEntry('en-US-JennyNeural', 'Jenny（最热门）', 'Female', '', 'angry assistant chat cheerful customerservice excited friendly hopeful newscast sad shouting terrified unfriendly whispering'),
+        voiceEntry('en-US-AriaNeural', 'Aria', 'Female', '', 'angry chat cheerful customerservice empathetic excited friendly hopeful narration-professional newscast-casual newscast-formal sad shouting terrified unfriendly whispering'),
+        voiceEntry('en-US-MichelleNeural', 'Michelle', 'Female'),
+        voiceEntry('en-US-MonicaNeural', 'Monica', 'Female'),
+        voiceEntry('en-US-NancyNeural', 'Nancy', 'Female', '', 'angry cheerful excited friendly hopeful sad shouting terrified unfriendly whispering'),
+        voiceEntry('en-US-SaraNeural', 'Sara', 'Female', '', 'angry cheerful excited friendly hopeful sad shouting terrified unfriendly whispering'),
+        voiceEntry('en-US-AmberNeural', 'Amber', 'Female'),
+        voiceEntry('en-US-AshleyNeural', 'Ashley', 'Female'),
+        voiceEntry('en-US-CoraNeural', 'Cora', 'Female'),
+        voiceEntry('en-US-ElizabethNeural', 'Elizabeth', 'Female'),
+        voiceEntry('en-US-JaneNeural', 'Jane', 'Female', '', 'angry cheerful excited friendly hopeful sad shouting terrified unfriendly whispering'),
+        voiceEntry('en-US-AnaNeural', 'Ana（儿童）', 'Female'),
+        voiceEntry('en-US-GuyNeural', 'Guy（最热门）', 'Male', '', 'angry cheerful excited friendly hopeful newscast sad shouting terrified unfriendly whispering'),
+        voiceEntry('en-US-DavisNeural', 'Davis', 'Male', '', 'angry chat cheerful excited friendly hopeful sad shouting terrified unfriendly whispering'),
+        voiceEntry('en-US-ChristopherNeural', 'Christopher', 'Male'),
+        voiceEntry('en-US-EricNeural', 'Eric', 'Male'),
+        voiceEntry('en-US-RogerNeural', 'Roger', 'Male'),
+        voiceEntry('en-US-SteffanNeural', 'Steffan', 'Male'),
+        voiceEntry('en-US-BrandonNeural', 'Brandon', 'Male'),
+        voiceEntry('en-US-JasonNeural', 'Jason', 'Male', '', 'angry cheerful excited friendly hopeful sad shouting terrified unfriendly whispering'),
+        voiceEntry('en-US-TonyNeural', 'Tony', 'Male', '', 'angry cheerful excited friendly hopeful sad shouting terrified unfriendly whispering'),
+        voiceEntry('en-US-JacobNeural', 'Jacob', 'Male')
+    ];
+
+    function normalizeTtsEndpoint(rawUrl) {
+        let u = String(rawUrl || '').trim();
+        if (!u) return DEFAULT_TTS_ENDPOINT;
+        if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+        u = u.replace(/\/+$/, '');
+        if (!/\/v1\/audio\/speech$/i.test(u)) {
+            u += '/v1/audio/speech';
+        }
+        return u;
+    }
+
+    function loadTtsConfig() {
+        try {
+            const raw = localStorage.getItem(TTS_CONFIG_KEY);
+            const parsed = raw ? JSON.parse(raw) : null;
+            if (parsed && typeof parsed === 'object') {
+                return {
+                    engine: parsed.engine === 'browser' ? 'browser' : 'cloud',
+                    endpoint: normalizeTtsEndpoint(parsed.endpoint || DEFAULT_TTS_ENDPOINT),
+                    apiKey: String(parsed.apiKey || ''),
+                    voice: String(parsed.voice || 'zh-CN-YunxiNeural')
+                };
+            }
+        } catch (e) {}
+        return {
+            engine: 'cloud',
+            endpoint: DEFAULT_TTS_ENDPOINT,
+            apiKey: '',
+            voice: 'zh-CN-YunxiNeural'
+        };
+    }
+
+    function saveTtsConfig(cfg) {
+        try {
+            localStorage.setItem(TTS_CONFIG_KEY, JSON.stringify({
+                engine: cfg.engine === 'browser' ? 'browser' : 'cloud',
+                endpoint: normalizeTtsEndpoint(cfg.endpoint),
+                apiKey: String(cfg.apiKey || ''),
+                voice: String(cfg.voice || 'zh-CN-YunxiNeural')
+            }));
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
     const FORMAT_META = {
         album: {
             key: 'album',
@@ -1010,9 +1141,10 @@
         };
 
         const safeJson = JSON.stringify(payload).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
+        const safeCloudVoices = JSON.stringify(CLOUD_TTS_VOICES).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
         const safeVideoAttr = sourceVideoHtml
-            ? escapeHtml(sourceVideoHtml)
-            : '';
+            ? JSON.stringify(sourceVideoHtml).replace(/</g, '\\u003c').replace(/>/g, '\\u003e')
+            : '""';
 
         return `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -1057,7 +1189,17 @@
   .nr-btn:hover{border-color:#00E5FF;color:#00E5FF;}
   .nr-btn-main{background:linear-gradient(135deg,#00c6ff,#0072ff);border:none;color:#fff;padding:6px 15px;}
   .nr-btn-main:hover{opacity:.92;color:#fff;}
-  .nr-select{background:#0f1419;color:#e7e9ea;border:1px solid #38444d;border-radius:6px;padding:4px 8px;font-size:12px;max-width:220px;outline:none;}
+  .nr-select{background:#0f1419;color:#e7e9ea;border:1px solid #38444d;border-radius:6px;padding:4px 8px;font-size:12px;max-width:230px;outline:none;}
+  .nr-status{font-size:12px;color:#8b98a5;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .nr-cfg-overlay{display:none;position:fixed;inset:0;z-index:99;background:rgba(4,8,16,.75);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;}
+  .nr-cfg-overlay.is-open{display:flex;}
+  .nr-cfg-box{width:100%;max-width:420px;background:#131c2b;border:1px solid rgba(197,160,89,.45);border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.75);}
+  .nr-cfg-head{padding:11px 15px;border-bottom:1px solid #263241;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:#FFD700;font-size:14px;}
+  .nr-cfg-body{padding:13px 15px;display:flex;flex-direction:column;gap:10px;font-size:12.5px;}
+  .nr-cfg-inp{width:100%;background:#0b111e;color:#e7e9ea;border:1px solid #38444d;border-radius:7px;padding:7px 9px;font-size:12.5px;outline:none;}
+  .nr-cfg-inp:focus{border-color:#00E5FF;}
+  .nr-cfg-secret{-webkit-text-security:disc;text-security:disc;}
+  .nr-cfg-foot{padding:9px 15px;border-top:1px solid #263241;display:flex;justify-content:flex-end;gap:8px;}
 </style>
 </head>
 <body>
@@ -1068,22 +1210,23 @@
     </div>
     <div class="nr-top-right">
       <span class="nr-pill" id="nrMeta"></span>
-      ${safeVideoAttr ? '<button class="nr-btn" id="btnToggleVideo">🎬 对照原视频</button>' : ''}
+      ${sourceVideoHtml ? '<button class="nr-btn" id="btnToggleVideo">🎬 对照原视频</button>' : ''}
     </div>
   </div>
   <div class="nr-main">
-    ${safeVideoAttr ? '<div class="nr-video-pane" id="nrVideoPane"><iframe id="nrVideoFrame" sandbox="allow-scripts allow-same-origin allow-downloads allow-popups"></iframe></div>' : ''}
+    ${sourceVideoHtml ? '<div class="nr-video-pane" id="nrVideoPane"><iframe id="nrVideoFrame" sandbox="allow-scripts allow-same-origin allow-downloads allow-popups"></iframe></div>' : ''}
     <div class="nr-list" id="nrList"></div>
   </div>
   <div class="nr-controls">
     <div class="nr-btns">
-      <button class="nr-btn nr-btn-main" id="btnPlay">▶ 浏览器试听</button>
+      <button class="nr-btn nr-btn-main" id="btnPlay">▶ 试听</button>
       <button class="nr-btn" id="btnPrev">⏮ 上一镜</button>
       <button class="nr-btn" id="btnNext">⏭ 下一镜</button>
       <select class="nr-select" id="voiceSel" title="朗读声线"></select>
+      <button class="nr-btn" id="btnTtsCfg" title="配置云端语音或切换浏览器原生">⚙</button>
     </div>
     <div class="nr-btns">
-      <span id="nrProgress" style="font-size:12px;color:#8b98a5;">0 / 0</span>
+      <span class="nr-status" id="nrProgress">0 / 0</span>
       <select class="nr-select" id="speedSel" title="语速" style="width:auto;">
         <option value="0.9">0.9x</option>
         <option value="1" selected>1.0x</option>
@@ -1092,11 +1235,46 @@
       </select>
     </div>
   </div>
+
+  <div class="nr-cfg-overlay" id="nrCfgOverlay">
+    <div class="nr-cfg-box">
+      <div class="nr-cfg-head">
+        <span>🎙️ 语音引擎设置</span>
+        <button class="nr-btn" id="cfgClose" style="padding:2px 8px;">×</button>
+      </div>
+      <div class="nr-cfg-body">
+        <div>
+          <div style="margin-bottom:4px;color:#dbe2e8;font-weight:600;">语音模式</div>
+          <select class="nr-cfg-inp" id="cfgEngine">
+            <option value="cloud">☁️ 云端神经语音 (/v1/audio/speech)</option>
+            <option value="browser">💻 浏览器原生 (speechSynthesis)</option>
+          </select>
+        </div>
+        <div id="cfgCloudWrap" style="display:flex;flex-direction:column;gap:9px;">
+          <div>
+            <div style="margin-bottom:4px;color:#dbe2e8;font-weight:600;">接入点 URL</div>
+            <input type="text" class="nr-cfg-inp" id="cfgEndpoint" autocomplete="off" placeholder="${DEFAULT_TTS_ENDPOINT}" />
+          </div>
+          <div>
+            <div style="margin-bottom:4px;color:#dbe2e8;font-weight:600;">API Key</div>
+            <input type="text" class="nr-cfg-inp nr-cfg-secret" id="cfgKey" autocomplete="one-time-code" spellcheck="false" data-lpignore="true" placeholder="输入 API_KEY..." />
+          </div>
+        </div>
+      </div>
+      <div class="nr-cfg-foot">
+        <button class="nr-btn" id="cfgCancel">取消</button>
+        <button class="nr-btn nr-btn-main" id="cfgSave">保存</button>
+      </div>
+    </div>
+  </div>
 <script>
 (function(){
   var DATA = ${safeJson};
+  var CLOUD_VOICES = ${safeCloudVoices};
+  var DEFAULT_EP = ${JSON.stringify(DEFAULT_TTS_ENDPOINT)};
+  var TTS_KEY = ${JSON.stringify(TTS_CONFIG_KEY)};
+  var VIDEO_HTML = ${safeVideoAttr};
   var scenes = DATA.scenes || [];
-  var VIDEO_HTML = ${safeVideoAttr ? JSON.stringify(sourceVideoHtml).replace(/</g, '\\u003c').replace(/>/g, '\\u003e') : '""'};
 
   document.getElementById('nrTitle').textContent = DATA.title || '视频分镜台词';
   document.getElementById('nrSummary').textContent = DATA.summary || '';
@@ -1108,6 +1286,35 @@
     return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
   }
 
+  function normEp(raw) {
+    var u = String(raw || '').trim();
+    if (!u) return DEFAULT_EP;
+    if (!/^https?:\\/\\//i.test(u)) u = 'https://' + u;
+    u = u.replace(/\\/+$/, '');
+    if (!/\\/v1\\/audio\\/speech$/i.test(u)) u += '/v1/audio/speech';
+    return u;
+  }
+
+  function readCfg() {
+    try {
+      var raw = localStorage.getItem(TTS_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        return {
+          engine: o.engine === 'browser' ? 'browser' : 'cloud',
+          endpoint: normEp(o.endpoint || DEFAULT_EP),
+          apiKey: String(o.apiKey || ''),
+          voice: String(o.voice || 'zh-CN-YunxiNeural')
+        };
+      }
+    } catch(e){}
+    return { engine: 'cloud', endpoint: DEFAULT_EP, apiKey: '', voice: 'zh-CN-YunxiNeural' };
+  }
+
+  function writeCfg(cfg) {
+    try { localStorage.setItem(TTS_KEY, JSON.stringify(cfg)); } catch(e){}
+  }
+
   var listEl = document.getElementById('nrList');
   var btnPlay = document.getElementById('btnPlay');
   var btnPrev = document.getElementById('btnPrev');
@@ -1116,7 +1323,9 @@
   var speedSel = document.getElementById('speedSel');
   var progressEl = document.getElementById('nrProgress');
 
-  var curIdx = 0, isPlaying = false, playToken = 0, timer = null, sortedVoices = [];
+  var curIdx = 0, isPlaying = false, playToken = 0, timer = null;
+  var curAudio = null, sortedBrowserVoices = [];
+  var audioUrlCache = new Map();
 
   scenes.forEach(function(sc, i){
     var winSec = Math.max(1, (sc.end - sc.start) || 8);
@@ -1161,59 +1370,106 @@
   }
 
   function populateVoices() {
-    if (!window.speechSynthesis) return;
-    var raw = window.speechSynthesis.getVoices() || [];
-    if (!raw.length) return;
-    sortedVoices = raw.slice().sort(function(a, b){
-      var sa = /zh-cn/i.test(a.lang) ? 500 : (/zh/i.test(a.lang) ? 300 : 0);
-      var sb = /zh-cn/i.test(b.lang) ? 500 : (/zh/i.test(b.lang) ? 300 : 0);
-      if (/natural|neural|online|google/i.test(a.name)) sa += 200;
-      if (/natural|neural|online|google/i.test(b.name)) sb += 200;
-      return sb - sa;
-    });
-    var prev = voiceSel.value;
+    var cfg = readCfg();
     voiceSel.innerHTML = '';
-    sortedVoices.forEach(function(v){
-      var opt = document.createElement('option');
-      opt.value = v.name;
-      opt.textContent = v.name + ' (' + v.lang + ')';
-      if (v.name === prev) opt.selected = true;
-      voiceSel.appendChild(opt);
-    });
+    if (cfg.engine === 'cloud') {
+      CLOUD_VOICES.forEach(function(v){
+        var opt = document.createElement('option');
+        opt.value = v.id;
+        opt.textContent = v.label;
+        if (v.id === cfg.voice) opt.selected = true;
+        voiceSel.appendChild(opt);
+      });
+      if (!voiceSel.value && CLOUD_VOICES.length) voiceSel.value = CLOUD_VOICES[0].id;
+    } else if (window.speechSynthesis) {
+      var raw = window.speechSynthesis.getVoices() || [];
+      sortedBrowserVoices = raw.slice().sort(function(a, b){
+        var sa = /zh-cn/i.test(a.lang) ? 500 : (/zh/i.test(a.lang) ? 300 : 0);
+        var sb = /zh-cn/i.test(b.lang) ? 500 : (/zh/i.test(b.lang) ? 300 : 0);
+        if (/natural|neural|online|google/i.test(a.name)) sa += 200;
+        if (/natural|neural|online|google/i.test(b.name)) sb += 200;
+        return sb - sa;
+      });
+      sortedBrowserVoices.forEach(function(v){
+        var opt = document.createElement('option');
+        opt.value = v.name;
+        opt.textContent = v.name + ' (' + v.lang + ')';
+        voiceSel.appendChild(opt);
+      });
+    }
+    btnPlay.textContent = isPlaying ? '⏸ 暂停' : (cfg.engine === 'cloud' ? '▶ 云端试听' : '▶ 浏览器试听');
   }
 
-  function updateUI() {
+  function updateUI(extraStatus) {
     var cards = listEl.querySelectorAll('.nr-card');
     cards.forEach(function(c, i){
       c.classList.toggle('is-active', i === curIdx);
       if (i === curIdx && isPlaying) c.scrollIntoView({ behavior:'smooth', block:'nearest' });
     });
-    progressEl.textContent = (scenes.length ? (curIdx + 1) : 0) + ' / ' + scenes.length;
+    if (extraStatus) {
+      progressEl.textContent = extraStatus;
+    } else {
+      progressEl.textContent = (scenes.length ? (curIdx + 1) : 0) + ' / ' + scenes.length;
+    }
   }
 
   function stopPlay() {
     playToken++;
     isPlaying = false;
-    btnPlay.textContent = '▶ 浏览器试听';
+    var cfg = readCfg();
+    btnPlay.textContent = cfg.engine === 'cloud' ? '▶ 云端试听' : '▶ 浏览器试听';
     if (timer) { clearTimeout(timer); timer = null; }
+    if (curAudio) {
+      try { curAudio.pause(); curAudio.onended = null; curAudio.onerror = null; curAudio = null; } catch(e){}
+    }
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e){}
   }
 
-  function playOne(idx, token) {
-    if (token !== playToken) return;
-    if (idx >= scenes.length) { stopPlay(); curIdx = 0; updateUI(); return; }
-    curIdx = idx;
-    updateUI();
-    var sc = scenes[idx];
+  function fetchCloudAudioUrl(text, voiceId, speedVal, cfg) {
+    var cKey = cfg.endpoint + '::' + voiceId + '::' + speedVal + '::' + text;
+    if (audioUrlCache.has(cKey)) {
+      return Promise.resolve(audioUrlCache.get(cKey));
+    }
+    var headers = { 'Content-Type': 'application/json' };
+    if (cfg.apiKey) headers['Authorization'] = 'Bearer ' + cfg.apiKey;
+    return fetch(cfg.endpoint, {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify({
+        model: 'tts-1',
+        input: text,
+        voice: voiceId,
+        speed: speedVal
+      })
+    }).then(function(res){
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.blob();
+    }).then(function(blob){
+      if (!blob || blob.size === 0 || /json|html|text/i.test(blob.type || '')) {
+        throw new Error('返回格式非音频');
+      }
+      var objUrl = URL.createObjectURL(blob);
+      audioUrlCache.set(cKey, objUrl);
+      return objUrl;
+    });
+  }
+
+  function prefetchNext(nextIdx, voiceId, speedVal, cfg) {
+    if (nextIdx >= scenes.length) return;
+    var nextText = String(scenes[nextIdx].text || '').trim();
+    if (!nextText) return;
+    fetchCloudAudioUrl(nextText, voiceId, speedVal, cfg).catch(function(){});
+  }
+
+  function playBrowserSpeech(sc, idx, token, pause) {
     var text = String(sc.text || '').trim();
-    var pause = Math.max(200, Math.min(2000, Number(sc.pauseMs) || 450));
     if (!window.speechSynthesis || !text) {
       timer = setTimeout(function(){ playOne(idx + 1, token); }, Math.max(1800, text.length * 160));
       return;
     }
     try { window.speechSynthesis.cancel(); } catch(e){}
     var u = new SpeechSynthesisUtterance(text);
-    var v = sortedVoices.find(function(x){ return x.name === voiceSel.value; }) || sortedVoices[0];
+    var v = sortedBrowserVoices.find(function(x){ return x.name === voiceSel.value; }) || sortedBrowserVoices[0];
     if (v) u.voice = v;
     u.rate = Math.max(0.6, Math.min(1.8, (Number(sc.rate) || 1) * (parseFloat(speedSel.value) || 1)));
     u.onend = function(){ if (token === playToken) timer = setTimeout(function(){ playOne(idx + 1, token); }, pause); };
@@ -1221,11 +1477,53 @@
     window.speechSynthesis.speak(u);
   }
 
+  function playOne(idx, token) {
+    if (token !== playToken) return;
+    window.addEventListener('pagehide', stopPlay);
+    window.addEventListener('beforeunload', stopPlay);
+    if (idx >= scenes.length) { stopPlay(); curIdx = 0; updateUI(); return; }
+    curIdx = idx;
+    var sc = scenes[idx];
+    var text = String(sc.text || '').trim();
+    var pause = Math.max(200, Math.min(2000, Number(sc.pauseMs) || 450));
+    var cfg = readCfg();
+
+    if (cfg.engine === 'cloud' && text) {
+      var voiceId = voiceSel.value || cfg.voice || 'zh-CN-YunxiNeural';
+      var speedVal = Math.max(0.5, Math.min(2.0, +(Number(sc.rate || 1) * (parseFloat(speedSel.value) || 1)).toFixed(2)));
+      updateUI('⏳ 合成 #' + (idx + 1) + '...');
+
+      fetchCloudAudioUrl(text, voiceId, speedVal, cfg).then(function(url){
+        if (token !== playToken) return;
+        updateUI((idx + 1) + ' / ' + scenes.length + ' · ☁️');
+        curAudio = new Audio(url);
+        curAudio.onended = function(){
+          if (token === playToken) timer = setTimeout(function(){ playOne(idx + 1, token); }, pause);
+        };
+        curAudio.onerror = function(){
+          if (token === playToken) timer = setTimeout(function(){ playOne(idx + 1, token); }, 600);
+        };
+        curAudio.play().catch(function(){
+          if (token === playToken) playBrowserSpeech(sc, idx, token, pause);
+        });
+        prefetchNext(idx + 1, voiceId, speedVal, cfg);
+      }).catch(function(err){
+        if (token !== playToken) return;
+        updateUI('⚠️ 云端异常(' + (err && err.message ? err.message : '失败') + ')，已切原生');
+        playBrowserSpeech(sc, idx, token, pause);
+      });
+      return;
+    }
+
+    updateUI();
+    playBrowserSpeech(sc, idx, token, pause);
+  }
+
   function playFrom(idx) {
     stopPlay();
     if (!scenes.length) return;
     isPlaying = true;
-    btnPlay.textContent = '⏸ 暂停试听';
+    btnPlay.textContent = '⏸ 暂停';
     playOne(idx, ++playToken);
   }
 
@@ -1233,7 +1531,52 @@
   btnPrev.addEventListener('click', function(){ playFrom(Math.max(0, curIdx - 1)); });
   btnNext.addEventListener('click', function(){ playFrom(Math.min(scenes.length - 1, curIdx + 1)); });
   speedSel.addEventListener('change', function(){ if (isPlaying) playFrom(curIdx); });
-  voiceSel.addEventListener('change', function(){ if (isPlaying) playFrom(curIdx); });
+  voiceSel.addEventListener('change', function(){
+    var cfg = readCfg();
+    if (cfg.engine === 'cloud') {
+      cfg.voice = voiceSel.value;
+      writeCfg(cfg);
+    }
+    if (isPlaying) playFrom(curIdx);
+  });
+
+  // 播放器内嵌设置弹窗（兼容导出成独立 HTML 后在任意机器配置）
+  var cfgOverlay = document.getElementById('nrCfgOverlay');
+  var cfgEngine = document.getElementById('cfgEngine');
+  var cfgEndpoint = document.getElementById('cfgEndpoint');
+  var cfgKey = document.getElementById('cfgKey');
+  var cfgCloudWrap = document.getElementById('cfgCloudWrap');
+
+  function openInnerCfg() {
+    var c = readCfg();
+    cfgEngine.value = c.engine;
+    cfgEndpoint.value = c.endpoint;
+    cfgKey.value = c.apiKey;
+    cfgCloudWrap.style.display = c.engine === 'cloud' ? 'flex' : 'none';
+    cfgOverlay.classList.add('is-open');
+  }
+  function closeInnerCfg() {
+    cfgKey.value = '';
+    cfgOverlay.classList.remove('is-open');
+  }
+
+  document.getElementById('btnTtsCfg').addEventListener('click', openInnerCfg);
+  document.getElementById('cfgClose').addEventListener('click', closeInnerCfg);
+  document.getElementById('cfgCancel').addEventListener('click', closeInnerCfg);
+  cfgOverlay.addEventListener('click', function(e){ if (e.target === cfgOverlay) closeInnerCfg(); });
+  cfgEngine.addEventListener('change', function(){
+    cfgCloudWrap.style.display = cfgEngine.value === 'cloud' ? 'flex' : 'none';
+  });
+  document.getElementById('cfgSave').addEventListener('click', function(){
+    var c = readCfg();
+    c.engine = cfgEngine.value === 'browser' ? 'browser' : 'cloud';
+    c.endpoint = normEp(cfgEndpoint.value);
+    c.apiKey = String(cfgKey.value || '').trim();
+    writeCfg(c);
+    closeInnerCfg();
+    populateVoices();
+    if (isPlaying) playFrom(curIdx);
+  });
 
   populateVoices();
   if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
@@ -1962,6 +2305,18 @@ function playFrom(idx) {
             '.ms-stage-frame{width:100%;height:100%;border:none;background:#070b12;display:none;}',
             '.ms-stage-frame.is-visible{display:block;}',
 
+            /*语音设置按钮与子弹窗*/
+            '.ms-secret-input{-webkit-text-security:disc;text-security:disc;}',
+            '.ms-sub-overlay{display:none;position:fixed;inset:0;z-index:100020;background:rgba(4,8,16,.72);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;}',
+            '.ms-sub-overlay.is-open{display:flex;}',
+            '.ms-sub-modal{width:100%;max-width:460px;background:#131c2b;border:1px solid rgba(197,160,89,.42);border-radius:12px;box-shadow:0 22px 60px rgba(0,0,0,.78);overflow:hidden;color:#e7e9ea;}',
+            '.ms-sub-head{padding:12px 16px;border-bottom:1px solid #263241;background:rgba(20,29,43,.9);display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;color:#FFD700;}',
+            '.ms-sub-body{padding:14px 16px;display:flex;flex-direction:column;gap:11px;font-size:12.5px;}',
+            '.ms-sub-field{display:flex;flex-direction:column;gap:5px;}',
+            '.ms-sub-field label{font-weight:600;color:#dbe2e8;display:flex;justify-content:space-between;}',
+            '.ms-sub-field span{font-weight:400;color:#8b98a5;font-size:11.5px;}',
+            '.ms-sub-foot{padding:10px 16px;border-top:1px solid #263241;background:rgba(15,23,38,.9);display:flex;justify-content:flex-end;gap:8px;}'
+
             /* 底部导出栏 */
             '.ms-footer{padding:9px 18px;border-top:1px solid #263241;background:rgba(15,23,38,.92);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;flex-shrink:0;}',
             '.ms-footer-left,.ms-footer-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}'
@@ -2001,6 +2356,7 @@ function playFrom(idx) {
 
             '  <div class="ms-toolbar">',
             '    <select class="ms-select" id="msStyleSelect" title="风格/节奏"></select>',
+            '    <button type="button" class="ms-btn" id="msTtsSettingsBtn" title="配置云端语音接口与 API Key" style="display:none;">🎙️ 语音设置</button>',
             '    <select class="ms-select" id="msLlmSelect" title="选择大模型"></select>',
             '    <input type="url" class="ms-input" id="msCustomUrl" placeholder="自定义大模型 URL..." style="display:none;width:190px;" />',
             '    <button type="button" class="ms-btn ms-btn-primary" id="msCopyPromptBtn">① 复制创作提示词</button>',
@@ -2058,6 +2414,7 @@ function playFrom(idx) {
             closeBtn: overlayEl.querySelector('#msCloseBtn'),
             formatCards: overlayEl.querySelector('#msFormatCards'),
             styleSelect: overlayEl.querySelector('#msStyleSelect'),
+            ttsSettingsBtn: overlayEl.querySelector('#msTtsSettingsBtn'),
             llmSelect: overlayEl.querySelector('#msLlmSelect'),
             customUrl: overlayEl.querySelector('#msCustomUrl'),
             copyPromptBtn: overlayEl.querySelector('#msCopyPromptBtn'),
@@ -2082,6 +2439,104 @@ function playFrom(idx) {
         };
 
         bindEvents();
+    }
+
+    let ttsModalEl = null;
+
+    function closeTtsSettingsModal() {
+        if (!ttsModalEl) return;
+        ttsModalEl.querySelectorAll('input').forEach((inp) => { inp.value = ''; });
+        ttsModalEl.remove();
+        ttsModalEl = null;
+    }
+
+    function openTtsSettingsModal() {
+        closeTtsSettingsModal();
+        const cfg = loadTtsConfig();
+
+        ttsModalEl = document.createElement('div');
+        ttsModalEl.className = 'ms-sub-overlay is-open';
+        ttsModalEl.innerHTML = [
+            '<div class="ms-sub-modal" role="dialog" aria-modal="true">',
+            '  <div class="ms-sub-head">',
+            '    <span>🎙️ 分镜台词语音配置</span>',
+            '    <button type="button" class="ms-close" id="msTtsClose" style="width:28px;height:28px;">×</button>',
+            '  </div>',
+            '  <div class="ms-sub-body">',
+            '    <div class="ms-sub-field">',
+            '      <label>语音引擎</label>',
+            '      <select class="ms-select" id="msTtsEngine">',
+            '        <option value="cloud">☁️ 云端神经语音 (/v1/audio/speech)</option>',
+            '        <option value="browser">💻 浏览器原生语音 (speechSynthesis)</option>',
+            '      </select>',
+            '    </div>',
+            '    <div class="ms-sub-field" id="msTtsCloudGrp1">',
+            '      <label>接入点 URL <span>自动补全 /v1/audio/speech</span></label>',
+            '      <input type="text" class="ms-input" id="msTtsEndpoint" autocomplete="off" placeholder="' + DEFAULT_TTS_ENDPOINT + '" />',
+            '    </div>',
+            '    <div class="ms-sub-field" id="msTtsCloudGrp2">',
+            '      <label>API Key <span>仅保存在本地 localStorage，不写入导出文件</span></label>',
+            '      <input type="text" class="ms-input ms-secret-input" id="msTtsKey" autocomplete="one-time-code" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="输入你配置的 API_KEY..." />',
+            '    </div>',
+            '    <div class="ms-sub-field" id="msTtsCloudGrp3">',
+            '      <label>默认云端音色</label>',
+            '      <select class="ms-select" id="msTtsVoice"></select>',
+            '    </div>',
+            '  </div>',
+            '  <div class="ms-sub-foot">',
+            '    <button type="button" class="ms-btn" id="msTtsCancel">取消</button>',
+            '    <button type="button" class="ms-btn ms-btn-primary" id="msTtsSave">保存并应用</button>',
+            '  </div>',
+            '</div>'
+        ].join('\n');
+
+        (overlayEl || document.documentElement).appendChild(ttsModalEl);
+
+        const q = (sel) => ttsModalEl.querySelector(sel);
+        const engEl = q('#msTtsEngine');
+        const epEl = q('#msTtsEndpoint');
+        const keyEl = q('#msTtsKey');
+        const voiceEl = q('#msTtsVoice');
+
+        CLOUD_TTS_VOICES.forEach((v) => {
+            const opt = document.createElement('option');
+            opt.value = v.id;
+            opt.textContent = v.label;
+            voiceEl.appendChild(opt);
+        });
+
+        engEl.value = cfg.engine || 'cloud';
+        epEl.value = cfg.endpoint || DEFAULT_TTS_ENDPOINT;
+        keyEl.value = cfg.apiKey || '';
+        voiceEl.value = cfg.voice || 'zh-CN-YunxiNeural';
+
+        const toggleCloud = () => {
+            const show = engEl.value === 'cloud';
+            q('#msTtsCloudGrp1').style.display = show ? 'flex' : 'none';
+            q('#msTtsCloudGrp2').style.display = show ? 'flex' : 'none';
+            q('#msTtsCloudGrp3').style.display = show ? 'flex' : 'none';
+        };
+        toggleCloud();
+        engEl.addEventListener('change', toggleCloud);
+
+        ttsModalEl.addEventListener('click', (e) => {
+            if (e.target === ttsModalEl) closeTtsSettingsModal();
+        });
+        q('#msTtsClose').addEventListener('click', closeTtsSettingsModal);
+        q('#msTtsCancel').addEventListener('click', closeTtsSettingsModal);
+        q('#msTtsSave').addEventListener('click', () => {
+            saveTtsConfig({
+                engine: engEl.value,
+                endpoint: epEl.value,
+                apiKey: keyEl.value,
+                voice: voiceEl.value
+            });
+            closeTtsSettingsModal();
+            if (isVideoNarrationStyle() && els.codeInput.value.trim()) {
+                renderStagePreview();
+            }
+            setStatus('✅ 语音设置已保存（云端端点：' + normalizeTtsEndpoint(epEl.value) + '）', '#00ba7c');
+        });
     }
 
     function setStatus(msg, color) {
@@ -2220,6 +2675,9 @@ function isOriginalAudioSelected() {
         nodeDraftCache.set(getCacheKey(getCurrentCacheSlot()), raw);
 
         const isNarration = isVideoNarrationStyle();
+        if (els.ttsSettingsBtn) {
+            els.ttsSettingsBtn.style.display = isNarration ? 'inline-flex' : 'none';
+        }
         els.exportJsonBtn.textContent = isNarration ? '⬇ 导出分镜台词 (.json)' : '⬇ 导出剧本 (.json)';
         els.exportHtmlBtn.textContent = isNarration ? '⬇ 导出台词网页 (.html)' : '⬇ 导出作品 (.html)';
 
@@ -2334,7 +2792,12 @@ function isOriginalAudioSelected() {
         els.closeBtn.addEventListener('click', () => Studio.close());
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && overlayEl && overlayEl.classList.contains('is-open')) {
+            if (e.key !== 'Escape') return;
+            if (ttsModalEl) {
+                closeTtsSettingsModal();
+                return;
+            }
+            if (overlayEl && overlayEl.classList.contains('is-open')) {
                 Studio.close();
             }
         });
@@ -2376,6 +2839,8 @@ function isOriginalAudioSelected() {
             }
             refreshPromptAndCopy(true);
          });
+
+        els.ttsSettingsBtn.addEventListener('click', () => openTtsSettingsModal());
 
         els.llmSelect.addEventListener('change', () => {
             const val = els.llmSelect.value;
@@ -2519,6 +2984,8 @@ function isOriginalAudioSelected() {
             if (inputDebounce) {
                 clearTimeout(inputDebounce);
                 inputDebounce = null;
+                closeTtsSettingsModal();
+                if (els.ttsSettingsBtn) els.ttsSettingsBtn.style.display = 'none
             }
             //nodeDraftCache.clear();
             if (els.codeInput) {
@@ -2623,25 +3090,28 @@ function isOriginalAudioSelected() {
         },
 
         close: function () {
-            if (!overlayEl) return;
-            if (inputDebounce) {
-                clearTimeout(inputDebounce);
-                inputDebounce = null;
-                // ⭐ 防止用户刚粘贴完 260ms 内就点关闭导致没来得及存入草稿
-                if (currentCtx && els.codeInput) {
-                    nodeDraftCache.set(getCacheKey(activeFormat), els.codeInput.value.trim());
-                }
-            }
-            overlayEl.classList.remove('is-open');
-            if (els.codeInput) els.codeInput.value = '';
-            if (els.stageFrame) {
-                stopStageFrameSpeech(); // ⬅️ 加在这里
-                els.stageFrame.classList.remove('is-visible');
-                els.stageFrame.srcdoc = '';
-                els.stageFrame.removeAttribute('srcdoc'); // 关闭时卸载音频/动画播放
-            }
-            document.body.style.overflow = prevBodyOverflow || '';
-        },
+          if (!overlayEl) return;
+          closeTtsSettingsModal();
+          if (inputDebounce) {
+              clearTimeout(inputDebounce);
+              inputDebounce = null;
+              if (currentCtx && els.codeInput && !(activeFormat === 'audio' && els.codeInput.dataset.autoOriginal === '1')) {
+                  nodeDraftCache.set(getCacheKey(getCurrentCacheSlot()), els.codeInput.value.trim());
+              }
+          }
+          overlayEl.classList.remove('is-open');
+          if (els.codeInput) {
+              els.codeInput.value = '';
+              delete els.codeInput.dataset.autoOriginal;
+          }
+          if (els.stageFrame) {
+              stopStageFrameSpeech();
+              els.stageFrame.classList.remove('is-visible');
+              els.stageFrame.srcdoc = '';
+              els.stageFrame.removeAttribute('srcdoc');
+          }
+          document.body.style.overflow = prevBodyOverflow || '';
+      },
 
         // 预留：未来接入 API / Agent 后注册此钩子即可全自动运行
         setAutoRunner: function (runnerFn) {
