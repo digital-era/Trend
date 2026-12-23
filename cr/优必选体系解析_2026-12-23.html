@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>优必选体系全景解析</title>
+<!-- Essential CDN Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+primary: {
+50: 'hsl(20, 90%, 95%)',
+100: 'hsl(20, 90%, 85%)',
+200: 'hsl(20, 90%, 75%)',
+300: 'hsl(20, 90%, 65%)',
+400: 'hsl(20, 90%, 55%)',
+500: 'hsl(20, 90%, 50%)',
+600: 'hsl(20, 90%, 45%)',
+700: 'hsl(20, 90%, 35%)',
+800: 'hsl(20, 90%, 25%)',
+900: 'hsl(20, 90%, 15%)'
+},
+accent: {
+50: 'hsl(30, 85%, 95%)',
+100: 'hsl(30, 85%, 85%)',
+200: 'hsl(30, 85%, 75%)',
+300: 'hsl(30, 85%, 65%)',
+400: 'hsl(30, 85%, 60%)',
+500: 'hsl(30, 85%, 55%)',
+600: 'hsl(30, 85%, 50%)',
+700: 'hsl(30, 85%, 40%)',
+800: 'hsl(30, 85%, 30%)',
+900: 'hsl(30, 85%, 20%)'
+}
+}
+}
+}
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- Micro-interactions & Custom Styles -->
+<style>
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive {
+  transition: all 0.2s ease-out;
+}
+.btn-interactive:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.btn-interactive:active {
+  transform: scale(0.95);
+}
+.card-interactive {
+  transition: all 0.3s ease-out;
+  border: 1px solid transparent;
+  --border-lightness: 40%;
+}
+.dark .card-interactive {
+  --border-lightness: 60%;
+}
+.card-interactive:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  filter: brightness(0.98);
+}
+.card-interactive[class*="primary"]:hover,
+.card-interactive[class*="white"]:hover,
+.card-interactive[class*="gray-"]:hover {
+  border-color: hsl(20, 90%, var(--border-lightness));
+}
+.card-interactive[class*="accent"]:hover {
+  border-color: hsl(30, 85%, var(--border-lightness));
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid hsl(0, 0%, 90%);
+}
+.dark th, .dark td {
+  border-bottom-color: hsl(0, 0%, 30%);
+}
+/* ===== 评分条（moat-bar）组件 ===== */
+.moat-bar {
+  width: 100%;
+  height: 10px;
+  background-color: hsl(20, 25%, 90%);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.dark .moat-bar {
+  background-color: hsl(220, 15%, 25%);
+}
+.moat-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, hsl(20, 90%, 50%), hsl(30, 85%, 55%));
+  transition: width 1s ease-out;
+}
+.moat-fill-warn {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, hsl(10, 80%, 52%), hsl(30, 85%, 55%));
+  transition: width 1s ease-out;
+}
+/* ===== 表格响应式滚动 ===== */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+/* ===== 移动端导航菜单 ===== */
+#mobileMenu {
+  display: none;
+}
+
+#mobileMenu.mobile-menu-open {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  #mobileMenu {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  header .max-w-7xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  header .flex.items-center.justify-between > h1 {
+    font-size: 1rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    margin-right: 0.5rem;
+  }
+
+  #mobileMenu {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid rgba(20, 20, 20, 0.12);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dark #mobileMenu {
+    border-top-color: rgba(255, 255, 255, 0.15);
+  }
+
+  #mobileMenu a {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.5rem;
+    border-radius: 0.5rem;
+  }
+
+  #mobileMenu a:active {
+    background: rgba(20, 20, 20, 0.06);
+  }
+
+  .dark #mobileMenu a:active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* 桌面端导航：明确指定亮色/暗色文字，避免 dark 模式下依赖继承导致不可见 */
+@media (min-width: 768px) {
+  header nav[aria-label="桌面端导航"] a {
+    color: #374151;
+  }
+
+  .dark header nav[aria-label="桌面端导航"] a {
+    color: #e5e7eb;
+  }
+
+  header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 45%);
+  }
+
+  .dark header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 55%);
+  }
+}
+
+/* 防止固定 Header 在展开移动菜单时被内容裁剪 */
+header {
+  overflow: visible;
+}
+</style>
+<script>
+function toggleDarkMode() {
+document.documentElement.classList.toggle('dark');
+const isDark = document.documentElement.classList.contains('dark');
+document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+}
+</script>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+<!-- Floating Header -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-gray-50/90 dark:bg-gray-900/90 border-b border-primary-500/20 dark:border-primary-600/20">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<h1 class="text-xl font-bold text-primary-700 dark:text-primary-300">优必选体系全景解析</h1>
+    <!-- 桌面端导航 -->
+    <nav class="hidden md:flex space-x-6 flex-shrink-0" aria-label="桌面端导航">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">创始人</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+
+    <!-- 右侧按钮 -->
+    <div class="flex items-center space-x-2 flex-shrink-0">
+      <!-- 移动端汉堡菜单 -->
+      <button
+        type="button"
+        onclick="toggleMobileMenu()"
+        class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="打开或关闭导航菜单"
+        aria-controls="mobileMenu"
+        aria-expanded="false"
+        id="mobileMenuButton"
+      >
+        <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+      </button>
+
+      <!-- 暗色模式 -->
+      <button
+        type="button"
+        onclick="toggleDarkMode()"
+        class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="切换暗色模式"
+      >
+        <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none;"></i>
+        <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block;"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- 移动端导航菜单 -->
+  <div id="mobileMenu" aria-hidden="true">
+    <nav class="flex flex-col space-y-1">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">创始人</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+  </div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section id="overview" class="py-40 bg-primary-50/50 dark:bg-gray-900" data-aos="fade-up">
+<div class="max-w-5xl mx-auto px-6">
+<div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 mb-4">
+  09880.HK · 港股人形机器人第一股 · 报告日期：2026-12-23
+</div>
+<h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+优必选体系全景解析
+</h2>
+<p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+本页系统梳理了深圳市优必选科技股份有限公司（09880.HK）的核心治理与资本议题：创始人周剑及核心高管的战略迭代与组织重构、IPO至今6轮配售引发的股本扩张、一致行动协议解除后的股权结构演变、“H控A”入主锋龙股份（002931.SZ）及北京人形机器人创新中心组成的关联企业矩阵，以及“1元授股”新H股激励计划与治理得失。截至2026年12月23日，优必选总股本约5.05亿股，总市值约381.29亿港元。
+</p>
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="user" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">创始人与治理重构</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          周剑领衔“四大闭环”转型，2025年取消监事会并完成董事会换届
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="database" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">股本与股权演变</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          6轮配售募资超74亿港元，总股本增至5.05亿股，无最终控股股东格局确立
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="pie-chart" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">资本矩阵与激励</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          16.65亿元入主锋龙股份实现“H吃A”，2026年推出409人H股激励计划
+        </p>
+      </div>
+    </div>
+
+    <!-- 关键市场与财务速览条 -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+      <div class="p-4 bg-white/80 dark:bg-gray-800/80 rounded-xl border border-primary-500/10">
+        <div class="text-xs text-gray-500 dark:text-gray-400">最新参考股价 / 市值</div>
+        <div class="text-xl font-bold text-primary-700 dark:text-primary-300 mt-1" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFe-Xss7pUHK0MHBSinfrP2FKsW9qvqXbWq0tCAnyKc1ZXA2U5yfb8bTBT2V7hpBP0ZPXAjgNDDeKFARiMPRbx6QVIAQjtct_8BGGS0dLER7ujA0uuP7UYAX4yX9OdEYzoVZGi5IGMl4CQ=|1">75.45 港元 / 381.29亿</div>
+        <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">52周区间 53.20–156.40</div>
+      </div>
+      <div class="p-4 bg-white/80 dark:bg-gray-800/80 rounded-xl border border-primary-500/10">
+        <div class="text-xs text-gray-500 dark:text-gray-400">2025年全年营收 / 亏损</div>
+        <div class="text-xl font-bold text-accent-700 dark:text-accent-300 mt-1" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE3Lfm7SoPm0MW5xeLngkdyW3evy_eWhxKzX_K8es53ZGD2fY9tZlqkTxB3tXiWYLUaeGjc7Srv53UMN80UEGlWVcQXSB9j6A8us1U-hQQEBT6O3wHZv67c_Og=|2">20.01亿 / -7.90亿</div>
+        <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">人民币 · 毛利率 37.70%</div>
+      </div>
+      <div class="p-4 bg-white/80 dark:bg-gray-800/80 rounded-xl border border-primary-500/10">
+        <div class="text-xs text-gray-500 dark:text-gray-400">2026H1 营收 / 亏损</div>
+        <div class="text-xl font-bold text-primary-700 dark:text-primary-300 mt-1" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFbiYAeSPuZ9ourOVAk4um5a10pa_JCGMxFsYRgxORLLKxThc8C6Zitorva6OuCeROUzSHGLKbUGFYkTZVvNjxdIxaNHU7sbWJXPhQoM7et9TH4CeUiBkU7UhfO0jkzw9w6BL4t4U-egt0=|3">12.69亿 / -3.39亿</div>
+        <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">同比 +104.22% · 毛利率 44.70%</div>
+      </div>
+      <div class="p-4 bg-white/80 dark:bg-gray-800/80 rounded-xl border border-primary-500/10">
+        <div class="text-xs text-gray-500 dark:text-gray-400">总股本（含内资+H股）</div>
+        <div class="text-xl font-bold text-accent-700 dark:text-accent-300 mt-1" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH-y_g0vpvMuiXKnzejE598aAqQqZkX8Nsz8ygNGg2NCAXq7xQ-qR2btbKLAp4z5s9278PeJmJE7OI1QebiTNZYyqHhz2TD8K2ZdVqzA0qi7QhPb3L-0JCr5f8eUlX6oeASoCg-dto=|4">5.05 亿股</div>
+        <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">截至2026年11月底月报表</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 1: 创始人与核心管理层发展 -->
+<section id="founder" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      创始人周剑与核心管理层的战略演进
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFqw0pMQK0yLv7xtJXp_GIW7TDX4xOlmgmVP4jbHT3rtxax0rhmZTFgT0G8JL1tqWI-CK0s1f9qKbO7JGs9HIwfaFI5ejR6-sscHXz_C2-k25p-KGrGV1RdFe7HClYOKVJ0P4hk|5">
+        周剑（1978年生，南京林业大学木材加工工程学士）早年曾任德国迈克威力（Michael Weinig AG）亚太区经理，并于2007年创办优铠（上海）机械有限公司，深耕高端自动化设备与亚太市场渠道。2012年3月31日，周剑卖房筹资在深圳创立优必选，从打破海外垄断的人形机器人伺服舵机切入，走出了一条“技术攻坚—春晚破圈—多元变现—工业量产—链主并购”的非线性演进之路。
+      </p>
+      <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGGeabKzzcPeHb9ZsHz4tOGJCfs_u8AEkrv1rA5OZqgwio3466IUwRky6vYJQnt9ddDiJo8_QgBd-bzTi5EY-PTVVlES5luH2ApMGiMFSGrtoYpnDNrZ7OJsomULKWvIaZilEfQjpDL6L5FiVoRHZ7eDRsLYBTIarbKxaFPnlZpSGNNg==|6">
+          <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          关键治理转折：2025年6月3日，优必选正式取消监事会，由审计委员会承接监督职权；同年6月27日完成董事会换届，HR副总裁刘明当选职工代表董事，原监事邓峰改任执行董事，四位学者专家出任独立非执行董事，治理结构全面向现代港股科技治理架构靠拢。
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">早期（2012–2023）：舵机破局与资本化</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">历时多年自研低成本伺服驱动器，实现核心硬件从零突破</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2016/2018/2019/2021年四登央视春晚（540台Alpha 1S破吉尼斯纪录），引爆品牌与一级市场估值</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">以教育及消费级机器人供血，2023年12月29日撤A赴港登陆主板，成就“人形机器人第一股”</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">近期（2024–2026）：工业量产与链主扩张</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2025年7月发布全球首款自主换电工业人形机器人Walker S2，全年交付1,079台</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2026年3–4月斥资16.65亿元完成“H吃A”控股锋龙股份（002931.SZ），打通精密制造闭环</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2026年11月推出Walker S3（端侧算力2,070 TOPS、国产化率超93%），成本较S2降20%–30%</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          核心管理层“铁三角”与董事会架构
+        </h3>
+        <div class="card-interactive p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md table-wrap">
+          <table class="text-sm">
+            <thead>
+              <tr class="text-gray-600 dark:text-gray-300">
+                <th>姓名</th>
+                <th>现任职务（2026年）</th>
+                <th>职能分工与背景亮点</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-700 dark:text-gray-300">
+              <tr>
+                <td class="font-semibold text-primary-700 dark:text-primary-300">周剑</td>
+                <td>董事会主席、执行董事兼CEO</td>
+                <td>创始人及单一最大股东，兼任锋龙股份董事长，主导战略规划、工业大客户拓展与资本并购</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-primary-700 dark:text-primary-300">熊友军</td>
+                <td>执行董事、副总经理兼CTO</td>
+                <td>核心技术掌舵人，兼任北京人形机器人创新中心法定代表人/总经理，统筹“天工”与本体研发</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-primary-700 dark:text-primary-300">张钜</td>
+                <td>CFO兼董事会秘书</td>
+                <td>资本运作、融资及投资者关系核心，主导财务纪律重塑与“四大闭环”产业叙事</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-accent-700 dark:text-accent-300">刘明 / 邓峰</td>
+                <td>执行董事（2025年6月新任）</td>
+                <td>刘明兼任HR副总裁及职工代表董事、ESG委员会主席；邓峰由原监事转任执行董事兼副总裁</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-accent-700 dark:text-accent-300">夏佐全 / 周志峰 / 陆宽</td>
+                <td>非执行董事</td>
+                <td>夏佐全为比亚迪联合创始人及早期天使投资人；周志峰为启明创投合伙人，代表机构资本制衡</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md mt-6">
+        <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">管理哲学与考核重心变化</h3>
+        <ul class="space-y-3">
+          <li class="flex items-start space-x-3">
+            <i data-lucide="cpu" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+            <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEIRA_IsXezAEV1RjdPqGP-EJlcwvfk6bjs1CaIrXcOvHRi-PHsRMh5g-EMxWogQzFQtVGjskoJhGg8PNuW-eGUnbhGhlv1LD2AOKg0HkI4za_6dKmpqnXPtD3uPzR2F3FY-oSDqaOCsQGD6A==|7"><strong>从“参数展示”转向“四大闭环无法外包”。</strong>CFO张钜在2026年12月峰会上明确提出，通用大模型将“想”的能力商品化后，产业竞争标准已切换至<strong>交付量、数据闭环与现金流</strong>，算力、数据、换电与可制造性四大闭环无法外包。</span>
+          </li>
+          <li class="flex items-start space-x-3">
+            <i data-lucide="factory" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+            <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEupHkgkfBdvPMFFbU5QJwuuntVyiLTCJDp3pYk776B5gXxJMtvpVVujFptZgURSi7gzY8K-LHbrVTWQ-oTMmjVaLJPlalQ6ddeREYoJ7O84LhhyTBX1-bLlAoKAL7j2oeT|8"><strong>确立“扭亏时间表”强化经营考核。</strong>2026年8月中报会上管理层首次公开承诺：原定2027年Q4实现单季度盈亏平衡目标不变，并争取提前在2026年Q4实现单季经调整EBITDA转正。</span>
+          </li>
+          <li class="flex items-start space-x-3">
+            <i data-lucide="layers" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+            <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH7RmnD21Qp-mMv7tsvLcBZqUAqYJNiR8d_YnMIboLKMH-EfYiT4Y8JIJL29BoQmfDfkKiW9dUMH-E7T5Yhsh-65F0DQC9QkrnrZom0UUgpiRuFpKrRzaDXf33M_xstqp-b2EJo=|9"><strong>多场景平台化布局。</strong>2026年6月同步推出工业Cruzr Y1、商用Walker C1、家庭超仿生U1三大系列，配合Thinker 1.0基础模型及Thinker-WM世界模型开源，形成“工业+商用+消费”三线并进。</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: 股本数量变化 -->
+<section id="capital" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      股本数量变化过程：IPO后高频6轮配售与股本扩容
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEFf0ijLtuEbeF7TtKqPYUiThO-9wD59o4Jk0PMSQjHvcN_WLpyjKMdrtDYMiiX8FfhJ-1V5jWLXJiEtbMqhm_cYA5zvlM3wehcuaQWESzOlVuLL8y8oqVO3OJc0UpLoqWxAJ5vhnCW69eiCFtEq1kNkBR45l3bgwZVExszlcc9SRKmx7At|10">
+        与成熟消费龙头海底捞上市后股本长期锁定不同，尚处于高投入亏损期的优必选充分利用港股一般性授权“闪电配售”机制，自2023年12月IPO上市（募资净额约9.06亿港元）至2025年12月不到两年内，<strong>累计实施6次新H股配售</strong>，募资总额超76.50亿港元（净额约74.24亿港元，约为IPO净募资额的8倍），总股本由IPO后的4.18亿股扩容至2026年11月底的<strong>5.05亿股（累计扩张约20.94%）</strong>，期间无股份拆细及回购注销。
+      </p>
+
+      <div class="card-interactive p-6 bg-white/95 dark:bg-gray-900 rounded-xl shadow-md table-wrap">
+        <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">IPO及历次股本变动明细表（2023.12–2026.12）</h3>
+        <table class="text-sm">
+          <thead>
+            <tr class="text-gray-600 dark:text-gray-300">
+              <th>时间 / 事项</th>
+              <th>发行/变动股数</th>
+              <th>发行价（港元）</th>
+              <th>募资净额（亿港元）</th>
+              <th>变动后总股本（亿股）</th>
+              <th>核心用途</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-700 dark:text-gray-300">
+            <tr>
+              <td>2023-12-29 港股IPO（含次月绿鞋）</td>
+              <td>1,157.42万股</td>
+              <td>90.00</td>
+              <td>约 9.06（含绿鞋约9.31）</td>
+              <td>4.18</td>
+              <td>研发、品牌拓展及一般营运</td>
+            </tr>
+            <tr>
+              <td>2024-08-01 第1次配售</td>
+              <td>142.00万股</td>
+              <td>92.00</td>
+              <td>1.22</td>
+              <td>4.20</td>
+              <td>营运资金及偿还金融机构债务（约75%）</td>
+            </tr>
+            <tr>
+              <td>2024-10-23 第2次配售</td>
+              <td>506.00万股</td>
+              <td>86.18</td>
+              <td>4.08</td>
+              <td>4.25</td>
+              <td>营运资金、境内外投资及偿债</td>
+            </tr>
+            <tr>
+              <td>2024-11-20 第3次配售</td>
+              <td>700.00万股</td>
+              <td>83.88</td>
+              <td>5.52</td>
+              <td>4.32</td>
+              <td>营运资金及偿还到期授信（约65%）</td>
+            </tr>
+            <tr>
+              <td>2025-02-20 第4次配售</td>
+              <td>1,015.51万股</td>
+              <td>90.00</td>
+              <td>8.76</td>
+              <td>4.42</td>
+              <td>核心技术研发、业务开发及偿债</td>
+            </tr>
+            <tr>
+              <td>2025-07-22 第5次配售</td>
+              <td>3,015.55万股</td>
+              <td>82.00</td>
+              <td>24.10</td>
+              <td>4.72</td>
+              <td>项目建设、业务扩张及境内外投资</td>
+            </tr>
+            <tr>
+              <td>2025-11-25 第6次配售（12-02完成）</td>
+              <td>3,146.80万股</td>
+              <td>98.80<sup>*</sup></td>
+              <td>30.56</td>
+              <td>5.03</td>
+              <td>75%专项用于上下游并购整合，15%营运，10%偿债</td>
+            </tr>
+            <tr>
+              <td>2026-11-02 H股激励新发</td>
+              <td>195.87万股</td>
+              <td>1.00（人民币）</td>
+              <td>—</td>
+              <td class="font-bold text-primary-700 dark:text-primary-300">5.05</td>
+              <td>满足2026年H股激励计划首期归属</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-3" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXna7tFRUphbxwXchJ4oL3pM8WRadnPbpakC-4f9IKX1HCp4GAhyuPUlNAyL0Av75Eg5YKS-ycEL4ckR9trdFVrapfUeGMk08mn2qoa7DqEo5V0L9vloFm5wnCrwBjlqaCqmnAJAPINgnskg==|11">注：第6次配售公告价为98.80港元/股（较前一日收市价折让11.39%），交易交割律所披露最终完成口径为98.90港元/股、净额30.56亿港元。2026年全年未实施大规模折价配股，改为拟申请不超过22亿元人民币银行授信。截至2026年11月底总股本精确为505,360,105股（内资股65,212,046股，H股440,148,059股）。</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">解禁期重要减持记录（2024.12–2025.01）</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="trending-down" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFEJYNCX0s-M6ZpJrQa0qgKt8H6wqHTWX3eARqGsa87ToYZvR8Z7Frc4PotJ19l19SyYFgp9T4Fhpmk_Lc7f0nZPr19l7TOVpqSytcwligZCRb5OPd9UdhAvGRTDvLoKI4=|12"><strong>腾讯控股：</strong>2025年1月3日及7日分两笔减持共1,904.26万股（均价59.34/49.55港元），套现约<strong>10.34亿港元</strong>，持股比例由8.05%骤降至<strong>2.08%</strong>。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="trending-down" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>比亚迪联合夏佐全：</strong>2024年12月31日出售200万股，每股56.20港元，套现约<strong>1.12亿港元</strong>。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="trending-down" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>民银资本：</strong>2024年12月30日（解禁首日）清仓0.41%股权，套现约<strong>1.38亿港元</strong>。</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">创始人与机构自愿禁售对冲</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-800 pb-2">
+              <span class="text-sm text-gray-700 dark:text-gray-300">周剑第1次禁售承诺（2024-12-29）</span>
+              <span class="text-sm font-semibold text-accent-600 dark:text-accent-400">7,040.00万股 / 12个月</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-800 pb-2" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG2H12RyBam30wyEX0eMyni7aBS4b8bWpz5dklF2HzkehMqsj8PpCAkqLCYCcaPiIVmS30OZIJfSeTrW7-9VIkCYdStIOkYgcuELyhbts1biFA7x02vXSTsoHYrJAWuHzgB0M=|13">
+              <span class="text-sm text-gray-700 dark:text-gray-300">周剑第2次禁售承诺（2025-12-29）</span>
+              <span class="text-sm font-semibold text-accent-600 dark:text-accent-400">7,057.44万股 / 12个月</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-800 pb-2" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGnFROFjzIwL52YdW8FDyt62yzIKLiTtvJFfiRnRU9bg0HNnwXlNVcWQkGV9-18owIqip5o9bSZad5fdEmmj87AVgtjzMS_8s4lLSOPc4cQuJdXKpkn-X4u2RxS4s_zzss=|14">
+              <span class="text-sm text-gray-700 dark:text-gray-300">启明创投QM25（2025-01-24）</span>
+              <span class="text-sm font-semibold text-accent-600 dark:text-accent-400">1,308.26万股 / ≥180港元</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">2026年12月总市值区间</span>
+              <span class="text-sm font-semibold text-primary-600 dark:text-primary-400">约 319–396 亿港元</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+          <i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          资本运作特征研判：2024年的前3次配售主要用于“续命偿债”，2025年的后3次配售则成功在百元高位储备了大量现金，实现从“生存融资”向“并购弹药”的跃迁。但高频折价配股也显著压制了二级市场估值弹性，2026年公司股价较年内高点156.40港元回撤逾五成。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: 股权结构变化 -->
+<section id="equity" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      股权结构变化：解除一致行动，“无控股股东”但控制稳固
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFDocENqWmCf52fZJYIMqtpL6eye2ecvJ3w4kAvdGGJ_W06QQSNfP1POeFLRgb_iEqm4flPyOkNkE6dsJaJFkpvsxvtgc2NrERh_-_TMPHIecYv5ka1Pr2ToaEE_tHUNvCfw_VCtD067fKGAUWRihxzcjKaDw-WZFLq-DxpAsZTIPyQ9HA=|15">
+        优必选未搭建海外家族信托或开曼BVI架构，而是采用典型的<strong>中国内地注册H股架构（直接持股+境内有限合伙平台）</strong>。上市一周年解禁节点（2024年12月29日）成为股权格局的分水岭：周剑与赵国群、夏拥军、王琳、熊友军、夏佐全及深圳智能优选正式终止《一致行动方协议》，公司由“一致行动控股集团持股51.17%”转变为<strong>无最终控股股东</strong>状态。
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">持股平台架构穿透（无家族信托）</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="git-branch" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFMux33INXu6pz5XP1s3OtWGbCpDGaovPt1p9cH5Wmz4YKR0NNuV8ayUfmxy5WQKWxR9QD5jTEcvjP9UoZhR47nIzpqLlX3SHgxJSNBzRjOucyF3F9dcm9KxQ9bvAYLVvAnK_Pe_wN3CBDU5MpmEfzrapeWv9V3UxY9GawpEhCCBLF1ZsCl|16"><strong>深圳三次元（高管核心平台）：</strong>周剑持有73.96%合伙权益，直接持有优必选153.86万股内资股+1,300.00万股H股（合共1,453.86万股）。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="git-branch" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFNhSn08Vcprkrq4p9sulzF3GHug51J0kv8IKanibM7iM746_ohqu0oLDq0LyvVi24NWPBkSaTMhImsHCP7FhHW_kuwgj699PUAnIgMyv-mMnwxtzSQMcYevbe1zPDgfsGizZU-U6DHAS-HUbRclo8zg6T4ysqXn-3TGWf09n9t9hOzwg==|17"><strong>深圳进化论（员工激励平台）：</strong>持有优必选370.53万股内资股+1,701.27万股H股（合共2,071.79万股，约占2026年末总股本4.10%），GP已变更为蒋舒媛，王琳视作拥有权益。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="shield" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>H股全流通推进：</strong>2026年中内资股由7,066.60万股进一步转为6,521.20万股，H股流通占比提升至<strong>87.10%</strong>。</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">股权演变关键时间线</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="clock" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>2018年 C轮：</strong>腾讯以约1.2亿美元入股，成为最大外部机构股东；后续引入启明、鼎晖、柳州国资等。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="clock" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>2023-12-29 IPO：</strong>一致行动集团合共持股51.17%，周剑直接及间接控制28.27%。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="clock" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>2024-12-29 解禁：</strong>一致行动协议终止，“无控股股东”生效，简化董事会与股东会决策程序。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="clock" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>2025–2026 配售稀释：</strong>受多轮H股配售影响，周剑持股比例由26.78%（2025H1）渐次稀释至23.50%（2026H1）。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-interactive p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md table-wrap mt-8">
+        <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">主要股东及董事持股概览（据2026年中报及最新权益披露）</h3>
+        <table class="text-sm">
+          <thead>
+            <tr class="text-gray-600 dark:text-gray-300">
+              <th>股东名称 / 身份</th>
+              <th>内资股（万股）</th>
+              <th>H股（万股）</th>
+              <th>合计持股（万股）</th>
+              <th>占总股本比例<sup>*</sup></th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEq7dsaqpM2Yj4wLCO3IwWCdSFz_TslE51M6Dg-vD7SPBT_ojJN1_8rxAz5O-Vj1Rv9NGtmkaUMaWx1TKEbvxUyuO219R69bumUfWh5foUX1km3NTCWg4--RpnpWGFSYYhoOeDiNvzg_Cu_zpEJRwPsme798o1UBB1t5Yl4RP17teV9XQ==|18">
+            <tr>
+              <td class="font-semibold text-primary-700 dark:text-primary-300">周剑（直接+深圳三次元）</td>
+              <td>3,472.46</td>
+              <td>8,357.44</td>
+              <td class="font-semibold">11,829.90</td>
+              <td class="font-semibold text-primary-600 dark:text-primary-400">23.50%（稀释后约23.41%）</td>
+            </tr>
+            <tr>
+              <td>王琳（直接+深圳进化论权益）</td>
+              <td>370.53</td>
+              <td>2,264.91</td>
+              <td>2,635.44</td>
+              <td>约 5.24%</td>
+            </tr>
+            <tr>
+              <td>夏佐全（非执行董事、天使投资人）</td>
+              <td>—</td>
+              <td>1,990.33</td>
+              <td>1,990.33</td>
+              <td>3.95%</td>
+            </tr>
+            <tr>
+              <td>柳州市国资委 / 产业基金平台</td>
+              <td>—</td>
+              <td>—</td>
+              <td>1,521.30</td>
+              <td>约 3.03%</td>
+            </tr>
+            <tr>
+              <td>熊友军（执行董事兼CTO）</td>
+              <td>263.07</td>
+              <td>568.13</td>
+              <td>831.20</td>
+              <td>1.65%</td>
+            </tr>
+            <tr>
+              <td>腾讯控股（减持后参考口径）</td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td>约 2.08%（2025年1月披露）</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">注：*占比以2026年6月30日总股本503,401,373股为基准；若按2026年11月配发激励股后505,360,105股静态计算，周剑权益比例微降至约23.41%（未计入其2026年9月新授40万份激励份额）。深圳进化论单独持股比例约4.10%。</p>
+      </div>
+
+      <div class="mt-6">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-3">控制权稳定性评估</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          虽然从港交所《上市规则》口径看优必选已无“30%以上控股股东”，但周剑仍持有超23%的表决权份额，远高于第二大外部股东（&lt;5%）。股权结构呈“单一核心+高度分散”特征，叠加周剑掌握董事会主席、CEO及锋龙股份董事长要职，<strong>短期内战略与经营控制权高度稳固</strong>；但中长期若公司继续通过股权增发募资，周剑持股存在跌破20%的风险，须留意潜在代理权博弈。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: 关联上市公司/企业关系 -->
+<section id="companies" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      关联上市公司与产业矩阵：“H控A”锋龙股份与国地共建中枢
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        优必选在2025年末至2026年上半年完成了关键的资本版图跃迁：一方面通过现金“H吃A”控股深交所上市公司<strong>锋龙股份（002931.SZ）</strong>，构建“港股本体研发+A股精密制造”双上市平台；另一方面通过参股<strong>北京人形机器人创新中心</strong>、控股<strong>无锡优奇</strong>等主体，形成覆盖研发、核心部件、工业与物流的立体关联生态。
+      </p>
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">锋龙股份 (002931.SZ)</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHEg5R805sEqNSR8lvUZO40eEyHufguQBmxUNfHLIUcAZos4tyf7vExPwb73NJ7SMug40E-Neafx6i-69g9IGMGhxaRhrMY7SDpgqDDxK_5mc1h3PDl3wruI60=|19">首家A股控股上市子公司（持股43.01%）</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>收购成本：<strong>16.65亿元</strong>现金（17.72元/股，形成商誉<strong>11.24亿元</strong>）</li>
+            <li>2026Q1–Q3营收3.98亿元（+6.75%），净利1,852.51万元（-13.91%）</li>
+            <li>2026年12月22日总市值高达<strong>122.34亿元</strong></li>
+            <li>2026年4月起并表，设深圳新锋龙量产机电组件</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="cpu" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">北京人形机器人创新中心</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGRIG3wMu3CgmufxDwBoKiOV3romeBude-AvD4iuj2v_dORzbcDrKsgXCkTcWoWB1mc3g6KojcceHEPG8t4LpwtjGnqTAcBNxOEh6rdR9TQ5iiUyAJbqPbB7y7NW7l4DDYgT1SeP3aFvik_SgmNhIcSg==|20">联营研发主体（与小米、京城机电各占28.57%）</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>注册资本6.01亿元，2026年2月完成<strong>7亿元A轮融资</strong></li>
+            <li>法定代表人兼总经理为优必选CTO熊友军</li>
+            <li>优必选设100%北京天工+65%北京天优承接商业化</li>
+            <li>推出“天工Ultra”与科研平台“天工行者”</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="truck" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">无锡优奇 &amp; 天奇股份</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF6oi4PyK4Nrm1WdnlMc1lM2u3KjaCE0Rg3ci3xr6KgcenIoiV-2A4t9uxXrtIGrzUlFoBB6VpWJmdH4oHGGVsDdgQS9Z7hBpNeLC7xXG2Iqq4oXoJBMU-OQnVuuJoMr252-eGBv_YNsyM=|21">附属物流机器人平台（优必选控&gt;50%表决权）</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>优必选直持41.49%，凭一致行动协议并表</li>
+            <li>天奇股份（002009.SZ）持股约29.49%</li>
+            <li>董事夏佐全经受控法团持股11.51%</li>
+            <li>与天奇2025年持续关连交易上限上调至<strong>2.50亿元</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 grid md:grid-cols-2 gap-6">
+        <div class="card-interactive p-6 bg-white/95 dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-3">核心关联交易与定价梳理</h3>
+          <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed mb-3" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFZTMed0e2Bnd5dpMQOBF9UeAcS_hgpiAoQ-Q-fRdKLJl38kkyCUOetM4PureKWJAs3BluMSSRYUh9CJfKIkOTYFjUEnRbpAQ1WZANuh4PkLtsCDJ_sv8kGyXc77DBjLFit|22">
+            <strong>1. 优必选 ↔ 锋龙股份/新锋龙：</strong>2026年6月锋龙股份审议通过日常关联交易预计额度不超过<strong>8,250万元</strong>（不含税），主要为向优必选销售机电组件8,100万元及租入资产150万元。10月起新锋龙已开始小批量交付机器人零部件，虽暂未构成重大占比，但后续放量将牵涉双上市公司公允定价审视。
+          </p>
+          <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            <strong>2. 无锡优奇 ↔ 天奇自动化：</strong>2025年12月将2025年度框架协议交易上限由1.50亿元上调至2.50亿元（截至2025年11月底已执行1.03亿元），反映汽车智能装备与物流机器人协同放量。
+          </p>
+        </div>
+        <div class="card-interactive p-6 bg-white/95 dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-3">产业协同亮点与合规边界</h3>
+          <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed mb-3">
+            <strong>正向协同：</strong>锋龙股份在园林机械、汽车铝压铸及液压阀体领域深耕二十余年，可加速优必选关节/驱动系统精密制造国产化降本；此外公司与柳州产控共同设立<strong>6.60亿元产业基金</strong>（出资3.00亿元），并与Infini Capital签署<strong>10亿美元</strong>战略融资授信协议。
+          </p>
+          <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            <strong>潜在争议：</strong>优必选承诺收购完成后<strong>36个月内不借壳上市/不注入所持资产</strong>，但市场注意到2026年10月起新锋龙逐步探索整合“优世界、优医疗”等具身智能业务，后续资产边界与关联交易透明度将成为监管及机构重点拷问对象。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: 员工持股与激励机制 -->
+<section id="employee" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      员工持股与激励机制：从早期平台到“1元授股”新计划
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGqbvGDONw2-pRPgCI1yAj6TNuIZwk6nEYwPFAwXJviOtni-YchB5bBD4IXobzjisLxZ7evSx4SX2O21UGuC1jWw20jq83JsfBq36H9zQBH9-cUB_01-woeNcf987YQevjkpWfVQ==|23">
+        作为技术密集型硬科技企业，优必选将研发人才视作核心资产。截至2025年末，公司全职员工2,550人，全年薪酬总成本9.15亿元，<strong>全员人均年薪约35.87万元</strong>；研发人员规模达1,103人（2026年中报维持1,103人），占比高达43.25%。公司通过“IPO前员工平台+信托二级市场购股+2026年H股新激励计划”构筑了三层利益绑定体系。
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">历史持股平台与信托购股</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>深圳进化论平台：</strong>IPO前设立的员工持股载体，现持约2,071.79万股（占总股本约4.10%），深度绑定早期核心骨干。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHTTyf85K6ZFzi9TRiYDEPeZimqdG_3ZCtwk0YiF2pDZTBecyZ3YfVPTp0Wdf6pokLBWcW5n_IjdoEIpbcy_tvp7n_UUby3dSmAO_wqI1vVF9ViwHuF1cQ=|24"><strong>2024版H股激励信托：</strong>委任云南国际信托为受托人，2025年1月宣布动用不超过<strong>2.00亿元人民币</strong>从二级市场购股用于奖励（2025–2026年分批购入超102万股）。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>员工权益保障：</strong>取消监事会后增设<strong>职工代表董事</strong>席位，在董事会层直接参与ESG与员工权益审议，配套反腐败及举报保护制度。</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">2026年H股新激励计划（关键参数）</h3>
+          <ul class="space-y-3" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHzypLX2uCG593DlgA0YawKF642Ep_MVN_geQE0ZSJHrHmSFqIytz3FgoTQ92VGyFkneCAOA4Yqk47j1WFB4hwjM7K1fvMf9EubsisjcTl5U90-svva5SkB8pNbiCAAXHzN|25">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="award" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>总量上限与首授：</strong>2026年8月26日获批，总上限5,034.01万股；9月14日首授<strong>362.45万份</strong>（占总股本0.72%），覆盖<strong>409名</strong>激励对象。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="award" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG6ISvhMLWAXwcygf3WhsofunkxAdmUSgd23-e76_B3xeR43AerbTUdC_Z6Kx_A8B3AuVWb88DAe2FyytaF4ieD2bum8FWhVsHBywuarFG3XF8s__F7ZnyGmbBONhvyWMqY0XhBZiia_SximQSeY1gDwQbI04sTzPJh6UYOKsRt6y0q7S0uOu6VJIsv-WZkzB_p|26"><strong>授予分配：</strong>执行董事周剑40.00万份、邓峰5.62万份、刘明0.35万份、熊友军0.12万份；其余316.36万份授予405名非董监高员工。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="award" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>定价与公允价值：</strong>购买价仅<strong>1.00元人民币/股</strong>（对比授予日收盘价78.90港元），总公允价值约<strong>2.80亿港元（约2.40亿元人民币）</strong>，人均账面浮盈近70万港元。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+          <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          激励机制的争议与双刃剑效应：2026年“1元授股”虽强力留住了核心工程师团队，但其归属设计为“<strong>54%份额仅需绩效B级即可在授予16天后（9月30日）快速归属</strong>，45%挂钩2026年销售目标分三期归属”，市场质疑回顾性B级门槛偏松；且随着后续摊销确认，将重新推高管理/研发费用中的股份支付成本（对比2024H1股份支付1.76亿元、2025H1为0.72亿元、2026H1短暂降至零）。此外，境内员工参与H股归属时需即时按市价差额缴税及办理外汇登记，存在一定流动资金摩擦。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: 综合研判与关键结论 -->
+<section id="summary" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      综合研判与关键结论
+    </h2>
+    <div class="space-y-6">
+      <!-- 历年核心财务数据汇总表 -->
+      <div class="card-interactive p-6 bg-white/95 dark:bg-gray-900 rounded-xl shadow-md table-wrap">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          1. 财务演化核心指标一览（人民币，单位：亿元）
+        </h3>
+        <table class="text-sm">
+          <thead>
+            <tr class="text-gray-600 dark:text-gray-300">
+              <th>财务指标</th>
+              <th>2023年</th>
+              <th>2024年</th>
+              <th>2025年</th>
+              <th>2026H1</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-700 dark:text-gray-300">
+            <tr>
+              <td class="font-medium">营业收入</td>
+              <td>10.55</td>
+              <td>13.05</td>
+              <td>20.01（+53.30%）</td>
+              <td class="font-semibold text-primary-600 dark:text-primary-400">12.69（+104.22%）</td>
+            </tr>
+            <tr>
+              <td class="font-medium">全尺寸人形机器人收入占比</td>
+              <td>极低</td>
+              <td>极低（交付仅约10台）</td>
+              <td>8.21（41.03%，1,079台）</td>
+              <td class="font-semibold text-primary-600 dark:text-primary-400">5.90（46.49%，921台）</td>
+            </tr>
+            <tr>
+              <td class="font-medium">毛利 / 综合毛利率</td>
+              <td>3.32 / 31.50%</td>
+              <td>3.74 / 28.70%</td>
+              <td>7.54 / 37.70%</td>
+              <td class="font-semibold text-accent-600 dark:text-accent-400">5.67 / 44.70%</td>
+            </tr>
+            <tr>
+              <td class="font-medium">年内/期内净亏损</td>
+              <td>-12.65</td>
+              <td>-11.60</td>
+              <td>-7.90</td>
+              <td>-3.39（减亏22.99%）</td>
+            </tr>
+            <tr>
+              <td class="font-medium">研发开支</td>
+              <td>4.91</td>
+              <td>4.78</td>
+              <td>5.07（+6.10%）</td>
+              <td>3.03（+38.90%）</td>
+            </tr>
+            <tr>
+              <td class="font-medium">期末现金及现金等价物</td>
+              <td>—</td>
+              <td>11.91</td>
+              <td>48.88（配售增厚）</td>
+              <td class="font-semibold text-accent-700 dark:text-accent-400">23.26（收购锋龙支出）</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-3" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHHYitB6p5tVZWYXBiaENBVCZlUpuvmJVV57cYk9yDKJYWcuxE6nHrq9tgNBLnFLNjilRWtnpXfVYD1LdIe08gwiXUdwr1o13keRpcDHQFIAYCwldqZvOLq3ugpqmuyhlhs_UDdzGfo9BJPU_gKvNkYliV5v0v9gMX4CrLa8KYcgz_2e9Uao8v54gQ0HA==|27">注：2023年上市至今累计亏损约35.53亿元。2026H1若剔除锋龙股份并表贡献的1.39亿元，原机器人业务营收约11.30亿元（对比同体量科创板上市的宇树科技2026H1营收11.52亿元、归母净利润+2.74亿元，盈利曲线仍呈明显反向分化）。</p>
+      </div>
+
+      <!-- 护城河与治理能力评分条 -->
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-6">
+          2. 体系综合维度评分（基于公开数据主观研判）
+        </h3>
+        <div class="space-y-5">
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span class="font-medium text-gray-700 dark:text-gray-300">全尺寸工业人形商业化领先度（全球交付/专利3,112项）</span>
+              <span class="font-semibold text-primary-600 dark:text-primary-400">88 / 100</span>
+            </div>
+            <div class="moat-bar"><div class="moat-fill" style="width: 88%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span class="font-medium text-gray-700 dark:text-gray-300">资本运作与产业链整合能力（6轮配售+锋龙并购）</span>
+              <span class="font-semibold text-primary-600 dark:text-primary-400">82 / 100</span>
+            </div>
+            <div class="moat-bar"><div class="moat-fill" style="width: 82%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span class="font-medium text-gray-700 dark:text-gray-300">股权与控制权稳定性（无控股股东，周剑占比23.41%）</span>
+              <span class="font-semibold text-accent-600 dark:text-accent-400">62 / 100</span>
+            </div>
+            <div class="moat-bar"><div class="moat-fill" style="width: 62%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span class="font-medium text-gray-700 dark:text-gray-300">激励约束与中小股东利益一致性（1元授股门槛争议）</span>
+              <span class="font-semibold text-accent-600 dark:text-accent-400">58 / 100</span>
+            </div>
+            <div class="moat-bar"><div class="moat-fill-warn" style="width: 58%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span class="font-medium text-gray-700 dark:text-gray-300">自我造血与资产负债表安全度（累亏+高应收+商誉）</span>
+              <span class="font-semibold text-accent-600 dark:text-accent-400">38 / 100</span>
+            </div>
+            <div class="moat-bar"><div class="moat-fill-warn" style="width: 38%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          3. 核心矛盾与竞争定位判断
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          优必选正处于<strong>“规模高速放量与盈利模式尚未闭环”</strong>的关键十字路口：一方面，2026H1全尺寸具身智能人形机器人收入飙升1,445.00%至5.90亿元，毛利率达66.80%（Walker S2超70%），带动整体毛利率跳升至44.70%，验证了高客单价工业路线的技术壁垒；另一方面，传统教育业务上半年同比骤降49.10%至1.22亿元，“新老业务换挡断层”显著。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          与宇树科技、智元机器人等后起之秀相比，优必选走的是<strong>重研发、重生态、重工业大客户</strong>路线，2026年Q3全球人形机器人出货份额已回升至19.80%，缩小了与头部双雄的差距，但盈利曲线仍大幅落后。关联矩阵（锋龙制造+天工研发+无锡优奇）与股权激励共同构成了转型期的“稳定器”。
+        </p>
+      </div>
+
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          4. 关键风险提示
+        </h3>
+        <div class="space-y-4">
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFbiYAeSPuZ9ourOVAk4um5a10pa_JCGMxFsYRgxORLLKxThc8C6Zitorva6OuCeROUzSHGLKbUGFYkTZVvNjxdIxaNHU7sbWJXPhQoM7et9TH4CeUiBkU7UhfO0jkzw9w6BL4t4U-egt0=|28">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>应收账款与商誉减值风险。</strong>截至2026年6月末，公司应收账款账面余额高达<strong>22.25亿元</strong>（远超同期营收12.69亿元），1年以上账龄占34.45%，坏账准备5.46亿元，上半年信用减值损失飙升至0.91亿元；叠加收购锋龙股份产生的<strong>11.24亿元高额商誉</strong>（占收购成本67.50%），若下游回款或标的业绩不及预期，减值冲击不可忽视。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHBgFf8eisoz9JpvNrUoElit_HkAllurgdxJdLFaj0FqKyf7TGfdptojWkqOie1THghQLYboqcjf3SWF_39QON6kg7Ce4nfVlzix6bsY39Bhzjh0UaAJuDWQep7ioFV6lct0Sym5NdseipD|29">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>出货节奏与业绩指引兑现风险。</strong>2026H1全尺寸销量921台较2025H2（约1,034台）环比下滑约11%，单台均价从76万元降至64万元；消费级U1虽宣传预订超1.34万台，但管理层预计全年交付仅1,500–2,000台，转化率偏低。叠加广西工厂因自然因素投产推迟，全年35–40亿元营收目标及“Q4经调整EBITDA转正”面临严峻大考。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>现金消耗、并表摊薄与治理稀释风险。</strong>现金及等价物半年内由48.88亿元腰斩至23.26亿元，董事会仍需申请22亿元银行授信；锋龙股份低毛利业务（上半年18.35%）下半年完整并表6个月将拉低集团综合毛利率；同时“1元授股”高激励费用及无控股股东下的持续稀释亦压制市场风险偏好。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="trending-up" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          一句话总结：优必选已凭借“高融资能力+工业全尺寸卡位+H控A精密制造”跑通具身智能产业化的前半场，但能否在2027年前跨越盈亏平衡、化解高应收与高商誉包袱，将决定它究竟是真正的全球人形机器人链主，还是又一个靠资本输血维系的技术先行者。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+<div class="max-w-5xl mx-auto px-6">
+<div class="grid md:grid-cols-3 gap-8">
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本页面</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页综合优必选（09880.HK）港交所公告、2025年年度报告、2026年中期报告、锋龙股份（002931.SZ）公告及公开研报，系统梳理其管理层演进、股本与股权变化、关联矩阵与激励机制。数据截至2026-12-23。
+</p>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">研究范围</h3>
+<ul class="space-y-2 text-sm text-gray-400">
+<li>• 创始人战略演进与治理重构</li>
+<li>• IPO及6轮配售股本变化</li>
+<li>• 一致行动解除与股权穿透</li>
+<li>• 锋龙股份/天工/优奇关联矩阵</li>
+<li>• 员工持股平台与2026 H股激励</li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页面仅供教育与信息参考，不构成任何投资建议。数据基于公开信息整理校验，分析观点与主观评分仅供参考，市场有风险，决策须谨慎。
+</p>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+<p>© 2026 优必选体系全景研究。保留所有权利。</p>
+</div>
+</div>
+</footer>
+<!-- Scripts -->
+<script>
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+
+  if (!menu) return;
+
+  const isOpen = menu.classList.toggle('mobile-menu-open');
+
+  menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+
+  if (button) {
+    button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  if (icon) {
+    icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+    lucide.createIcons();
+  }
+}
+
+function closeMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+
+  if (!menu) return;
+
+  menu.classList.remove('mobile-menu-open');
+  menu.setAttribute('aria-hidden', 'true');
+
+  if (button) {
+    button.setAttribute('aria-expanded', 'false');
+  }
+
+  if (icon) {
+    icon.setAttribute('data-lucide', 'menu');
+    lucide.createIcons();
+  }
+}
+
+// Progress Bar
+window.addEventListener('scroll', () => {
+const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+const scrolled = (winScroll / height) * 100;
+document.getElementById('progressBar').style.width = scrolled + '%';
+});
+// Initialize AOS & Lucide
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  AOS.init({ duration: 800, once: true });
+
+  // 点击移动端导航后自动收起菜单
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => {
+      closeMobileMenu();
+    });
+  });
+
+  // Citation System
+  let i = 1, map = new Map();
+  document.querySelectorAll('[data-ref]').forEach(el => {
+    if (el.dataset.citationProcessed) return;
+    const raw = (el.getAttribute('data-ref')||'').trim();
+    if (!raw) return;
+    const parts = raw.split('|');
+    const url = parts[0].trim();
+    const idx = (parts[1]||'').trim() || map.get(raw) || (map.set(raw, String(i)), String(i++));
+    if (!el.textContent || !el.textContent.trim()) { el.dataset.citationProcessed = 'true'; return; }
+    const btn = document.createElement('sup'); btn.textContent = String(idx);
+    Object.assign(btn.style, { fontSize:'8px', color:'#fff', cursor:'pointer', top: '1px', fontWeight:'bold', backgroundColor:'#0284c7', borderRadius:'50%', transition:'all .15s', userSelect:'none', minWidth:'19px', height:'19px', marginLeft:'6px', display:'inline-flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 3px rgba(0,0,0,.2)', lineHeight:'1'});
+    btn.addEventListener('mouseenter', ()=> Object.assign(btn.style, { backgroundColor:'#0369a1', transform:'scale(1.12)' }));
+    btn.addEventListener('mouseleave', ()=> Object.assign(btn.style, { backgroundColor:'#0284c7', transform:'scale(1)' }));
+    btn.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); window.open(url, '_blank'); });
+    el.appendChild(btn); el.dataset.citationProcessed = 'true';
+  });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
