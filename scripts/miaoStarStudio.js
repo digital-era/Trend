@@ -55,7 +55,8 @@
             styles: [
                 { id: '45s', zh: '45秒 · 概念可视化短片（4分镜）', en: '45s · Concept Short (4 Scenes)' },
                 { id: '75s', zh: '75秒 · 深度推演纪录短片（6分镜）', en: '75s · Deep Essay Film (6 Scenes)' },
-                { id: '30s', zh: '30秒 · 高燃金句动力学卡片',       en: '30s · Kinetic Quote Reel' }
+                { id: '30s', zh: '30秒 · 高燃金句动力学卡片',       en: '30s · Kinetic Quote Reel' },
+                { id: 'narration', zh: '生成分镜台词（基于视频HTML）', en: 'Generate Narration Script (from Video HTML)' }                
             ]
         }
     };
@@ -907,6 +908,343 @@
         };
     }
 
+
+    function isVideoNarrationStyle() {
+        return activeFormat === 'video' && els.styleSelect && els.styleSelect.value === 'narration';
+    }
+
+    function getCurrentCacheSlot() {
+        return isVideoNarrationStyle() ? 'video_narration' : activeFormat;
+    }
+
+    function getStoredVideoHtml() {
+        if (activeFormat === 'video' && !isVideoNarrationStyle() && els.codeInput) {
+            const cur = els.codeInput.value.trim();
+            if (cur) return extractHtmlDocument(cur) || cur;
+        }
+        const cached = nodeDraftCache.get(getCacheKey('video')) || '';
+        return extractHtmlDocument(cached) || cached.trim();
+    }
+
+    function buildVideoNarrationPrompt(videoHtml, ctx) {
+        const leader = (ctx && ctx.leaderInfo) || {};
+        const name = leader.name || 'North Star';
+        const question = (ctx && ctx.question) || '';
+        const answer = (ctx && ctx.answer) || '';
+
+        // 适度压缩多余空行，完整保留视频 HTML 中的 SCENES 时间轴与画面元素
+        let compactHtml = String(videoHtml || '').replace(/\n{3,}/g, '\n\n').trim();
+        if (compactHtml.length > 36000) {
+            compactHtml = compactHtml.slice(0, 36000) + '\n<!-- truncated -->';
+        }
+
+        return [
+            '# 角色与任务：视频分镜解说词导演',
+            '下方是一段已经生成好的 **HTML5 Canvas 视频页面源码**。请你先精确解析源码里的每个分镜（起止时间 `start` / `end`、画面主标题、核心要点、视觉动效），再结合原始对话内容，为每个分镜创作严格卡点、口语化、有感染力的解说台词。',
+            '',
+            '【原始对话背景】',
+            '- 对话人物：' + name,
+            '- 用户提问：' + question,
+            '- 核心回答摘要：' + String(answer).slice(0, 1200),
+            '',
+            '## 创作铁律（先画面后配音的时间对齐标准）',
+            '1. **严格按分镜时间预算控字数**：',
+            '   - 先算出每个分镜的可用时长 `slotSec = end - start`；',
+            '   - 预留 `0.8 ~ 1.2` 秒的转场呼吸间隙，中文按 **`3.8 ~ 4.2 字/秒`**（英文按 `2.2 ~ 2.5 词/秒`）计算每镜字数上限，**宁少勿超**，确保不穿帮；',
+            '2. **画口互补（不念 PPT）**：',
+            '   - 画面上已经有的标题和短词不要机械照念，台词要负责讲清楚“为什么、因果故事、思维转折”，与画面形成互补；',
+            '3. **纯净口语（适配阅读与语音朗读）**：',
+            '   - `text` 字段内**严禁出现 `**`、`#`、`*`、反引号等 Markdown 符号**，长难句拆成自然短句；',
+            '4. **严格输出纯正 JSON**（允许包裹在 ```json ``` 中，不要其他解释）：',
+            '```json',
+            '{',
+            '  "title": "视频解说台词标题",',
+            '  "speaker": "主讲人或大师名",',
+            '  "totalDuration": 45,',
+            '  "summary": "一句话概括整条视频的叙事主线",',
+            '  "scenes": [',
+            '    {',
+            '      "index": 1,',
+            '      "start": 0,',
+            '      "end": 11,',
+            '      "sceneTitle": "从HTML源码提取的该分镜画面标题",',
+            '      "visualSummary": "该分镜画面上的图形或视觉要素简述",',
+            '      "pauseMs": 450,',
+            '      "rate": 1.0,',
+            '      "text": "严格卡在时间预算内的纯口语解说台词"',
+            '    }',
+            '  ]',
+            '}',
+            '```',
+            '',
+            '========================================',
+            '【待配音的视频 HTML 源码】',
+            compactHtml
+        ].join('\n');
+    }
+
+    // --------------------------------------------------------
+    // 分镜台词浏览器阅读 & 试听网页生成器（可对照原视频）
+    // --------------------------------------------------------
+    function buildNarrationReaderHtml(scriptObj, sourceVideoHtml, ctx) {
+        const rawList = Array.isArray(scriptObj.scenes) ? scriptObj.scenes
+            : (Array.isArray(scriptObj.segments) ? scriptObj.segments : []);
+        const normalized = rawList.map((s, i) => ({
+            index: s.index || (i + 1),
+            start: Number(s.start) || 0,
+            end: Number(s.end) || 0,
+            sceneTitle: s.sceneTitle || s.visualCue || ('分镜 ' + (i + 1)),
+            visualSummary: s.visualSummary || '',
+            pauseMs: Number(s.pauseMs) || 450,
+            rate: Number(s.rate) || 1.0,
+            text: String(s.text || s.narration || '').trim()
+        }));
+
+        const payload = {
+            title: scriptObj.title || '视频分镜解说台词',
+            speaker: scriptObj.speaker || ((ctx && ctx.leaderInfo && ctx.leaderInfo.name) || 'North Star'),
+            totalDuration: Number(scriptObj.totalDuration) || (normalized.length ? normalized[normalized.length - 1].end : 0),
+            summary: scriptObj.summary || '',
+            scenes: normalized
+        };
+
+        const safeJson = JSON.stringify(payload).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
+        const safeVideoAttr = sourceVideoHtml
+            ? escapeHtml(sourceVideoHtml)
+            : '';
+
+        return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escapeHtml(payload.title)}</title>
+<style>
+  :root{color-scheme:dark;}
+  *{box-sizing:border-box;margin:0;padding:0;scrollbar-width:thin;scrollbar-color:rgba(139,152,165,.30) transparent;}
+  ::-webkit-scrollbar{width:5px;height:5px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  ::-webkit-scrollbar-thumb{background:rgba(139,152,165,.30);border-radius:999px;}
+  ::-webkit-scrollbar-thumb:hover{background:rgba(0,229,255,.55);}
+  body{height:100vh;display:flex;flex-direction:column;background:radial-gradient(circle at 18% 15%,#132033 0%,#0b111e 60%,#060911 100%);color:#e7e9ea;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;}
+  .nr-top{padding:12px 18px;border-bottom:1px solid rgba(197,160,89,.24);background:rgba(11,17,30,.85);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;flex-shrink:0;}
+  .nr-title{font-size:15.5px;font-weight:700;color:#FFD700;}
+  .nr-summary{font-size:12px;color:#8b98a5;margin-top:3px;line-height:1.45;}
+  .nr-top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .nr-pill{font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid rgba(0,229,255,.35);color:#00E5FF;background:rgba(0,229,255,.08);}
+  .nr-main{flex:1;min-height:0;display:flex;overflow:hidden;}
+  .nr-video-pane{display:none;width:48%;border-right:1px solid rgba(56,68,77,.7);background:#05080f;flex-shrink:0;}
+  .nr-video-pane.is-open{display:block;}
+  .nr-video-pane iframe{width:100%;height:100%;border:none;}
+  @media(max-width:780px){.nr-main{flex-direction:column;}.nr-video-pane{width:100%;height:240px;border-right:none;border-bottom:1px solid rgba(56,68,77,.7);}}
+  .nr-list{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px;}
+  .nr-card{max-width:860px;width:100%;margin:0 auto;padding:14px 16px;border-radius:12px;border:1px solid rgba(56,68,77,.65);background:rgba(22,32,46,.62);cursor:pointer;transition:all .18s ease;}
+  .nr-card:hover{border-color:rgba(0,229,255,.45);background:rgba(26,38,54,.85);}
+  .nr-card.is-active{border-color:#00E5FF;background:rgba(0,229,255,.09);box-shadow:0 0 22px rgba(0,229,255,.12);}
+  .nr-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+  .nr-card-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .nr-idx{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(197,160,89,.18);color:#FFD700;border:1px solid rgba(197,160,89,.35);}
+  .nr-time{font-size:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#00E5FF;}
+  .nr-scene-title{font-size:13.5px;font-weight:700;color:#fff;}
+  .nr-budget{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid rgba(0,186,124,.4);color:#00ba7c;background:rgba(0,186,124,.10);}
+  .nr-budget.is-tight{border-color:rgba(245,158,11,.45);color:#f59e0b;background:rgba(245,158,11,.10);}
+  .nr-visual{font-size:12px;color:#8b98a5;margin-bottom:8px;padding-left:8px;border-left:2px solid rgba(197,160,89,.45);}
+  .nr-text{font-size:15px;line-height:1.8;color:#f0f3f6;letter-spacing:.2px;}
+  .nr-controls{padding:9px 18px;background:rgba(11,17,30,.95);border-top:1px solid rgba(56,68,77,.7);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;flex-shrink:0;}
+  .nr-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .nr-btn{appearance:none;border:1px solid #38444d;background:#16202a;color:#e7e9ea;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;}
+  .nr-btn:hover{border-color:#00E5FF;color:#00E5FF;}
+  .nr-btn-main{background:linear-gradient(135deg,#00c6ff,#0072ff);border:none;color:#fff;padding:6px 15px;}
+  .nr-btn-main:hover{opacity:.92;color:#fff;}
+  .nr-select{background:#0f1419;color:#e7e9ea;border:1px solid #38444d;border-radius:6px;padding:4px 8px;font-size:12px;max-width:220px;outline:none;}
+</style>
+</head>
+<body>
+  <div class="nr-top">
+    <div>
+      <div class="nr-title" id="nrTitle"></div>
+      <div class="nr-summary" id="nrSummary"></div>
+    </div>
+    <div class="nr-top-right">
+      <span class="nr-pill" id="nrMeta"></span>
+      ${safeVideoAttr ? '<button class="nr-btn" id="btnToggleVideo">🎬 对照原视频</button>' : ''}
+    </div>
+  </div>
+  <div class="nr-main">
+    ${safeVideoAttr ? '<div class="nr-video-pane" id="nrVideoPane"><iframe id="nrVideoFrame" sandbox="allow-scripts allow-same-origin allow-downloads allow-popups"></iframe></div>' : ''}
+    <div class="nr-list" id="nrList"></div>
+  </div>
+  <div class="nr-controls">
+    <div class="nr-btns">
+      <button class="nr-btn nr-btn-main" id="btnPlay">▶ 浏览器试听</button>
+      <button class="nr-btn" id="btnPrev">⏮ 上一镜</button>
+      <button class="nr-btn" id="btnNext">⏭ 下一镜</button>
+      <select class="nr-select" id="voiceSel" title="朗读声线"></select>
+    </div>
+    <div class="nr-btns">
+      <span id="nrProgress" style="font-size:12px;color:#8b98a5;">0 / 0</span>
+      <select class="nr-select" id="speedSel" title="语速" style="width:auto;">
+        <option value="0.9">0.9x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.15">1.15x</option>
+        <option value="1.3">1.3x</option>
+      </select>
+    </div>
+  </div>
+<script>
+(function(){
+  var DATA = ${safeJson};
+  var scenes = DATA.scenes || [];
+  var VIDEO_HTML = ${safeVideoAttr ? JSON.stringify(sourceVideoHtml).replace(/</g, '\\u003c').replace(/>/g, '\\u003e') : '""'};
+
+  document.getElementById('nrTitle').textContent = DATA.title || '视频分镜台词';
+  document.getElementById('nrSummary').textContent = DATA.summary || '';
+  document.getElementById('nrMeta').textContent = (DATA.speaker || 'North Star') + ' · ' + scenes.length + ' 镜 / ' + (DATA.totalDuration || 0) + 's';
+
+  function fmtSec(sec) {
+    var s = Math.max(0, Math.round(sec || 0));
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  var listEl = document.getElementById('nrList');
+  var btnPlay = document.getElementById('btnPlay');
+  var btnPrev = document.getElementById('btnPrev');
+  var btnNext = document.getElementById('btnNext');
+  var voiceSel = document.getElementById('voiceSel');
+  var speedSel = document.getElementById('speedSel');
+  var progressEl = document.getElementById('nrProgress');
+
+  var curIdx = 0, isPlaying = false, playToken = 0, timer = null, sortedVoices = [];
+
+  scenes.forEach(function(sc, i){
+    var winSec = Math.max(1, (sc.end - sc.start) || 8);
+    var textLen = (sc.text || '').length;
+    var estSec = +(textLen / 4.0).toFixed(1);
+    var isTight = estSec > Math.max(1, winSec - 0.5);
+
+    var card = document.createElement('div');
+    card.className = 'nr-card';
+    card.innerHTML = '<div class="nr-card-head">'
+      + '<div class="nr-card-left">'
+      + '  <span class="nr-idx">分镜 #' + sc.index + '</span>'
+      + '  <span class="nr-time">' + fmtSec(sc.start) + ' → ' + fmtSec(sc.end) + ' (' + winSec + 's)</span>'
+      + '  <span class="nr-scene-title"></span>'
+      + '</div>'
+      + '<span class="nr-budget ' + (isTight ? 'is-tight' : '') + '">' + textLen + ' 字 · 约 ' + estSec + 's / ' + winSec + 's ' + (isTight ? '⚠ 略紧凑' : '✓ 适中') + '</span>'
+      + '</div>'
+      + (sc.visualSummary ? '<div class="nr-visual"></div>' : '')
+      + '<div class="nr-text"></div>';
+
+    card.querySelector('.nr-scene-title').textContent = sc.sceneTitle || '';
+    if (sc.visualSummary) card.querySelector('.nr-visual').textContent = '画面：' + sc.visualSummary;
+    card.querySelector('.nr-text').textContent = sc.text || '';
+    card.addEventListener('click', function(){ playFrom(i); });
+    listEl.appendChild(card);
+  });
+
+  var toggleVideoBtn = document.getElementById('btnToggleVideo');
+  var videoPane = document.getElementById('nrVideoPane');
+  var videoFrame = document.getElementById('nrVideoFrame');
+  if (toggleVideoBtn && videoPane && videoFrame && VIDEO_HTML) {
+    var videoLoaded = false;
+    toggleVideoBtn.addEventListener('click', function(){
+      var opening = !videoPane.classList.contains('is-open');
+      videoPane.classList.toggle('is-open', opening);
+      toggleVideoBtn.textContent = opening ? '✕ 收起原视频' : '🎬 对照原视频';
+      if (opening && !videoLoaded) {
+        videoFrame.srcdoc = VIDEO_HTML;
+        videoLoaded = true;
+      }
+    });
+  }
+
+  function populateVoices() {
+    if (!window.speechSynthesis) return;
+    var raw = window.speechSynthesis.getVoices() || [];
+    if (!raw.length) return;
+    sortedVoices = raw.slice().sort(function(a, b){
+      var sa = /zh-cn/i.test(a.lang) ? 500 : (/zh/i.test(a.lang) ? 300 : 0);
+      var sb = /zh-cn/i.test(b.lang) ? 500 : (/zh/i.test(b.lang) ? 300 : 0);
+      if (/natural|neural|online|google/i.test(a.name)) sa += 200;
+      if (/natural|neural|online|google/i.test(b.name)) sb += 200;
+      return sb - sa;
+    });
+    var prev = voiceSel.value;
+    voiceSel.innerHTML = '';
+    sortedVoices.forEach(function(v){
+      var opt = document.createElement('option');
+      opt.value = v.name;
+      opt.textContent = v.name + ' (' + v.lang + ')';
+      if (v.name === prev) opt.selected = true;
+      voiceSel.appendChild(opt);
+    });
+  }
+
+  function updateUI() {
+    var cards = listEl.querySelectorAll('.nr-card');
+    cards.forEach(function(c, i){
+      c.classList.toggle('is-active', i === curIdx);
+      if (i === curIdx && isPlaying) c.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    });
+    progressEl.textContent = (scenes.length ? (curIdx + 1) : 0) + ' / ' + scenes.length;
+  }
+
+  function stopPlay() {
+    playToken++;
+    isPlaying = false;
+    btnPlay.textContent = '▶ 浏览器试听';
+    if (timer) { clearTimeout(timer); timer = null; }
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e){}
+  }
+
+  function playOne(idx, token) {
+    if (token !== playToken) return;
+    if (idx >= scenes.length) { stopPlay(); curIdx = 0; updateUI(); return; }
+    curIdx = idx;
+    updateUI();
+    var sc = scenes[idx];
+    var text = String(sc.text || '').trim();
+    var pause = Math.max(200, Math.min(2000, Number(sc.pauseMs) || 450));
+    if (!window.speechSynthesis || !text) {
+      timer = setTimeout(function(){ playOne(idx + 1, token); }, Math.max(1800, text.length * 160));
+      return;
+    }
+    try { window.speechSynthesis.cancel(); } catch(e){}
+    var u = new SpeechSynthesisUtterance(text);
+    var v = sortedVoices.find(function(x){ return x.name === voiceSel.value; }) || sortedVoices[0];
+    if (v) u.voice = v;
+    u.rate = Math.max(0.6, Math.min(1.8, (Number(sc.rate) || 1) * (parseFloat(speedSel.value) || 1)));
+    u.onend = function(){ if (token === playToken) timer = setTimeout(function(){ playOne(idx + 1, token); }, pause); };
+    u.onerror = function(){ if (token === playToken) timer = setTimeout(function(){ playOne(idx + 1, token); }, 600); };
+    window.speechSynthesis.speak(u);
+  }
+
+  function playFrom(idx) {
+    stopPlay();
+    if (!scenes.length) return;
+    isPlaying = true;
+    btnPlay.textContent = '⏸ 暂停试听';
+    playOne(idx, ++playToken);
+  }
+
+  btnPlay.addEventListener('click', function(){ isPlaying ? stopPlay() : playFrom(curIdx); });
+  btnPrev.addEventListener('click', function(){ playFrom(Math.max(0, curIdx - 1)); });
+  btnNext.addEventListener('click', function(){ playFrom(Math.min(scenes.length - 1, curIdx + 1)); });
+  speedSel.addEventListener('change', function(){ if (isPlaying) playFrom(curIdx); });
+  voiceSel.addEventListener('change', function(){ if (isPlaying) playFrom(curIdx); });
+
+  populateVoices();
+  if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = populateVoices;
+  }
+  updateUI();
+})();
+<\/script>
+</body>
+</html>`;
+    }
+
     // --------------------------------------------------------
     // 行业最佳实践 Prompt 构建引擎（画册 / 声音 / 视频）
     // --------------------------------------------------------
@@ -1040,7 +1378,17 @@
             ].join('\n');
         }
 
+
+
         // 3. 视频 Prompt（HTML-to-Video 行业最佳实践：确定性 Canvas 时间轴 + Web Audio + MediaRecorder）
+        
+        // 3.0 视频分镜台词模式（自动读取已生成的视频 HTML）
+        if (format === 'video' && styleId === 'narration') {
+            const videoHtml = getStoredVideoHtml();
+            if (!videoHtml) return '';
+            return buildVideoNarrationPrompt(videoHtml, ctx);
+        }
+        
         const durMap = { '30s': 30, '45s': 45, '75s': 75 };
         const totalSec = durMap[styleId] || 45;
         const sceneCount = styleId === '30s' ? 3 : (styleId === '75s' ? 6 : 4);
@@ -1800,10 +2148,15 @@ function isOriginalAudioSelected() {
 
     function refreshPromptAndCopy(autoCopy) {
         currentPrompt = buildMiaoStarPrompt(activeFormat, els.styleSelect.value, currentCtx);
+        if (isVideoNarrationStyle() && !currentPrompt) {
+            setStatus('⚠️ 请先在 45秒 / 75秒 / 30秒 模式下生成并粘贴视频 HTML，再选择「生成分镜台词」', '#f59e0b');
+            return;
+        }
         if (!autoCopy) return;
         copyTextReliable(currentPrompt).then((ok) => {
-            const meta = FORMAT_META[activeFormat];
-            const label = meta.label[getLang()] || meta.label['zh-CN'];
+            const label = isVideoNarrationStyle()
+                ? '生成分镜台词'
+                : (FORMAT_META[activeFormat].label[getLang()] || FORMAT_META[activeFormat].label['zh-CN']);
             if (ok) {
                 setStatus('✅ 已复制「' + label + '」创作提示词（' + currentPrompt.length.toLocaleString('en-US') + ' 字），请发给大模型并将结果粘回左侧', '#00ba7c');
             } else {
@@ -1819,19 +2172,24 @@ function isOriginalAudioSelected() {
         if (activeFormat === 'audio') {
             const parsedJson = extractJsonPayload(raw);
             if (parsedJson && Array.isArray(parsedJson.segments) && parsedJson.segments.length > 0) {
-                try {
-                    const doc = els.stageFrame && els.stageFrame.contentDocument;
-                    const hostEl = doc && doc.getElementById('hostVoiceSel');
-                    const masterEl = doc && doc.getElementById('masterVoiceSel');
-                    const hVal = (hostEl && hostEl.value) || localStorage.getItem('ms_host_voice') || '';
-                    const mVal = (masterEl && masterEl.value) || localStorage.getItem('ms_master_voice') || '';
-                    if (hVal && !parsedJson.defaultHostVoice) parsedJson.defaultHostVoice = hVal;
-                    if (mVal && !parsedJson.defaultMasterVoice) parsedJson.defaultMasterVoice = mVal;
-                } catch (e) {}
                 return { html: buildAudioPlayerHtml(parsedJson, currentCtx), json: parsedJson };
             }
             const htmlDoc = extractHtmlDocument(raw);
             return { html: injectDarkScrollbarPatch(htmlDoc, 'audio'), json: null };
+        }
+
+        if (isVideoNarrationStyle()) {
+            const parsedJson = extractJsonPayload(raw);
+            const list = parsedJson && (Array.isArray(parsedJson.scenes) ? parsedJson.scenes : parsedJson.segments);
+            if (parsedJson && Array.isArray(list) && list.length > 0) {
+                const videoHtml = getStoredVideoHtml();
+                return {
+                    html: buildNarrationReaderHtml(parsedJson, videoHtml, currentCtx),
+                    json: parsedJson
+                };
+            }
+            const htmlDoc = extractHtmlDocument(raw);
+            return { html: injectDarkScrollbarPatch(htmlDoc, 'album'), json: null };
         }
 
         const htmlDoc = extractHtmlDocument(raw);
@@ -1858,37 +2216,50 @@ function isOriginalAudioSelected() {
     function renderStagePreview() {
         const raw = els.codeInput.value.trim();
         els.draftLen.textContent = raw.length.toLocaleString('en-US') + ' 字';
-        nodeDraftCache.set(getCacheKey(activeFormat), raw);
+        nodeDraftCache.set(getCacheKey(getCurrentCacheSlot()), raw);
+
+        const isNarration = isVideoNarrationStyle();
+        els.exportJsonBtn.textContent = isNarration ? '⬇ 导出分镜台词 (.json)' : '⬇ 导出剧本 (.json)';
+        els.exportHtmlBtn.textContent = isNarration ? '⬇ 导出台词网页 (.html)' : '⬇ 导出作品 (.html)';
 
         if (!raw) {
-            stopStageFrameSpeech(); // ⬅️ 加在这里：清空预览卸载前先停掉语音
             els.stageFrame.classList.remove('is-visible');
             els.stageFrame.removeAttribute('srcdoc');
             els.stageEmpty.style.display = 'flex';
             els.exportJsonBtn.style.display = 'none';
+            if (isNarration) {
+                const hasVideo = !!getStoredVideoHtml();
+                els.emptyTitle.textContent = hasVideo ? '已自动读取当前视频 HTML' : '尚未检测到视频 HTML';
+                els.emptyDesc.textContent = hasVideo
+                    ? '系统已自动生成并复制「分镜台词」提示词，请发给大模型后将返回的 JSON 粘贴到左侧即可阅读与导出。'
+                    : '请先切回「45秒 / 75秒 / 30秒」粘贴生成好的视频 HTML，再切换回「生成分镜台词」。';
+            } else {
+                els.emptyTitle.textContent = '等待大模型生成多模态作品';
+                els.emptyDesc.textContent = '点击上方「① 复制创作提示词」→「② 打开大模型」发送提问，然后将结果粘贴到左侧即可实时欣赏与导出。';
+            }
             return;
         }
 
         const built = buildPlayableHtmlFromRaw(raw);
-        els.exportJsonBtn.style.display = (activeFormat === 'audio' && built.json) ? 'inline-flex' : 'none';
+        els.exportJsonBtn.style.display = ((activeFormat === 'audio' || isNarration) && built.json) ? 'inline-flex' : 'none';
 
         if (!built.html) {
-            stopStageFrameSpeech(); // ⬅️ 加在这里：隐藏无效预览前先停掉语音
             els.stageFrame.classList.remove('is-visible');
             els.stageEmpty.style.display = 'flex';
-            els.emptyTitle.textContent = activeFormat === 'audio'
-                ? '未识别到有效的 JSON 剧本或 HTML'
+            els.emptyTitle.textContent = (activeFormat === 'audio' || isNarration)
+                ? '未识别到有效的 JSON 台词或 HTML'
                 : '未识别到完整的 <!DOCTYPE html> 代码';
             els.emptyDesc.textContent = '请确保把大模型输出的完整代码块粘贴进来（无需去掉 ``` 标记，系统会自动剥离）。';
             return;
         }
 
-        stopStageFrameSpeech(); // ⬅️ 加在这里：重载新的 srcdoc 前先停掉旧页面语音
         els.stageEmpty.style.display = 'none';
         els.stageFrame.classList.add('is-visible');
         els.stageFrame.srcdoc = built.html;
 
-        if (activeFormat === 'video') {
+        if (isNarration) {
+            setStatus('📝 分镜台词已就绪：可直接在右侧浏览器阅读/试听或对照原视频，支持导出台词 JSON 与网页 HTML', '#00E5FF');
+        } else if (activeFormat === 'video') {
             setStatus('🎬 HTML 视频舞台已就绪：可直接播放，或点击视频播放器内的「导出视频」生成 .mp4/.webm', '#00E5FF');
         } else if (activeFormat === 'audio') {
             setStatus('🎙️ 有声漫谈舞台已就绪：点击播放器「▶ 播放」即可聆听配乐语音', '#00E5FF');
@@ -1898,30 +2269,34 @@ function isOriginalAudioSelected() {
     }
 
     async function switchFormat(fmt) {
-      if (!FORMAT_META[fmt]) return;
-      // ⭐ 若当前是「原文朗读」自动生成的 JSON，不污染有声漫谈的大模型草稿缓存
-      if (!(activeFormat === 'audio' && els.codeInput.dataset.autoOriginal === '1')) {
-          nodeDraftCache.set(getCacheKey(activeFormat), els.codeInput.value);
-      }
-      delete els.codeInput.dataset.autoOriginal;
+        if (!FORMAT_META[fmt]) return;
 
-      activeFormat = fmt;
-      renderFormatCards();
-      renderStyleOptions();
+        // ⭐ 若当前是「原文朗读」自动生成的 JSON，不污染有声漫谈的大模型草稿缓存
+        if (!(activeFormat === 'audio' && els.codeInput.dataset.autoOriginal === '1')) {
+            nodeDraftCache.set(getCacheKey(getCurrentCacheSlot()), els.codeInput.value);
+        }
+        delete els.codeInput.dataset.autoOriginal;
 
-      const cached = nodeDraftCache.get(getCacheKey(activeFormat)) || '';
-      els.codeInput.value = cached;
-      els.pasteHint.textContent = activeFormat === 'audio'
-          ? '粘贴大模型返回的 JSON 剧本'
-          : '粘贴大模型返回的完整 HTML 代码';
+        activeFormat = fmt;
+        renderFormatCards();
+        renderStyleOptions();
+        if (activeFormat === 'video') {
+            lastVideoStyle = els.styleSelect.value;
+        }
 
-      if (cached.trim()) {
-          renderStagePreview();
-      } else {
-          renderStagePreview();
-          refreshPromptAndCopy(true);
-      }
-  }
+        const cached = nodeDraftCache.get(getCacheKey(getCurrentCacheSlot())) || '';
+        els.codeInput.value = cached;
+        els.pasteHint.textContent = (activeFormat === 'audio' || isVideoNarrationStyle())
+            ? '粘贴大模型返回的 JSON 台词'
+            : '粘贴大模型返回的完整 HTML 代码';
+
+        if (cached.trim()) {
+            renderStagePreview();
+        } else {
+            renderStagePreview();
+            refreshPromptAndCopy(true);
+        }
+    }
 
     async function runAutoPipeline() {
         if (typeof autoRunnerFn !== 'function' || isRunningAuto) return;
@@ -1974,7 +2349,31 @@ function isOriginalAudioSelected() {
                  els.codeInput.value = '';
                  renderStagePreview();
              }
-             refreshPromptAndCopy(true);
+
+             // 视频分镜台词
+            const newStyle = els.styleSelect.value;
+            if (activeFormat === 'video') {
+                // 先把切换前的输入内容存到对应槽位，互不覆盖
+                const prevSlot = lastVideoStyle === 'narration' ? 'video_narration' : 'video';
+                nodeDraftCache.set(getCacheKey(prevSlot), els.codeInput.value);
+                lastVideoStyle = newStyle;
+
+                const nextSlot = newStyle === 'narration' ? 'video_narration' : 'video';
+                const cachedNext = nodeDraftCache.get(getCacheKey(nextSlot)) || '';
+                els.codeInput.value = cachedNext;
+                els.pasteHint.textContent = newStyle === 'narration'
+                    ? '粘贴大模型返回的分镜台词 JSON'
+                    : '粘贴大模型返回的完整 HTML 代码';
+
+                renderStagePreview();
+                // 切入“生成分镜台词”时，自动提取当前视频 HTML 生成台词提示词并复制；
+                // 从“生成分镜台词”切回视频 HTML 时若已有视频代码则直接还原展示，无代码才重新复制提示词
+                if (newStyle === 'narration' || !cachedNext.trim()) {
+                    refreshPromptAndCopy(true);
+                }
+                return;
+            }
+            refreshPromptAndCopy(true);
          });
 
         els.llmSelect.addEventListener('change', () => {
@@ -2070,7 +2469,8 @@ function isOriginalAudioSelected() {
                 (currentCtx && (currentCtx.subjectName || currentCtx.reportTitle)) ||
                 'MiaoStar'
             );
-            const filename = leaderName + '_MiaoStar_' + activeFormat + '.html';
+            const suffix = isVideoNarrationStyle() ? 'narration_reader' : activeFormat;
+            const filename = leaderName + '_MiaoStar_' + suffix + '.html';
             const blob = new Blob([built.html], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -2091,7 +2491,8 @@ function isOriginalAudioSelected() {
                 (currentCtx && (currentCtx.subjectName || currentCtx.reportTitle)) ||
                 'MiaoStar'
             );
-            const filename = leaderName + '_MiaoStar_audio_script.json';
+            const isNarr = isVideoNarrationStyle();
+            const filename = leaderName + '_MiaoStar_' + (isNarr ? 'storyboard_narration.json' : 'audio_script.json');
             const blob = new Blob([JSON.stringify(built.json, null, 2)], { type: 'application/json;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -2101,7 +2502,7 @@ function isOriginalAudioSelected() {
             a.click();
             document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 1000);
-            setStatus('✅ 已导出音频导演剧本 ' + filename, '#00ba7c');
+            setStatus('✅ 已导出' + (isNarr ? '分镜台词 ' : '音频导演剧本 ') + filename, '#00ba7c');
         });
     }
 
@@ -2174,6 +2575,8 @@ function isOriginalAudioSelected() {
 
             renderFormatCards();
             renderStyleOptions();
+            
+            lastVideoStyle = els.styleSelect.value || '45s';
 
             els.pasteHint.textContent = activeFormat === 'audio'
                 ? '粘贴大模型返回的 JSON 剧本'
