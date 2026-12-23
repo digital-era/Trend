@@ -2315,7 +2315,7 @@ function playFrom(idx) {
             '.ms-sub-field{display:flex;flex-direction:column;gap:5px;}',
             '.ms-sub-field label{font-weight:600;color:#dbe2e8;display:flex;justify-content:space-between;}',
             '.ms-sub-field span{font-weight:400;color:#8b98a5;font-size:11.5px;}',
-            '.ms-sub-foot{padding:10px 16px;border-top:1px solid #263241;background:rgba(15,23,38,.9);display:flex;justify-content:flex-end;gap:8px;}'
+            '.ms-sub-foot{padding:10px 16px;border-top:1px solid #263241;background:rgba(15,23,38,.9);display:flex;justify-content:flex-end;gap:8px;}',
 
             /* 底部导出栏 */
             '.ms-footer{padding:9px 18px;border-top:1px solid #263241;background:rgba(15,23,38,.92);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;flex-shrink:0;}',
