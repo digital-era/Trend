@@ -1002,7 +1002,7 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
         }
 
         // 问答对话模式：先用户声线读提问，再大师声线读回答
-        const masterName = leader.name || 'North Star';
+        const masterName = leader.name || 'Miao Star';
         const qChunks = splitTextForMiaoStarTTS(c.question || '');
         qChunks.forEach((chunk, idx) => {
             segments.push({
@@ -1060,7 +1060,7 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
 
     function buildVideoNarrationPrompt(videoHtml, ctx) {
         const leader = (ctx && ctx.leaderInfo) || {};
-        const name = leader.name || 'North Star';
+        const name = leader.name || 'Miao Star';
         const question = (ctx && ctx.question) || '';
         const answer = (ctx && ctx.answer) || '';
 
@@ -1134,7 +1134,7 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
 
         const payload = {
             title: scriptObj.title || '视频分镜解说台词',
-            speaker: scriptObj.speaker || ((ctx && ctx.leaderInfo && ctx.leaderInfo.name) || 'North Star'),
+            speaker: scriptObj.speaker || ((ctx && ctx.leaderInfo && ctx.leaderInfo.name) || 'Miao Star'),
             totalDuration: Number(scriptObj.totalDuration) || (normalized.length ? normalized[normalized.length - 1].end : 0),
             summary: scriptObj.summary || '',
             scenes: normalized
@@ -1278,7 +1278,7 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
 
   document.getElementById('nrTitle').textContent = DATA.title || '视频分镜台词';
   document.getElementById('nrSummary').textContent = DATA.summary || '';
-  document.getElementById('nrMeta').textContent = (DATA.speaker || 'North Star') + ' · ' + scenes.length + ' 镜 / ' + (DATA.totalDuration || 0) + 's';
+  document.getElementById('nrMeta').textContent = (DATA.speaker || 'Miao Star') + ' · ' + scenes.length + ' 镜 / ' + (DATA.totalDuration || 0) + 's';
 
   function fmtSec(sec) {
     var s = Math.max(0, Math.round(sec || 0));
@@ -1595,7 +1595,7 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
     function buildMiaoStarPrompt(format, styleId, ctx) {
         const c = ctx || {};
         const leader = c.leaderInfo || {};
-        const name = leader.name || c.subjectName || c.categoryLabel || 'North Star';
+        const name = leader.name || c.subjectName || c.categoryLabel || 'Miao Star';
         const field = leader.field || '';
         const question = c.question || '（用户探索对话）';
 
@@ -1773,7 +1773,7 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
         const masterName = escapeHtml(
             (ctx && ctx.leaderInfo && ctx.leaderInfo.name) ||
             (ctx && (ctx.subjectName || ctx.categoryLabel)) ||
-            'North Star'
+            'Miao Star'
         );
 
         return `<!DOCTYPE html>
@@ -2345,7 +2345,7 @@ function playFrom(idx) {
             '        </svg>',
             '      </div>',
             '      <div class="ms-title-block">',
-            '        <div class="ms-title">MiaoStar 喵星创意工坊 <span class="ms-sub-pill" id="msMasterBadge">North Star</span></div>',
+            '        <div class="ms-title">MiaoStar 喵星创意工坊 <span class="ms-sub-pill" id="msMasterBadge">Miao Star</span></div>',
             '        <div class="ms-context-line" id="msContextLine"></div>',
             '      </div>',
             '    </div>',
@@ -3015,7 +3015,7 @@ function isOriginalAudioSelected() {
                 : !!(currentCtx.sourceType === 'html' || currentCtx.htmlContent || currentCtx.htmlUrl || currentCtx.reportTitle || (!currentCtx.question && !leader.name));
 
             els.masterBadge.textContent =
-                leader.name || currentCtx.subjectName || currentCtx.categoryLabel || 'North Star';
+                leader.name || currentCtx.subjectName || currentCtx.categoryLabel || 'Miao Star';
 
             if (currentCtx.question) {
                 els.contextLine.textContent = '问：' + String(currentCtx.question).replace(/\s+/g, ' ').slice(0, 90);
