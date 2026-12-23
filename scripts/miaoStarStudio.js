@@ -2981,11 +2981,13 @@ function isOriginalAudioSelected() {
             ensureDom();
 
             // ⭐ 1. 每次打开先彻底清空上一个节点的定时器和舞台残留
+            closeTtsSettingsModal();
+            if (els.ttsSettingsBtn) els.ttsSettingsBtn.style.display = 'none';
+
+            // ⭐ 1. 每次打开先彻底清空上一个节点的定时器和舞台残留
             if (inputDebounce) {
                 clearTimeout(inputDebounce);
                 inputDebounce = null;
-                closeTtsSettingsModal();
-                if (els.ttsSettingsBtn) els.ttsSettingsBtn.style.display = 'none;
             }
             //nodeDraftCache.clear();
             if (els.codeInput) {
