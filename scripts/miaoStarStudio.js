@@ -65,6 +65,7 @@
     let els = {};
     let currentCtx = null;           // { nodeId, question, answer, leaderInfo, lang }
     let activeFormat = 'album';      // 'album' | 'audio' | 'video'
+    let lastVideoStyle = '45s';
     let currentPrompt = '';
     let autoRunnerFn = null;         // 未来自动化生成管线钩子
     let isRunningAuto = false;
