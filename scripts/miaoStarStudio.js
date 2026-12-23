@@ -589,16 +589,149 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
         return '<script>(function(){'
             + 'if(window.__msVideoSeekPatch)return;window.__msVideoSeekPatch=true;'
             + 'var OrigMR=window.MediaRecorder;'
-            + 'var lastDurMs=0;'
-            + 'var blobUrlMap=new Map();'
+            + 'var OrigAC=window.AudioContext||window.webkitAudioContext;'
+            + 'var lastDurMs=0,blobUrlMap=new Map();'
+            + 'var dubState={armed:false,scenes:[],activeSources:[],duckTimer:null,progressTimer:null,mixCtx:null,bgmSrc:null,bgmGain:null,voiceGain:null,mixedDest:null};'
+            + 'function postDub(payload){try{if(window.parent)window.parent.postMessage(Object.assign({type:"MS_DUB_EVENT"},payload),"*");}catch(_){}}'
+            + 'function cleanupDubNodes(){'
+            + '  if(dubState.progressTimer){clearInterval(dubState.progressTimer);dubState.progressTimer=null;}'
+            + '  dubState.activeSources.forEach(function(s){try{s.stop();}catch(_){}});'
+            + '  dubState.activeSources=[];'
+            + '  try{if(dubState.bgmSrc)dubState.bgmSrc.disconnect();}catch(_){}'
+            + '  try{if(dubState.bgmGain)dubState.bgmGain.disconnect();}catch(_){}'
+            + '  try{if(dubState.voiceGain)dubState.voiceGain.disconnect();}catch(_){}'
+            + '  dubState.bgmSrc=null;dubState.bgmGain=null;dubState.voiceGain=null;dubState.mixedDest=null;'
+            + '}'
+            + 'function getMixCtx(){'
+            + '  if(!dubState.mixCtx&&OrigAC)dubState.mixCtx=new OrigAC();'
+            + '  return dubState.mixCtx;'
+            + '}'
+            + 'function decodeAllScenes(rawScenes){'
+            + '  var ctx=getMixCtx();'
+            + '  if(!ctx)return Promise.reject(new Error("浏览器不支持 AudioContext"));'
+            + '  return Promise.all(rawScenes.map(function(sc){'
+            + '    if(!sc.arrayBuffer)return Promise.resolve(Object.assign({},sc,{buffer:null,actualDur:0,slotDur:Math.max(0.8,(sc.end-sc.start)-0.35),playRate:1,overflow:false,delta:0}));'
+            + '    var copy=sc.arrayBuffer.slice(0);'
+            + '    return ctx.decodeAudioData(copy).then(function(buf){'
+            + '      var actual=buf.duration||0;'
+            + '      var slot=Math.max(0.8,(sc.end-sc.start)-0.35);'
+            + '      var ratio=slot>0?(actual/slot):1;'
+            + '      var playRate=ratio>1?Math.min(1.18,ratio):1.0;'
+            + '      var effDur=actual/playRate;'
+            + '      return {index:sc.index,start:sc.start,end:sc.end,sceneTitle:sc.sceneTitle,text:sc.text,buffer:buf,actualDur:actual,slotDur:slot,playRate:playRate,effDur:effDur,overflow:effDur>slot+0.15,delta:+(effDur-slot).toFixed(2)};'
+            + '    });'
+            + '  }));'
+            + '}'
+            + 'function findExportButton(){'
+            + '  var btns=Array.prototype.slice.call(document.querySelectorAll("button"));'
+            + '  return btns.find(function(b){return /导出|录制|export|record/i.test((b.textContent||"")+" "+(b.title||"")+" "+(b.id||""));})||null;'
+            + '}'
+            + 'window.addEventListener("message",function(e){'
+            + '  var d=e.data;if(!d||!d.type)return;'
+            + '  if(d.type==="MS_DUB_PREPARE"){'
+            + '    decodeAllScenes(d.scenes||[]).then(function(list){'
+            + '      dubState.scenes=list;'
+            + '      var report=list.map(function(x){return{index:x.index,start:x.start,end:x.end,actualDur:+x.actualDur.toFixed(2),slotDur:+x.slotDur.toFixed(2),playRate:+x.playRate.toFixed(2),effDur:+(x.effDur||0).toFixed(2),overflow:!!x.overflow,delta:x.delta||0};});'
+            + '      postDub({event:"prepared",reqId:d.reqId,report:report});'
+            + '    }).catch(function(err){'
+            + '      postDub({event:"error",reqId:d.reqId,message:(err&&err.message)||"音频解码失败"});'
+            + '    });'
+            + '  }else if(d.type==="MS_DUB_ARM_AND_EXPORT"){'
+            + '    if(!dubState.scenes.length){postDub({event:"error",message:"尚无已解码配音"});return;}'
+            + '    dubState.armed=true;'
+            + '    try{var mc=getMixCtx();if(mc&&mc.state==="suspended")mc.resume();}catch(_){}'
+            + '    var btn=findExportButton();'
+            + '    if(btn){postDub({event:"triggered",autoClicked:true});btn.click();}'
+            + '    else{postDub({event:"triggered",autoClicked:false});}'
+            + '  }else if(d.type==="MS_DUB_CANCEL"){'
+            + '    dubState.armed=false;cleanupDubNodes();'
+            + '    postDub({event:"cancelled"});'
+            + '  }'
+            + '});'
+            + 'function scheduleDubTracks(ctx,origAudioTracks){'
+            + '  cleanupDubNodes();'
+            + '  var mixedDest=ctx.createMediaStreamDestination();'
+            + '  var voiceGain=ctx.createGain();voiceGain.gain.value=1.0;'
+            + '  voiceGain.connect(mixedDest);voiceGain.connect(ctx.destination);'
+            + '  var bgmGain=null,bgmSrc=null;'
+            + '  if(origAudioTracks&&origAudioTracks.length>0){'
+            + '    try{'
+            + '      bgmSrc=ctx.createMediaStreamSource(new MediaStream([origAudioTracks[0]]));'
+            + '      bgmGain=ctx.createGain();bgmGain.gain.value=0.42;'
+            + '      bgmSrc.connect(bgmGain);bgmGain.connect(mixedDest);'
+            + '      dubState.bgmSrc=bgmSrc;dubState.bgmGain=bgmGain;'
+            + '    }catch(_){}'
+            + '  }'
+            + '  dubState.voiceGain=voiceGain;dubState.mixedDest=mixedDest;'
+            + '  var t0=ctx.currentTime;'
+            + '  var totalEnd=0;'
+            + '  dubState.scenes.forEach(function(sc){'
+            + '    if(!sc.buffer)return;'
+            + '    var startOff=Math.max(0,(Number(sc.start)||0)+0.2);'
+            + '    var src=ctx.createBufferSource();'
+            + '    src.buffer=sc.buffer;'
+            + '    src.playbackRate.value=sc.playRate||1.0;'
+            + '    src.connect(voiceGain);'
+            + '    var eff=(sc.buffer.duration||0)/(sc.playRate||1.0);'
+            + '    src.start(t0+startOff);'
+            + '    dubState.activeSources.push(src);'
+            + '    if(startOff+eff>totalEnd)totalEnd=startOff+eff;'
+            + '    if(bgmGain){'
+            + '      try{'
+            + '        var ds=t0+Math.max(0,startOff-0.12);'
+            + '        bgmGain.gain.setTargetAtTime(0.14,ds,0.08);'
+            + '        bgmGain.gain.setTargetAtTime(0.42,t0+startOff+eff+0.12,0.18);'
+            + '      }catch(_){}'
+            + '    }'
+            + '  });'
+            + '  return {mixedDest:mixedDest,totalEnd:totalEnd,t0:t0};'
+            + '}'
+            + 'function pickAvMime(){'
+            + '  var cands=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];'
+            + '  if(!OrigMR||!OrigMR.isTypeSupported)return "";'
+            + '  for(var i=0;i<cands.length;i++){if(OrigMR.isTypeSupported(cands[i]))return cands[i];}'
+            + '  return "";'
+            + '}'
             + 'if(OrigMR){'
             + '  var PatchedMR=function(stream,opts){'
-            + '    var mr=opts?new OrigMR(stream,opts):new OrigMR(stream);'
+            + '    var useDub=dubState.armed&&dubState.scenes.length>0;'
+            + '    var targetStream=stream,scheduled=null;'
+            + '    if(useDub){'
+            + '      var ctx=getMixCtx();'
+            + '      if(ctx){'
+            + '        if(ctx.state==="suspended")try{ctx.resume();}catch(_){}'
+            + '        var vTracks=(stream&&stream.getVideoTracks)?stream.getVideoTracks():[];'
+            + '        var aTracks=(stream&&stream.getAudioTracks)?stream.getAudioTracks():[];'
+            + '        scheduled=scheduleDubTracks(ctx,aTracks);'
+            + '        targetStream=new MediaStream(vTracks.concat(scheduled.mixedDest.stream.getAudioTracks()));'
+            + '      }'
+            + '    }'
+            + '    var mr;'
+            + '    try{mr=opts?new OrigMR(targetStream,opts):new OrigMR(targetStream);}'
+            + '    catch(err){'
+            + '      var avMime=pickAvMime();'
+            + '      mr=avMime?new OrigMR(targetStream,{mimeType:avMime}):new OrigMR(targetStream);'
+            + '    }'
             + '    var origStart=mr.start.bind(mr),origStop=mr.stop.bind(mr);'
             + '    var t0=0;'
-            + '    mr.start=function(){t0=performance.now();return origStart();};'
+            + '    mr.start=function(){'
+            + '      t0=performance.now();'
+            + '      if(useDub){'
+            + '        dubState.armed=false;'
+            + '        var estDur=Math.max(1,(scheduled&&scheduled.totalEnd)||1);'
+            + '        postDub({event:"recording",elapsed:0,total:estDur});'
+            + '        dubState.progressTimer=setInterval(function(){'
+            + '          var el=(performance.now()-t0)/1000;'
+            + '          postDub({event:"recording",elapsed:+el.toFixed(1),total:+estDur.toFixed(1)});'
+            + '        },350);'
+            + '      }'
+            + '      return origStart();'
+            + '    };'
             + '    mr.stop=function(){if(t0)lastDurMs=Math.max(1000,performance.now()-t0);return origStop();};'
-            + '    mr.addEventListener("stop",function(){if(t0)lastDurMs=Math.max(1000,performance.now()-t0);});'
+            + '    mr.addEventListener("stop",function(){'
+            + '      if(t0)lastDurMs=Math.max(1000,performance.now()-t0);'
+            + '      if(useDub){cleanupDubNodes();postDub({event:"done"});}'
+            + '    });'
             + '    return mr;'
             + '  };'
             + '  PatchedMR.prototype=OrigMR.prototype;'
@@ -1134,7 +1267,7 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
 
         const payload = {
             title: scriptObj.title || '视频分镜解说台词',
-            speaker: scriptObj.speaker || ((ctx && ctx.leaderInfo && ctx.leaderInfo.name) || 'Miao Star'),
+            speaker: scriptObj.speaker || ((ctx && ctx.leaderInfo && ctx.leaderInfo.name) || 'North Star'),
             totalDuration: Number(scriptObj.totalDuration) || (normalized.length ? normalized[normalized.length - 1].end : 0),
             summary: scriptObj.summary || '',
             scenes: normalized
@@ -1165,6 +1298,14 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
   .nr-summary{font-size:12px;color:#8b98a5;margin-top:3px;line-height:1.45;}
   .nr-top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .nr-pill{font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid rgba(0,229,255,.35);color:#00E5FF;background:rgba(0,229,255,.08);}
+  .nr-dub-bar{display:none;padding:10px 18px;background:rgba(15,25,40,.95);border-bottom:1px solid rgba(197,160,89,.35);flex-direction:column;gap:8px;flex-shrink:0;}
+  .nr-dub-bar.is-open{display:flex;}
+  .nr-dub-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .nr-dub-status{font-size:12.5px;color:#00E5FF;font-weight:600;}
+  .nr-dub-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .nr-dub-chip{font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid rgba(0,186,124,.4);color:#00ba7c;background:rgba(0,186,124,.10);}
+  .nr-dub-chip.is-fit{border-color:rgba(0,229,255,.4);color:#00E5FF;background:rgba(0,229,255,.10);}
+  .nr-dub-chip.is-over{border-color:rgba(245,158,11,.5);color:#f59e0b;background:rgba(245,158,11,.12);}
   .nr-main{flex:1;min-height:0;display:flex;overflow:hidden;}
   .nr-video-pane{display:none;width:48%;border-right:1px solid rgba(56,68,77,.7);background:#05080f;flex-shrink:0;}
   .nr-video-pane.is-open{display:block;}
@@ -1187,8 +1328,11 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
   .nr-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .nr-btn{appearance:none;border:1px solid #38444d;background:#16202a;color:#e7e9ea;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;}
   .nr-btn:hover{border-color:#00E5FF;color:#00E5FF;}
+  .nr-btn:disabled{opacity:.5;cursor:not-allowed;}
   .nr-btn-main{background:linear-gradient(135deg,#00c6ff,#0072ff);border:none;color:#fff;padding:6px 15px;}
   .nr-btn-main:hover{opacity:.92;color:#fff;}
+  .nr-btn-gold{background:linear-gradient(135deg,#c5a059,#9a7635);border:none;color:#0b111e;font-weight:700;padding:6px 12px;}
+  .nr-btn-gold:hover{opacity:.92;color:#0b111e;}
   .nr-select{background:#0f1419;color:#e7e9ea;border:1px solid #38444d;border-radius:6px;padding:4px 8px;font-size:12px;max-width:230px;outline:none;}
   .nr-status{font-size:12px;color:#8b98a5;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .nr-cfg-overlay{display:none;position:fixed;inset:0;z-index:99;background:rgba(4,8,16,.75);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;}
@@ -1211,8 +1355,10 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
     <div class="nr-top-right">
       <span class="nr-pill" id="nrMeta"></span>
       ${sourceVideoHtml ? '<button class="nr-btn" id="btnToggleVideo">🎬 对照原视频</button>' : ''}
+      ${sourceVideoHtml ? '<button class="nr-btn nr-btn-gold" id="btnDubExport">🎞 合成配音视频</button>' : ''}
     </div>
   </div>
+  ${sourceVideoHtml ? '<div class="nr-dub-bar" id="nrDubBar"><div class="nr-dub-row"><span class="nr-dub-status" id="nrDubStatus">准备合成各分镜配音...</span><div class="nr-btns"><button class="nr-btn nr-btn-gold" id="btnDubStart" style="display:none;">▶ 开始录制导出</button><button class="nr-btn" id="btnDubClose">✕ 关闭</button></div></div><div class="nr-dub-chips" id="nrDubChips"></div></div>' : ''}
   <div class="nr-main">
     ${sourceVideoHtml ? '<div class="nr-video-pane" id="nrVideoPane"><iframe id="nrVideoFrame" sandbox="allow-scripts allow-same-origin allow-downloads allow-popups"></iframe></div>' : ''}
     <div class="nr-list" id="nrList"></div>
@@ -1278,7 +1424,7 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
 
   document.getElementById('nrTitle').textContent = DATA.title || '视频分镜台词';
   document.getElementById('nrSummary').textContent = DATA.summary || '';
-  document.getElementById('nrMeta').textContent = (DATA.speaker || 'Miao Star') + ' · ' + scenes.length + ' 镜 / ' + (DATA.totalDuration || 0) + 's';
+  document.getElementById('nrMeta').textContent = (DATA.speaker || 'North Star') + ' · ' + scenes.length + ' 镜 / ' + (DATA.totalDuration || 0) + 's';
 
   function fmtSec(sec) {
     var s = Math.max(0, Math.round(sec || 0));
@@ -1325,6 +1471,7 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
 
   var curIdx = 0, isPlaying = false, playToken = 0, timer = null;
   var curAudio = null, sortedBrowserVoices = [];
+  var audioBlobCache = new Map();
   var audioUrlCache = new Map();
 
   scenes.forEach(function(sc, i){
@@ -1356,15 +1503,37 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
   var toggleVideoBtn = document.getElementById('btnToggleVideo');
   var videoPane = document.getElementById('nrVideoPane');
   var videoFrame = document.getElementById('nrVideoFrame');
+  var videoLoaded = false;
+
+  function ensureVideoFrameLoaded() {
+    if (!videoPane || !videoFrame || !VIDEO_HTML) return Promise.resolve(false);
+    if (!videoPane.classList.contains('is-open')) {
+      videoPane.classList.add('is-open');
+      if (toggleVideoBtn) toggleVideoBtn.textContent = '✕ 收起原视频';
+    }
+    if (videoLoaded) return Promise.resolve(true);
+    return new Promise(function(resolve){
+      var done = false;
+      var onLoad = function(){
+        if (done) return;
+        done = true;
+        videoLoaded = true;
+        setTimeout(function(){ resolve(true); }, 180);
+      };
+      videoFrame.addEventListener('load', onLoad, { once: true });
+      videoFrame.srcdoc = VIDEO_HTML;
+      setTimeout(onLoad, 2000);
+    });
+  }
+
   if (toggleVideoBtn && videoPane && videoFrame && VIDEO_HTML) {
-    var videoLoaded = false;
     toggleVideoBtn.addEventListener('click', function(){
       var opening = !videoPane.classList.contains('is-open');
-      videoPane.classList.toggle('is-open', opening);
-      toggleVideoBtn.textContent = opening ? '✕ 收起原视频' : '🎬 对照原视频';
-      if (opening && !videoLoaded) {
-        videoFrame.srcdoc = VIDEO_HTML;
-        videoLoaded = true;
+      if (opening) {
+        ensureVideoFrameLoaded();
+      } else {
+        videoPane.classList.remove('is-open');
+        toggleVideoBtn.textContent = '🎬 对照原视频';
       }
     });
   }
@@ -1425,22 +1594,17 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e){}
   }
 
-  function fetchCloudAudioUrl(text, voiceId, speedVal, cfg) {
+  function fetchCloudAudioBlob(text, voiceId, speedVal, cfg) {
     var cKey = cfg.endpoint + '::' + voiceId + '::' + speedVal + '::' + text;
-    if (audioUrlCache.has(cKey)) {
-      return Promise.resolve(audioUrlCache.get(cKey));
+    if (audioBlobCache.has(cKey)) {
+      return Promise.resolve(audioBlobCache.get(cKey));
     }
     var headers = { 'Content-Type': 'application/json' };
     if (cfg.apiKey) headers['Authorization'] = 'Bearer ' + cfg.apiKey;
     return fetch(cfg.endpoint, {
       method: 'POST',
       headers: headers,
-      body: JSON.stringify({
-        model: 'tts-1',
-        input: text,
-        voice: voiceId,
-        speed: speedVal
-      })
+      body: JSON.stringify({ model: 'tts-1', input: text, voice: voiceId, speed: speedVal })
     }).then(function(res){
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.blob();
@@ -1448,6 +1612,17 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
       if (!blob || blob.size === 0 || /json|html|text/i.test(blob.type || '')) {
         throw new Error('返回格式非音频');
       }
+      audioBlobCache.set(cKey, blob);
+      return blob;
+    });
+  }
+
+  function fetchCloudAudioUrl(text, voiceId, speedVal, cfg) {
+    var cKey = cfg.endpoint + '::' + voiceId + '::' + speedVal + '::' + text;
+    if (audioUrlCache.has(cKey)) {
+      return Promise.resolve(audioUrlCache.get(cKey));
+    }
+    return fetchCloudAudioBlob(text, voiceId, speedVal, cfg).then(function(blob){
       var objUrl = URL.createObjectURL(blob);
       audioUrlCache.set(cKey, objUrl);
       return objUrl;
@@ -1479,8 +1654,6 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
 
   function playOne(idx, token) {
     if (token !== playToken) return;
-    window.addEventListener('pagehide', stopPlay);
-    window.addEventListener('beforeunload', stopPlay);
     if (idx >= scenes.length) { stopPlay(); curIdx = 0; updateUI(); return; }
     curIdx = idx;
     var sc = scenes[idx];
@@ -1540,7 +1713,146 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
     if (isPlaying) playFrom(curIdx);
   });
 
-  // 播放器内嵌设置弹窗（兼容导出成独立 HTML 后在任意机器配置）
+  // ========== 方案 A：合成带配音视频（批量预合成 -> 时长对齐报告 -> 混音录制导出） ==========
+  var btnDubExport = document.getElementById('btnDubExport');
+  var nrDubBar = document.getElementById('nrDubBar');
+  var nrDubStatus = document.getElementById('nrDubStatus');
+  var nrDubChips = document.getElementById('nrDubChips');
+  var btnDubStart = document.getElementById('btnDubStart');
+  var btnDubClose = document.getElementById('btnDubClose');
+  var dubReqId = 0;
+
+  function setDubStatus(msg, color) {
+    if (!nrDubStatus) return;
+    nrDubStatus.textContent = msg;
+    nrDubStatus.style.color = color || '#00E5FF';
+  }
+
+  if (btnDubExport && nrDubBar && videoFrame) {
+    btnDubExport.addEventListener('click', function(){
+      stopPlay();
+      var cfg = readCfg();
+      if (cfg.engine !== 'cloud') {
+        nrDubBar.classList.add('is-open');
+        btnDubStart.style.display = 'none';
+        nrDubChips.innerHTML = '';
+        setDubStatus('⚠️ 视频混音导出需使用云端神经语音，请点击底部 ⚙ 切换至云端并填写 API Key', '#f59e0b');
+        return;
+      }
+      if (!scenes.length) return;
+
+      nrDubBar.classList.add('is-open');
+      nrDubChips.innerHTML = '';
+      btnDubStart.style.display = 'none';
+      btnDubExport.disabled = true;
+
+      var myReq = ++dubReqId;
+      var voiceId = voiceSel.value || cfg.voice || 'zh-CN-YunxiNeural';
+      var baseSpeed = parseFloat(speedSel.value) || 1;
+      var doneCount = 0;
+
+      setDubStatus('⏳ 第 1/2 步：正在批量合成各镜配音 (0/' + scenes.length + ')...', '#00E5FF');
+
+      Promise.all([
+        ensureVideoFrameLoaded(),
+        Promise.all(scenes.map(function(sc){
+          var text = String(sc.text || '').trim();
+          var sp = Math.max(0.5, Math.min(2.0, +(Number(sc.rate || 1) * baseSpeed).toFixed(2)));
+          if (!text) {
+            doneCount++;
+            setDubStatus('⏳ 第 1/2 步：正在批量合成各镜配音 (' + doneCount + '/' + scenes.length + ')...', '#00E5FF');
+            return Promise.resolve({ index: sc.index, start: sc.start, end: sc.end, sceneTitle: sc.sceneTitle, text: '', arrayBuffer: null });
+          }
+          return fetchCloudAudioBlob(text, voiceId, sp, cfg).then(function(blob){
+            return blob.arrayBuffer();
+          }).then(function(ab){
+            doneCount++;
+            setDubStatus('⏳ 第 1/2 步：正在批量合成各镜配音 (' + doneCount + '/' + scenes.length + ')...', '#00E5FF');
+            return { index: sc.index, start: sc.start, end: sc.end, sceneTitle: sc.sceneTitle, text: text, arrayBuffer: ab };
+          });
+        }))
+      ]).then(function(pair){
+        if (myReq !== dubReqId) return;
+        var scenePayloads = pair[1];
+        setDubStatus('⏳ 第 2/2 步：正在校验各镜真实时长与视频窗口对齐...', '#00E5FF');
+        videoFrame.contentWindow.postMessage({ type: 'MS_DUB_PREPARE', reqId: myReq, scenes: scenePayloads }, '*');
+      }).catch(function(err){
+        if (myReq !== dubReqId) return;
+        btnDubExport.disabled = false;
+        setDubStatus('❌ 合成配音失败：' + ((err && err.message) || '请检查接入点与 API Key'), '#f4212e');
+      });
+    });
+
+    btnDubStart.addEventListener('click', function(){
+      stopPlay();
+      if (!videoFrame || !videoFrame.contentWindow) return;
+      btnDubStart.disabled = true;
+      setDubStatus('🎬 正在启动视频录制（配音 + 自动闪避 BGM 混音中）...', '#00E5FF');
+      videoFrame.contentWindow.postMessage({ type: 'MS_DUB_ARM_AND_EXPORT' }, '*');
+    });
+
+    btnDubClose.addEventListener('click', function(){
+      dubReqId++;
+      btnDubExport.disabled = false;
+      btnDubStart.disabled = false;
+      btnDubStart.style.display = 'none';
+      nrDubBar.classList.remove('is-open');
+      try { if (videoFrame && videoFrame.contentWindow) videoFrame.contentWindow.postMessage({ type: 'MS_DUB_CANCEL' }, '*'); } catch(e){}
+    });
+
+    window.addEventListener('message', function(e){
+      if (!videoFrame || e.source !== videoFrame.contentWindow) return;
+      var d = e.data;
+      if (!d || d.type !== 'MS_DUB_EVENT') return;
+
+      if (d.event === 'prepared') {
+        btnDubExport.disabled = false;
+        btnDubStart.disabled = false;
+        btnDubStart.style.display = 'inline-flex';
+        nrDubChips.innerHTML = '';
+        var hasOver = false, hasFit = false;
+        (d.report || []).forEach(function(r){
+          var chip = document.createElement('span');
+          if (r.overflow) {
+            hasOver = true;
+            chip.className = 'nr-dub-chip is-over';
+            chip.textContent = '#' + r.index + ' ⚠ ' + r.actualDur + 's / ' + r.slotDur + 's (已压' + r.playRate + 'x 仍超' + r.delta + 's)';
+          } else if (r.playRate > 1.01) {
+            hasFit = true;
+            chip.className = 'nr-dub-chip is-fit';
+            chip.textContent = '#' + r.index + ' ⚡ ' + r.actualDur + 's → ' + r.effDur + 's (' + r.playRate + 'x)';
+          } else {
+            chip.className = 'nr-dub-chip';
+            chip.textContent = '#' + r.index + ' ✓ ' + r.actualDur + 's / ' + r.slotDur + 's';
+          }
+          nrDubChips.appendChild(chip);
+        });
+        if (hasOver) {
+          setDubStatus('⚠ 个别分镜配音略长（已标黄），可直接点「▶ 开始录制导出」或先调快语速/精简台词', '#f59e0b');
+        } else if (hasFit) {
+          setDubStatus('✅ 配音已就绪（部分分镜已自动无感微加速对齐），点击「▶ 开始录制导出」生成成片', '#00ba7c');
+        } else {
+          setDubStatus('✅ 全部配音完美对齐！点击「▶ 开始录制导出」即可生成带配音视频', '#00ba7c');
+        }
+      } else if (d.event === 'triggered') {
+        if (!d.autoClicked) {
+          setDubStatus('✅ 配音轨已就绪！请直接点击左侧视频底部的「导出视频」按钮开始录制', '#00ba7c');
+        }
+      } else if (d.event === 'recording') {
+        var pct = d.total > 0 ? Math.min(99, Math.round((d.elapsed / d.total) * 100)) : 0;
+        setDubStatus('🔴 正在录制带配音视频：' + fmtSec(d.elapsed) + ' / ' + fmtSec(d.total) + ' (' + pct + '%)，请勿关闭页面...', '#00E5FF');
+      } else if (d.event === 'done') {
+        btnDubStart.disabled = false;
+        setDubStatus('✅ 带配音视频录制完成，已自动触发浏览器下载！', '#00ba7c');
+      } else if (d.event === 'error') {
+        btnDubExport.disabled = false;
+        btnDubStart.disabled = false;
+        setDubStatus('❌ 配音挂载失败：' + (d.message || '未知错误'), '#f4212e');
+      }
+    });
+  }
+
+  // 播放器内嵌设置弹窗
   var cfgOverlay = document.getElementById('nrCfgOverlay');
   var cfgEngine = document.getElementById('cfgEngine');
   var cfgEndpoint = document.getElementById('cfgEndpoint');
@@ -1577,6 +1889,9 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
     populateVoices();
     if (isPlaying) playFrom(curIdx);
   });
+
+  window.addEventListener('pagehide', stopPlay);
+  window.addEventListener('beforeunload', stopPlay);
 
   populateVoices();
   if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
@@ -2639,8 +2954,9 @@ function isOriginalAudioSelected() {
             const list = parsedJson && (Array.isArray(parsedJson.scenes) ? parsedJson.scenes : parsedJson.segments);
             if (parsedJson && Array.isArray(list) && list.length > 0) {
                 const videoHtml = getStoredVideoHtml();
+                const patchedVideoHtml = videoHtml ? injectDarkScrollbarPatch(videoHtml, 'video') : '';
                 return {
-                    html: buildNarrationReaderHtml(parsedJson, videoHtml, currentCtx),
+                    html: buildNarrationReaderHtml(parsedJson, patchedVideoHtml, currentCtx),
                     json: parsedJson
                 };
             }
