@@ -2985,7 +2985,7 @@ function isOriginalAudioSelected() {
                 clearTimeout(inputDebounce);
                 inputDebounce = null;
                 closeTtsSettingsModal();
-                if (els.ttsSettingsBtn) els.ttsSettingsBtn.style.display = 'none
+                if (els.ttsSettingsBtn) els.ttsSettingsBtn.style.display = 'none;
             }
             //nodeDraftCache.clear();
             if (els.codeInput) {
