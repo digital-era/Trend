@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>猫眼娱乐体系全景解析（01896.HK）</title>
+<!-- Essential CDN Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+primary: {
+50: 'hsl(20, 90%, 95%)',
+100: 'hsl(20, 90%, 85%)',
+200: 'hsl(20, 90%, 75%)',
+300: 'hsl(20, 90%, 65%)',
+400: 'hsl(20, 90%, 55%)',
+500: 'hsl(20, 90%, 50%)',
+600: 'hsl(20, 90%, 45%)',
+700: 'hsl(20, 90%, 35%)',
+800: 'hsl(20, 90%, 25%)',
+900: 'hsl(20, 90%, 15%)'
+},
+accent: {
+50: 'hsl(30, 85%, 95%)',
+100: 'hsl(30, 85%, 85%)',
+200: 'hsl(30, 85%, 75%)',
+300: 'hsl(30, 85%, 65%)',
+400: 'hsl(30, 85%, 60%)',
+500: 'hsl(30, 85%, 55%)',
+600: 'hsl(30, 85%, 50%)',
+700: 'hsl(30, 85%, 40%)',
+800: 'hsl(30, 85%, 30%)',
+900: 'hsl(30, 85%, 20%)'
+}
+}
+}
+}
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- Micro-interactions & Custom Styles -->
+<style>
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive {
+  transition: all 0.2s ease-out;
+}
+.btn-interactive:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.btn-interactive:active {
+  transform: scale(0.95);
+}
+.card-interactive {
+  transition: all 0.3s ease-out;
+  border: 1px solid transparent;
+  --border-lightness: 40%;
+}
+.dark .card-interactive {
+  --border-lightness: 60%;
+}
+.card-interactive:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  filter: brightness(0.98);
+}
+.card-interactive[class*="primary"]:hover,
+.card-interactive[class*="white"]:hover,
+.card-interactive[class*="gray-"]:hover {
+  border-color: hsl(20, 90%, var(--border-lightness));
+}
+.card-interactive[class*="accent"]:hover {
+  border-color: hsl(30, 85%, var(--border-lightness));
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid hsl(0, 0%, 90%);
+}
+.dark th, .dark td {
+  border-bottom-color: hsl(0, 0%, 30%);
+}
+/* Moat / Score Bar */
+.moat-bar-track {
+  width: 100%;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background-color: hsl(0, 0%, 90%);
+  overflow: hidden;
+}
+.dark .moat-bar-track {
+  background-color: hsl(0, 0%, 25%);
+}
+.moat-bar {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, hsl(20, 90%, 50%), hsl(30, 85%, 55%));
+  transition: width 0.8s ease-out;
+}
+.moat-bar-accent {
+  background: linear-gradient(90deg, hsl(30, 85%, 50%), hsl(20, 90%, 55%));
+}
+/* ===== 移动端导航菜单 ===== */
+#mobileMenu {
+  display: none;
+}
+#mobileMenu.mobile-menu-open {
+  display: block;
+}
+@media (min-width: 768px) {
+  #mobileMenu {
+    display: none !important;
+  }
+}
+@media (max-width: 767px) {
+  header .max-w-7xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  header .flex.items-center.justify-between > h1 {
+    font-size: 1rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    margin-right: 0.5rem;
+  }
+  #mobileMenu {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid rgba(20, 20, 20, 0.12);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dark #mobileMenu {
+    border-top-color: rgba(255, 255, 255, 0.15);
+  }
+  #mobileMenu a {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.5rem;
+    border-radius: 0.5rem;
+  }
+  #mobileMenu a:active {
+    background: rgba(20, 20, 20, 0.06);
+  }
+  .dark #mobileMenu a:active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+/* 桌面端导航：明确指定亮色/暗色文字，避免 dark 模式下依赖继承导致不可见 */
+@media (min-width: 768px) {
+  header nav[aria-label="桌面端导航"] a {
+    color: #374151;
+  }
+  .dark header nav[aria-label="桌面端导航"] a {
+    color: #e5e7eb;
+  }
+  header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 45%);
+  }
+  .dark header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 55%);
+  }
+}
+header {
+  overflow: visible;
+}
+</style>
+<script>
+function toggleDarkMode() {
+  document.documentElement.classList.toggle('dark');
+  const isDark = document.documentElement.classList.contains('dark');
+  document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+  document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+}
+</script>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+
+<!-- Floating Header -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-gray-50/90 dark:bg-gray-900/90 border-b border-primary-500/20 dark:border-primary-600/20">
+  <div class="max-w-7xl mx-auto px-6 py-4">
+    <div class="flex items-center justify-between">
+      <h1 class="text-xl font-bold text-primary-700 dark:text-primary-300">猫眼娱乐体系全景解析</h1>
+      <!-- 桌面端导航 -->
+      <nav class="hidden md:flex space-x-6 flex-shrink-0" aria-label="桌面端导航">
+        <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+        <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+        <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+        <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+        <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联生态</a>
+        <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+        <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+      </nav>
+
+      <!-- 右侧按钮 -->
+      <div class="flex items-center space-x-2 flex-shrink-0">
+        <!-- 移动端汉堡菜单 -->
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+          aria-label="打开或关闭导航菜单"
+          aria-controls="mobileMenu"
+          aria-expanded="false"
+          id="mobileMenuButton"
+        >
+          <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+        </button>
+
+        <!-- 暗色模式 -->
+        <button
+          type="button"
+          onclick="toggleDarkMode()"
+          class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+          aria-label="切换暗色模式"
+        >
+          <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none;"></i>
+          <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block;"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 移动端导航菜单 -->
+    <div id="mobileMenu" aria-hidden="true">
+      <nav class="flex flex-col space-y-1">
+        <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+        <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+        <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+        <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+        <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联生态</a>
+        <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+        <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="min-h-screen">
+  <!-- Hero Section -->
+  <section id="overview" class="pt-36 pb-24 bg-primary-50/50 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-primary-100 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300 mb-5">
+        <i data-lucide="ticket" class="w-3.5 h-3.5 mr-1.5"></i>
+        HKEX: 01896.HK · 数据截至 2026-12-24
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+        猫眼娱乐体系全景解析
+      </h2>
+      <p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+        本页系统梳理了围绕<strong>猫眼娱乐（01896.HK）</strong>的治理与资本全貌：脱胎于美团、委身光线、合并微影并由腾讯护航的独特“无单一创始人”基因，CEO郑志昊与实控人王长田的治理分工，IPO以来的股本变动与回购分红策略，2026年美团减持退出主要股东后的股权格局演进，与光线传媒、腾讯/阅文、欢喜传媒的关联生态，以及多层次股权激励体系。通过把公司治理、财务周期与产业生态放在同一框架内，帮助投资者穿透影视周期迷雾，读懂这家国内在线电影票务与宣发龙头的底层逻辑。
+      </p>
+
+      <!-- 核心速览指标条 -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+        <div class="p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-sm border border-primary-100 dark:border-gray-700">
+          <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">2025财年总收入</div>
+          <div class="text-2xl font-bold text-primary-700 dark:text-primary-300">46.31 <span class="text-xs font-normal">亿元</span></div>
+          <div class="text-xs text-emerald-600 dark:text-emerald-400 mt-0.5">同比 +13.50%</div>
+        </div>
+        <div class="p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-sm border border-primary-100 dark:border-gray-700">
+          <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">2025财年经调净利</div>
+          <div class="text-2xl font-bold text-accent-700 dark:text-accent-300">6.77 <span class="text-xs font-normal">亿元</span></div>
+          <div class="text-xs text-emerald-600 dark:text-emerald-400 mt-0.5">同比 +118.70%</div>
+        </div>
+        <div class="p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-sm border border-primary-100 dark:border-gray-700">
+          <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">2026H1总收入</div>
+          <div class="text-2xl font-bold text-primary-700 dark:text-primary-300">17.90 <span class="text-xs font-normal">亿元</span></div>
+          <div class="text-xs text-rose-600 dark:text-rose-400 mt-0.5">同比 -27.60%（转亏）</div>
+        </div>
+        <div class="p-4 bg-white/90 dark:bg-gray-800 rounded-xl shadow-sm border border-primary-100 dark:border-gray-700">
+          <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">总股本 / 参考市值</div>
+          <div class="text-2xl font-bold text-accent-700 dark:text-accent-300">11.74 <span class="text-xs font-normal">亿股</span></div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">约 34.52–37.44 亿港元</div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="user" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">管理层与战略</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">
+            从美团票务到“科技+全文娱”，迈向现场演出、IP衍生与AI新赛道
+          </p>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="database" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">股本与股权</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">
+            2026年美团减持退出主要股东，腾讯代息增持，光线稳控约41%
+          </p>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+          <div class="flex items-center space-x-4 mb-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="pie-chart" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">生态与激励</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300">
+            光线/阅文IP深度绑定、欢喜传媒参股协同与多层次期权/RSU绑定
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: 创始人/核心管理层发展 -->
+  <section id="founder" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+        一、核心管理层发展历程与战略重心迁移
+      </h2>
+      <div class="space-y-6">
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          与中国绝大多数互联网或影视公司不同，猫眼娱乐拥有极为罕见的“无传统单一创始人”基因：它于2012年孵化自美团内部，2016年独立分拆并由光线传媒系控股，2017年战略合并微影时代并获腾讯10.00亿元投资，2019年2月4日在香港联交所挂牌上市。因此，猫眼的掌舵体系呈现出<strong>“产业控股方（王长田任董事长）+ 职业经理人（郑志昊任执行董事兼CEO）”</strong>的双核架构。
+        </p>
+
+        <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+          <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+            <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEB76yX83_C7HjMMBugQ24sPzAgPjCPifV6eH41Xv_-rPQPYmPfja7kl5JZutVrlEJlCxEvWar3lNARafnlcubtfr4V3OSs5pAncdRYpGjE4KSRb-UAlw==|1">核心转折：2025—2026年，面对电影大盘周期剧烈分化，郑志昊带领团队明确从单一“票务+宣发服务生”向<strong>“电影宣发巩固 + 线下演出扩张 + IP衍生品商业化 + AI全链路赋能”</strong>的四轮驱动转型。</span>
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mt-8">
+          <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4 flex items-center">
+              <i data-lucide="briefcase" class="w-5 h-5 mr-2"></i>王长田 · 董事长 / 非执行董事
+            </h3>
+            <ul class="space-y-3">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">1988年复旦大学新闻学学士，1998年创办光线传媒（300251.SZ），2000年起任光线传媒董事长兼总经理。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">2016—2017年主导光线系以换股+现金控股猫眼，补齐光线缺乏互联网票务入口与宣发终端的短板。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGSI-g0GWdrc4f1fSzAEzoYMcPivg_PzRuPiELaFyhg7XDxYZSOKevO8a36iCS9ZXI3b63q4lD3pqlkYVWC60Ssz1NTQ1loaWebFKjKZdiPU4q62WzQ97hU|2">深度参与彩条屋、光线动画及金融投资布局（华兴证券、北京中关村银行董事），统筹光线与猫眼的战略协同。</span>
+              </li>
+            </ul>
+          </div>
+          <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4 flex items-center">
+              <i data-lucide="layers" class="w-5 h-5 mr-2"></i>郑志昊 · 执行董事 / 首席执行官
+            </h3>
+            <ul class="space-y-3">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">横跨微软、腾讯与美团的资深互联网产品管理者，曾任腾讯副总裁（QQ空间负责人）、美团点评平台事业群总裁。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">2016年4月受命分拆猫眼出任CEO，2017年主导整合微影旗下娱票儿与格瓦拉，2019年带队赴港上市。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300">秉持做好全行业“服务生”与“科技+全文娱”定位，推动猫眼连续六年主控发行影片稳居春节档前二。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 战略演进四阶段 -->
+        <div class="mt-8 overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-md">
+          <table>
+            <thead>
+              <tr class="bg-primary-50/70 dark:bg-gray-700/60">
+                <th class="text-sm font-semibold text-primary-800 dark:text-primary-200 whitespace-nowrap">发展阶段</th>
+                <th class="text-sm font-semibold text-primary-800 dark:text-primary-200 whitespace-nowrap">时间跨度</th>
+                <th class="text-sm font-semibold text-primary-800 dark:text-primary-200">战略重心与里程碑</th>
+                <th class="text-sm font-semibold text-primary-800 dark:text-primary-200">治理/组织特征</th>
+              </tr>
+            </thead>
+            <tbody class="text-sm text-gray-700 dark:text-gray-300">
+              <tr>
+                <td class="font-medium whitespace-nowrap">1.0 O2O补贴战</td>
+                <td class="whitespace-nowrap">2012–2015</td>
+                <td>2012年2月“美团电影”上线，2013年更名猫眼并开通在线选座；与大众点评电影打通，陷入“票补大战”。</td>
+                <td>美团事业部/全资子公司，高度依赖地推与流量补贴。</td>
+              </tr>
+              <tr>
+                <td class="font-medium whitespace-nowrap">2.0 独立与并购</td>
+                <td class="whitespace-nowrap">2016–2018</td>
+                <td>2016年分拆并获光线控股；2017年合并微影时代，引入腾讯10亿元投资，形成与淘票票双寡头格局。</td>
+                <td>光线控股+腾讯系高管团队掌舵，脱离美团直管。</td>
+              </tr>
+              <tr>
+                <td class="font-medium whitespace-nowrap">3.0 上市与全文娱</td>
+                <td class="whitespace-nowrap">2019–2024</td>
+                <td>2019年2月4日港交所IPO；成立“腾猫联盟”，上线“猫爪”模型切入电影主控宣发/开发及线下演出票务。</td>
+                <td>公众公司规范治理；疫情期控本增效，2023年净利达9.08亿元高点。</td>
+              </tr>
+              <tr>
+                <td class="font-medium whitespace-nowrap">4.0 IP与AI破局</td>
+                <td class="whitespace-nowrap">2025–2026</td>
+                <td>2025年确立三年派息计划，主发48部电影创新高；2026年加速IP潮玩、境外演出票务及AI全流程视频生成。</td>
+                <td>董事会精简（美团、方源董事先后辞任），中台向AI与IP商业化倾斜。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2026年人事变动与管理哲学变化 -->
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md mt-6">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">近期管理哲学与治理信号（2025–2026）</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHaDdt2cAVY5WXE9AwWEdeYWgRIxnuxRG56xC8C0qXoYP-ClLkXGA6QP9MaawqS-Vaca6kKW-w1fL9frzXyeLbah3ik_yiYptzo2oz1bFeQdzEEYjW-s8Guu48KJnKgM2A=|3"><strong>董事会席位精简，产业资本权重上升。</strong>2026年5月5日美团系非执行董事陈少晖辞任，2026年8月20日方源资本系非执行董事唐立淳辞任；加上此前2023年林宁（微影）辞任、2022年腾讯副总裁孙忠怀接替程武，董事会决策更加聚焦光线与腾讯两大产业生态。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEaPNG8mlx7yYpa015fg5Tp7kFt-3FalPhbUwAw3tA3PiD1icL7a3vMK9D2PPQ9uWgKsaCNhlaZ6D8XPf1381Rx1B1lG9ErlyPFVfozZHatcA4SpH2ZSdvwHA==|4"><strong>中台建设转向“AI+数据+宣发流程标准化”。</strong>从2024年9月发布首个动态故事板AI工具“神笔马良”，到2026年6月首批内测接入微信AI生态、实现内部智能体长篇剧本全流程视频生成，公司正以AI重构短视频物料与宣发投放效率。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>风险审慎与现金流优先。</strong>2026年上半年影视行业下游资金链吃紧，管理层坚持审慎拨备原则（应收账款拨备率提至33.28%），同时守住11.05亿元上半年经营现金净流入。</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 管理层与护城河评分条 -->
+        <div class="card-interactive p-6 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md mt-6">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-5 flex items-center">
+            <i data-lucide="bar-chart-3" class="w-5 h-5 mr-2"></i>核心能力与护城河维度评估
+          </h3>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="font-medium text-gray-700 dark:text-gray-300">在线电影票务市占率与流量入口（长期稳居60%+）</span>
+                <span class="font-semibold text-primary-600 dark:text-primary-400">9.0 / 10</span>
+              </div>
+              <div class="moat-bar-track"><div class="moat-bar" style="width: 90%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="font-medium text-gray-700 dark:text-gray-300">国产片主控宣发与大数据研判能力（猫眼专业版壁垒）</span>
+                <span class="font-semibold text-primary-600 dark:text-primary-400">8.5 / 10</span>
+              </div>
+              <div class="moat-bar-track"><div class="moat-bar" style="width: 85%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="font-medium text-gray-700 dark:text-gray-300">管理层战略执行力与资本运作协同</span>
+                <span class="font-semibold text-accent-600 dark:text-accent-400">7.8 / 10</span>
+              </div>
+              <div class="moat-bar-track"><div class="moat-bar moat-bar-accent" style="width: 78%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="font-medium text-gray-700 dark:text-gray-300">线下演出票务第二曲线（体育/电竞高增但仍居大麦之后）</span>
+                <span class="font-semibold text-accent-600 dark:text-accent-400">6.8 / 10</span>
+              </div>
+              <div class="moat-bar-track"><div class="moat-bar moat-bar-accent" style="width: 68%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="font-medium text-gray-700 dark:text-gray-300">IP衍生商业化与抗票房周期能力（尚处投入培育期）</span>
+                <span class="font-semibold text-primary-600 dark:text-primary-400">5.5 / 10</span>
+              </div>
+              <div class="moat-bar-track"><div class="moat-bar" style="width: 55%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 股本数量变化 -->
+  <section id="capital" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+        二、股本数量变化过程：IPO、代息股份与密集回购
+      </h2>
+      <div class="space-y-6">
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          自2019年2月上市以来，猫眼娱乐从未进行大规模配股融资或送转股，总股本的温和变动仅来源于三个渠道：<strong>① 股权激励计划（购股权行权、受限制股份单位归属发新股）；② 股份回购与注销；③ 2025年及2026年因末期股息“以股代息”计划发行代息股份。</strong>截至2026年12月，公司已发行总股本约<strong>11.74亿股</strong>（1,174.14百万股），较IPO后仅温和扩张约4%左右。
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-6 mt-8">
+          <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">股本与回购核心数据（截至2026年12月）</h3>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-800 pb-2">
+                <span class="text-sm text-gray-700 dark:text-gray-300">IPO发行价（2019-02-04）</span>
+                <span class="text-base font-semibold text-primary-600 dark:text-primary-400">14.80 港元/股</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-800 pb-2">
+                <span class="text-sm text-gray-700 dark:text-gray-300">当前总股本（全部港股流通）</span>
+                <span class="text-base font-semibold text-primary-600 dark:text-primary-400">11.74 亿股</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-800 pb-2">
+                <span class="text-sm text-gray-700 dark:text-gray-300">当前股价 / 52周区间</span>
+                <span class="text-base font-semibold text-accent-600 dark:text-accent-400">~3.00 港元（2.92–7.70）</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-gray-100 dark:border-gray-800 pb-2">
+                <span class="text-sm text-gray-700 dark:text-gray-300">最新参考总市值</span>
+                <span class="text-base font-semibold text-accent-600 dark:text-accent-400">34.52–37.44 亿港元</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-700 dark:text-gray-300">市净率（PB）/ 股息率（TTM）</span>
+                <span class="text-base font-semibold text-primary-600 dark:text-primary-400">0.33 倍 / ~7.04%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">2026年大股东增减持与回购概览</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-ej06vIu96DfxKGyGUDmaGrjdbauquk3WKTtzQkS4h2OrSDHh5ZAnGUptmv3UypyuGndWM5HEsPZhi1hOglxp46mdGSqYSa8lo525RofFqR5QtjSZjfzWd_NZ_I1FPDrK6k1xG5gosAtByQdEKAJDE_a72z6RNGYHfQtu1PhVvdcZm002AfjroLW8x1FjcLQKEA==|5"><strong>美团减持（2026-04-29）：</strong>减持2,500.00万股，均价5.64港元/股（套现约1.41亿港元），持股降至5,769.40万股（4.96%），退出主要股东行列。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFmmaXtipceRAIdpw91TX2bnDKBWDmMdMvhyDDyIWtLqBzwVZ-pteWR_VHj5XprY-k9CKpW4IetvYdU8gXw-2RvS_qfJr_6l9xn7TC6YD_mn_5j11h52dQxfu1z8pl7Ek=|6"><strong>腾讯以股代息增持（2026-08-21）：</strong>选择2025末期股息（0.22港元/股）以股代息，获配761.95万股，持股升至约14.03%。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="shield" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFcCXYb9WXH0lqVrXAEk9MY2JjzUs2oPABmnHUq1tpP8lGCDc7cQW9XmucC_RrCfB8jNzcPtRdv-nEIRv-hAspydZ-ZvPckEMau5q85tVHEmXnN9Ev4H6eWA4jZlOVaw84=|7"><strong>新一轮回购计划（2026-10-05）：</strong>拟动用最多2.50亿港元回购不超1.16亿股（10%）；10–12月已多次执行回购（如12月16日回购45万股涉资141.48万港元）。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 股本变动关键节点表 -->
+        <div class="mt-8 overflow-x-auto bg-white dark:bg-gray-900 rounded-xl shadow-md">
+          <table>
+            <thead>
+              <tr class="bg-primary-50/70 dark:bg-gray-800">
+                <th class="text-sm font-semibold text-primary-800 dark:text-primary-200 whitespace-nowrap">变动日期</th>
+                <th class="text-sm font-semibold text-primary-800 dark:text-primary-200 whitespace-nowrap">总股本（百万股）</th>
+                <th class="text-sm font-semibold text-primary-800 dark:text-primary-200">核心变动原因</th>
+                <th class="text-sm font-semibold text-primary-800 dark:text-primary-200">市场/治理意义</th>
+              </tr>
+            </thead>
+            <tbody class="text-sm text-gray-700 dark:text-gray-300">
+              <tr>
+                <td class="whitespace-nowrap">2019-02-04</td>
+                <td class="font-medium">~1,126.00</td>
+                <td>香港联交所主板IPO，全球发售1.32亿股新股，募资约2.50亿美元。</td>
+                <td>成为港股“互联网娱乐服务第一股”。</td>
+              </tr>
+              <tr>
+                <td class="whitespace-nowrap">2023-11-27</td>
+                <td class="font-medium">1,146.78</td>
+                <td>多次行使购股权及根据股份奖励计划（RSU）发行新股。</td>
+                <td>常态化员工长期激励归属。</td>
+              </tr>
+              <tr>
+                <td class="whitespace-nowrap">2024-08-02</td>
+                <td class="font-medium">1,155.43</td>
+                <td>注销回购股份（2024年7月曾批准不超3.00亿港元回购计划）。</td>
+                <td>首次规模化回购护盘，对冲激励稀释。</td>
+              </tr>
+              <tr>
+                <td class="whitespace-nowrap">2024-12-27</td>
+                <td class="font-medium">1,151.33</td>
+                <td>年内第二批注销回购股份。</td>
+                <td>股价回落至7.99港元附近，增厚每股权益。</td>
+              </tr>
+              <tr>
+                <td class="whitespace-nowrap">2025-08-22</td>
+                <td class="font-medium">1,162.14</td>
+                <td>行使股份期权及2024末期股息“以股代息”发行新股。</td>
+                <td>兑现首次年度分红及2025–2027三年派息承诺。</td>
+              </tr>
+              <tr>
+                <td class="whitespace-nowrap">2026-08-21</td>
+                <td class="font-medium text-primary-700 dark:text-primary-300">1,174.14</td>
+                <td data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHIWaMjmBnXpw_GSyo5rFpA13uQFsdy1kJlIZkq7xr5EyhfV_aGAQ6jc0cWe---aQk6x26uRtEFKg2T80CEt5Ph7OA70w1DrKGyr3Y7tUyDoBw9YcCpyg==|8">2025末期股息以股代息发行1,175.09万股代息股份。</td>
+                <td>保留现金储备应对行业下行；腾讯选择以股代息增持。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-6 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+          <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+            <i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            市值折价信号：猫眼娱乐市值从2021年末的104.34亿港元、2023年末的102.98亿港元、2025年末的80.11亿港元，一路回落至2026年12月的约34.52–37.44亿港元，目前<strong>PB仅约0.33倍</strong>，股价大幅低于每股净资产（约7.71元人民币）。在市值深度破净与低流动性背景下，2026年10月启动的2.50亿港元回购及“港股通保通”诉求成为资金面核心博弈点。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: 股权结构变化 -->
+  <section id="equity" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+        三、股权结构变化：多巨头结盟到“光线+腾讯”双柱稳盘
+      </h2>
+      <div class="space-y-6">
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          猫眼娱乐的股权结构是典型中国互联网“资本撮合与资源换股权”的样本。从2016年美团分拆至今，公司完成了从“美团控股”→“光线+微影+腾讯+美团四方制衡”→<strong>“光线实控+腾讯二股东锁仓+财务股东及美团逐步退出”</strong>的演进。王长田作为实控人控制约41.21%–41.72%投票权，控制权高度稳固。
+        </p>
+
+        <!-- 主要股东持股表 -->
+        <div class="mt-6 overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-md">
+          <table>
+            <thead>
+              <tr class="bg-accent-50/70 dark:bg-gray-700/60">
+                <th class="text-sm font-semibold text-accent-800 dark:text-accent-200">主要股东 / 持股主体</th>
+                <th class="text-sm font-semibold text-accent-800 dark:text-accent-200">最终控制人/属性</th>
+                <th class="text-sm font-semibold text-accent-800 dark:text-accent-200 whitespace-nowrap">参考持股数（万股）</th>
+                <th class="text-sm font-semibold text-accent-800 dark:text-accent-200 whitespace-nowrap">参考持股比例</th>
+                <th class="text-sm font-semibold text-accent-800 dark:text-accent-200">2025–2026最新动向</th>
+              </tr>
+            </thead>
+            <tbody class="text-sm text-gray-700 dark:text-gray-300">
+              <tr>
+                <td class="font-medium">Vibrant Wide Limited</td>
+                <td>王长田（100%持股BVI）</td>
+                <td>27,797.96</td>
+                <td class="font-semibold text-primary-600 dark:text-primary-400">~24.30%</td>
+                <td>控股核心平台，持股稳固。</td>
+              </tr>
+              <tr>
+                <td class="font-medium">香港影业国际 / 北京光线传媒</td>
+                <td>王长田 / 光线传媒系</td>
+                <td>19,939.12</td>
+                <td class="font-semibold text-primary-600 dark:text-primary-400">~17.42%</td>
+                <td>香港影业国际16.91% + 光线传媒直接0.51%。</td>
+              </tr>
+              <tr>
+                <td class="font-medium">意像之旗投资（香港）有限公司</td>
+                <td>腾讯控股（00700.HK）</td>
+                <td>~16,478.88</td>
+                <td class="font-semibold text-accent-600 dark:text-accent-400">~14.03%</td>
+                <td data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHWyCmwww4cdpBj7QRGUkORQosPi73_I3C6FL6-lKXgV0_8zJcChIEtgj5Jq8ZVM4k7KOqIY9dNosdRSV5bv1s1_SqKlXSQXNl8JvSbAuCpt2feYVDn3dqspP6d_RzdAABL0Ng=|9">2026-08-21以股代息增持761.95万股。</td>
+              </tr>
+              <tr>
+                <td class="font-medium">北京微影时代科技有限公司</td>
+                <td>微影系（合并换股股东）</td>
+                <td>7,782.97</td>
+                <td>~6.81%</td>
+                <td>2026H1口径较前期减持818.66万股。</td>
+              </tr>
+              <tr>
+                <td class="font-medium">Interstellar Investment Ltd.</td>
+                <td>方源资本（FountainVest）</td>
+                <td>6,612.73</td>
+                <td>~5.69%–5.78%</td>
+                <td>持股不变；代表董事唐立淳于2026-08-20辞任。</td>
+              </tr>
+              <tr>
+                <td class="font-medium">Inspired Elite Investment Ltd.</td>
+                <td>美团（03690.HK）/ 王兴</td>
+                <td>5,769.40</td>
+                <td class="text-rose-600 dark:text-rose-400 font-semibold">4.96%</td>
+                <td data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-ej06vIu96DfxKGyGUDmaGrjdbauquk3WKTtzQkS4h2OrSDHh5ZAnGUptmv3UypyuGndWM5HEsPZhi1hOglxp46mdGSqYSa8lo525RofFqR5QtjSZjfzWd_NZ_I1FPDrK6k1xG5gosAtByQdEKAJDE_a72z6RNGYHfQtu1PhVvdcZm002AfjroLW8x1FjcLQKEA==|5">2026-04-29减持2,500万股退出主要股东。</td>
+              </tr>
+              <tr>
+                <td class="font-medium">Rhythm Brilliant Ltd. 及个人</td>
+                <td>郑志昊（CEO）</td>
+                <td>~3,544.92</td>
+                <td>~3.07%–3.10%</td>
+                <td>BVI平台1.69% + 个人及权益1.41%（2026H1口径）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-gray-500 dark:text-gray-400">
+          注：表中各股东持股比例因披露时点（2025年末/2026年中报/2026年8月代息股份发行前后的股本基数）略有差异，汇总仅供参考。王长田通过光线控股（持股约37.40%的光线传媒）及全资BVI主体Vibrant Wide合并控制猫眼娱乐超41%股权。
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-6 mt-8">
+          <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4 flex items-center">
+              <i data-lucide="shield" class="w-5 h-5 mr-2"></i>控股架构与VIE合规设计
+            </h3>
+            <ul class="space-y-3">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><strong>双层控盘链条：</strong>王长田通过Vibrant Wide（直接控股）与“光线控股→光线传媒→香港影业国际”两条路径叠加锁定控制权，无需依靠同股不同权（WVR）即实现稳定掌控。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHPw7ywiN6DszuJXx4frdnD3qj2AAFifZNI2a0nz2rBiv4NxVgwUrRg5cOfsBSfOQGHiV7pJ197_8QA__tlkOxbPRpoqVIp9Qaob4tiKu3N-zN6a4EZ9AR9dzdhTPmE6L2jzcZwi1gKZq_1J2ZvhLWrsBgbyrKgGFjsUAXCX9X4-4RAosVfGhVO3RfuvGUdSdgphH4V3Fw73zqkCBI=|10"><strong>VIE主体与风险隔离：</strong>境内核心运营实体为天津猫眼微影、北京猫眼及北京微格时代。针对微影涉诉导致其所持天津猫眼微影股权被冻结的风险，微影科技与微影文化已出具《确认函》保障独家转股期权履行。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><strong>新实体扩容：</strong>2024年7月订立新合约安排（天津甘雨信息科技），2024–2025年陆续设立成都看道、成都猫眼影业、北京萌谷、重庆猫眼影业等综合联属实体承接演艺、IP及影视新业务。</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4 flex items-center">
+              <i data-lucide="scale" class="w-5 h-5 mr-2"></i>股权演变关键时间线
+            </h3>
+            <ul class="space-y-2.5 text-sm text-gray-700 dark:text-gray-300">
+              <li class="flex items-start space-x-2">
+                <span class="font-semibold text-primary-600 dark:text-primary-400 whitespace-nowrap">2016.05</span>
+                <span>光线系以23.83亿元现金+1.76亿股光线传媒股票（约6%）收购猫眼57.40%股权，成为实控方。</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <span class="font-semibold text-primary-600 dark:text-primary-400 whitespace-nowrap">2017.08</span>
+                <span>光线控股再斥资17.76亿元向美团收购19.70%股权，巩固控股权。</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <span class="font-semibold text-primary-600 dark:text-primary-400 whitespace-nowrap">2017.09</span>
+                <span>微影以微格时代（作价39.74亿元）、林芝利新（腾讯）以微信入口（作价8.97亿元）增资并入，随后腾讯再注资10.00亿元。</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <span class="font-semibold text-primary-600 dark:text-primary-400 whitespace-nowrap">2019.02</span>
+                <span>港交所IPO后：光线48.80%、微影20.62%、腾讯16.27%、美团8.56%。</span>
+              </li>
+              <li class="flex items-start space-x-2">
+                <span class="font-semibold text-primary-600 dark:text-primary-400 whitespace-nowrap">2026.04–08</span>
+                <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFRdEkEAd8FhToUEzxNLPfpBSFxoGj3dcuytkm1D368DA2sB6AwZWJSNEclWxvGQQ1GppisFhXnmK0ja4XyJkkCojj4tyuCN6hW28jpZVpI7hxTOes94YZVwwNBptDxXsPChLnEYf1_3w==|11">美团同步减持猫眼（降至4.96%）及光线传媒（套现6.38亿元降至4.23%）；腾讯则通过以股代息升至14.03%。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: 关联上市公司/企业关系 -->
+  <section id="companies" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+        四、关联上市公司与产业生态矩阵
+      </h2>
+      <div class="space-y-6">
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          猫眼娱乐自身并无分拆上市子公司，但其资本版图与业务护城河深度嵌套在<strong>“光线传媒（内容与动画IP）+ 腾讯/阅文（流量入口与网文IP）+ 美团（本地生活入口）+ 欢喜传媒（参股内容联盟）”</strong>的跨上市公司生态矩阵之中。
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-6 mt-8">
+          <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+            <div class="flex items-center space-x-3 mb-4">
+              <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="film" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+              </div>
+              <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">光线传媒 (300251.SZ)</h3>
+            </div>
+            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-3">同实控人（王长田）内容旗舰</p>
+            <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+              <li data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQmLyDkxyF8_aw-1pvD34FeLEcOQ749SyeduIDVkHSxS7EIvGD5tggGBPRxYMDbkm4X0NIzhuftXFBpVZzRP2X7cKNOBH71Mv60dtFfQhgAcCLy2UmPqrTt0C2Jno=|12">2025年营收40.40亿元（+154.80%），归母净利16.72亿元（+472.62%），受益《哪吒2》爆发。</li>
+              <li data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE0l5fUII7UqPaznwtyhHoG4G6wP9jZf4bX7ZPYB_89RKePXAYXTcO7gu0EsmO6R8IW3av5ty40vIVIOS032uzxXJCGHov1TM_uHsaxmyxplcyFY-EJBWDoz6Scy5UvMWY=|13">2026H1营收3.24亿元（-90.00%），归母净利0.33亿元（-98.52%），经营现金流-1.34亿元。</li>
+              <li>2026年3月26日与猫眼订立《IP衍生业务合作框架协议》。</li>
+            </ul>
+          </div>
+
+          <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+            <div class="flex items-center space-x-3 mb-4">
+              <div class="flex-shrink-0 w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="tv" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+              </div>
+              <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">阅文集团 (00772.HK)</h3>
+            </div>
+            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-3">腾讯附属公司 · 顶级IP富矿</p>
+            <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+              <li data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG0AU6kfsgobnNcZ1-SOu6VCYhXI1Rz0uiqvpf4Ge-r16ZekGMJZVeUEDXITBFMCufql6Igo_dNegKOpqZQCThLJlZnIX9SLWwuMLCm-Iq0mOsbuI5WB5vGJMJh8hauCqaw_t9cCmFZqTaG|14">2025年营收73.66亿元（-9.30%），Non-IFRS净利8.60亿元；IP衍生品GMV破11.00亿元。</li>
+              <li>2026H1阅文IP衍生品GMV达7.80亿元（+60.00%），版权收入16.10亿元。</li>
+              <li data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG7rjxGNYTy8bUjutacYFgl115xNfLYUC8infCPC2KnukQpZW5EO77MRvfduURjDuqJ4kBffhy6G5hJmRYvjUjIluLr5vfYrKVyDR5n9u1maxrK5WWcEvp2UB16lUlep5yaBw==|15">2026年8月20日与猫眼新签上限1.35亿元IP业务合作框架协议。</li>
+            </ul>
+          </div>
+
+          <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+            <div class="flex items-center space-x-3 mb-4">
+              <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+                <i data-lucide="globe" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+              </div>
+              <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">腾讯 / 美团 / 欢喜传媒</h3>
+            </div>
+            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-3">流量入口与参股内容联盟</p>
+            <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+              <li><strong>腾讯（00700.HK）：</strong>微信/QQ九宫格独家票务入口及AI生态（2026年6月首批内测接入）。</li>
+              <li><strong>美团（03690.HK）：</strong>美团/大众点评四大入口仍赋能票务与IP电商导流，但股权已降至4.96%。</li>
+              <li data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGQ03DYb5sNn_15UksHpK37o3KVDlmH_omwsUQVrwiRJNHG_lJAHbZ33f1SGuXwFDZcITXy6iJQxlJ5IelOm1nMj5i7koK7Rwu7PNu-NGFvUyRSUKdOeL92RtEuoPWIc1gluqTEqkRrmMy80y2qWDsSqrjm5Fuuc8ttk1-lc0vApQQI6IoeSAD0wJ4u9VJBu1nmLSSmAx5BuECzdWrq0xI=|16"><strong>欢喜传媒（01003.HK）：</strong>2019年认购2.366亿股（3.91亿港元），截至2025年末仍持股5.70%。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 核心关联交易框架明细表 -->
+        <div class="mt-8 overflow-x-auto bg-white dark:bg-gray-900 rounded-xl shadow-md">
+          <table>
+            <thead>
+              <tr class="bg-accent-50/70 dark:bg-gray-800">
+                <th class="text-sm font-semibold text-accent-800 dark:text-accent-200 whitespace-nowrap">关联方</th>
+                <th class="text-sm font-semibold text-accent-800 dark:text-accent-200">交易协议/内容</th>
+                <th class="text-sm font-semibold text-accent-800 dark:text-accent-200 whitespace-nowrap">期限 / 金额上限</th>
+                <th class="text-sm font-semibold text-accent-800 dark:text-accent-200">实际执行/协同特征</th>
+              </tr>
+            </thead>
+            <tbody class="text-sm text-gray-700 dark:text-gray-300">
+              <tr>
+                <td class="font-medium whitespace-nowrap">阅文集团（IP新约）</td>
+                <td>IP授权及联合开发剧集、动漫、游戏及衍生品</td>
+                <td>2026.08–2027.12<br><span class="text-xs text-gray-500">总额上限 1.35亿元</span></td>
+                <td>授权费上限2026/2027年为0.10/0.30亿元；共同投资上限0.15/0.80亿元。</td>
+              </tr>
+              <tr>
+                <td class="font-medium whitespace-nowrap">阅文集团（旧约）</td>
+                <td>娱乐内容投资制作及电影宣发框架协议</td>
+                <td>2025.01–2027.12<br><span class="text-xs text-gray-500">投资上限 2.00亿元/年</span></td>
+                <td data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF0-U-cm6HJx3tISrCIFXYgOTxm5w719WoGuWJJNqL-fnf8kKLpdg4w8nqa8CRG-2nxPbnQo_xatxXLcnyJyehRsBR6jqro_nVjCid48m6O1xJy-FDrQfvksvm8R_2jERpbq_fGlxjDXNL9YBcqZmiy4HJ8AuqSTf7AVoXm2ZCS48vQ0cK5H006YAOf5Pv8MT5deI9FSpeRBjCtDoFvUS8=|17">2025年投资实际发生0.28亿元；双方宣发服务2025年实际为0.00元。</td>
+              </tr>
+              <tr>
+                <td class="font-medium whitespace-nowrap">光线传媒</td>
+                <td>IP衍生业务合作框架协议及办公场所租赁</td>
+                <td>2026.03签署<br><span class="text-xs text-gray-500">需关联董事回避表决</span></td>
+                <td data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFYSa5A-qfPKBDRDltTOMq0sNSKS4IdZKMF1NsIHQ8aRJDNb5uYnVgXcbHVOUZ6t17o2ahH34RbOg0MSXoQ0kEPHYpAtvBJ44Hp4wNzArf20Ka1JW9-O1zg88a_CHvWNBCKE0kZQPd8mslSWvqI2qHikQ57hqk=|18">光线动画/哪吒等头部IP与猫眼影院渠道（3,300+影院）及线上电商打通。</td>
+              </tr>
+              <tr>
+                <td class="font-medium whitespace-nowrap">腾讯 / 美团生态</td>
+                <td>流量入口导航、支付通道与宣发营销协同</td>
+                <td>2023–2025重续及后续衔接</td>
+                <td>猫眼票务稳定性的生命线；美团减持后长期续约条件需持续跟踪。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-6">
+          <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-3">协同价值与潜在关联风险</h3>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-3">
+            <strong>正向协同：</strong>在2026年上半年全行业电影票房暴跌40.6%的“寒冬”里，猫眼凭借与阅文、光线及外部环球/迪士尼的授权合作，迅速将衍生品销售网络铺开至全国超3,300家影院，并借助微信生态及美团/大众点评四大入口实现低成本精准引流。
+          </p>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+            <strong>潜在风险：</strong>一方面，<strong>美团在2026年4–8月同步减持猫眼与光线并辞任董事</strong>，意味着过去十年牢固的“美团—光线—猫眼”资本铁三角出现松动，未来美团系流量入口续约时的导流抽成比例与排他性可能面临重新议价；另一方面，光线传媒2026年上半年经营现金流亦转负至-1.34亿元，上下游关联方及行业伙伴在寒冬下的信用风险向猫眼应收账款传导（截至2026年6月30日减值拨备率已升至33.28%）。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: 员工持股与激励机制 -->
+  <section id="employee" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+        五、员工持股与激励机制：互联网人才的“多层次绑定”
+      </h2>
+      <div class="space-y-6">
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          作为一家典型的轻资产“科技+文娱”平台型企业，猫眼娱乐截至2025年末仅拥有<strong>927名全职雇员</strong>（2026年最新第三方口径约881名，高度集中于北京总部、上海及香港）。与线下餐饮连锁靠“师徒制裂变”不同，猫眼的核心激励逻辑是<strong>“股权期权/RSU留住核心产品与宣发骨干 + 市场化现金薪酬与项目战功挂钩 + 完善社保福利兜底”</strong>。
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-6 mt-8">
+          <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4 flex items-center">
+              <i data-lucide="award" class="w-5 h-5 mr-2"></i>核心股权激励四大工具
+            </h3>
+            <ul class="space-y-3">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFDCqpqF_oInhqf12HcM41v3jIHFMdbtiHfoZFMPMfwTphNuqwaB8OE04uJnZ-ZVq1p4SAvLtIAkET_cQ5Il_UuUA0eYtP1quQkEvwaft-ghKgETgFNZBcrCyIR8f5W9qBoeQ50A5hMwaCkcGJD4by0hxres4USI0oBEqUrM5cjfg4ka5g=|19"><strong>购股权+RSU总池：</strong>IPO后购股权计划及受限制股份单位（RSU）总限额5,521.19万股（约占总股本4.80%），其中购股权计划限额2,329.36万股（约2.00%）。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><strong>历史与延续计划：</strong>涵盖IPO前购股权计划、受限制股份协议、IPO后购股权计划及2018年7月采纳的RSU计划（可发新股或委托信托二级市场购股）。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQElRZ2WKbjqaZq1vsYHNu2ssxPsJoff6-xiMVybtYpbo6xLjdVettpVhsjNFnaxarHH_FG28933q2bPy0e4WQVynFkCaSChcMwtSB98bcO6zBkiIvMgKF0MPc-NncmRzj8l44ltdw==|20"><strong>2026年低位授出：</strong>2026年12月15日向合资格雇员授出30.00万份购股权，行权价3.28港元/股，借股价历史低谷强化核心人才长期绑定。</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4 flex items-center">
+              <i data-lucide="users" class="w-5 h-5 mr-2"></i>薪酬考核与权益保障体系
+            </h3>
+            <ul class="space-y-3">
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300" data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFeiNlR2_iIgYoiXUDhrfpOCu0akM5KfXiFNOfEt6Io4YTTHCoMOlRMi1qNsDDKPlf7A2aZxwtHVHgI0UCgxyIDBam_i4nGB0LX4H4fk7-xAfD9j17hKefvpnXWJ5zV2E=|21"><strong>逆势高管薪酬表现：</strong>据行业统计25家影视上市公司2025年报，在亏损常态与院线裁员潮下，猫眼凭借2025年净利大增209.6%，成为极少数执行总裁/核心高管薪酬逆势上涨的企业。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><strong>项目制精细考核：</strong>宣发团队围绕“主发影片数量、档期票房市占率、短视频营销ROI”考核；演出与IP团队聚焦GMV增速及海外场馆拓展。</span>
+              </li>
+              <li class="flex items-start space-x-3">
+                <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+                <span class="text-sm text-gray-700 dark:text-gray-300"><strong>法定与商业保障：</strong>全员覆盖五险一金及香港强积金（2025年无已没收供款抵减），叠加商业健康/意外保险与定期专业技能培训。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-3">激励效果与潜在结构性矛盾</h3>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-3">
+            <strong>正向成效：</strong>猫眼将不到千人的精干团队，打造成了支撑40–46亿元级年收入、连续六年主控春节档前二影片的“高人效引擎”。特别是2026年上半年电影大盘萎缩40.6%之际，研发投入仍保持约0.78亿元（7,752万元），确保AI智能体与演出票务系统持续迭代。
+          </p>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+            <strong>潜在矛盾：</strong>首先，<strong>股价低迷折损期权激励效力</strong>——2026年股价在3–4港元区间徘徊，远低于过往几年6–10港元区间授予的期权行权价，早期激励包出现“水下期权”现象，若不持续以低价补充授予或提高现金奖金，人才流失风险将上升；其次，<strong>业绩强周期波动与中长期激励错配</strong>——当行业寒冬来临、投资项目计提大额公允价值缩水与坏账减值时，如何区分“市场Beta下行”与“团队Alpha贡献”，考验薪酬委员会（汪华任主席）的考核智慧。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: 综合研判与关键结论 -->
+  <section id="summary" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+        六、综合研判与关键结论
+      </h2>
+      <div class="space-y-6">
+        <!-- 历年财务核心指标对比表 -->
+        <div class="overflow-x-auto bg-white dark:bg-gray-900 rounded-xl shadow-md mb-4">
+          <table>
+            <thead>
+              <tr class="bg-primary-50/70 dark:bg-gray-800">
+                <th class="text-sm font-semibold text-primary-800 dark:text-primary-200 whitespace-nowrap">核心财务指标（人民币）</th>
+                <th class="text-sm font-semibold text-primary-800 dark:text-primary-200 whitespace-nowrap">2023年</th>
+                <th class="text-sm font-semibold text-primary-800 dark:text-primary-200 whitespace-nowrap">2024年</th>
+                <th class="text-sm font-semibold text-primary-800 dark:text-primary-200 whitespace-nowrap">2025年</th>
+                <th class="text-sm font-semibold text-primary-800 dark:text-primary-200 whitespace-nowrap">2026年H1</th>
+              </tr>
+            </thead>
+            <tbody class="text-sm text-gray-700 dark:text-gray-300">
+              <tr>
+                <td class="font-medium">营业总收入（亿元）</td>
+                <td>47.57</td>
+                <td>40.82</td>
+                <td class="font-semibold text-primary-600 dark:text-primary-400">46.31</td>
+                <td>17.90 <span class="text-xs text-rose-500">(-27.6%)</span></td>
+              </tr>
+              <tr>
+                <td class="font-medium">毛利（亿元）/ 毛利率</td>
+                <td>23.85 / 50.13%</td>
+                <td>16.25 / 39.81%</td>
+                <td>20.04 / 43.27%</td>
+                <td>5.60 / 31.29%</td>
+              </tr>
+              <tr>
+                <td class="font-medium">期内溢利/亏损（亿元）</td>
+                <td>9.08</td>
+                <td>1.82</td>
+                <td class="font-semibold text-emerald-600 dark:text-emerald-400">5.63</td>
+                <td class="text-rose-600 dark:text-rose-400 font-semibold">-0.29</td>
+              </tr>
+              <tr>
+                <td class="font-medium">经调整净利润（亿元）</td>
+                <td>10.29</td>
+                <td>3.10</td>
+                <td class="font-semibold text-emerald-600 dark:text-emerald-400">6.77</td>
+                <td>0.21 <span class="text-xs text-rose-500">(-90.9%)</span></td>
+              </tr>
+              <tr>
+                <td class="font-medium">每股末期股息（港元）</td>
+                <td>—</td>
+                <td>首次派息</td>
+                <td>0.22（可选代息）</td>
+                <td>中期不派息</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+            1. 组织与战略阶段：从“票房Beta红利”切换至“多元能力突围”
+          </h3>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+            随着2026年中国电影市场告别爆款红利期（上半年总票房173.56亿元，同比跌40.6%），单纯依赖在线电影票务60%+市占率收“过路费”已难提供成长溢价。猫眼正以<strong>“主发份额加固基本盘 + 线下演出/体育电竞出海 + 阅文/光线/国际IP潮玩商业化 + AI全流程降本增效”</strong>构建新护城河，2026年是其战略转型验证的关键一年。
+          </p>
+        </div>
+
+        <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+            2. 财务核心矛盾：收入弹性强于大盘，但固定成本与减值放大盈利波动
+          </h3>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-3">
+            2025年受益《唐探1900》等影片与票房大盘修复，猫眼净利暴增209.6%至5.63亿元；而2026年上半年尽管主发影片28部创同期新高、票务收入跌幅（-29.3%）小于票房大盘（-40.6%），但毛利率仍骤降6.6个百分点至31.29%，投资公允价值收益由2.18亿元缩水至0.06亿元，叠加金融资产减值亏损0.82亿元，导致由盈转亏（所有者应占亏损0.28亿元）。这充分暴露出公司盈利端对<strong>“电影爆款公允价值收益 + 固定成本杠杆 + 应收坏账周期”</strong>的高度敏感。
+          </p>
+        </div>
+
+        <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+            3. 生态与资本工具的“稳定器”作用
+          </h3>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+            腾讯通过以股代息将持股升至约14.03%、并与猫眼在阅文IP及微信AI生态深度联姻，提供了最关键的长期产业锚；光线传媒稳控超41%股权确保战略连贯；而公司账上充足净现金、2026H1达11.05亿元的经营现金净额、0.33倍PB估值安全垫及2.50亿港元回购计划，共同构成下行周期的防御屏障。
+          </p>
+        </div>
+
+        <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+            4. 核心风险提示
+          </h3>
+          <div class="space-y-4">
+            <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+              <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+                <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                <strong>美团减持与流量入口议价风险。</strong>2026年美团退出5%以上主要股东并辞任董事，后续业务框架续约中的入口位置、排他性与技术服务费率存在边际不确定性。
+              </p>
+            </div>
+            <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+              <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+                <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                <strong>电影行业结构性萎缩与应收账款信用风险。</strong>2026年国庆档等档期持续疲软，产业链上下游现金流承压，猫眼应收账款账面总值11.86亿元且减值拨备率已达33.28%，仍存进一步减值敞口。
+              </p>
+            </div>
+            <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+              <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+                <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+                <strong>IP衍生与演出业务的变现周期考验。</strong>包含IP衍生在内的广告及其他业务2026H1收入仅0.67亿元（占总收入3.75%），1.35亿元阅文IP合作及潮玩布局短期内仍难对冲电影主业波动。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pl-4 pr-3 py-4 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+          <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+            <i data-lucide="trending-up" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+            <strong>一句话总结：</strong>猫眼娱乐拥有中国电影工业最稳固的线上票务与宣发底盘，以及深度破净的估值与现金垫，但在“后爆款时代”与美团减持离场后，它必须用演出出海、IP商业化与AI效率革命，证明自己不只是一只高贝塔的“票房晴雨表”。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本页面</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          本页综合猫眼娱乐（01896.HK）2024–2025年度报告、2026年中期业绩公告、港交所权益披露、光线传媒公告及公开券商研报，系统梳理其管理层演进、股本与股权变化、产业关联生态与员工激励机制。
+        </p>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">研究范围</h3>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li>• 核心管理层与战略演进</li>
+          <li>• 股本数量与回购/分红变化</li>
+          <li>• 股权结构演变与控制权分析</li>
+          <li>• 关联上市公司与IP生态矩阵</li>
+          <li>• 员工持股、薪酬与激励机制</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          本页面仅供研究、教育与信息参考，不构成任何证券买卖或投资建议。数据基于截至2026年12月24日的公开信息整理，分析观点仅供参考。
+        </p>
+      </div>
+    </div>
+    <div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+      <p>© 2026 猫眼娱乐体系全景研究（01896.HK）。保留所有权利。</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script>
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+  if (!menu) return;
+  const isOpen = menu.classList.toggle('mobile-menu-open');
+  menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+  if (button) button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  if (icon) {
+    icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+    lucide.createIcons();
+  }
+}
+
+function closeMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+  if (!menu) return;
+  menu.classList.remove('mobile-menu-open');
+  menu.setAttribute('aria-hidden', 'true');
+  if (button) button.setAttribute('aria-expanded', 'false');
+  if (icon) {
+    icon.setAttribute('data-lucide', 'menu');
+    lucide.createIcons();
+  }
+}
+
+// Progress Bar
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+  document.getElementById('progressBar').style.width = scrolled + '%';
+});
+
+// Initialize AOS, Lucide & Citation Badges
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  AOS.init({ duration: 800, once: true });
+
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => {
+      closeMobileMenu();
+    });
+  });
+
+  // Citation System
+  let i = 1, map = new Map();
+  document.querySelectorAll('[data-ref]').forEach(el => {
+    if (el.dataset.citationProcessed) return;
+    const raw = (el.getAttribute('data-ref') || '').trim();
+    if (!raw) return;
+    const parts = raw.split('|');
+    const url = parts[0].trim();
+    const idx = (parts[1] || '').trim() || map.get(raw) || (map.set(raw, String(i)), String(i++));
+    if (!el.textContent || !el.textContent.trim()) { el.dataset.citationProcessed = 'true'; return; }
+    const btn = document.createElement('sup');
+    btn.textContent = String(idx);
+    Object.assign(btn.style, {
+      fontSize: '8px', color: '#fff', cursor: 'pointer', top: '1px', fontWeight: 'bold',
+      backgroundColor: '#0284c7', borderRadius: '50%', transition: 'all .15s',
+      userSelect: 'none', minWidth: '18px', height: '18px', marginLeft: '5px',
+      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+      boxShadow: '0 1px 3px rgba(0,0,0,.2)', lineHeight: '1'
+    });
+    btn.addEventListener('mouseenter', () => Object.assign(btn.style, { backgroundColor: '#0369a1', transform: 'scale(1.12)' }));
+    btn.addEventListener('mouseleave', () => Object.assign(btn.style, { backgroundColor: '#0284c7', transform: 'scale(1)' }));
+    btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); window.open(url, '_blank'); });
+    el.appendChild(btn);
+    el.dataset.citationProcessed = 'true';
+  });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
