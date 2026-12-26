@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MINIMAX-W（00100.HK）经营分析报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "hsl(20, 90%, 95%)",
+                100: "hsl(20, 90%, 85%)",
+                200: "hsl(20, 90%, 75%)",
+                300: "hsl(20, 90%, 65%)",
+                400: "hsl(20, 90%, 55%)",
+                500: "hsl(20, 90%, 50%)",
+                600: "hsl(20, 90%, 45%)",
+                700: "hsl(20, 90%, 35%)",
+                800: "hsl(20, 90%, 25%)",
+                900: "hsl(20, 90%, 15%)",
+              },
+              accent: {
+                50: "hsl(30, 85%, 95%)",
+                100: "hsl(30, 85%, 85%)",
+                200: "hsl(30, 85%, 75%)",
+                300: "hsl(30, 85%, 65%)",
+                400: "hsl(30, 85%, 60%)",
+                500: "hsl(30, 85%, 55%)",
+                600: "hsl(30, 85%, 50%)",
+                700: "hsl(30, 85%, 40%)",
+                800: "hsl(30, 85%, 30%)",
+                900: "hsl(30, 85%, 20%)",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      .btn-interactive {
+        transition: all 0.2s ease-out;
+      }
+      .btn-interactive:hover {
+        transform: scale(1.05);
+        box-shadow:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      }
+      .btn-interactive:active {
+        transform: scale(0.95);
+      }
+      .card-interactive {
+        transition: all 0.3s ease-out;
+        border: 1px solid transparent;
+        --border-lightness: 40%;
+      }
+      .dark .card-interactive {
+        --border-lightness: 60%;
+      }
+      .card-interactive:hover {
+        box-shadow:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        filter: brightness(0.98);
+      }
+      .card-interactive[class*="primary"]:hover,
+      .card-interactive[class*="white"]:hover,
+      .card-interactive[class*="gray-"]:hover {
+        border-color: hsl(20, 90%, var(--border-lightness));
+      }
+      .card-interactive[class*="accent"]:hover {
+        border-color: hsl(30, 85%, var(--border-lightness));
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.75rem;
+        border-bottom: 1px solid hsl(0, 0%, 90%);
+      }
+      .dark th,
+      .dark td {
+        border-bottom-color: hsl(0, 0%, 30%);
+      }
+      .moat-bar {
+        height: 10px;
+        border-radius: 5px;
+        background: hsl(0, 0%, 90%);
+        overflow: hidden;
+      }
+      .dark .moat-bar {
+        background: hsl(0, 0%, 30%);
+      }
+      .moat-fill {
+        height: 100%;
+        border-radius: 5px;
+        background: linear-gradient(
+          90deg,
+          hsl(20, 90%, 55%),
+          hsl(30, 85%, 55%)
+        );
+        transition: width 1.2s ease-out;
+      }
+      .risk-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      /* ===== 暗色模式全局对比度增强 ===== */
+      .dark body {
+        color: #f3f4f6;
+      }
+      .dark header nav a {
+        color: #e5e7eb !important;
+      }
+      .dark header nav a:hover {
+        color: hsl(20, 90%, 65%) !important;
+      }
+      /* 辅助灰色文字在暗色下调亮 */
+      .dark .text-gray-400,
+      .dark .text-gray-500 {
+        color: #9ca3af !important;
+      }
+      /* 表格文字强制可见 */
+      .dark table th {
+        color: #f3f4f6;
+      }
+      .dark table td {
+        color: #e5e7eb;
+      }
+      /* 卡片内灰色说明文字 */
+      .dark .text-gray-600 {
+        color: #d1d5db !important;
+      }
+      .dark .text-gray-700 {
+        color: #e5e7eb !important;
+      }
+
+      /* ===== 移动端菜单 ===== */
+      #mobileMenu {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        #mobileMenu {
+          display: none !important;
+        }
+      }
+
+      @media (max-width: 767px) {
+        #mobileMenu.mobile-menu-open {
+          display: block !important;
+        }
+      }
+    </style>
+    <script>
+      function toggleDarkMode() {
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        document.getElementById("sunIcon").style.display = isDark
+          ? "block"
+          : "none";
+        document.getElementById("moonIcon").style.display = isDark
+          ? "none"
+          : "block";
+      }
+    </script>
+  <style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+  <body
+    class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen"
+  >
+    <!-- Progress Bar -->
+    <div
+      class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out"
+      id="progressBar"
+      style="width: 0%"
+    ></div>
+
+    <!-- Floating Header -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur bg-gray-50/90 dark:bg-gray-950/95 border-b border-primary-500/20 dark:border-primary-600/30 text-gray-900 dark:text-gray-100"
+    >
+      <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <h1
+            class="text-base sm:text-xl font-bold text-primary-700 dark:text-primary-300 whitespace-nowrap"
+          >
+            MINIMAX-W 00100.HK 经营分析
+          </h1>
+          <!-- 桌面端导航 -->
+          <nav class="hidden md:flex space-x-5">
+            <a
+              href="#model"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >商业模式</a
+            >
+            <a
+              href="#moat"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >护城河</a
+            >
+            <a
+              href="#industry"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >行业趋势</a
+            >
+            <a
+              href="#financial"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >财务状况</a
+            >
+            <a
+              href="#valuation"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >估值</a
+            >
+            <a
+              href="#outlook"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >展望</a
+            >
+            <a
+              href="#risk"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >风险</a
+            >
+            <a
+              href="#longshort"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >多空</a
+            >
+          </nav>
+
+          <div class="flex items-center space-x-2">
+            <!-- 移动端汉堡菜单按钮 -->
+            <button
+              onclick="toggleMobileMenu()"
+              class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300"
+              aria-label="菜单"
+            >
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+
+            <!-- 暗色模式切换 -->
+            <button
+              onclick="toggleDarkMode()"
+              class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+              aria-label="切换暗色模式"
+            >
+              <i
+                data-lucide="sun"
+                id="sunIcon"
+                class="w-5 h-5"
+                style="display: none"
+              ></i>
+              <i
+                data-lucide="moon"
+                id="moonIcon"
+                class="w-5 h-5"
+                style="display: block"
+              ></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 移动端下拉菜单 -->
+        <div
+          id="mobileMenu"
+          class="mobile-menu mt-4 pt-4 border-t border-gray-200 dark:border-gray-700 max-h-[calc(100vh-80px)] overflow-y-auto"
+        >
+          <nav class="flex flex-col space-y-3">
+            <a
+              href="#model"
+              onclick="toggleMobileMenu()"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >商业模式</a
+            >
+            <a
+              href="#moat"
+              onclick="toggleMobileMenu()"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >护城河</a
+            >
+            <a
+              href="#industry"
+              onclick="toggleMobileMenu()"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >行业趋势</a
+            >
+            <a
+              href="#financial"
+              onclick="toggleMobileMenu()"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >财务状况</a
+            >
+            <a
+              href="#valuation"
+              onclick="toggleMobileMenu()"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >估值</a
+            >
+            <a
+              href="#outlook"
+              onclick="toggleMobileMenu()"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >展望</a
+            >
+            <a
+              href="#risk"
+              onclick="toggleMobileMenu()"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >风险</a
+            >
+            <a
+              href="#longshort"
+              onclick="toggleMobileMenu()"
+              class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              >多空</a
+            >
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="min-h-screen">
+      <!-- Hero -->
+      <section
+        class="py-36 bg-gradient-to-br from-primary-50/60 via-white to-accent-50/40 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span
+              class="px-3 py-1 text-xs font-semibold rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300"
+              >港股 · 18C特专科技 · 通用大模型</span
+            >
+            <span
+              class="px-3 py-1 text-xs font-semibold rounded-full bg-accent-100 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300"
+              >00100.HK ｜ 基准日：2026-12-27</span
+            >
+          </div>
+          <h2
+            class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300"
+          >
+            MiniMax Group Inc.（稀宇科技）<br /><span
+              class="text-2xl md:text-3xl text-gray-600 dark:text-gray-400 font-medium"
+              >经营分析报告</span
+            >
+          </h2>
+          <p
+            class="text-lg text-gray-700 dark:text-gray-300 mb-10 leading-relaxed max-w-3xl"
+          >
+            MINIMAX-W（00100.HK）是中国最早实现“文本、视频、语音、音乐”全模态基础模型自研与全球化商业落地的通用人工智能（AGI）领军企业，于2026年1月9日登陆港交所主板。2026年上半年公司实现营收重心从 C 端应用向 B 端开放平台（占比63.4%）的重大切换，8月 ARR 突破 8.00 亿美元，12月发布 2.74 万亿参数 flagship 模型 M4 并跑通国产异构算力推理。本报告基于最新年报、中报、港交所公告及投行研报，从八个维度系统评估其长期投资价值。
+          </p>
+          <div class="grid md:grid-cols-4 gap-4">
+            <div
+              class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center"
+            >
+              <div
+                class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+              >
+                $1.17亿
+              </div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                2026H1 营收（+283.1% YoY）
+              </div>
+            </div>
+            <div
+              class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center"
+            >
+              <div
+                class="text-2xl font-bold text-accent-600 dark:text-accent-400"
+              >
+                -$2.93亿
+              </div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                2026H1 经调整净亏损
+              </div>
+            </div>
+            <div
+              class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center"
+            >
+              <div
+                class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+              >
+                $8.00亿+
+              </div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                2026年8月管理层口径 ARR
+              </div>
+            </div>
+            <div
+              class="card-interactive p-5 bg-white/90 dark:bg-gray-800 rounded-xl shadow-md text-center"
+            >
+              <div
+                class="text-2xl font-bold text-accent-600 dark:text-accent-400"
+              >
+                912.22亿
+              </div>
+              <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                总市值（港元，2026-12-24）
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 一、商业模式 -->
+      <section
+        id="model"
+        class="py-20 bg-white/80 dark:bg-gray-900"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="cpu"
+                class="w-5 h-5 text-primary-600 dark:text-primary-400"
+              ></i>
+            </div>
+            <h2
+              class="text-3xl font-bold text-primary-700 dark:text-primary-300"
+            >
+              一、商业模式
+            </h2>
+          </div>
+          <div class="space-y-6">
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+              MiniMax 的商业模式可概括为<strong>“全模态基础模型自研 + C端AI原生应用变现 + B端开放平台（MaaS/Agent）规模化放量”</strong>。不同于早期专注政企私有化定制的同业，MiniMax 自创立起坚持云端标准化调用与全球市场布局（国际市场收入占比长期超过 60%–70%）。2026年上半年，公司商业引擎完成结构性反转：B端开放平台及企业服务收入同比暴增 <strong>703.1%</strong> 至 7,392.9 万美元，占总营收比重由上年同期的 30.3% 跃升至 <strong>63.4%</strong>，正式取代 C端产品成为第一大收入支柱。[reference:2026年中期业绩公告]
+            </p>
+            <div class="grid md:grid-cols-3 gap-5">
+              <div
+                class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md"
+              >
+                <div class="flex items-center gap-2 mb-3">
+                  <i
+                    data-lucide="terminal"
+                    class="w-5 h-5 text-primary-600 dark:text-primary-400"
+                  ></i>
+                  <h3
+                    class="font-semibold text-primary-700 dark:text-primary-300"
+                  >
+                    B端开放平台与企业服务
+                  </h3>
+                </div>
+                <p
+                  class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                >
+                  通过 API 接口向全球开发者与企业按 Token 用量及订阅套餐收费。截至2026年8月，全球企业客户与开发者突破 200 万（较2025年底增10倍），7月平台 Token 消耗量达1月的20倍，To B 贡献 8 月 ARR 逾 80%。
+                </p>
+              </div>
+              <div
+                class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md"
+              >
+                <div class="flex items-center gap-2 mb-3">
+                  <i
+                    data-lucide="smartphone"
+                    class="w-5 h-5 text-accent-600 dark:text-accent-400"
+                  ></i>
+                  <h3
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    C端 AI 原生应用矩阵
+                  </h3>
+                </div>
+                <p
+                  class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                >
+                  涵盖视频生成平台海螺AI（Hailuo AI）、沉浸式交互应用 Talkie/星野及 MiniMax Agent/Code，采用会员订阅、虚拟币充值及应用内购/广告变现。1H26 收入 4,264.4 万美元（+100.9%），服务覆盖200+国家逾 2.36 亿个人用户。
+                </p>
+              </div>
+              <div
+                class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md"
+              >
+                <div class="flex items-center gap-2 mb-3">
+                  <i
+                    data-lucide="layers"
+                    class="w-5 h-5 text-primary-600 dark:text-primary-400"
+                  ></i>
+                  <h3
+                    class="font-semibold text-primary-700 dark:text-primary-300"
+                  >
+                    “模型即产品”的飞轮闭环
+                  </h3>
+                </div>
+                <p
+                  class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                >
+                  以 C 端爆款低成本验证模型多模态交互能力并沉淀真实用户反馈，再将高性价比推理能力封装为 M3/M4、H3 等标准化 API 对 B 端输出，实现研发投入在不同变现端的多重复用。
+                </p>
+              </div>
+            </div>
+            <div
+              class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg mt-6"
+            >
+              <p
+                class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed"
+              >
+                <i
+                  data-lucide="lightbulb"
+                  class="inline-block w-4 h-4 mr-1.5 -mt-0.5"
+                ></i>
+                商业模式演进本质：MiniMax 正从“爆款消费级 AI 应用公司”转向“以智能密度 × Token 吞吐为核心的 AI 时代平台型基础设施公司”，其核心盈利钥匙在于能否将“算力转售”升级为具备软件溢价的高毛利 Agent 工作流服务。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、竞争优势（护城河） -->
+      <section
+        id="moat"
+        class="py-20 bg-primary-50/50 dark:bg-gray-800"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="shield"
+                class="w-5 h-5 text-accent-600 dark:text-accent-400"
+              ></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">
+              二、竞争优势：护城河评估
+            </h2>
+          </div>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+            在基础大模型技术快速平权、开源模型与云厂商激烈竞争的背景下，以下从五个结构性维度对 MINIMAX-W 的护城河进行打分（1–10分），并与海内外主要竞争对手横向对比。
+          </p>
+
+          <div class="space-y-6">
+            <!-- 品牌实力 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3
+                  class="font-semibold text-lg text-primary-700 dark:text-primary-300"
+                >
+                  品牌实力
+                </h3>
+                <span
+                  class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+                  >7<span class="text-sm font-normal text-gray-400"
+                    >/10</span
+                  ></span
+                >
+              </div>
+              <div class="moat-bar mb-3">
+                <div class="moat-fill" style="width: 70%"></div>
+              </div>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                作为港股最早上市的全球化纯大模型龙头之一，海螺AI（Hailuo AI）在海外视频生成赛道、Talkie 在角色交互领域均拥有较高的 C 端品牌认知度，2026年12月 M4 在 Code Arena: WebDev 与 Agent Arena 登顶开源第一进一步巩固了开发者心智；但在政企信任与超一线闭源心智上仍逊于 OpenAI、Anthropic 及国内云巨头。
+              </p>
+            </div>
+
+            <!-- 网络效应 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3
+                  class="font-semibold text-lg text-primary-700 dark:text-primary-300"
+                >
+                  网络效应
+                </h3>
+                <span
+                  class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+                  >6<span class="text-sm font-normal text-gray-400"
+                    >/10</span
+                  ></span
+                >
+              </div>
+              <div class="moat-bar mb-3">
+                <div class="moat-fill" style="width: 60%"></div>
+              </div>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                纯 API 模型服务本身不具备强双边社交网络效应，但 MiniMax 依托 2.36 亿个人用户与 200 万开发者形成了“海量交互数据反馈 → 强化学习（RL）+15%递归自我改进算力 → 模型智能迭代 → 更多调用”的数据飞轮效应，开源策略亦加速了全球开发者工具链生态聚集。
+              </p>
+            </div>
+
+            <!-- 转换成本 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3
+                  class="font-semibold text-lg text-primary-700 dark:text-primary-300"
+                >
+                  转换成本
+                </h3>
+                <span
+                  class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+                  >5<span class="text-sm font-normal text-gray-400"
+                    >/10</span
+                  ></span
+                >
+              </div>
+              <div class="moat-bar mb-3">
+                <div class="moat-fill" style="width: 50%"></div>
+              </div>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                标准化文本 API 接口（兼容 OpenAI 格式）转换成本极低，开发者随时可因单价或榜单波动切换模型。唯有当企业客户将 MiniMax 的百万上下文缓存读取（$0.05/百万Tokens）、多模态音视频工作流及长程 Agent 深度耦合进自身生产系统后，才能建立起实质性迁移壁垒。
+              </p>
+            </div>
+
+            <!-- 成本优势 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3
+                  class="font-semibold text-lg text-primary-700 dark:text-primary-300"
+                >
+                  成本优势
+                </h3>
+                <span
+                  class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+                  >8<span class="text-sm font-normal text-gray-400"
+                    >/10</span
+                  ></span
+                >
+              </div>
+              <div class="moat-bar mb-3">
+                <div class="moat-fill" style="width: 80%"></div>
+              </div>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                工程性价比是 MiniMax 最锋利的护城河之一。上市前仅以约 5.00 亿美元（不足海外头部厂商 1%）建成全模态模型体系；M4 依托专有 MSA2 稀疏注意力及 MFlashKV 分层缓存技术，将 KV-cache 显存需求降低 4 倍、预取解码吞吐提升 4.48–8 倍，并在华为昇腾 950DT 上跑出 1,589 tokens/s 单芯片高吞吐，有效对冲 HBM 硬件约束。[reference:中金公司/大摩2026年12月研报]
+              </p>
+            </div>
+
+            <!-- 专利或自有技术 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <h3
+                  class="font-semibold text-lg text-primary-700 dark:text-primary-300"
+                >
+                  专利或自有技术
+                </h3>
+                <span
+                  class="text-2xl font-bold text-primary-600 dark:text-primary-400"
+                  >8<span class="text-sm font-normal text-gray-400"
+                    >/10</span
+                  ></span
+                >
+              </div>
+              <div class="moat-bar mb-3">
+                <div class="moat-fill" style="width: 80%"></div>
+              </div>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                早期在国内率先押注 MoE 与线性注意力（Lightning Attention），并在全模态（文本+视频 H3+语音 Speech-02+音乐）实现全栈自研；M4 进一步通过“28个领域专家模型并行 RL + 多教师在线策略蒸馏”及约 15% 的递归自我改进（RSI）算力机制，构建起从底层算子到全模态对齐的系统技术壁垒。
+              </p>
+            </div>
+          </div>
+
+          <!-- 竞对对比 -->
+          <div class="mt-10">
+            <h3
+              class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-5"
+            >
+              与国内外主要大模型竞争对手对比
+            </h3>
+            <div
+              class="w-full max-w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700"
+            >
+              <table
+                class="bg-white/90 dark:bg-gray-900 text-gray-800 dark:text-gray-200"
+              >
+                <thead class="bg-primary-50 dark:bg-primary-900/30">
+                  <tr>
+                    <th
+                      class="font-semibold text-primary-700 dark:text-primary-300"
+                    >
+                      核心对比维度
+                    </th>
+                    <th
+                      class="font-semibold text-primary-700 dark:text-primary-300"
+                    >
+                      MINIMAX-W (00100.HK)
+                    </th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">
+                      智谱 (02513.HK)
+                    </th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">
+                      商汤-W (0020.HK)
+                    </th>
+                    <th class="font-semibold text-gray-600 dark:text-gray-400">
+                      Anthropic (拟美股IPO)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="text-sm">
+                  <tr>
+                    <td class="font-medium">商业重心定位</td>
+                    <td
+                      class="text-primary-600 dark:text-primary-400 font-semibold"
+                    >
+                      全模态出海 + B端开放平台
+                    </td>
+                    <td>开源编程底座 + MaaS / 政企</td>
+                    <td>大装置算力 + 视觉/多模态</td>
+                    <td>全球企业级安全闭源标杆</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">2026H1 营业收入</td>
+                    <td
+                      class="text-primary-600 dark:text-primary-400 font-semibold"
+                    >
+                      1.17亿美元（+283.1%）
+                    </td>
+                    <td>9.54亿元（+399.7%）</td>
+                    <td>29.11亿元（+23.4%）</td>
+                    <td>162.86亿美元（+1300%）</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">2026H1 综合毛利率</td>
+                    <td>17.85%（FY25为25.40%）</td>
+                    <td>26.40%（FY25为41.0%）</td>
+                    <td>41.40%（Q3升至43.4%）</td>
+                    <td>高毛利软件/算力订阅结构</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">8月口径 ARR</td>
+                    <td>8.00亿美元+（管理层披露）</td>
+                    <td>16.00亿美元（管理层披露）</td>
+                    <td>11.4亿元经常性收入（1H26）</td>
+                    <td>百亿美元级年化流水</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">技术与成本优势评分</td>
+                    <td
+                      class="text-primary-600 dark:text-primary-400 font-semibold"
+                    >
+                      8 / 10
+                    </td>
+                    <td>8 / 10</td>
+                    <td>7 / 10</td>
+                    <td>9 / 10</td>
+                  </tr>
+                  <tr>
+                    <td class="font-medium">最新公开市值参考</td>
+                    <td class="font-semibold">912.22亿港元（12月24日）</td>
+                    <td>2,296.54亿港元（12月24日）</td>
+                    <td>约443亿港元（12月初）</td>
+                    <td>一级/拟上市估值超千亿美元</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-gray-400 dark:text-gray-500 mt-3">
+              数据来源：各公司2026年中报/业绩公告、Anthropic招股书、Wind及港交所公开交易数据整理。
+            </p>
+          </div>
+
+          <div
+            class="mt-6 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg"
+          >
+            <p
+              class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed"
+            >
+              <i
+                data-lucide="award"
+                class="inline-block w-4 h-4 mr-1.5 -mt-0.5"
+              ></i>
+              综合护城河评分：<strong>6.8/10</strong>。MiniMax 在“全模态工程优化、低算力消耗与国产异构芯片适配”方面构筑了极强技术护城河（8分），但受限于 API 层天然较低的转换成本（5分）与激烈开源替代，其护城河仍需靠向高粘性 Agent 工作流与生态应用延伸来持续加固。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、行业趋势 -->
+      <section
+        id="industry"
+        class="py-20 bg-white/80 dark:bg-gray-900"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="trending-up"
+                class="w-5 h-5 text-primary-600 dark:text-primary-400"
+              ></i>
+            </div>
+            <h2
+              class="text-3xl font-bold text-primary-700 dark:text-primary-300"
+            >
+              三、行业趋势
+            </h2>
+          </div>
+          <div class="space-y-6">
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+              2026年全球与中国大模型产业正跨越“参数竞赛与免费试玩”的早期阶段，全面步入<strong>“Agentic 生产级落地与推理算力爆发”</strong>的商业化深水区。据艾媒咨询及中商产业研究院数据，2024年中国 AI 大模型市场规模约 294.16 亿元，2026年预计突破 <strong>680–700 亿元</strong>（其中多模态大模型约 156.3 亿元），2030年有望达到 3,250 亿元；IDC 统计显示，2026年上半年中国 AI 云市场规模同比增长 123.0% 至 609.7 亿元，Token 调用量同比增长超 4 倍。[reference:IDC/艾媒咨询/中商产业研究院]
+            </p>
+            <div class="grid md:grid-cols-2 gap-5">
+              <div
+                class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md"
+              >
+                <h3
+                  class="font-semibold text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2"
+                >
+                  <i data-lucide="bot" class="w-5 h-5"></i
+                  >智能体爆发驱动 Token 指数级消费
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>• IDC 数据显示近 50% 企业已在生产环境中运行智能体（Agent）</li>
+                  <li>
+                    • 从“单轮问答”转向长上下文、多步工具调用与自主编码，单任务 Token 消耗放大数十倍
+                  </li>
+                  <li>• 推理算力正式超越预训练成为云端算力消耗主体，AI 存储与上下文复用成为新焦点</li>
+                  <li>• 视频生成在漫剧短剧、电商与营销领域实现高速商业放量</li>
+                </ul>
+              </div>
+              <div
+                class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md"
+              >
+                <h3
+                  class="font-semibold text-accent-700 dark:text-accent-300 mb-3 flex items-center gap-2"
+                >
+                  <i data-lucide="zap" class="w-5 h-5"></i>告别恶战：算力趋紧与国产替代
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                  <li>
+                    • 算力供需趋紧推动行业从“补贴价格战”转向理性提价，2026年 DeepSeek、智谱、MiniMax 均对旗舰模型上调价格
+                  </li>
+                  <li>
+                    • 中国头部四大云平台 2026 年 AI 资本开支预计达 7,260 亿元（2027 年破万亿）
+                  </li>
+                  <li>
+                    • 外部 BIS 管制倒逼全行业加速昇腾、平头哥等国产算力软硬协同与异构推理适配
+                  </li>
+                  <li>• 中国模型单位智能任务成本（$0.68–0.91）仍显著低于欧美竞品（$2.34–3.14），出海性价比红利显著</li>
+                </ul>
+              </div>
+            </div>
+            <div
+              class="mt-4 p-5 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700"
+            >
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                <strong class="text-gray-800 dark:text-gray-200"
+                  >对 MINIMAX-W 的战略映射：</strong
+                >行业向“智能体工作流 + 多模态融合 + 国产算力降本 + 出海性价比”演进的四大主线，几乎与 MiniMax 在 2026 年押注的 B 端开放平台转型、M4 稀疏注意力降本、昇腾/平头哥适配及全球化路线完全重合。但与此同时，字节、阿里、腾讯以年均数千亿级 CapEx 倾轧底层基础设施，正不断压缩独立纯模型厂商的生存窗口。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 四、财务状况 -->
+      <section
+        id="financial"
+        class="py-20 bg-primary-50/50 dark:bg-gray-800"
+        data-aos="fade-up"
+      >
+        <div class="max-w-6xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="bar-chart-3"
+                class="w-5 h-5 text-accent-600 dark:text-accent-400"
+              ></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">
+              四、财务状况
+            </h2>
+          </div>
+
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+            MiniMax 于2021年6月注册成立、2022年初投入运营（2021年尚无完整运营报表，2022年尚无商业收入）。以下梳理其招股章程、2025年报及2026年中报披露的<strong>2022–2026H1 近五个报告期完整财务数据</strong>（按呈列货币美元计），全面诊断其真实财务健康度。[reference:MiniMax招股书/2025年报/2026中报]
+          </p>
+
+          <!-- 近五年财务数据表 -->
+          <div
+            class="w-full max-w-full overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 mb-8"
+          >
+            <table
+              class="bg-white/90 dark:bg-gray-900 text-gray-800 dark:text-gray-200"
+            >
+              <thead class="bg-accent-50 dark:bg-accent-900/30">
+                <tr>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    财务指标（百万美元）
+                  </th>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    2022 FY
+                  </th>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    2023 FY
+                  </th>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    2024 FY
+                  </th>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    2025 FY
+                  </th>
+                  <th
+                    class="font-semibold text-accent-700 dark:text-accent-300"
+                  >
+                    2026 H1
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="text-sm">
+                <tr>
+                  <td class="font-medium">营业收入</td>
+                  <td>0.00</td>
+                  <td>3.46</td>
+                  <td>30.52</td>
+                  <td>79.04</td>
+                  <td
+                    class="font-semibold text-primary-600 dark:text-primary-400"
+                  >
+                    116.57
+                  </td>
+                </tr>
+                <tr>
+                  <td class="font-medium">营收同比增长</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td class="text-green-600 dark:text-green-400">+782.1%</td>
+                  <td class="text-green-600 dark:text-green-400">+158.9%</td>
+                  <td class="text-green-600 dark:text-green-400">+283.1%</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">毛利 / 毛利率</td>
+                  <td>—</td>
+                  <td>-0.85 (-24.68%)</td>
+                  <td>3.74 (12.25%)</td>
+                  <td>20.08 (25.40%)</td>
+                  <td>20.81 (17.85%)</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">研发开支</td>
+                  <td>~10.57</td>
+                  <td>70.00</td>
+                  <td>188.98</td>
+                  <td>252.77</td>
+                  <td>296.87</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">IFRS 归母净利润</td>
+                  <td class="text-red-600 dark:text-red-400">-73.73</td>
+                  <td class="text-red-600 dark:text-red-400">-269.25</td>
+                  <td class="text-red-600 dark:text-red-400">-465.24</td>
+                  <td class="text-red-600 dark:text-red-400">-1,871.62*</td>
+                  <td class="text-red-600 dark:text-red-400">-358.00</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">经调整净亏损（Non-IFRS）</td>
+                  <td class="text-red-600 dark:text-red-400">-12.15</td>
+                  <td class="text-red-600 dark:text-red-400">-89.07</td>
+                  <td class="text-red-600 dark:text-red-400">-244.24</td>
+                  <td class="text-red-600 dark:text-red-400">-250.86</td>
+                  <td class="text-red-600 dark:text-red-400">-293.03</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">经营活动现金流量净额</td>
+                  <td class="text-red-600 dark:text-red-400">-11.02</td>
+                  <td class="text-red-600 dark:text-red-400">-64.46</td>
+                  <td class="text-red-600 dark:text-red-400">-258.50</td>
+                  <td class="text-red-600 dark:text-red-400">-279.60</td>
+                  <td class="text-red-600 dark:text-red-400">-318.11</td>
+                </tr>
+                <tr>
+                  <td class="font-medium">总资产 / 资产负债率</td>
+                  <td>73.96 / 203.1%</td>
+                  <td>324.00 / 205.6%</td>
+                  <td>910.60 / 187.8%</td>
+                  <td>1,088.40 / 343.3%</td>
+                  <td
+                    class="font-semibold text-primary-600 dark:text-primary-400"
+                  >
+                    1,714.67 / 21.5%
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-gray-500 dark:text-gray-400 -mt-5 mb-8">
+            *注：2022–2025年优先股按金融负债计量，仅2025年优先股公允价值变动即产生 15.90 亿美元非现金账面亏损并导致资产负债率虚高；2026年1月9日IPO转股后该负债消除，净资产转正至 13.47 亿美元。
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-5 mb-8">
+            <!-- 收入增长分析 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2"
+              >
+                <i data-lucide="trending-up" class="w-5 h-5"></i
+                >收入增长：呈指数级跨栏跃迁
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                从2022年零收入起步，2023–2025年营收分别为 346 万、3,052 万、7,904 万美元；2026年上半年仅半年便录得 1.1657 亿美元（+283.1% YoY），相当于 2025 年全年的 1.48 倍，Q2 环比再增 81.8%，商业化验证速度位居全球前列。
+              </p>
+            </div>
+            <!-- 净利润趋势 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2"
+              >
+                <i data-lucide="trending-down" class="w-5 h-5"></i
+                >净利润趋势：亏损绝对额仍在扩大
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                1H26 IFRS 账面亏损同比收窄 11.0% 至 3.58 亿美元（主要因上市优先股转股消除非现金重估损益），但更能反映真实经营的经调整净亏损同比扩大 111.2% 至 2.93 亿美元，半年研发开支高达 2.97 亿美元（营收的 2.55 倍）。不过亏损率已从去年同期的 -455.9% 收窄至 -251.4%，单位烧钱产出有所改善。
+              </p>
+            </div>
+            <!-- 自由现金流 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2"
+              >
+                <i data-lucide="wallet" class="w-5 h-5"></i>自由现金流：重投入致失血提速
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                1H26 经营现金流净流出 3.18 亿美元，叠加购置物业设备（由157万美元飙升46.7倍至 7,491 万美元）及预付算力激增至 2.66 亿美元，半年推算自由现金流净流出约 <strong>5.06 亿美元</strong>（月均消耗约 8,429 万美元）。公司尚处于纯粹“资本输入型”阶段，距离 2030 年前后自由现金流转正仍有长路。
+              </p>
+            </div>
+            <!-- 利润率与债务 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3 flex items-center gap-2"
+              >
+                <i data-lucide="scale" class="w-5 h-5"></i>利润率波动与债务安全垫
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                毛利率从 2023 年 -24.68% 修复至 2025 年 25.40%，但 1H26 回落至 17.85%（较 2H25 推算值约 33.7% 环比大幅承压），反映“以价换量”与高昂推理算力成本的双重压力。债务方面，截至6月底现金结余 13.23 亿美元、银行贷款仅 1.34 亿美元，加上 7 月近 160 亿港元配售及可转债融资，备考现金超 <strong>33.58 亿美元</strong>，短期偿债与流动性极为充裕。
+              </p>
+            </div>
+          </div>
+
+          <!-- ROE 与财务稳健性判断 -->
+          <div
+            class="card-interactive p-8 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+          >
+            <h3
+              class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4"
+            >
+              股本回报率（ROE）与整体财务健康度判断
+            </h3>
+            <div
+              class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 mb-5"
+            >
+              <div class="text-center">
+                <div
+                  class="text-3xl sm:text-4xl font-bold text-red-600 dark:text-red-400"
+                >
+                  负值 (N/A)
+                </div>
+                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  ROE（1H26年化约-53% Non-IFRS）
+                </div>
+              </div>
+              <div class="text-center">
+                <div
+                  class="text-3xl sm:text-4xl font-bold text-accent-600 dark:text-accent-400"
+                >
+                  21.5%
+                </div>
+                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  资产负债率（1H26大幅优化）
+                </div>
+              </div>
+              <div class="text-center">
+                <div
+                  class="text-3xl sm:text-4xl font-bold text-primary-600 dark:text-primary-400"
+                >
+                  $33.58亿
+                </div>
+                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  7月再融资后备考总现金
+                </div>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              因 2022–2025 年优先股确认为金融负债导致净资产为负，历史 ROE 不具备可比性；2026年转股后净资产虽达 13.47 亿美元，但仍处大额亏损期，ROE 尚未进入正回报周期。综合诊断：MiniMax 属于<strong>“资产负债表极度安全（弹药充足），但损益表与现金流尚处战略失血期”</strong>的典型前沿硬科技财务画像——短期绝无资金链断裂风险，真正考验在于毛利率能否止跌回升，以免持续消耗庞大股本融资。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、估值分析 -->
+      <section
+        id="valuation"
+        class="py-20 bg-white/80 dark:bg-gray-900"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="calculator"
+                class="w-5 h-5 text-primary-600 dark:text-primary-400"
+              ></i>
+            </div>
+            <h2
+              class="text-3xl font-bold text-primary-700 dark:text-primary-300"
+            >
+              五、估值分析
+            </h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5 mb-8">
+            <div
+              class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-primary-700 dark:text-primary-300 mb-4"
+              >
+                市盈率（P/E）与市销率（P/S）同业对比
+              </h3>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >MINIMAX-W P/E (TTM)</span
+                  >
+                  <span class="font-bold text-red-600 dark:text-red-400"
+                    >亏损（不适用）</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >MINIMAX-W 1H26年化 P/S / 2027E P/S</span
+                  >
+                  <span class="font-bold text-primary-600 dark:text-primary-400"
+                    >50.2x / 7.8x（按中金预测）</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >智谱 (02513.HK) P/E / 1H26年化 P/S</span
+                  >
+                  <span class="font-semibold text-gray-600 dark:text-gray-400"
+                    >亏损 / 约 110x</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >商汤-W (0020.HK) 1H26年化 P/S</span
+                  >
+                  <span class="font-semibold text-gray-600 dark:text-gray-400"
+                    >约 6.9x（非经常性IFRS扭亏）</span
+                  >
+                </div>
+                <div
+                  class="flex justify-between items-center border-t border-gray-200 dark:border-gray-700 pt-3"
+                >
+                  <span
+                    class="text-sm font-medium text-gray-700 dark:text-gray-300"
+                    >全球一线 AI 模型 / 软件行业锚</span
+                  >
+                  <span class="font-semibold text-gray-700 dark:text-gray-300"
+                    >OpenAI/Anthropic ~21–34x P/S</span
+                  >
+                </div>
+              </div>
+              <p class="text-xs text-gray-400 mt-3">
+                注：MiniMax、智谱及主流大模型企业均处于亏损期，P/E 指标失效；投行普遍以 2027E P/S 或 DCF 进行定价，MiniMax 当前 912.22 亿港元市值对应 8 月 8 亿美元 ARR 约 14.6x P/ARR，较智谱明显折价。
+              </p>
+            </div>
+
+            <div
+              class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-accent-700 dark:text-accent-300 mb-4"
+              >
+                2026年12月最新券商目标价与评级分歧
+              </h3>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >国盛证券（买入｜2027E 75x P/S）</span
+                  >
+                  <span
+                    class="font-semibold text-accent-600 dark:text-accent-400"
+                    >1,317.00 港元</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >中金公司（跑赢行业｜2027E 25x P/S）</span
+                  >
+                  <span
+                    class="font-semibold text-accent-600 dark:text-accent-400"
+                    >786.00 港元</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >摩根士丹利（增持｜DCF + 2027E 8x P/S）</span
+                  >
+                  <span
+                    class="font-semibold text-accent-600 dark:text-accent-400"
+                    >300.00 港元</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >环球富盛（买入｜DCF 估值）</span
+                  >
+                  <span
+                    class="font-semibold text-accent-600 dark:text-accent-400"
+                    >278.00 港元</span
+                  >
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-600 dark:text-gray-400"
+                    >谨慎机构（中性评级｜看重任务成本）</span
+                  >
+                  <span
+                    class="font-semibold text-gray-600 dark:text-gray-400"
+                    >200.00 港元</span
+                  >
+                </div>
+                <div
+                  class="flex justify-between items-center border-t border-gray-200 dark:border-gray-700 pt-3"
+                >
+                  <span
+                    class="text-sm font-medium text-gray-700 dark:text-gray-300"
+                    >2026年12月24日现价</span
+                  >
+                  <span class="font-bold text-primary-600 dark:text-primary-400"
+                    >258.80 港元</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DCF 参考 -->
+          <div
+            class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md mb-8"
+          >
+            <h3
+              class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-4 flex items-center gap-2"
+            >
+              <i data-lucide="line-chart" class="w-5 h-5"></i
+              >现金流折现（DCF）敏感性测算框架
+            </h3>
+            <p
+              class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4"
+            >
+              投行对亏损大模型企业采用长周期 DCF 模型进行底线锚定：摩根士丹利采用 <strong>18.0% WACC</strong> 与 3.0% 永续增长率测得公允目标价 <strong>300.00 港元</strong>；环球富盛基于 2029 年营业利润转正、2030 年自由现金流转正假设，采用 <strong>13.5% WACC</strong> 与 3.0% 永续增长率得出目标价 <strong>278.00 港元</strong>；而独立机构若按 18% 低毛利现实执行“毛利平价与八年 DCF”折算，估值中枢则落在 <strong>132–233 港元</strong>区间。[reference:摩根士丹利/环球富盛研报]
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+              <div class="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg">
+                <div
+                  class="text-lg font-bold text-primary-600 dark:text-primary-400"
+                >
+                  300.00 港元
+                </div>
+                <div class="text-xs text-gray-500">大摩 DCF（WACC 18%）</div>
+              </div>
+              <div class="p-4 bg-accent-50 dark:bg-accent-900/20 rounded-lg">
+                <div
+                  class="text-lg font-bold text-accent-600 dark:text-accent-400"
+                >
+                  278.00 港元
+                </div>
+                <div class="text-xs text-gray-500">环球富盛 DCF（WACC 13.5%）</div>
+              </div>
+              <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div class="text-lg font-bold text-gray-700 dark:text-gray-300">
+                  132–233 港元
+                </div>
+                <div class="text-xs text-gray-500">低毛利假设下独立 DCF 区间</div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="pl-4 pr-3 py-4 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg"
+          >
+            <p
+              class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed"
+            >
+              <i
+                data-lucide="search"
+                class="inline-block w-4 h-4 mr-1.5 -mt-0.5"
+              ></i>
+              <strong>估值结论：</strong>经过2026年下半年超过80%的泡沫出清后，MINIMAX-W 在 <strong>258.80 港元</strong>（对应市值 912.22 亿港元）已不再处于上半年 600 倍以上静态 P/S 的极度泡沫状态，当前估值已回落至大摩（300港元）与环球富盛（278港元）DCF 中枢附近，且相对同业智谱折价逾六成。但以绝对财务质量审视（17.9% 毛利率、未盈利），它仍不是传统价值股。结论：<strong>在板块横向维度及 2027E 前瞻维度上具备阶段性“合理偏低估”的修复弹性，但估值完全锚定于 2027 年毛利率能否随 M4 涨价回升至 30% 以上。</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 六、经营展望 -->
+      <section
+        id="outlook"
+        class="py-20 bg-accent-50/50 dark:bg-gray-800"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-accent-100 dark:bg-accent-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="calendar"
+                class="w-5 h-5 text-accent-600 dark:text-accent-400"
+              ></i>
+            </div>
+            <h2 class="text-3xl font-bold text-accent-700 dark:text-accent-300">
+              六、经营展望（12–24个月）
+            </h2>
+          </div>
+
+          <div class="space-y-5">
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3"
+              >
+                M4 旗舰迭代与定价权重构：营收向 13–15 亿美元冲刺
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                2026年12月发布的 2.74T 参数模型 M4 较上一代提价约 60%（$0.8/$3.1 百万Token），并在编码与 Agent 榜单登顶开源第一。中金及环球富盛预计，在 M4 及后续迭代带动下，2027 年公司营收有望攀升至 <strong>13.00–15.03 亿美元</strong>，毛利率有望随系统推理效率改善回升至 <strong>35.0%</strong> 左右。[reference:中金/环球富盛研报]
+              </p>
+            </div>
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3"
+              >
+                B 端 Agentic 生态深化：Open Platform 占比巩固 70%–80%
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                随着 200 万开发者与企业客户深入接入 MiniMax Agent、MiniMax Code 及海螺视频 H3 API，多步骤智能体调用将推动“单客户 Token 消费量”持续倍数级放大。未来 12–24 个月 B 端收入将稳固占据绝对主导，而 C 端则更多聚焦高毛利海外专业视频创作与高留存订阅。
+              </p>
+            </div>
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3"
+              >
+                国产算力规模化部署与“3亿–5亿美元”阿里云协同
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                2027–2028 年 MiniMax 将依托 7 月融资预留的逾 16 亿美元算力预算及阿里云上调至 4亿/5亿美元的年度采购上限，规模化推进在华为昇腾 950DT 与平头哥真武 M890 上的超节点推理集群落地，通过 MSA2/MFlashKV 系统工程绕开海外 HBM 与高端芯片供给掣肘。
+              </p>
+            </div>
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md"
+            >
+              <h3
+                class="font-semibold text-lg text-primary-700 dark:text-primary-300 mb-3"
+              >
+                资本运作大考：冲刺科创板回 A 与 2027 可转债关口
+              </h3>
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+              >
+                2027 年将是公司资本运作关键窗口：一方面，中信证券科创板上市辅导若顺利验收落地，有望借助 A 股硬科技溢价补充长期权益资本；另一方面，2027 年到期的 65 亿港元零息可转债（转股价 335 港元）将迫使管理层在未来 12 个月内全力交付基本面以推动股价重返转股价上方。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 七、风险识别 -->
+      <section
+        id="risk"
+        class="py-20 bg-white/80 dark:bg-gray-900"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="alert-triangle"
+                class="w-5 h-5 text-red-600 dark:text-red-400"
+              ></i>
+            </div>
+            <h2 class="text-3xl font-bold text-red-700 dark:text-red-400">
+              七、风险识别
+            </h2>
+          </div>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+            按危险程度从高到低排序：
+          </p>
+
+          <div class="space-y-4">
+            <!-- 风险1 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-red-500"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="risk-badge bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 flex-shrink-0"
+                >
+                  1
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-lg text-red-700 dark:text-red-400 mb-2"
+                  >
+                    行业颠覆 — 技术快速平权与毛利“算力转售化”陷阱
+                  </h3>
+                  <p
+                    class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                  >
+                    这是威胁最致命的结构性风险。基础模型跑分榜以周为单位迭代，开源模型（DeepSeek、Qwen、GLM）令模型智商差距急剧收敛，导致模型层极易被上游云与芯片供应商以及下游掌握终端流量的应用厂商两头挤压。MiniMax 1H26 毛利率环比从 33.7% 回落至 17.85% 已敲响警钟：若无法将 API 调用升级为高粘性软件服务，每多卖一美元 Token 都可能沦为“替云厂商打工”的低毛利算力转售生意。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 风险2 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-orange-500"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="risk-badge bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-400 flex-shrink-0"
+                >
+                  2
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-lg text-orange-700 dark:text-orange-400 mb-2"
+                  >
+                    竞争风险 — 国内外巨头数千亿资本开支碾压与同业虹吸
+                  </h3>
+                  <p
+                    class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                  >
+                    海外 OpenAI、Anthropic（1H26营收达162.86亿美元且经营现金流转正）在生态及顶尖算力上遥遥领先；国内字节、阿里、腾讯四大平台 2026–2027 年合计 AI 资本开支预计达 7,260 亿至 1 万亿元人民币，具备将大模型作为云业务免费引流入口的战略耐力。同台竞技的智谱（02513.HK）在 8 月亦已录得 16 亿美元 ARR，全面分流 B 端与二级市场资金关注度。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 风险3 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-yellow-500"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="risk-badge bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-400 flex-shrink-0"
+                >
+                  3
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-lg text-yellow-700 dark:text-yellow-400 mb-2"
+                  >
+                    债务或财务风险 — 巨额烧钱速率与 2027 年可转债刚性兑付
+                  </h3>
+                  <p
+                    class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                  >
+                    1H26 自由现金流净流出达 5.06 亿美元（月均烧钱约 8,429 万美元），且预付算力激增至 2.66 亿美元，未来 2026–2028 年仅向阿里云采购上限即高达 3亿/4亿/5亿美元。若 2027 年到期时股价低于 335 港元转股价，65 亿港元可转债（赎回总额约 8.56 亿美元）将触发刚性现金偿付；同时股东已批出额外 20% 增发授权，潜在摊薄风险高悬。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 风险4 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-blue-500"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="risk-badge bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 flex-shrink-0"
+                >
+                  4
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-lg text-blue-700 dark:text-blue-400 mb-2"
+                  >
+                    监管威胁 — 地缘算力制裁、跨境投资限制与海外版权诉讼
+                  </h3>
+                  <p
+                    class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                  >
+                    摩根士丹利提示新 BIS 规则下 2027 年前沿训练算力供应仍是关键隐忧，若美国针对中国 AI 企业的芯片或海外资金限制（Outbound Investment Rules）加码，将直接压制外部流动性与前沿训练进度。此外，公司逾七成收入来自海外，海螺AI视频生成及 Talkie 社交应用高度暴露于欧美知识产权版权诉讼、内容安全及未成年人保护监管风险之下。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 风险5 -->
+            <div
+              class="card-interactive p-6 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md border-l-4 border-green-500"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="risk-badge bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 flex-shrink-0"
+                >
+                  5
+                </div>
+                <div>
+                  <h3
+                    class="font-semibold text-lg text-green-700 dark:text-green-400 mb-2"
+                  >
+                    经济风险 — 全球企业 IT 预算周期与 AI ROI 审慎检验
+                  </h3>
+                  <p
+                    class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed"
+                  >
+                    目前企业采购大模型 API 多带有探索与工作流改造预算性质，在宏观经济波动背景下，若 2027 年企业端无法通过 AI Agent 验证可量化的降本增效 ROI，其弹性 IT 支出将率先削减，进而导致 200 万开发者长尾客户的付费转化率与续费率不及预期。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 八、多空视角 -->
+      <section
+        id="longshort"
+        class="py-20 bg-primary-50/50 dark:bg-gray-800"
+        data-aos="fade-up"
+      >
+        <div class="max-w-5xl mx-auto px-6">
+          <div class="flex items-center gap-3 mb-8">
+            <div
+              class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center"
+            >
+              <i
+                data-lucide="scale"
+                class="w-5 h-5 text-primary-600 dark:text-primary-400"
+              ></i>
+            </div>
+            <h2
+              class="text-3xl font-bold text-primary-700 dark:text-primary-300"
+            >
+              八、多空视角：机构投资组合经理评估
+            </h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6 mb-8">
+            <!-- 可能买入的原因 -->
+            <div
+              class="card-interactive p-6 bg-green-50/60 dark:bg-green-900/20 rounded-xl shadow-md border border-green-200 dark:border-green-800"
+            >
+              <h3
+                class="font-semibold text-lg text-green-700 dark:text-green-400 mb-4 flex items-center gap-2"
+              >
+                <i data-lucide="thumbs-up" class="w-5 h-5"></i>可能买入的原因
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>泡沫出清后的估值比较优势</strong>：股价从 1,330 港元回落至 258.80 港元，对应 2027E 约 7.8x P/S，较同赛道智谱（02513.HK）折价逾 60%，已跌入大摩与环球富盛 DCF 合理中枢区间。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>B端需求爆发与全模态稀缺性</strong>：1H26 B端营收飙升 703%，8月 ARR 破 8 亿美元，且同时掌握一线文本（M4）、视频（Hailuo）、语音与音乐模型，出海收入占比逾七成。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>极致的系统工程与国产算力护城河</strong>：M4 首创 MFlashKV/MSA2 在昇腾 950DT 与平头哥 M890 上跑出比肩英伟达的解码吞吐，证明其工程效率具备独立生存能力。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>雄厚弹药与极致治理绑定</strong>：逾 33.58 亿美元备考现金提供多年容错空间；创始人停薪至 AGI 并捐出 4% 个人持股激励团队，利益绑定极为罕见。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="check-circle"
+                    class="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>指数与双地上市催化</strong>：已纳入深港通及恒生中国企业指数，被动配置资金持续托底，科创板辅导落地有望提供中长期估值催化。</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- 可能回避的原因 -->
+            <div
+              class="card-interactive p-6 bg-red-50/60 dark:bg-red-900/20 rounded-xl shadow-md border border-red-200 dark:border-red-800"
+            >
+              <h3
+                class="font-semibold text-lg text-red-700 dark:text-red-400 mb-4 flex items-center gap-2"
+              >
+                <i data-lucide="thumbs-down" class="w-5 h-5"></i>可能回避的原因
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="x-circle"
+                    class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>盈利路径尚未闭环，毛利回落</strong>：1H26 毛利率环比从约 33.7% 降至 17.85%，经调整亏损扩至 2.93 亿美元，半年自由现金流失血超 5 亿美元，目前仍像高耗能算力转售商。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="x-circle"
+                    class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>ARR 口径审计缺口</strong>：8 亿美元 ARR 为电话会管理层口头披露口径，未出现在经审阅财报及公告正文，需警惕单月高峰推算与季度确认收入的落差。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="x-circle"
+                    class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>可转债压顶与筹码稀释隐忧</strong>：335 港元上方存在 65 亿港元可转债潜在转股供给，低于 335 港元则面临 8.56 亿美元现金兑付压力，叠加 20% 增发授权。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="x-circle"
+                    class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>巨头生态碾压与开源内卷</strong>：开源基模与云厂商一体化捆绑持续打压独立 API 厂商的客户留存与长远议价权，模型领先窗口期往往仅维持数周。</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <i
+                    data-lucide="x-circle"
+                    class="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5"
+                  ></i>
+                  <span
+                    ><strong>海外地缘与版权风险不可控</strong>：BIS 算力禁令、跨境投资限制及欧美 AI 版权/合规诉讼风险可能随时引发剧烈估值折价。</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 关键因素与投资论点 -->
+          <div
+            class="card-interactive p-8 bg-white/90 dark:bg-gray-900 rounded-xl shadow-md mb-6"
+          >
+            <h3
+              class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4"
+            >
+              关键因素：机构追踪的 3 个核心验证指标
+            </h3>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div
+                class="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg text-center"
+              >
+                <i
+                  data-lucide="percent"
+                  class="w-6 h-6 mx-auto mb-2 text-primary-600 dark:text-primary-400"
+                ></i>
+                <div
+                  class="font-semibold text-sm text-primary-700 dark:text-primary-300"
+                >
+                  毛利率拐点（目标 &gt;30%）
+                </div>
+                <p class="text-xs text-gray-500 mt-1">
+                  2H26 及 2027 年综合毛利率能否随 M4 提价及国产推理降本从 17.9% 重返 30%+
+                </p>
+              </div>
+              <div
+                class="p-4 bg-accent-50 dark:bg-accent-900/20 rounded-lg text-center"
+              >
+                <i
+                  data-lucide="activity"
+                  class="w-6 h-6 mx-auto mb-2 text-accent-600 dark:text-accent-400"
+                ></i>
+                <div
+                  class="font-semibold text-sm text-accent-700 dark:text-accent-300"
+                >
+                  研发投入/收入剪刀差
+                </div>
+                <p class="text-xs text-gray-500 mt-1">
+                  研发开支占营收比能否从 1H26 的 2.55 倍收敛至 2027 年 1.0 倍以内
+                </p>
+              </div>
+              <div
+                class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg text-center"
+              >
+                <i
+                  data-lucide="landmark"
+                  class="w-6 h-6 mx-auto mb-2 text-gray-600 dark:text-gray-400"
+                ></i>
+                <div
+                  class="font-semibold text-sm text-gray-700 dark:text-gray-300"
+                >
+                  335港元转股与回 A 进展
+                </div>
+                <p class="text-xs text-gray-500 mt-1">
+                  2027年可转债能否顺利转股免于现金兑付，以及科创板 IPO 验收进度
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 投资论点 -->
+          <div
+            class="pl-4 pr-3 py-5 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg"
+          >
+            <p
+              class="text-base font-medium text-primary-900 dark:text-primary-100 leading-relaxed"
+            >
+              <i
+                data-lucide="target"
+                class="inline-block w-5 h-5 mr-2 -mt-0.5"
+              ></i>
+              <strong>机构投资论点：</strong>MINIMAX-W（00100.HK）在机构组合中并非现金牛型核心底仓，而是一张兼具<strong>“全模态技术稀缺性 + 全球化 B 端商业加速度 + 国产算力独立自主”的高赔率科技期权</strong>。年内超八成的剧烈回撤已充分挤压估值水分，当前 258.80 港元（912.22 亿港元市值）接近一线投行 DCF 公允底线且较港股同业显著折价，向下有 33.58 亿美元备考现金与南向指数资金托底，向上则取决于 M4 提价后毛利率能否在 2027 年突破 30% 并证明单位经济效益闭合。建议配置型与成长型基金将其纳入<strong>卫星高弹性仓位</strong>，以“分批右侧验证 2H26 毛利率拐点”为主基调，严控单一标的仓位风险。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div>
+            <h3
+              class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4"
+            >
+              关于本报告
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              本报告基于 MiniMax Group Inc.（00100.HK）公开招股章程、2025年报、2026年中报、投行研报及行业研究数据，从商业模式、护城河、行业趋势、财务状况、估值、展望、风险与多空视角等八个维度进行系统分析。
+            </p>
+          </div>
+          <div>
+            <h3
+              class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4"
+            >
+              数据来源
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li>• MiniMax 招股章程、2025年度报告及2026中期业绩公告</li>
+              <li>• 中金公司、摩根士丹利、国盛证券、环球富盛等券商研报</li>
+              <li>• 港交所披露易配售、可转债及关连交易公告</li>
+              <li>• IDC、艾媒咨询、中商产业研究院 AI 行业报告</li>
+              <li>• 同业智谱（02513.HK）、商汤（0020.HK）及 Anthropic 公开财报</li>
+            </ul>
+          </div>
+          <div>
+            <h3
+              class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4"
+            >
+              免责声明
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              本报告仅供教育与信息研究参考，不构成任何投资建议或买卖推荐。数据基于截止北京日期 2026-12-27 公开信息整理，分析观点仅代表研究判断。投资有风险，决策需谨慎。
+            </p>
+          </div>
+        </div>
+        <div
+          class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500"
+        >
+          <p>© 2026 MINIMAX-W（00100.HK）经营分析报告 · 生成日期：2026-12-27</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobileMenu");
+        if (!menu) return;
+
+        menu.classList.toggle("mobile-menu-open");
+      }
+
+      window.addEventListener("scroll", () => {
+        const winScroll =
+          document.body.scrollTop || document.documentElement.scrollTop;
+        const height =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById("progressBar").style.width = scrolled + "%";
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        lucide.createIcons();
+        AOS.init({ duration: 800, once: true });
+      });
+    </script>
+  <script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
