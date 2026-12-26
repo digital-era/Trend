@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINIMAX-W（00100.HK）最新走势归因与操作指引｜截至 2026-12-27</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: 'hsl(20, 90%, 95%)', 100: 'hsl(20, 90%, 85%)', 200: 'hsl(20, 90%, 75%)',
+          300: 'hsl(20, 90%, 65%)', 400: 'hsl(20, 90%, 55%)', 500: 'hsl(20, 90%, 50%)',
+          600: 'hsl(20, 90%, 45%)', 700: 'hsl(20, 90%, 35%)', 800: 'hsl(20, 90%, 25%)',
+          900: 'hsl(20, 90%, 15%)', 950: 'hsl(20, 90%, 10%)'
+        },
+        accent: {
+          50: 'hsl(30, 85%, 95%)', 100: 'hsl(30, 85%, 85%)', 200: 'hsl(30, 85%, 75%)',
+          300: 'hsl(30, 85%, 65%)', 400: 'hsl(30, 85%, 60%)', 500: 'hsl(30, 85%, 55%)',
+          600: 'hsl(30, 85%, 50%)', 700: 'hsl(30, 85%, 40%)', 800: 'hsl(30, 85%, 30%)',
+          900: 'hsl(30, 85%, 20%)', 950: 'hsl(30, 85%, 10%)'
+        }
+      }
+    }
+  }
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 84px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive { transition: all 0.2s ease-out; }
+.btn-interactive:hover { transform: scale(1.05); }
+.btn-interactive:active { transform: scale(0.95); }
+.card-interactive { transition: all 0.28s ease-out; }
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.14);
+}
+.dark .card-interactive:hover {
+  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.45);
+}
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 0.7rem 0.75rem; border-bottom: 1px solid hsl(0, 0%, 90%); white-space: nowrap; }
+td { text-align: left; padding: 0.75rem; border-bottom: 1px solid hsl(0, 0%, 90%); vertical-align: top; line-height: 1.5; }
+.dark th, .dark td { border-bottom-color: rgba(255, 255, 255, 0.08); }
+.driver-bar { height: 9px; border-radius: 999px; background: hsl(0, 0%, 90%); overflow: hidden; }
+.dark .driver-bar { background: rgba(255, 255, 255, 0.12); }
+.driver-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, hsl(20, 90%, 55%), hsl(30, 85%, 55%)); }
+#mobileMenu { display: none; }
+@media (min-width: 768px) { #mobileMenu { display: none !important; } }
+@media (max-width: 767px) { #mobileMenu.mobile-menu-open { display: block !important; } }
+.price-tag { font-variant-numeric: tabular-nums; }
+.bg-grid { background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.06) 1px, transparent 0); background-size: 24px 24px; }
+.dark .bg-grid { background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 0); }
+.ref-tag { font-size: 10px; opacity: 0.6; margin-left: 2px; font-family: monospace; }
+</style>
+<script>
+(function initTheme() {
+  const inIframe = window.self !== window.top;
+  if (inIframe || window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+})();
+
+function syncThemeIcons() {
+  const isDark = document.documentElement.classList.contains('dark');
+  const sun = document.getElementById('sunIcon');
+  const moon = document.getElementById('moonIcon');
+  if (sun) sun.style.display = isDark ? 'block' : 'none';
+  if (moon) moon.style.display = isDark ? 'none' : 'block';
+}
+
+function toggleDarkMode() {
+  document.documentElement.classList.toggle('dark');
+  syncThemeIcons();
+}
+
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  if (menu) menu.classList.toggle('mobile-menu-open');
+}
+</script>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+<body class="bg-gray-50 dark:bg-[#0f1419] text-gray-900 dark:text-gray-100 min-h-screen bg-grid transition-colors duration-200">
+
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+
+<header class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur-md bg-white/90 dark:bg-[#111827]/90 border-b border-primary-500/20 dark:border-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+        <h1 class="text-sm sm:text-lg font-bold text-primary-700 dark:text-primary-300 whitespace-nowrap">
+          MINIMAX-W <span class="text-xs sm:text-sm font-mono text-gray-400 dark:text-gray-500">00100.HK</span>
+        </h1>
+      </div>
+      <nav class="hidden md:flex space-x-6">
+        <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">走势总览</a>
+        <a href="#phases" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">阶段复盘</a>
+        <a href="#drivers" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">涨跌根因</a>
+        <a href="#technicals" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">量价结构</a>
+        <a href="#strategy" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">操作指引</a>
+      </nav>
+      <div class="flex items-center space-x-2">
+        <button onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="菜单">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+        <button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="切换暗色模式">
+          <i data-lucide="sun" id="sunIcon" class="w-4 h-4" style="display:none"></i>
+          <i data-lucide="moon" id="moonIcon" class="w-4 h-4" style="display:block"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-800 max-h-[calc(100vh-80px)] overflow-y-auto">
+      <nav class="flex flex-col space-y-2.5">
+        <a href="#overview" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">走势总览</a>
+        <a href="#phases" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">阶段复盘</a>
+        <a href="#drivers" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">涨跌根因</a>
+        <a href="#technicals" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">量价结构</a>
+        <a href="#strategy" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">操作指引</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="pt-20 sm:pt-24 pb-16 max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+
+<!-- ================= HERO ================= -->
+<section id="overview" data-aos="fade-up">
+  <div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="text-xs font-semibold tracking-wider uppercase text-primary-600 dark:text-primary-400">量价归因 · 买方视角</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 font-mono">HKD · 港股主板</span>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 font-mono border border-transparent dark:border-gray-700">2026-11-25 → 2026-12-24</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white">MINIMAX-W（00100.HK）</h2>
+      </div>
+      <div class="flex flex-col sm:items-end gap-1">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> 强势上攻 → 高位震荡
+        </span>
+        <span class="text-[11px] text-gray-400 dark:text-gray-500">M4发布引爆V型反转，区间涨幅超190%</span>
+      </div>
+    </div>
+
+    <p class="mt-4 text-sm leading-relaxed text-gray-600 dark:text-gray-300 max-w-4xl">
+      11月25日触及上市以来低点<strong class="text-gray-900 dark:text-white">86.80港元</strong>后，12月3日M4旗舰模型发布点燃资金，股价从约111港元附近启动极端放量上涨，12月24日（平安夜半日市）收于<strong class="text-primary-600 dark:text-primary-400">258.80港元</strong>（+7.39%），区间最高263.80港元。近1月涨幅约<strong>+196%</strong>（以11月25日收盘87.40为基准），大幅跑赢恒生指数（同期约+3.3%），Alpha显著。近期呈现高位剧烈波动，12月15日单日大跌近12%、22日回落8.5%后快速收复，显示筹码交换激烈，短线进入高位分歧与获利盘消化阶段。
+    </p>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+      <div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700/80">
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">最新收盘价</p>
+        <p class="text-xl sm:text-2xl font-black price-tag text-gray-900 dark:text-white">258.80 <span class="text-xs font-normal text-gray-400">港元</span></p>
+        <p class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 font-mono">2026-12-24 · +7.39%</p>
+      </div>
+      <div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700/80">
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">近1月区间涨跌幅</p>
+        <p class="text-xl sm:text-2xl font-black price-tag text-emerald-600 dark:text-emerald-400">≈ +196%</p>
+        <p class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1">跑赢恒指 ≈ +193 pct</p>
+      </div>
+      <div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700/80">
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">区间最高 / 最低</p>
+        <p class="text-lg sm:text-2xl font-black price-tag text-gray-900 dark:text-white">263.80 <span class="text-sm font-normal text-gray-400">/</span> 86.80</p>
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">振幅约204%（177港元）</p>
+      </div>
+      <div class="card-interactive bg-gray-50 dark:bg-gray-800/70 rounded-xl p-4 border border-gray-200 dark:border-gray-700/80">
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">当前技术定位</p>
+        <p class="text-base sm:text-lg font-black text-amber-600 dark:text-amber-400">高位强势震荡</p>
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">站上所有短期均线，波动剧烈</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 1. 量价全景与阶段拆解 ================= -->
+<section id="phases" data-aos="fade-up">
+  <div class="flex items-center gap-2.5 mb-5">
+    <span class="w-9 h-9 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+      <i data-lucide="layers" class="w-4 h-4 text-primary-600 dark:text-primary-300"></i>
+    </span>
+    <h2 class="text-lg sm:text-xl font-bold">一、近一月量价全景与阶段拆解</h2>
+  </div>
+
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-4 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800 mb-5">
+    <h3 class="text-sm font-bold mb-3 flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4 text-primary-500"></i>标的 vs 基准指数（2026-11-25 → 2026-12-24）</h3>
+    <div class="overflow-x-auto">
+      <table class="text-xs sm:text-sm">
+        <thead>
+          <tr class="text-gray-500 dark:text-gray-400 text-xs bg-gray-50 dark:bg-gray-800/70">
+            <th>标的 / 指数</th><th>区间涨跌幅</th><th>最高日 / 价格</th><th>最低日 / 价格</th><th>量能特征</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-700 dark:text-gray-300">
+          <tr>
+            <td class="font-semibold text-primary-700 dark:text-primary-300 whitespace-nowrap">MINIMAX-W 00100</td>
+            <td class="font-bold text-emerald-600 dark:text-emerald-400 price-tag whitespace-nowrap">≈ +196%</td>
+            <td class="whitespace-nowrap font-mono">12-24 / 263.80</td>
+            <td class="whitespace-nowrap font-mono">11-25 / 86.80</td>
+            <td class="min-w-[200px]">极端放量上涨，12-4单日成交84M股、12-11 55M股；高位日均换手仍维持高位</td>
+          </tr>
+          <tr>
+            <td class="font-semibold whitespace-nowrap">恒生指数</td>
+            <td class="font-bold text-emerald-600 dark:text-emerald-400 price-tag whitespace-nowrap">≈ +3.3%</td>
+            <td class="whitespace-nowrap font-mono">12-23 / 22,858</td>
+            <td class="whitespace-nowrap font-mono">12-16 / 21,714</td>
+            <td class="min-w-[200px]">整体温和反弹，资金向AI概念集中，个股Alpha主导</td>
+          </tr>
+          <tr>
+            <td class="font-semibold whitespace-nowrap">恒生科技指数</td>
+            <td class="font-bold text-gray-600 dark:text-gray-300 whitespace-nowrap">区间波动较大</td>
+            <td class="whitespace-nowrap">—</td><td class="whitespace-nowrap">—</td>
+            <td class="min-w-[200px]">AI软件/模型股显著跑赢硬件与传统科技，MINIMAX领涨</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-[11px] text-gray-400 dark:text-gray-500 mt-3 leading-relaxed">
+      数据来源：Investing.com历史行情、ET Net、AAStocks、Longbridge。区间涨跌幅以11-25收盘87.40→12-24收盘258.80计算约+196%；恒指1个月约+3.3%（收于22,697.41）。Alpha为算术差估算。
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-rose-400">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300">波段1 · 探底寻底</span>
+        <span class="text-xs font-mono text-gray-400">11-25 → 12-02</span>
+      </div>
+      <p class="text-2xl font-black price-tag text-rose-500 dark:text-rose-400 mb-2">低点86.80</p>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+        11-25创上市以来新低86.80港元，收87.40；随后反弹至110-114区间震荡。成交量相对温和（日均约16-22M），属于<strong>缩量探底后技术性修复</strong>，市场等待催化剂。
+      </p>
+    </div>
+    <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">波段2 · M4引爆主升</span>
+        <span class="text-xs font-mono text-gray-400">12-03 → 12-11</span>
+      </div>
+      <p class="text-2xl font-black price-tag text-emerald-600 dark:text-emerald-400 mb-2">+100%+</p>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+        12-03 M4发布，收132.60（+19.14%）；12-04再涨17.19%至155.40（成交84.3M股）；12-11再涨22.1%至227.60。极端放量、连续大阳，机构与南向资金集中涌入。
+      </p>
+    </div>
+    <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-primary-500">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">波段3 · 高位剧烈换手</span>
+        <span class="text-xs font-mono text-gray-400">12-12 → 12-24</span>
+      </div>
+      <p class="text-2xl font-black price-tag text-emerald-600 dark:text-emerald-400 mb-2">+14%+</p>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+        12-15大跌近12%至193、12-22回落8.5%至226.60后快速修复；12-21涨13.16%、23涨6.35%、24涨7.39%至258.80。Highspeed、美API、EDA合作持续催化，但波动显著放大。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. 涨跌深层根因 ================= -->
+<section id="drivers" data-aos="fade-up">
+  <div class="flex items-center gap-2.5 mb-5">
+    <span class="w-9 h-9 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center">
+      <i data-lucide="git-branch" class="w-4 h-4 text-accent-600 dark:text-accent-300"></i>
+    </span>
+    <h2 class="text-lg sm:text-xl font-bold">二、上涨与下跌的深层根因剖析</h2>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-5">
+    <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800">
+      <h3 class="text-sm font-bold mb-4 flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
+        <i data-lucide="arrow-up-circle" class="w-4 h-4"></i> 多头根因（上涨驱动）
+      </h3>
+      <div class="space-y-4 text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+        <div class="pl-3.5 border-l-2 border-emerald-500">
+          <p class="font-semibold text-gray-900 dark:text-white mb-1">① M4旗舰模型发布（12-03）+ 架构突破验证</p>
+          <p class="leading-relaxed">总参数2.74T、激活66B的原生多模态MoE，MSA2稀疏注意力+MFlashKV SSD卸载，在昇腾950DT上实现高吞吐。Benchmark领先国内开源，直接扭转“已出局”预期，当日+19%、次日+17%。<span class="ref-tag">[公司公告/研报]</span></p>
+        </div>
+        <div class="pl-3.5 border-l-2 border-emerald-500">
+          <p class="font-semibold text-gray-900 dark:text-white mb-1">② 产品矩阵持续落地（Highspeed、美API、EDA）</p>
+          <p class="leading-relaxed">12-14推出M4 Highspeed（速度2-3倍、价格翻倍）；12-17美国推理接口上线（定价高约50%）；12-22与4家国内EDA厂商战略合作并用M4完成55nm加速器设计。持续催化资金接力。<span class="ref-tag">[Longbridge/新闻]</span></p>
+        </div>
+        <div class="pl-3.5 border-l-2 border-emerald-500">
+          <p class="font-semibold text-gray-900 dark:text-white mb-1">③ 机构重新定价 + 南向/主力资金回流</p>
+          <p class="leading-relaxed">巴克莱等外资指出M4远超预期、受出口管制影响极小，成本优势突出；多机构维持买入/上调目标价。12月中下旬南向净买入活跃，12-24单日涨7.39%伴随成交17.37M股。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800">
+      <h3 class="text-sm font-bold mb-4 flex items-center gap-2 text-rose-600 dark:text-rose-400">
+        <i data-lucide="arrow-down-circle" class="w-4 h-4"></i> 空头 / 压制根因（回调与阻力）
+      </h3>
+      <div class="space-y-4 text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+        <div class="pl-3.5 border-l-2 border-rose-500">
+          <p class="font-semibold text-gray-900 dark:text-white mb-1">① 短期涨幅过大引发获利盘集中兑现</p>
+          <p class="leading-relaxed">从低点86.80至高点263.80，涨幅超200%，12-15单日跌近12%（收193）、12-22跌8.48%（收226.60），属于典型的高位获利回吐与情绪过热后的技术性调整。</p>
+        </div>
+        <div class="pl-3.5 border-l-2 border-rose-500">
+          <p class="font-semibold text-gray-900 dark:text-white mb-1">② 高估值与盈利尚未兑现的担忧</p>
+          <p class="leading-relaxed">公司仍处亏损状态（TTM亏损），市值快速扩张后市场对Token上量节奏、毛利率与竞争格局（Kimi、DeepSeek等）仍有疑虑，限制纯估值扩张空间。</p>
+        </div>
+        <div class="pl-3.5 border-l-2 border-rose-500">
+          <p class="font-semibold text-gray-900 dark:text-white mb-1">③ 高位量价背离与波动率放大</p>
+          <p class="leading-relaxed">12-24虽创新高但成交量较12-21/23峰值回落；日内振幅常超10%，短线筹码交换激烈，追高盈亏比下降，容易出现“放量滞涨→缩量回调”循环。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800 mt-5">
+    <h3 class="text-sm font-bold mb-4 flex items-center gap-2"><i data-lucide="pie-chart" class="w-4 h-4 text-accent-500"></i>归因权重矩阵（近一月走势解释力，合计100%）</h3>
+    <div class="space-y-4">
+      <div>
+        <div class="flex justify-between text-xs mb-1.5"><span class="font-semibold text-gray-800 dark:text-gray-200">个股基本面与公司事件</span><span class="font-bold font-mono text-primary-600 dark:text-primary-400">55%</span></div>
+        <div class="driver-bar"><div class="driver-fill" style="width:55%"></div></div>
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">M4发布、Highspeed、美API、EDA合作是本轮极端上涨的核心催化剂，直接改变市场对公司技术地位的认知。</p>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs mb-1.5"><span class="font-semibold text-gray-800 dark:text-gray-200">行业景气与板块 / 政策轮动</span><span class="font-bold font-mono text-primary-600 dark:text-primary-400">30%</span></div>
+        <div class="driver-bar"><div class="driver-fill" style="width:30%"></div></div>
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">国产大模型+国产算力适配叙事升温，AI软件/Agent赛道资金集中，MINIMAX作为港股稀缺标的享受溢价。</p>
+      </div>
+      <div>
+        <div class="flex justify-between text-xs mb-1.5"><span class="font-semibold text-gray-800 dark:text-gray-200">宏观利率、汇率与大盘Beta</span><span class="font-bold font-mono text-primary-600 dark:text-primary-400">15%</span></div>
+        <div class="driver-bar"><div class="driver-fill" style="width:15%"></div></div>
+        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">恒指同期仅温和上涨约3%，大盘Beta贡献有限，个股Alpha完全主导行情。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. 资金行为与技术面 ================= -->
+<section id="technicals" data-aos="fade-up">
+  <div class="flex items-center gap-2.5 mb-5">
+    <span class="w-9 h-9 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+      <i data-lucide="activity" class="w-4 h-4 text-primary-600 dark:text-primary-300"></i>
+    </span>
+    <h2 class="text-lg sm:text-xl font-bold">三、资金行为与技术面关键位诊断</h2>
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-5 text-xs">
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-3 border border-gray-200 dark:border-gray-800">
+      <span class="text-gray-400 block">10日SMA</span>
+      <span class="font-bold font-mono text-sm text-gray-900 dark:text-white">≈ 218–225</span>
+    </div>
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-3 border border-gray-200 dark:border-gray-800">
+      <span class="text-gray-400 block">20日SMA</span>
+      <span class="font-bold font-mono text-sm text-gray-900 dark:text-white">≈ 176–185</span>
+    </div>
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-3 border border-gray-200 dark:border-gray-800">
+      <span class="text-gray-400 block">50日SMA</span>
+      <span class="font-bold font-mono text-sm text-emerald-600 dark:text-emerald-400">≈ 163–164</span>
+    </div>
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-3 border border-gray-200 dark:border-gray-800">
+      <span class="text-gray-400 block">RSI(14)</span>
+      <span class="font-bold font-mono text-sm text-primary-600 dark:text-primary-400">≈ 68–72 偏强</span>
+    </div>
+    <div class="col-span-2 sm:col-span-1 bg-white dark:bg-[#161f2c] rounded-xl p-3 border border-gray-200 dark:border-gray-800">
+      <span class="text-gray-400 block">近期日均量</span>
+      <span class="font-bold font-mono text-sm text-gray-700 dark:text-gray-300">20–40M股</span>
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-4 mb-5">
+    <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800">
+      <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">量价配合与资金结构</h3>
+      <p class="text-sm font-semibold text-gray-900 dark:text-white mb-2">主升浪极端放量 → 高位剧烈换手，仍处多头结构</p>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+        12-3至12-11连续大阳伴随巨量（单日最高84M股），属于典型机构与南向资金集中建仓；12月中下旬虽出现单日大跌，但快速收复并创新高，显示<strong>换手接力</strong>特征强于派发。12-24成交17.37M股（相对峰值缩量），需观察后续能否维持20M以上支撑趋势。
+      </p>
+      <div class="text-xs bg-gray-50 dark:bg-gray-800/70 rounded-lg p-3 border border-gray-100 dark:border-gray-700/70">
+        <strong>趋势结论：</strong>价格已全面站上10/20/50日均线，中期多头排列确立；但短期乖离较大、波动率极高，短线需防范技术性回踩确认。
+      </div>
+    </div>
+
+    <div class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800">
+      <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center justify-between">
+        <span>价格水位空间标尺（一眼看清盈亏比）</span>
+        <span class="font-mono text-primary-600 dark:text-primary-400">现价 258.80</span>
+      </h3>
+      <div class="space-y-2 text-xs font-mono">
+        <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/50">
+          <span class="text-rose-700 dark:text-rose-300 font-bold">▲ 强阻力区 280–300</span>
+          <span class="text-rose-600 dark:text-rose-400">+8% ~ +16%（心理关口）</span>
+        </div>
+        <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-primary-100/80 dark:bg-primary-900/50 border-2 border-primary-500">
+          <span class="text-primary-800 dark:text-primary-200 font-black">● 现价 258.80（高位震荡中）</span>
+          <span class="text-primary-700 dark:text-primary-300 font-sans font-semibold">追高谨慎</span>
+        </div>
+        <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50">
+          <span class="text-emerald-700 dark:text-emerald-300 font-bold">▼ 低吸 / 一撑 220–235</span>
+          <span class="text-emerald-600 dark:text-emerald-400">−15% ~ −9%（10日均线带）</span>
+        </div>
+        <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+          <span class="text-gray-700 dark:text-gray-300 font-bold">⛨ 强撑底线 185–200</span>
+          <span class="text-gray-500 dark:text-gray-400">−28% ~ −23%（20日均线附近）</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-4 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800">
+    <h3 class="text-sm font-bold mb-3 flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-primary-500"></i>关键价格锚点明细表（截至 2026-12-24 收盘）</h3>
+    <div class="overflow-x-auto">
+      <table class="text-xs sm:text-sm">
+        <thead>
+          <tr class="text-gray-500 dark:text-gray-400 text-xs bg-gray-50 dark:bg-gray-800/70">
+            <th>层级</th><th>价格（港元）</th><th>技术与筹码依据</th><th>距现价</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-700 dark:text-gray-300">
+          <tr>
+            <td class="font-semibold text-rose-600 dark:text-rose-400 whitespace-nowrap">强阻力位</td>
+            <td class="price-tag font-bold whitespace-nowrap">280 – 300</td>
+            <td class="min-w-[220px]">心理整数关口 + 前期极端情绪高点延伸；突破需巨量确认</td>
+            <td class="text-rose-500 whitespace-nowrap font-mono">+8% ~ +16%</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-amber-600 dark:text-amber-400 whitespace-nowrap">第一压力位</td>
+            <td class="price-tag font-bold whitespace-nowrap">263 – 270</td>
+            <td class="min-w-[220px]">12-24日内高点263.80附近密集成交区</td>
+            <td class="text-amber-500 whitespace-nowrap font-mono">+1.6% ~ +4.3%</td>
+          </tr>
+          <tr class="bg-primary-50/70 dark:bg-primary-950/50">
+            <td class="font-bold text-primary-700 dark:text-primary-300 whitespace-nowrap">当前最新价</td>
+            <td class="price-tag font-black text-primary-700 dark:text-primary-300 whitespace-nowrap">258.80</td>
+            <td>2026-12-24 收盘价（+7.39%，半日市）</td>
+            <td class="font-mono">—</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">第一支撑位</td>
+            <td class="price-tag font-bold whitespace-nowrap">220 – 235</td>
+            <td class="min-w-[220px]">10日SMA动态区 + 12-23低点211.20上方；回踩缩量企稳为较优买点</td>
+            <td class="text-emerald-500 whitespace-nowrap font-mono">−15% ~ −9%</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">强支撑 / 防守底线</td>
+            <td class="price-tag font-bold whitespace-nowrap">185 – 200</td>
+            <td class="min-w-[220px]">20日SMA + 12-15低点附近平台；跌破则主升浪结构受损</td>
+            <td class="text-emerald-600 whitespace-nowrap font-mono">−28% ~ −23%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. 情景推演与操作指引 ================= -->
+<section id="strategy" x-data="{ role: 'all' }" data-aos="fade-up">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center">
+        <i data-lucide="target" class="w-4 h-4 text-accent-600 dark:text-accent-300"></i>
+      </span>
+      <h2 class="text-lg sm:text-xl font-bold">四、未来情景推演与实战操作指引</h2>
+    </div>
+    <div class="flex gap-1.5 text-xs">
+      <button @click="role = 'all'" :class="role === 'all' ? 'bg-primary-500 text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700'" class="px-3 py-1.5 rounded-full font-semibold transition-colors">全部指引</button>
+      <button @click="role = 'hold'" :class="role === 'hold' ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700'" class="px-3 py-1.5 rounded-full font-semibold transition-colors">我是持仓者</button>
+      <button @click="role = 'wait'" :class="role === 'wait' ? 'bg-primary-500 text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700'" class="px-3 py-1.5 rounded-full font-semibold transition-colors">我是观望者</button>
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-[#161f2c] rounded-xl p-4 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800 mb-5">
+    <h3 class="text-sm font-bold mb-3 flex items-center gap-2"><i data-lucide="git-merge" class="w-4 h-4 text-accent-500"></i>三情景推演矩阵（未来2–4周）</h3>
+    <div class="overflow-x-auto">
+      <table class="text-xs sm:text-sm">
+        <thead>
+          <tr class="text-gray-500 dark:text-gray-400 text-xs bg-gray-50 dark:bg-gray-800/70">
+            <th>情景</th><th>触发条件（价格 + 量能）</th><th>概率</th><th>目标区间</th><th>对应仓位动作</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-700 dark:text-gray-300">
+          <tr>
+            <td class="font-bold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">乐观突破</td>
+            <td class="min-w-[180px]">收盘站稳<strong>270港元</strong>以上，且成交量回升至<strong>30M股以上</strong></td>
+            <td class="font-mono font-bold whitespace-nowrap">30%</td>
+            <td class="whitespace-nowrap font-mono">300–350港元</td>
+            <td class="min-w-[200px]">持有者持股待涨；观望者放量突破后右侧轻仓跟进，止损245港元</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">中性震荡（基准）</td>
+            <td class="min-w-[180px]">在<strong>220–270港元</strong>箱体运行，量能15–35M股，不放量破220</td>
+            <td class="font-mono font-bold whitespace-nowrap">45%</td>
+            <td class="whitespace-nowrap font-mono">220–270港元</td>
+            <td class="min-w-[200px]">持有者留底仓，260–270上沿可小幅兑现；观望者等回踩225–235缩量企稳再介入</td>
+          </tr>
+          <tr>
+            <td class="font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap">悲观破位</td>
+            <td class="min-w-[180px]">放量（&gt;40M股）跌破<strong>220港元</strong>，或收盘跌破<strong>200港元</strong></td>
+            <td class="font-mono font-bold whitespace-nowrap">25%</td>
+            <td class="whitespace-nowrap font-mono">160–185港元</td>
+            <td class="min-w-[200px]">短线仓果断离场；中线仓在200观察止跌信号，破位即执行纪律止损</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-4 mb-5">
+    <div x-show="role === 'all' || role === 'hold'" :class="role === 'hold' ? 'md:col-span-2' : ''" class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 shadow-sm border border-emerald-200/80 dark:border-emerald-900/60">
+      <h3 class="text-sm font-bold mb-3 flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
+        <i data-lucide="briefcase" class="w-4 h-4"></i>已持仓投资者操作指南
+      </h3>
+      <ul class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 space-y-2.5 leading-relaxed">
+        <li><strong class="text-emerald-600 dark:text-emerald-400">动态止盈保护：</strong>以<strong>220–225港元</strong>（10日均线带）为止盈观察线；收盘有效跌破则减掉加仓部分的一半以上。</li>
+        <li><strong class="text-emerald-600 dark:text-emerald-400">继续持有条件：</strong>价格守在220–270区间、未连续3日缩量至15M股以下，可留底仓博弈国产大模型中期逻辑。</li>
+        <li><strong class="text-amber-600 dark:text-amber-400">高位减仓参考：</strong>265–280区域若放量（&gt;35M股）滞涨收阴，主动减仓20%–30%锁定利润。</li>
+        <li><strong class="text-rose-600 dark:text-rose-400">硬性破位纪律：</strong>收盘跌破<strong>200港元</strong>，无条件将仓位降至3成以下；进一步跌破185则中期趋势转弱。</li>
+      </ul>
+    </div>
+
+    <div x-show="role === 'all' || role === 'wait'" :class="role === 'wait' ? 'md:col-span-2' : ''" class="card-interactive bg-white dark:bg-[#161f2c] rounded-xl p-5 sm:p-6 shadow-sm border border-primary-200/80 dark:border-primary-900/60">
+      <h3 class="text-sm font-bold mb-3 flex items-center gap-2 text-primary-700 dark:text-primary-300">
+        <i data-lucide="eye" class="w-4 h-4"></i>未持仓 / 观望者操作指南
+      </h3>
+      <ul class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 space-y-2.5 leading-relaxed">
+        <li><strong class="text-primary-600 dark:text-primary-400">左侧低吸观察区：</strong><strong>225 – 235港元</strong>，且前提是回踩时<strong>缩量至20M股以下</strong>、不破220（10日均线与前期平台重合带，盈亏比最佳）。</li>
+        <li><strong class="text-primary-600 dark:text-primary-400">右侧突破确认点：</strong>收盘站稳<strong>270港元</strong> + 成交量重回<strong>30M股以上</strong>，可轻仓（≤15%）跟进，止损设245港元。</li>
+        <li><strong class="text-rose-600 dark:text-rose-400">严禁盲目追高区：</strong><strong>255 – 270港元</strong>。已处近期高点压力区且波动剧烈，现价直接重仓追涨的短线赔率较差。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/70 rounded-xl p-5 sm:p-6">
+    <h3 class="text-sm font-bold mb-2.5 flex items-center gap-2 text-rose-700 dark:text-rose-300">
+      <i data-lucide="shield-alert" class="w-4 h-4"></i>核心证伪与风控红线
+    </h3>
+    <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm text-rose-900 dark:text-rose-200 leading-relaxed">
+      <div>
+        <p class="font-bold mb-1">1. 价格证伪线</p>
+        <p>收盘跌破<strong>200港元</strong> → 12月主升浪结构受损，看多逻辑证伪，果断止损降仓；若进一步跌破<strong>185港元</strong>（20日均线附近），中期趋势重回弱势。</p>
+      </div>
+      <div>
+        <p class="font-bold mb-1">2. 基本面 / 量价证伪信号</p>
+        <p>① 后续模型更新或调用量数据显著不及预期；② 连续3日主力净流出且滞涨；③ 竞品（Kimi/DeepSeek等）推出碾压级版本导致叙事切换。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0b0f15]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-xs text-gray-500 dark:text-gray-400 leading-relaxed space-y-2">
+    <p><strong class="text-gray-700 dark:text-gray-300">数据来源：</strong>Investing.com历史行情、ET Net、AAStocks、Longbridge、公司公告及公开新闻。价格单位为港元（HKD），数据截至2026-12-24收盘（平安夜半日市）。</p>
+    <p><strong class="text-gray-700 dark:text-gray-300">分析基准：</strong>2026-11-25至2026-12-24（约20个交易日）。区间涨跌幅按收盘价87.40 → 258.80计算约+196%，Alpha相对恒生指数估算。</p>
+    <p><strong class="text-gray-700 dark:text-gray-300">免责声明：</strong>本报告为基于公开数据的量价归因与情景推演，仅供研究参考，不构成任何投资建议。市场有风险，决策需谨慎。股价波动剧烈，请严格控制仓位与止损。</p>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('progressBar').style.width = (height > 0 ? (winScroll / height) * 100 : 0) + '%';
+});
+document.addEventListener('DOMContentLoaded', () => {
+  syncThemeIcons();
+  if (window.lucide) lucide.createIcons();
+  if (window.AOS) AOS.init({ duration: 450, once: true, offset: 30 });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
