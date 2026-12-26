@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智谱（02513）最新动态全景追踪 · 截至 2026-12-27</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: 'hsl(20, 90%, 95%)', 100: 'hsl(20, 90%, 85%)', 200: 'hsl(20, 90%, 75%)',
+          300: 'hsl(20, 90%, 65%)', 400: 'hsl(20, 90%, 55%)', 500: 'hsl(20, 90%, 50%)',
+          600: 'hsl(20, 90%, 45%)', 700: 'hsl(20, 90%, 35%)', 800: 'hsl(20, 90%, 25%)', 900: 'hsl(20, 90%, 15%)', 950: 'hsl(20, 90%, 10%)'
+        },
+        accent: {
+          50: 'hsl(30, 85%, 95%)', 100: 'hsl(30, 85%, 85%)', 200: 'hsl(30, 85%, 75%)',
+          300: 'hsl(30, 85%, 65%)', 400: 'hsl(30, 85%, 60%)', 500: 'hsl(30, 85%, 55%)',
+          600: 'hsl(30, 85%, 50%)', 700: 'hsl(30, 85%, 40%)', 800: 'hsl(30, 85%, 30%)', 900: 'hsl(30, 85%, 20%)', 950: 'hsl(30, 85%, 10%)'
+        }
+      }
+    }
+  }
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>
+html { scroll-behavior: smooth; }
+section[id], article[id], div[id^="card-"] { scroll-margin-top: 84px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive { transition: all 0.2s ease-out; }
+.btn-interactive:hover { transform: scale(1.05); }
+.btn-interactive:active { transform: scale(0.95); }
+.card-interactive { transition: all 0.28s ease-out; }
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.14);
+}
+.dark .card-interactive:hover {
+  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.48);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.75rem 0.85rem; border-bottom: 1px solid hsl(0, 0%, 90%); }
+.dark th, .dark td { border-bottom-color: rgba(255, 255, 255, 0.08); }
+.impact-bar { height: 8px; border-radius: 999px; background: hsl(0, 0%, 90%); overflow: hidden; }
+.dark .impact-bar { background: rgba(255, 255, 255, 0.12); }
+.impact-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, hsl(20, 90%, 55%), hsl(30, 85%, 55%));
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#mobileMenu { display: none; }
+@media (min-width: 768px) { #mobileMenu { display: none !important; } }
+@media (max-width: 767px) { #mobileMenu.mobile-menu-open { display: block !important; } }
+</style>
+<script>
+(function initTheme() {
+  const inIframe = window.self !== window.top;
+  if (inIframe || window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.classList.add('dark');
+  }
+})();
+
+function syncThemeIcons() {
+  const isDark = document.documentElement.classList.contains('dark');
+  const sun = document.getElementById('sunIcon');
+  const moon = document.getElementById('moonIcon');
+  if (sun) sun.style.display = isDark ? 'block' : 'none';
+  if (moon) moon.style.display = isDark ? 'none' : 'block';
+}
+
+function toggleDarkMode() {
+  document.documentElement.classList.toggle('dark');
+  syncThemeIcons();
+}
+
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  if (menu) menu.classList.toggle('mobile-menu-open');
+}
+</script>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+<body class="bg-gray-50 dark:bg-[#0f1419] text-gray-900 dark:text-gray-100 min-h-screen transition-colors duration-200">
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+
+<header class="fixed top-0 left-0 right-0 z-50 overflow-visible backdrop-blur-md bg-white/90 dark:bg-[#111827]/90 border-b border-primary-500/20 dark:border-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-primary-500 shrink-0"></span>
+        <h1 class="text-sm sm:text-lg font-bold text-primary-700 dark:text-primary-300 truncate">智谱（02513.HK）· 最新动态</h1>
+      </div>
+      <nav class="hidden md:flex items-center space-x-6">
+        <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+        <a href="#company" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">公司Top3</a>
+        <a href="#industry" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">行业Top3</a>
+        <a href="#macro" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">宏观政策Top3</a>
+        <a href="#matrix" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">催化矩阵</a>
+      </nav>
+      <div class="flex items-center space-x-2">
+        <button onclick="toggleMobileMenu()" class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="菜单">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+        <button onclick="toggleDarkMode()" class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-gray-800 text-primary-600 dark:text-primary-300 border border-transparent dark:border-gray-700" aria-label="切换暗色模式">
+          <i data-lucide="sun" id="sunIcon" class="w-4 h-4" style="display:none"></i>
+          <i data-lucide="moon" id="moonIcon" class="w-4 h-4" style="display:block"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="mt-3 pt-3 border-t border-gray-200 dark:border-gray-800 max-h-[calc(100vh-80px)] overflow-y-auto">
+      <nav class="flex flex-col space-y-2.5">
+        <a href="#overview" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">总览</a>
+        <a href="#company" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">公司Top3</a>
+        <a href="#industry" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">行业Top3</a>
+        <a href="#macro" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">宏观政策Top3</a>
+        <a href="#matrix" onclick="toggleMobileMenu()" class="text-sm font-medium text-gray-700 dark:text-gray-200 py-1">催化矩阵</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="pt-20 sm:pt-24 pb-16">
+
+<section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-10 shadow-sm border border-primary-100 dark:border-gray-800">
+    <div class="flex flex-wrap items-center gap-2.5 mb-4">
+      <span class="px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-xs font-semibold font-mono">02513.HK</span>
+      <span class="px-3 py-1 rounded-full bg-accent-100 dark:bg-accent-900/40 text-accent-700 dark:text-accent-300 text-xs font-semibold">人工智能 · 大模型</span>
+      <span class="px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-semibold flex items-center gap-1 border border-transparent dark:border-gray-700">
+        <i data-lucide="calendar" class="w-3 h-3"></i> 近30日 · 截至 2026-12-27
+      </span>
+    </div>
+
+    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">北京智谱华章科技股份有限公司（Zhipu AI）</h2>
+    <p class="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-6 max-w-4xl">
+      近30日消息面呈<strong class="text-primary-600 dark:text-primary-400">“技术迭代强劲与估值重构博弈”</strong>的显著特征。GLM-5.4模型如期开源与API上线验证了其全球第一梯队的技术实力，开放平台营收占比持续高企；但受解禁压力与流动性折价担忧影响，12月初股价出现剧烈回调。管理层随后推出的股权激励计划有效对冲了短期悲观情绪，中长期商业化落地与合规壁垒正在加速构筑。
+    </p>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">2026 H1 营收（基准）</div>
+        <div class="text-lg sm:text-xl font-bold font-mono text-gray-900 dark:text-white">9.54亿元 <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">+399.7%</span></div>
+      </div>
+      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">开放平台收入占比</div>
+        <div class="text-lg sm:text-xl font-bold font-mono text-primary-600 dark:text-primary-400">86.5% <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">核心引擎</span></div>
+      </div>
+      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">累计企业与开发者</div>
+        <div class="text-lg sm:text-xl font-bold font-mono text-amber-600 dark:text-amber-400">超580万 <span class="text-xs font-normal text-gray-500 dark:text-gray-400">生态壁垒</span></div>
+      </div>
+      <div class="rounded-xl p-3.5 bg-primary-50/70 dark:bg-gray-800/80 border border-primary-100 dark:border-gray-700/80">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1">最新市值规模</div>
+        <div class="text-lg sm:text-xl font-bold font-mono text-cyan-600 dark:text-cyan-400">~2,296亿港元 <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">大模型第一股</span></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-gray-50 dark:bg-gray-800/70 rounded-xl p-5 border border-gray-200 dark:border-gray-700 card-interactive">
+        <div class="flex items-center gap-2 mb-2.5">
+          <i data-lucide="gauge" class="w-4 h-4 text-primary-500"></i>
+          <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">消息面总体基调</span>
+        </div>
+        <p class="text-xl font-bold text-primary-600 dark:text-primary-300">中性偏多</p>
+        <p class="text-xs text-gray-600 dark:text-gray-400 mt-1.5 leading-relaxed">技术迭代与股权激励提供强支撑，但短期解禁压力与估值折价约束上行空间</p>
+      </div>
+      <div class="bg-emerald-50/70 dark:bg-emerald-950/30 rounded-xl p-5 border border-emerald-200 dark:border-emerald-800/60 card-interactive">
+        <div class="flex items-center gap-2 mb-2.5">
+          <i data-lucide="zap" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+          <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide">本月最强单一催化剂</span>
+        </div>
+        <p class="text-sm font-bold text-emerald-800 dark:text-emerald-200 leading-snug">2026-12-23 GLM-5.4 权重开放及 API 上线，持续巩固全球代码与推理能力第一梯队地位</p>
+        <p class="text-xs text-emerald-700/70 dark:text-emerald-400/80 mt-2">2026-12-23 智谱官方 / 开放平台</p>
+      </div>
+      <div class="bg-rose-50/70 dark:bg-rose-950/30 rounded-xl p-5 border border-rose-200 dark:border-rose-800/60 card-interactive">
+        <div class="flex items-center gap-2 mb-2.5">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-500"></i>
+          <span class="text-xs font-semibold text-rose-700 dark:text-rose-300 uppercase tracking-wide">本月最需警惕信号</span>
+        </div>
+        <p class="text-sm font-bold text-rose-800 dark:text-rose-200 leading-snug">12月初股价两日暴跌超24%，反映市场对“稀缺性溢价收窄”与“解禁流动性折价”的剧烈重定价</p>
+        <p class="text-xs text-rose-700/70 dark:text-rose-400/80 mt-2">2026-12-02 市场交易数据 / 财新</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="company" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+      <i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i>
+    </div>
+    <h2 class="text-xl sm:text-2xl font-bold">一、公司最近一个月 Top 3 核心动态</h2>
+  </div>
+
+  <article id="card-company-1" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500 card-interactive" data-aos="fade-up">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 1</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-12-18</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">温和利好</span>
+      </div>
+      <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 8.5 / 10</span>
+    </div>
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">根据2026年度股份激励计划授予合共约84.1万股H股奖励</h3>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4 text-xs">
+      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+        <span class="text-gray-500 dark:text-gray-400 block">授予数量</span>
+        <span class="font-bold font-mono text-sm text-emerald-600 dark:text-emerald-400">84.1 万股 H股</span>
+      </div>
+      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+        <span class="text-gray-500 dark:text-gray-400 block">激励对象</span>
+        <span class="font-bold font-mono text-sm text-gray-900 dark:text-white">核心技术与业务骨干</span>
+      </div>
+      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+        <span class="text-gray-500 dark:text-gray-400 block">生效条件</span>
+        <span class="font-bold font-mono text-sm text-primary-600 dark:text-primary-400">待激励对象接纳后作实</span>
+      </div>
+      <div class="bg-gray-50 dark:bg-gray-800/80 rounded-lg px-3 py-2 border border-gray-100 dark:border-gray-700/70">
+        <span class="text-gray-500 dark:text-gray-400 block">信源</span>
+        <span class="font-bold font-mono text-sm text-gray-700 dark:text-gray-300">智谱官方公告 / 智通财经</span>
+      </div>
+    </div>
+
+    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+      智谱(02513)于2026年12月18日公布，公司根据2026年度股份激励计划授予涉及合共约84.1万股H股的奖励，惟须待激励对象接纳后方可作实。[[41]] 此举发生在12月初股价剧烈回调之后，具有明确的“稳军心”信号意义。
+    </p>
+
+    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-700/60">
+      <div class="flex items-start gap-2.5">
+        <i data-lucide="trending-up" class="w-4 h-4 text-primary-500 mt-0.5 shrink-0"></i>
+        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+          <strong>影响深度：</strong>在AI大模型“百模大战”进入深水区、人才争夺白热化的背景下，股权激励直接绑定核心研发与商业化团队，保障GLM系列模型迭代与API调用量增长的连续性。虽短期带来极轻微的股本摊薄预期，但中长期对维持技术壁垒的正面效用远大于负面。
+        </p>
+      </div>
+    </div>
+    <div class="impact-bar"><div class="impact-fill" style="width: 85%;"></div></div>
+  </article>
+
+  <article id="card-company-2" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-rose-500 card-interactive" data-aos="fade-up" data-aos-delay="80">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 2</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-12-02</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-bold">短期承压（估值重构）</span>
+      </div>
+      <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 8.0 / 10</span>
+    </div>
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">股价两日暴跌超24%，市场重定价“稀缺性溢价收窄”与解禁压力</h3>
+    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+      2026年12月2日，智谱盘中最低触及432.2港元，两个交易日内从569.5港元的高点大幅下挫约24%。[[66]] 市场担忧前期因“大模型第一股”标签获得的高估值溢价正在收窄，叠加解禁期临近带来的流动性折价压力，导致主力资金出现阶段性获利了结。
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+      <div class="bg-rose-50/60 dark:bg-rose-950/25 rounded-xl p-3.5 border border-rose-200/70 dark:border-rose-800/40">
+        <div class="text-xs font-bold text-rose-700 dark:text-rose-300 mb-1 flex items-center gap-1"><i data-lucide="minus-circle" class="w-3.5 h-3.5"></i> 负面传导（流动性与情绪）</div>
+        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">流通盘较小背景下，解禁预期放大了抛售压力，导致估值中枢下移，短期压制股价弹性。</p>
+      </div>
+      <div class="bg-emerald-50/60 dark:bg-emerald-950/25 rounded-xl p-3.5 border border-emerald-200/70 dark:border-emerald-800/40">
+        <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300 mb-1 flex items-center gap-1"><i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> 潜在机遇（长线资金入场点）</div>
+        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">泡沫挤出后，估值更贴近基本面。随着12月中下旬股价企稳反弹（如12月11日涨5.3%[[45]]），显示长线资金开始在合理区间承接。</p>
+      </div>
+    </div>
+    <div class="impact-bar"><div class="impact-fill" style="width: 80%;"></div></div>
+  </article>
+
+  <article id="card-company-3" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 mb-5 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-sky-500 card-interactive" data-aos="fade-up" data-aos-delay="120">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="px-3 py-1 rounded-lg bg-primary-500 text-white text-xs font-bold">TOP 3</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-12-23</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 text-xs font-bold">重大利好（业务基本盘）</span>
+      </div>
+      <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 7.5 / 10</span>
+    </div>
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">GLM-5.4 权重开放及 API 上线，持续领跑全球代码与推理能力</h3>
+    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+      2026年12月23日，智谱正式开放 GLM-5.4 模型权重（754B参数，自定义许可），同日 GLM-5.4 API 上线开放平台并上架百度等生态渠道。[[108]] 此举标志着智谱在保持闭源商业化的同时，继续通过开源策略扩大开发者生态。
+    </p>
+    <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 mb-4 border border-gray-100 dark:border-gray-700/60">
+      <div class="flex items-start gap-2.5">
+        <i data-lucide="scale" class="w-4 h-4 text-primary-500 mt-0.5 shrink-0"></i>
+        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+          <strong>影响深度：</strong>上半年财报显示，智谱开放平台及API业务营收已达8.25亿元，占总收入的86.5%。[[57]] GLM-5.4 的上线将直接刺激API调用量（Token量价）的新一轮增长，是驱动公司营收跨越盈亏平衡点的核心引擎。
+        </p>
+      </div>
+    </div>
+    <div class="impact-bar"><div class="impact-fill" style="width: 75%;"></div></div>
+  </article>
+</section>
+
+<section id="industry" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-2">
+    <div class="w-10 h-10 rounded-xl bg-accent-100 dark:bg-accent-900/40 flex items-center justify-center">
+      <i data-lucide="layers" class="w-5 h-5 text-accent-600 dark:text-accent-300"></i>
+    </div>
+    <h2 class="text-xl sm:text-2xl font-bold">二、所属行业最近一个月 Top 3 关键动态</h2>
+  </div>
+  <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-6 pl-13">细分赛道界定：<strong>通用大语言模型（LLM）及 AI 智能体（Agent）商业化服务</strong>。</p>
+
+  <div class="space-y-5 mb-8">
+    <div id="card-industry-1" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 1</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-26 至 11-28</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">结构性利好</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-2">2026WAIAC世界人工智能应用大会在深圳举办，聚焦大模型产业落地</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+        2026年11月26日至28日，2026WAIAC世界人工智能应用大会在深圳国际会展中心举办，规模达1500人，核心议题聚焦AI技术与产业资源的精准对接。[[77]]
+      </p>
+      <div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40">
+        <p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>智谱作为“大模型第一股”，其AutoGLM等智能体产品在政企端具备先发优势。此类行业盛会直接拓宽了智谱的B端/G端获客渠道，加速从“技术展示”向“订单转化”的闭环。</p>
+      </div>
+    </div>
+
+    <div id="card-industry-2" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 2</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11 月度盘点</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中性偏多（效能转型）</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-2">全球AI模型迭代焦点转向“推理效率与使用成本”，算力供应链治理摆上台面</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+        11月全球AI发展盘点显示，技术竞争焦点已由单纯追求参数规模，转向更加注重推理效率、使用成本与专业场景落地；同时算力供应链治理问题成为行业硬约束。[[70]][[75]]
+      </p>
+      <div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40">
+        <p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>智谱近期推出的 GLM-5.x 系列主打混合思考与高效推理，完美契合行业“降本增效”趋势。在算力成本居高不下的背景下，更高的推理效率直接转化为更高的毛利率。</p>
+      </div>
+    </div>
+
+    <div id="card-industry-3" class="bg-white dark:bg-[#161f2c] rounded-xl p-6 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <span class="px-2.5 py-0.5 rounded bg-accent-500 text-white text-xs font-bold">行业 TOP 3</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-12-10</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-bold">监管趋严（利好头部）</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-2">公安部网安局通报AI大模型监督检查，超六成企业训练数据环节存在合规风险</h3>
+      <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+        2026年12月10日每日AI行业简报显示，公安部网安局通报2026年AI大模型监督检查情况，指出超六成企业训练数据环节存在合规风险。[[97]]
+      </p>
+      <div class="bg-accent-50/70 dark:bg-accent-900/30 rounded-lg p-3.5 border border-accent-200/70 dark:border-accent-700/40">
+        <p class="text-xs text-accent-900 dark:text-gray-200 leading-relaxed"><strong class="text-accent-700 dark:text-accent-300">横向映射：</strong>监管趋严加速行业出清。智谱作为头部合规企业，其高质量自有语料库和规范的训练流程将转化为极高的竞争壁垒，中小模型厂商的生存空间被进一步挤压，市场份额向头部集中。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-800">
+    <h3 class="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2 text-sm sm:text-base"><i data-lucide="table-2" class="w-4 h-4 text-accent-500"></i> 行业动态对标影响对比表</h3>
+    <div class="overflow-x-auto">
+      <table class="text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-gray-50 dark:bg-gray-800/80">
+            <th class="font-semibold text-gray-700 dark:text-gray-300">行业事件</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">涉及主体</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">对智谱利弊传导</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300 whitespace-nowrap">影响周期</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-600 dark:text-gray-300">
+          <tr>
+            <td class="font-medium text-gray-900 dark:text-gray-100">WAIAC世界人工智能应用大会举办</td>
+            <td>AI大模型厂商、政企客户</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold">偏利好。</span>拓宽B/G端获客渠道，加速AutoGLM等智能体产品商业化落地。</td>
+            <td class="whitespace-nowrap font-mono">短期—中期</td>
+          </tr>
+          <tr>
+            <td class="font-medium text-gray-900 dark:text-gray-100">模型竞争转向推理效率与使用成本</td>
+            <td>全球大模型研发企业</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold">利好。</span>智谱GLM系列的高效架构直接降低算力成本，提升API业务毛利率。</td>
+            <td class="whitespace-nowrap">中长期</td>
+          </tr>
+          <tr>
+            <td class="font-medium text-gray-900 dark:text-gray-100">大模型训练数据合规监管趋严</td>
+            <td>全行业AI大模型企业</td>
+            <td><span class="text-amber-600 dark:text-amber-400 font-semibold">中性偏多。</span>加速中小厂商出清，智谱合规壁垒凸显，市场份额向头部集中。</td>
+            <td class="whitespace-nowrap font-mono">中长期</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="macro" class="max-w-7xl mx-auto px-4 sm:px-6 mb-14" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+      <i data-lucide="globe" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i>
+    </div>
+    <h2 class="text-xl sm:text-2xl font-bold">三、强相关国内与国际宏观政策/态势 Top 3</h2>
+  </div>
+
+  <div class="space-y-5">
+    <div id="card-macro-1" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-rose-500 card-interactive">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3 py-1 rounded-lg bg-rose-500 text-white text-xs font-bold">国内 · 技术出口管制</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-10-16 (延伸标注)</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-bold">限制出海 / 强化本土壁垒</span>
+        </div>
+        <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 8.5 / 10</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-3">商务部拟将AI大模型、智能体、算力集群等23项关键技术增列至限制出口目录</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">1. 政策要点（商务部）</strong>
+          修订《中国禁止出口限制出口技术目录》，拟将人工智能大模型、智能体、算力集群、信息处理相关23项关键技术增列至目录，确保AI技术安全可控。[[90]]
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（商业模式重塑）</strong>
+          限制底层技术直接出海，但强化了国内大模型企业的本土市场垄断地位与战略稀缺性。监管规则开始针对AI实际商业模式明确技术转移边界。[[94]]
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>
+          对智谱的海外直接授权业务构成合规约束，但极大巩固了其作为国内政企、关键基础设施首选AI供应商的“护城河”，支撑国内订单基本盘。
+        </div>
+      </div>
+    </div>
+
+    <div id="card-macro-2" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-emerald-500 card-interactive">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">国内 · 产业政策</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-11-12</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">利好（需求创造）</span>
+        </div>
+        <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 7.0 / 10</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-3">自然资源部、国家发改委联合印发《关于“人工智能+自然资源”的实施意见》</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">1. 政策要点</strong>
+          推动人工智能在自然资源领域规模化、规范化应用，完善场景培育和开放机制。[[72]]
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（分子端盈利改善）</strong>
+          直接创造B端/G端大模型定制化需求。政策引导的专项资金与场景开放，降低了AI企业切入传统行业的门槛。
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>
+          智谱的垂直行业模型及智能体产品可快速切入该场景，拓宽营收基本盘，降低对单一互联网客户群的依赖。
+        </div>
+      </div>
+    </div>
+
+    <div id="card-macro-3" class="bg-white dark:bg-[#161f2c] rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200 dark:border-gray-800 border-l-4 border-l-amber-500 card-interactive">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3 py-1 rounded-lg bg-amber-500 text-white text-xs font-bold">国内 · 数据要素与算力</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-12-10</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-bold">中长期利好</span>
+        </div>
+        <span class="text-xs font-mono font-bold text-primary-600 dark:text-primary-400">影响力 6.5 / 10</span>
+      </div>
+      <h3 class="font-bold text-gray-900 dark:text-white mb-3">第二批可信数据空间创新发展试点启动，推动数据共享与算力补贴优化</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">1. 态势要点</strong>
+          第二批可信数据空间创新发展试点启动，要求12月11日前完成推荐；同时行业呼吁优化算力补贴政策以破解大模型落地“卡点”。[[97]]
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">2. 传导路径（成本端优化）</strong>
+          解决大模型训练的“数据荒”与合规痛点，降低获取高质量行业数据的成本；算力补贴有望直接缓解智谱高昂的研发与推理成本。
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-4 border border-gray-100 dark:border-gray-700/60">
+          <strong class="text-gray-900 dark:text-white block mb-1.5">3. 业务敞口评估</strong>
+          覆盖智谱模型训练的数据供应链安全，中长期方向确定性高，有助于收窄净亏损，加速向盈亏平衡点迈进。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="matrix" class="max-w-7xl mx-auto px-4 sm:px-6 mb-10" data-aos="fade-up">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/50 flex items-center justify-center">
+      <i data-lucide="grid-3x3" class="w-5 h-5 text-primary-600 dark:text-primary-300"></i>
+    </div>
+    <h2 class="text-xl sm:text-2xl font-bold">四、九大动态催化矩阵与未来 30 天跟踪日历</h2>
+  </div>
+
+  <div x-data="{ filter: 'all' }" class="bg-white dark:bg-[#161f2c] rounded-2xl p-5 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-800 mb-8">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <h3 class="font-bold text-gray-900 dark:text-white flex items-center gap-2 text-sm sm:text-base">
+        <i data-lucide="list" class="w-4 h-4 text-primary-500"></i> 九大动态催化矩阵（点击行可跳转详情）
+      </h3>
+      <div class="flex flex-wrap gap-1.5 text-xs">
+        <button @click="filter = 'all'" :class="filter === 'all' ? 'bg-primary-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">全部 (9)</button>
+        <button @click="filter = 'company'" :class="filter === 'company' ? 'bg-primary-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">公司 (3)</button>
+        <button @click="filter = 'industry'" :class="filter === 'industry' ? 'bg-accent-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">行业 (3)</button>
+        <button @click="filter = 'macro'" :class="filter === 'macro' ? 'bg-rose-500 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'" class="px-3 py-1 rounded-full font-semibold transition-colors">宏观 (3)</button>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-gray-50 dark:bg-gray-800/80">
+            <th class="font-semibold text-gray-700 dark:text-gray-300">类别</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">日期</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">核心事件</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">影响方向</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">强度</th>
+            <th class="font-semibold text-gray-700 dark:text-gray-300">核心投资含义</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-600 dark:text-gray-300">
+          <tr x-show="filter === 'all' || filter === 'company'" onclick="(document.getElementById('card-company-1') && document.getElementById('card-company-1').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td>
+            <td class="whitespace-nowrap font-mono">2026-12-18</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">授予约84.1万股H股奖励，实施年度股份激励计划</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">温和利好</span></td>
+            <td class="font-bold font-mono">8.5</td>
+            <td>绑定核心人才，对冲短期悲观情绪，保障技术迭代连续性</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'company'" onclick="(document.getElementById('card-company-2') && document.getElementById('card-company-2').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td>
+            <td class="whitespace-nowrap font-mono">2026-12-02</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">股价两日暴跌超24%，市场重定价稀缺性溢价与解禁压力</td>
+            <td><span class="text-rose-600 dark:text-rose-400 font-semibold whitespace-nowrap">短期承压</span></td>
+            <td class="font-bold font-mono">8.0</td>
+            <td>流动性折价导致估值中枢下移，但挤出泡沫后长线资金开始承接</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'macro'" onclick="(document.getElementById('card-macro-1') && document.getElementById('card-macro-1').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td>
+            <td class="whitespace-nowrap font-mono">2026-10-16</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">商务部拟将AI大模型、智能体等23项关键技术增列限制出口目录</td>
+            <td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">限制出海/强化本土</span></td>
+            <td class="font-bold font-mono">8.5</td>
+            <td>巩固国内政企首选供应商地位，支撑国内订单基本盘</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'company'" onclick="(document.getElementById('card-company-3') && document.getElementById('card-company-3').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-primary-100 dark:bg-primary-900/60 text-primary-700 dark:text-primary-300 font-semibold text-xs">公司</span></td>
+            <td class="whitespace-nowrap font-mono">2026-12-23</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">GLM-5.4 权重开放及 API 上线，持续领跑全球代码能力</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">重大利好</span></td>
+            <td class="font-bold font-mono">7.5</td>
+            <td>直接刺激API调用量增长，驱动营收跨越盈亏平衡点</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'industry'" onclick="(document.getElementById('card-industry-1') && document.getElementById('card-industry-1').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-26</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">2026WAIAC世界人工智能应用大会在深圳举办</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">结构利好</span></td>
+            <td class="font-bold font-mono">7.0</td>
+            <td>拓宽B/G端获客渠道，加速智能体产品商业化落地闭环</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'macro'" onclick="(document.getElementById('card-macro-2') && document.getElementById('card-macro-2').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11-12</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">两部委印发《关于“人工智能+自然资源”的实施意见》</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">利好（需求创造）</span></td>
+            <td class="font-bold font-mono">7.0</td>
+            <td>直接创造垂直行业定制化需求，拓宽营收基本盘</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'industry'" onclick="(document.getElementById('card-industry-2') && document.getElementById('card-industry-2').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td>
+            <td class="whitespace-nowrap font-mono">2026-11</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">全球AI模型迭代焦点转向“推理效率与使用成本”</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">中性偏多</span></td>
+            <td class="font-bold font-mono">6.5</td>
+            <td>智谱高效架构契合降本趋势，直接提升API业务毛利率</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'macro'" onclick="(document.getElementById('card-macro-3') && document.getElementById('card-macro-3').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold text-xs">宏观</span></td>
+            <td class="whitespace-nowrap font-mono">2026-12-10</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">第二批可信数据空间创新发展试点启动，推动数据共享</td>
+            <td><span class="text-emerald-600 dark:text-emerald-400 font-semibold whitespace-nowrap">中长期利好</span></td>
+            <td class="font-bold font-mono">6.5</td>
+            <td>降低高质量数据获取成本，缓解高昂研发与推理成本压力</td>
+          </tr>
+          <tr x-show="filter === 'all' || filter === 'industry'" onclick="(document.getElementById('card-industry-3') && document.getElementById('card-industry-3').scrollIntoView({behavior:'smooth',block:'start'}))" class="cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors">
+            <td><span class="px-2 py-0.5 rounded bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 font-semibold text-xs">行业</span></td>
+            <td class="whitespace-nowrap font-mono">2026-12-10</td>
+            <td class="font-medium text-gray-900 dark:text-gray-100">公安部通报AI大模型监督检查，超六成企业训练数据存合规风险</td>
+            <td><span class="text-amber-600 dark:text-amber-400 font-semibold whitespace-nowrap">监管趋严（利好头部）</span></td>
+            <td class="font-bold font-mono">6.0</td>
+            <td>加速中小厂商出清，智谱合规壁垒凸显，市场份额向头部集中</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" data-aos="fade-up" data-aos-delay="80">
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex items-center gap-2 mb-2.5">
+        <i data-lucide="file-text" class="w-4 h-4 text-primary-500"></i>
+        <span class="text-xs font-bold text-primary-600 dark:text-primary-300 font-mono">2027年1月-3月</span>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">2026全年业绩公告窗口</h4>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">重点关注全年ARR（年度经常性收入）是否达到指引目标，以及净亏损收窄幅度是否超预期，此为验证盈亏平衡拐点的关键节点。</p>
+    </div>
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex items-center gap-2 mb-2.5">
+        <i data-lucide="wrench" class="w-4 h-4 text-accent-500"></i>
+        <span class="text-xs font-bold text-accent-600 dark:text-accent-300">未来30日持续跟踪</span>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">GLM-5.4 API 调用量与生态接入进度</h4>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">跟踪百度等头部生态渠道的接入深度，以及开发者社区对新权重的反馈，这是衡量技术商业化转化效率的核心先行指标。</p>
+    </div>
+    <div class="bg-white dark:bg-[#161f2c] rounded-xl p-5 shadow-sm border border-gray-200 dark:border-gray-800 card-interactive">
+      <div class="flex items-center gap-2 mb-2.5">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-rose-500"></i>
+        <span class="text-xs font-bold text-rose-600 dark:text-rose-400">未来30日持续跟踪</span>
+      </div>
+      <h4 class="font-bold text-gray-900 dark:text-white text-sm mb-2">解禁后流动性恢复与主力资金流向</h4>
+      <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">12月初的剧烈波动后，需密切监控南向资金及机构主力资金的净流入/流出情况，判断估值底部是否已坚实构筑。</p>
+    </div>
+  </div>
+  <p class="text-xs text-gray-400 dark:text-gray-500 mt-4">注：本报告覆盖主窗口为 2026-11-27 至 2026-12-27（30个自然日）；其中宏观政策 Top 1 追溯至 2026-10-16（45日窗口），所有实际发生日期均已明确标注。</p>
+</section>
+
+</main>
+
+<footer class="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-[#0b0f15] py-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+      <div>
+        <h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">数据来源</h4>
+        <ul class="text-xs text-gray-500 dark:text-gray-400 space-y-1.5 leading-relaxed">
+          <li>智谱(02513.HK) 官方公告及股份激励计划文件 (2026-12-18) [[41]]</li>
+          <li>智谱2026年中期业绩公告及财新相关报道 (2026-08-31) [[57]][[59]]</li>
+          <li>市场交易数据及财新关于解禁压力与估值重构的报道 (2026-12-02) [[66]]</li>
+          <li>商务部《中国禁止出口限制出口技术目录》修订说明 (2026-10-16) [[90]]</li>
+          <li>自然资源部、国家发改委《关于“人工智能+自然资源”的实施意见》 (2026-11-12) [[72]]</li>
+          <li>每日AI行业简报及公安部网安局通报 (2026-12-10) [[97]]</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">覆盖时间区间</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">主窗口为 2026-11-27 至 2026-12-27（30个自然日）；部分宏观政策及行业背景事件追溯至 2026-10-16（45日窗口），所有实际发生日期均已明确标注。</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-sm text-gray-900 dark:text-white mb-3">免责声明</h4>
+        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">本报告基于公开信息整理，仅供研究参考，不构成任何投资建议。人工智能与大模型行业受技术迭代、监管政策与资本市场流动性多重影响，请独立判断并承担风险。</p>
+      </div>
+    </div>
+    <div class="border-t border-gray-100 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-gray-400 dark:text-gray-500">智谱（02513.HK）· 最新动态全景追踪 · 截至 2026-12-27</p>
+      <p class="text-xs text-gray-400 dark:text-gray-500">Generated for event-driven research purposes</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('progressBar').style.width = (height > 0 ? (winScroll / height) * 100 : 0) + '%';
+});
+document.addEventListener('DOMContentLoaded', () => {
+  syncThemeIcons();
+  if (window.lucide) lucide.createIcons();
+  if (window.AOS) AOS.init({ duration: 450, offset: 30, once: true });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
