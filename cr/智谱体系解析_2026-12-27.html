@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="report-date" content="2026-12-27">
+<title>智谱体系全景解析</title>
+<!-- Essential CDN Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+primary: {
+50: 'hsl(20, 90%, 95%)',
+100: 'hsl(20, 90%, 85%)',
+200: 'hsl(20, 90%, 75%)',
+300: 'hsl(20, 90%, 65%)',
+400: 'hsl(20, 90%, 55%)',
+500: 'hsl(20, 90%, 50%)',
+600: 'hsl(20, 90%, 45%)',
+700: 'hsl(20, 90%, 35%)',
+800: 'hsl(20, 90%, 25%)',
+900: 'hsl(20, 90%, 15%)'
+},
+accent: {
+50: 'hsl(30, 85%, 95%)',
+100: 'hsl(30, 85%, 85%)',
+200: 'hsl(30, 85%, 75%)',
+300: 'hsl(30, 85%, 65%)',
+400: 'hsl(30, 85%, 60%)',
+500: 'hsl(30, 85%, 55%)',
+600: 'hsl(30, 85%, 50%)',
+700: 'hsl(30, 85%, 40%)',
+800: 'hsl(30, 85%, 30%)',
+900: 'hsl(30, 85%, 20%)'
+}
+}
+}
+}
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- Micro-interactions & Custom Styles -->
+<style>
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive {
+  transition: all 0.2s ease-out;
+}
+.btn-interactive:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.btn-interactive:active {
+  transform: scale(0.95);
+}
+.card-interactive {
+  transition: all 0.3s ease-out;
+  border: 1px solid transparent;
+  --border-lightness: 40%;
+}
+.dark .card-interactive {
+  --border-lightness: 60%;
+}
+.card-interactive:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  filter: brightness(0.98);
+}
+.card-interactive[class*="primary"]:hover,
+.card-interactive[class*="white"]:hover,
+.card-interactive[class*="gray-"]:hover {
+  border-color: hsl(20, 90%, var(--border-lightness));
+}
+.card-interactive[class*="accent"]:hover {
+  border-color: hsl(30, 85%, var(--border-lightness));
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid hsl(0, 0%, 90%);
+}
+.dark th, .dark td {
+  border-bottom-color: hsl(0, 0%, 30%);
+}
+/* ===== Moat Bar 评分条 ===== */
+.moat-bar-track {
+  width: 100%;
+  height: 0.625rem;
+  border-radius: 9999px;
+  background-color: hsl(20, 20%, 90%);
+  overflow: hidden;
+}
+.dark .moat-bar-track {
+  background-color: hsl(220, 15%, 24%);
+}
+.moat-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, hsl(20, 90%, 50%), hsl(30, 85%, 55%));
+  transition: width 0.8s ease-out;
+}
+/* ===== 移动端导航菜单 ===== */
+#mobileMenu {
+  display: none;
+}
+
+#mobileMenu.mobile-menu-open {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  #mobileMenu {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  header .max-w-7xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  header .flex.items-center.justify-between > h1 {
+    font-size: 1rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    margin-right: 0.5rem;
+  }
+
+  #mobileMenu {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid rgba(20, 20, 20, 0.12);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dark #mobileMenu {
+    border-top-color: rgba(255, 255, 255, 0.15);
+  }
+
+  #mobileMenu a {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.5rem;
+    border-radius: 0.5rem;
+  }
+
+  #mobileMenu a:active {
+    background: rgba(20, 20, 20, 0.06);
+  }
+
+  .dark #mobileMenu a:active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+@media (min-width: 768px) {
+  header nav[aria-label="桌面端导航"] a {
+    color: #374151;
+  }
+
+  .dark header nav[aria-label="桌面端导航"] a {
+    color: #e5e7eb;
+  }
+
+  header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 45%);
+  }
+
+  .dark header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 55%);
+  }
+}
+
+header {
+  overflow: visible;
+}
+</style>
+<script>
+function toggleDarkMode() {
+document.documentElement.classList.toggle('dark');
+const isDark = document.documentElement.classList.contains('dark');
+document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+}
+</script>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+<!-- Floating Header -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-gray-50/90 dark:bg-gray-900/90 border-b border-primary-500/20 dark:border-primary-600/20">
+<div class="max-w-7xl mx-auto px-6 py-4">
+<div class="flex items-center justify-between">
+<h1 class="text-xl font-bold text-primary-700 dark:text-primary-300">智谱体系全景解析</h1>
+    <!-- 桌面端导航 -->
+    <nav class="hidden md:flex space-x-6 flex-shrink-0" aria-label="桌面端导航">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联生态</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+
+    <!-- 右侧按钮 -->
+    <div class="flex items-center space-x-2 flex-shrink-0">
+      <button
+        type="button"
+        onclick="toggleMobileMenu()"
+        class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="打开或关闭导航菜单"
+        aria-controls="mobileMenu"
+        aria-expanded="false"
+        id="mobileMenuButton"
+      >
+        <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+      </button>
+
+      <button
+        type="button"
+        onclick="toggleDarkMode()"
+        class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+        aria-label="切换暗色模式"
+      >
+        <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none;"></i>
+        <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block;"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- 移动端导航菜单 -->
+  <div id="mobileMenu" aria-hidden="true">
+    <nav class="flex flex-col space-y-1">
+      <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+      <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+      <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+      <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+      <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联生态</a>
+      <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">员工激励</a>
+      <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+    </nav>
+  </div>
+</div>
+</header>
+
+<!-- Main Content -->
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section id="overview" class="py-40 bg-primary-50/50 dark:bg-gray-900" data-aos="fade-up">
+<div class="max-w-5xl mx-auto px-6">
+<div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 mb-6">
+  <span>北京智谱华章科技股份有限公司 · 02513.HK · 更新至 2026-12-27</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+智谱体系全景解析
+</h2>
+<p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+作为“全球大模型第一股”，北京智谱华章科技股份有限公司（Z.AI Co., Ltd.，02513.HK）于2026年1月8日登陆港交所主板。本页基于公司招股书、2025年报、2026年中报及截至2026年12月的最新港交所公告，系统梳理清华系创始团队演进、上市后三轮超750亿港元融资下的股本扩张、无控股股东下的一致行动人治理架构、Z基金与国产算力关联交易网络，以及覆盖超半数员工的长期股权激励机制，为你全景还原这家千亿级AGI基座模型企业的资本与组织真相。
+</p>
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="user" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">创始人与管理层</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          清华KEG实验室“铁三角”协同，从项目制部署全面转向“Touch High”与API驱动
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="database" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">股本与控制权</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          总股本扩至4.88亿股，市值2,296.54亿港元；刘德兵、唐杰等GP一致行动牢锁控制权
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="pie-chart" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">生态与员工激励</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          Z基金与中科加禾补全算力拼图；双平台持股叠加2026十年激励计划深度绑定人才
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 1: 创始人与核心管理层发展 -->
+<section id="founder" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      创始团队历程与管理层战略演进
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        智谱的源头可追溯至2006年清华大学计算机系知识工程实验室（KEG）发布的科技情报挖掘系统AMiner。2019年6月，依托清华大学科技成果转化机制，唐杰、刘德兵、张鹏等人联合创立智谱，形成“学术灵魂+资本掌舵+商业执行”的清华系铁三角格局。不同于部分创始人高频台前曝光，首席科学家唐杰效仿王选“科技顶天、市场立地”的路径，在港交所敲钟当日仍低调立于高管行列，将董事长与CEO聚光灯让渡予刘德兵与张鹏，自身专注通用人工智能（AGI）技术上界的突破。
+      </p>
+      <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          关键转折：在经历2024年“百模大战”短期商业迷失及2025年初DeepSeek开源冲击后，智谱管理层确立“Coding+Agent”破局路径；2026年7月，唐杰发布《巨浪已来》内部信提出未来两年“Touch High（摸高）”计划，明确不追求短期应用变现，全力押注递归式自我改进与长程任务能力。
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">核心管理层分工矩阵</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>唐杰博士（创始人兼首席科学家）：</strong>IEEE/ACM/AAAI会士，主导GLM基座架构、WuDao 2.0及“完全自训练”演进路线。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>刘德兵博士（董事长兼执行董事）：</strong>师从高文院士，担任三大持股平台普通合伙人（GP），主导战略规划、资本运作与治理架构。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>张鹏博士（执行董事兼CEO）：</strong>清华计算机系博士，统筹研发运营与商业化，提出对标“中国的Anthropic”云端API转型路线。</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">技术与战略三阶段演进</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>2019-2023 基座奠基：</strong>2020年启动GLM预训练，2021年推出MaaS平台，2022年开源GLM-130B，2023年推出智谱清言。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>2024-2025 商业反思与突围：</strong>聚焦Agentic Engineering与编程能力，GLM-5系列发布后24小时获90%头部互联网大厂接入。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>2026年 泛Coding与深度推理：</strong>年内密集推出GLM-5.2/5.3及Loop Transformer架构的GLM-5.4（754B参数），年底开源权重。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          2026年管理哲学转向与治理升级
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          2026年上市成为智谱管理模式从“初创技术驱动”向“公众公司现代化治理”切换的分水岭。1月8日港股挂牌当日，公司依新规正式取消监事会，强化董事会下设审计、薪酬、提名及ESG与战略委员会职能，并于6月22日年度股东会引入独立非执行董事徐文鸣出任薪酬委员会主席（接替唐颖）。在组织层面，管理层吸纳阿里云原副总裁陈雪松负责数字政府拓展，同时引入前中科创星投资总监李文珏掌舵战略投资“Z计划”，补齐政企交付与产业生态拼图。
+        </p>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md mt-6">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">管理层核心战略转变要点</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>Scaling Deep 优先于盲目堆参数：</strong>管理层在2026年中报电话会明确国内训练数据约处于30-50万亿Token区间，提出通过稀疏+线性混合注意力、Loop Transformer循环计算与强化学习压低80%单位Token推理成本。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-accent-400 flex-shrink-0 mt-0.5 hidden"></span>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>主动收缩低复利定制项目：</strong>放弃早期政企私有化部署“重人力、低复用”模式，将2026H1本地化部署占比从84.8%主动压缩至13.5%，全面转向按调用计费的MaaS订阅制。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>“Touch High”四大核心引擎：</strong>2026年7月后将新募巨额资金聚焦于长程任务、自治智能体系统、完全自训练（RSI）以及极致安全治理（2026年12月已对GLM-5.4商业使用收紧至10亿美元年收入安全审查门槛）。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: 股本数量变化 -->
+<section id="capital" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      股本数量变化：上市9个月三轮融资超750亿港元
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        智谱的股本扩张节奏极具互联网硬科技时代的融资张力。自2025年3月股改以来，公司经历了“1拆10股份拆细→港股IPO及绿鞋→7月新股配售→9月配股+可转债”四次实质性股本变动，总股本由IPO前的4,028.14万股（拆细后约4.03亿股）扩充至截至2026年末的约<strong>4.88亿股</strong>（48,758.74万股），上市不到九个月累计从二级市场募集资金超过750亿港元。
+      </p>
+
+      <div class="overflow-x-auto bg-white/90 dark:bg-gray-900 rounded-xl shadow-md p-4">
+        <table class="text-sm">
+          <thead>
+            <tr class="text-primary-700 dark:text-primary-300">
+              <th>时间节点</th>
+              <th>股本变动事件</th>
+              <th>变动/发行股数</th>
+              <th>价格与募资净额</th>
+              <th>变动后总股本</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-700 dark:text-gray-300">
+            <tr>
+              <td>2025年3月-12月</td>
+              <td>股份制改造及上市前增资</td>
+              <td>初始3,622.44万股+增资405.70万股</td>
+              <td>投后估值达244.00亿元（B6-4轮）</td>
+              <td>4,028.10万股（面值1.00元）</td>
+            </tr>
+            <tr>
+              <td>2026年1月8日前夕</td>
+              <td>1股拆细为10股</td>
+              <td>拆细新增36,253.00万股</td>
+              <td>每股面值由1.00元拆为0.10元</td>
+              <td>4.03亿股（40,281.00万股）</td>
+            </tr>
+            <tr>
+              <td>2026年1月8日</td>
+              <td>港股IPO及悉数行使超额配股权</td>
+              <td>+4,303.24万股H股（含绿鞋561.29万）</td>
+              <td>116.20港元/股 · 净募48.96亿港元</td>
+              <td>4.46亿股（44,584.24万股）</td>
+            </tr>
+            <tr>
+              <td>2026年7月13日</td>
+              <td>上市后首次新H股配售交割</td>
+              <td>+1,978.00万股新H股（占比4.25%）</td>
+              <td>1,588.00港元/股 · 净募313.75亿港元</td>
+              <td>4.66亿股（46,562.24万股）</td>
+            </tr>
+            <tr>
+              <td>2026年9月18日</td>
+              <td>配售新H股 + 发行30亿美元零息CB</td>
+              <td>+2,196.50万股H股（CB待转约2,636.50万股）</td>
+              <td>714.00港元/股 · 合计净募约392.74亿港元</td>
+              <td>4.88亿股（48,758.74万股）</td>
+            </tr>
+            <tr>
+              <td>筹划中（2026年6月通过）</td>
+              <td>建议科创板“回A”发行</td>
+              <td>拟发行909.88万-4,458.43万股新A股</td>
+              <td>拟募资不超过150.00亿元人民币</td>
+              <td>尚未完成注册发行（辅导已验收）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">2026年最新市值与股本概览</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">当前总股本</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">约4.88亿股</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">2026年12月24日收盘价</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">471.00港元/股</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">当前总市值</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">2,296.54亿港元</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">年内最高股价 / 峰值市值</span>
+              <span class="text-base font-semibold text-accent-600 dark:text-accent-400">2,980.00港元 / 1.33万亿港元</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">“一小、一中、一大”限售解禁节奏</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>2026年7月8日（已解禁）：</strong>11家基石投资者约2,568.16万股解禁（占当时总股本5.76%），JSC、WT等近七成持股机构公开表态长期持有。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>2026年10月前后（已解禁）：</strong>部分早期财务投资者小规模限售股解禁，市场消化较为平稳。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>2027年1月8日（最大考验）：</strong>约1.78亿股H股流通股（占IPO时总股本约39.99%）即将解禁，涵盖创始团队及美团、蚂蚁、腾讯、红杉等早期资方。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+          <i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          估值与筹码切换观察：2026年上半年仅不足4%的极低自由流通盘叠加上市稀缺性，将智谱市值推至1.33万亿港元；随着7月基石解禁、两轮配售扩容及大厂API价格竞争加剧，市场从“稀缺性溢价”切换至“基本面定价”，股价由峰值回撤逾84%至471.00港元附近。同时，9月发行的人民币201.40亿元零息可转债初始转股价高达892.50港元（期限约1年），虽短期抑制了即期股本摊薄，但也构成了未来潜在约2,636.50万股的转股稀释或到期兑付压力。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: 股权结构变化 -->
+<section id="equity" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      股权结构演变：无控股股东下的一致行动控制架构
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        历经成立以来约15轮一级市场融资（累计超83亿元人民币）及港股三轮资本扩张，智谱形成了极为典型的“创始人GP控制合伙平台+多元国资及互联网大厂分散参股”的股权治理模式。公司不存在单一控股股东，而是由董事长刘德兵、首席科学家唐杰及一致行动人通过直接持股与三大有限合伙平台共同构成控股股东集团。
+      </p>
+
+      <div class="overflow-x-auto bg-accent-50/30 dark:bg-gray-800 rounded-xl shadow-md p-4">
+        <table class="text-sm">
+          <thead>
+            <tr class="text-accent-700 dark:text-accent-300">
+              <th>股东名称 / 主体</th>
+              <th>角色与控制关系</th>
+              <th>持股数量（拆细后）</th>
+              <th>IPO后比例（1月）</th>
+              <th>两轮配售后比例（9月起）</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-700 dark:text-gray-300">
+            <tr>
+              <td>珠海横琴慧惠（有限合伙）</td>
+              <td>员工持股平台（刘德兵任GP）</td>
+              <td>3,948.27万股</td>
+              <td>8.86%</td>
+              <td>8.10%</td>
+            </tr>
+            <tr>
+              <td>北京链湃科技发展中心（有限合伙）</td>
+              <td>核心控股平台（刘德兵控制，王绍兰等为LP）</td>
+              <td>约3,446.36万股</td>
+              <td>7.73%</td>
+              <td>约7.07%</td>
+            </tr>
+            <tr>
+              <td>珠海横琴智登（有限合伙）</td>
+              <td>核心研发激励平台（刘德兵任GP）</td>
+              <td>2,719.63万股</td>
+              <td>6.10%</td>
+              <td>5.58%</td>
+            </tr>
+            <tr>
+              <td>唐杰博士</td>
+              <td>创始人、首席科学家（一致行动人）</td>
+              <td>2,683.53万股</td>
+              <td>6.02%</td>
+              <td>5.50%</td>
+            </tr>
+            <tr>
+              <td>李涓子 / 刘德兵 / 许斌 / 张鹏</td>
+              <td>联合创始人及核心高管（一致行动人）</td>
+              <td>合计549.15万股</td>
+              <td>1.23%</td>
+              <td>合计1.12%</td>
+            </tr>
+            <tr class="font-semibold bg-primary-50/60 dark:bg-primary-900/20">
+              <td>控股股东集团合计</td>
+              <td>刘德兵、唐杰等8名一致行动人士</td>
+              <td>约13,346.94万股</td>
+              <td>30.22%（绿鞋前）</td>
+              <td>约27.37%</td>
+            </tr>
+            <tr>
+              <td>君联资本（君联相道、君联锦帆等）</td>
+              <td>领航资深独立投资者（SII）</td>
+              <td>2,710.91万股</td>
+              <td>6.08%</td>
+              <td>5.56%</td>
+            </tr>
+            <tr>
+              <td>美团（天津三快）</td>
+              <td>领航资深独立投资者（SII）</td>
+              <td>1,721.73万股</td>
+              <td>3.86%</td>
+              <td>3.53%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">有限合伙GP锁权与“双轨”架构</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>GP小股控大权：</strong>刘德兵直接持股仅0.19%，但作为北京链湃、横琴慧惠、横琴智登三家合伙企业的普通合伙人，集中行使超20%股份的表决权。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>无BVI/VIE纯内资股份制架构：</strong>不同于采用红筹VIE架构的同行，智谱以境内股份有限公司直接发行H股，因普通股架构于2026年6月8日直接获纳入港股通。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>18C特专科技股约束：</strong>核心创始股东及链湃受港交所《上市规则》第18C.14条严格出售限制约束。</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">股权结构演变时间线</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>2019-2024 资本聚拢：</strong>清华成果转化平台华控技术初始占11.99%；随后引入美团、阿里、腾讯、蚂蚁、沙特阿美及北京AI产业基金，累计87家股东。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>2025年3月 股改确权：</strong>整体变更为股份有限公司，唐杰、刘德兵一致行动集团控制36.96%表决权，确定实际控制人地位。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>2026年1月-9月 稀释与长线重塑：</strong>经IPO与7月、9月配售后，控股集团持股稀释至约27.37%；9月配售中海外长线与科技基金获配超85%。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          控制权稳定性与未来稀释边界评估
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          尽管创始一致行动集团的持股比例由股改时的36.96%逐步摊薄至2026年9月配售后的约27.37%，但公司控制权在可见周期内依然稳固：一方面，外部最大单一财务投资人君联资本（5.56%）及战略股东美团（3.53%）均保持财务/战略跟随定位，其余近80家机构及国资股东高度分散，不存在一致行动夺权基础；另一方面，若后续科创板“回A”按上限发行4,458.43万股A股且30亿美元可转债（约2,636.50万股）悉数转股，总股本将进一步增至约5.59亿股，创始团队表决权可能被压低至23.9%左右，届时是否通过修订公司章程或增持来巩固控制权值得密切追踪。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: 关联企业与生态矩阵 -->
+<section id="companies" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      子公司、产业基金与关联交易生态网络
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        智谱目前并无分拆上市子公司，而是选择“A+H双平台上市筹划 + 控股收购AI基础设施 + Z基金产业投资”的纵深生态打法。正如CEO张鹏所言“OpenAI摸着石头过河，我们摸着OpenAI过河”，智谱在自身大额募资的同时，以基石LP与直投身份编织了一张覆盖算力芯片、推理优化及行业应用的庞大关联网络。
+      </p>
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="cpu" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">核心并表子公司与并购</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">全资运营主体与AI Infra硬核整合</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>• 天津智谱华章（注册资本9.50亿元）与北京智谱兴曜（3.00亿元）</li>
+            <li>• 北京智谱未来科技：全资产业投资平台</li>
+            <li>• <strong>中科加禾（2026年6月收购60%）：</strong>现金对价2.92亿元，专注算力编译器与国产芯片异构适配，解决高并发KV Cache痛点</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="layers" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">Z基金与生态投资矩阵</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">双基金驱动的AI产业链生态网</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>• <strong>Z基金（星连资本）：</strong>首关15.00亿元，已投超50家企业；2025年末估值13.03亿元（+186.26%）</li>
+            <li>• <strong>智谱国泰海通基金：</strong>2026年5月设，规模5.40亿元，智谱出资0.80亿元（占14.8%）</li>
+            <li>• 明星参股：基流科技（7.7%，已递表港交所）、无问芯穹、清程极智（2.17%）、面壁智能、聆心智能</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">A股上市伙伴与合资布局</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">双向持股与垂类场景商业落地</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>• <strong>凯文教育（002659.SZ）：</strong>合资设智启文华教育科技（注册资本5,000万元），深耕AI+教育</li>
+            <li>• <strong>豆神教育（300010.SZ）：</strong>前独立董事唐颖同任董事形成关联，2026年日常交易上限1,500万元</li>
+            <li>• <strong>凌云光（688400.SH）：</strong>持股智谱0.37%并任基石投资人，双方在科研课题及业务采购双向协同</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          2026年前三季度关联交易审计与协同风险
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          为满足A股科创板上市规范性要求，智谱于2026年10月29日披露截至2026年9月30日止九个月的关联交易通函，并在11月13日临时股东会上获99.99%赞成票通过。数据显示，报告期内智谱向关联方采购商品及接受劳务合计约<strong>1.76亿元</strong>，几乎全部集中于向清华系参股算力优化企业<strong>上海无问芯穹</strong>采购技术及算力服务（截至9月末应付约4,143.28万元、预付约2,524.29万元）；同期向关联方销售及提供劳务合计550.78万元，清华大学与凌云光分别向智谱支付联合科研课题经费387.14万元与112.08万元。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          在资本协同方面，智谱子公司于2026年6月及9月将上海驭驯12.33%股权（900.00万元）与原力灵机0.20%股份（2,000.00万元）转让予上海智谱国泰海通产业基金，并与关联方共同投资原力灵机2,000.00万元及北京海致科技2,850.53万元。通过“直投孵化+产业基金接续+业务订单反哺”的闭环，智谱有效培育了国产算力软硬件生态，但也使自身算力采购与公允价值损益在财报上呈现较强的关联集中度，后续仍需接受科创板发审机构对关联交易独立性与定价公允性的严格问询。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: 员工持股与激励机制 -->
+<section id="employee" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      员工持股与激励机制：从“清华造富神话”到十年绑定计划
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        大模型赛道的核心资产是顶尖算法工程师与系统架构师。智谱在成立仅两年后便果断启动大比例员工持股计划，构建了业内罕见的“上市前双合伙平台广覆盖 + 上市后十年期低价RSU长绑定”双轨激励体系，将超过半数员工（乃至核心全职实习生）转化为了公司实名股东或股权激励持有人。
+      </p>
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">上市前：慧惠与智登双持股平台</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>广覆盖与早绑定：</strong>2021年8月设立珠海慧惠（426名员工LP，现持股8.10%）与珠海智登（25名LP，含16名担任算法专家的<strong>全职实习生</strong>，现持股5.58%），两平台覆盖883名员工中51%以上。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>实名股东置换：</strong>2021、2023、2025年实施三期激励，上市前半年将奖励置换为带服务与业绩条件的受限制股份（2025年授出4,778.80万股，2026H1归属1,868.30万股）。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>巨额财富效应：</strong>2026年6月万亿市值高点时，剔除联合创始人后，慧惠人均账面财富超2亿港元；即便回落至当前471港元，核心骨干仍具数十倍回报。</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">上市后：2026年度股份激励十年计划</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>10%顶格授权额度：</strong>2026年6月22日年度股东会批准采纳2026年度股份激励计划，总限额达4,458.43万股H股（约占当时总股本10%），并特设1%（445.84万股）<strong>外部服务提供者分项限额</strong>以绑定生态伙伴。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>12月最新授出落地：</strong>2026年12月18日，董事会向员工授出84.10万股（840,964股）H股限制性股份单位（RSU），购买价仅为<strong>每股人民币0.10元</strong>（当日收市价510.00港元）。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>长周期+强绩效约束：</strong>12月授出股份归属期长达25至61个月，且严苛挂钩绩效考核条件；目前计划项下尚余4,253.68万股可供后续吸引顶尖人才。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          高管克制薪酬与“股份支付”下的成本博弈
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          在现金薪酬分配上，智谱管理层展现出较强的节制意识。根据2026年10月关联交易通函披露，2026年前三季度公司全体非独立董事、监事及高级管理人员的现金薪酬合计仅约<strong>922.84万元</strong>，独立非执行董事薪酬合计约<strong>93.78万元</strong>，高管激励高度向长期股权价值对齐。而在技术文化层面，2026年12月针对ZCode被质疑云端数据留存事件，智谱迅速删除涉事数据、向用户发放1亿Token重置礼包并承诺开源代码与引入第三方审查，体现了工程师文化下的纠错机制。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          但慷慨的股权激励也带来了两重现实考验：其一，高额股份支付费用成为研发开支的重要构成，一定程度上拉大了账面亏损；其二，随着2027年1月8日首批员工持股平台限售期届满，早期“账面亿万富翁”们的兑现诉求与后期入职新员工（锚定400-500港元区间获授0.1元RSU）之间的心理落差与留存动力平衡，将成为公司人力资源治理的核心课题。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: 综合研判与关键结论 -->
+<section id="summary" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      综合研判与关键结论
+    </h2>
+    <div class="space-y-6">
+      <!-- 护城河与综合能力评分条 -->
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-6">
+          智谱体系综合竞争力雷达评估
+        </h3>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-2">
+              <span class="text-gray-700 dark:text-gray-300">基座迭代与工程深度（GLM-5.4 / Coding）</span>
+              <span class="text-primary-600 dark:text-primary-400">88 / 100</span>
+            </div>
+            <div class="moat-bar-track"><div class="moat-bar-fill" style="width: 88%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-2">
+              <span class="text-gray-700 dark:text-gray-300">商业化结构转型动能（API占比86.5%）</span>
+              <span class="text-primary-600 dark:text-primary-400">82 / 100</span>
+            </div>
+            <div class="moat-bar-track"><div class="moat-bar-fill" style="width: 82%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-2">
+              <span class="text-gray-700 dark:text-gray-300">治理稳定性与人才绑定（GP+10%十年激励）</span>
+              <span class="text-accent-600 dark:text-accent-400">85 / 100</span>
+            </div>
+            <div class="moat-bar-track"><div class="moat-bar-fill" style="width: 85%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-2">
+              <span class="text-gray-700 dark:text-gray-300">内生现金流与盈利安全边际（经调整亏损扩大）</span>
+              <span class="text-accent-600 dark:text-accent-400">45 / 100</span>
+            </div>
+            <div class="moat-bar-track"><div class="moat-bar-fill" style="width: 45%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          1. 商业模式完成根本置换，进入“API规模化+Touch High”双轮周期
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          2026年上半年，智谱营业收入同比暴增399.74%至<strong>9.54亿元</strong>，单半年营收已超过2025年全年（7.24亿元）。最具战略意义的变化在于收入构成：开放平台及API收入同比增长2,735.7%至<strong>8.25亿元</strong>，占总收入比例由去年同期的15.2%跃升至86.5%；而传统本地化部署收入则主动收缩至1.29亿元（占比13.5%）。截至2026年8月末，MaaS平台注册用户超740万，按当月年化计算的ARR达16亿美元（管理层年底全业务ARR目标已上调至30亿美元），初步跑通“中国的Anthropic”商业路径。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          与此同时，智谱于2026年11月至12月发布并开源了754B参数的Loop Transformer架构模型GLM-5.4，将编程能力拓展至3D、视频与机械设计等“泛Coding”场景，展现出不俗的持续迭代效率。
+        </p>
+      </div>
+
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          2. 财务核心矛盾：毛利率结构性腰斩与高强度的“输血式研发”
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          收入高增并未带来财务盈利的即期改善。由于高毛利本地化项目（59.1%）比重骤降、尚在爬坡的云端API成为绝对主体，公司2026年上半年综合毛利率由上年同期的50.0%腰斩至<strong>26.4%</strong>（尽管云端API单业务毛利率已由-0.4%转正至24.6%）。利润端，2025年全年净亏损47.18亿元（经调整净亏损31.82亿元）；2026年上半年归母净亏损虽账面收窄12.1%至<strong>20.71亿元</strong>，但这主要系上市后可赎回优先股公允价值变动损益消失所致，剔除该影响的<strong>经调整净亏损反而扩大12.1%至19.64亿元</strong>。
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          2026年上半年研发开支高达<strong>21.31亿元</strong>（+33.6%），相当于同期营收的2.23倍。高昂的算力军备竞赛导致资本消耗惊人：1月IPO净募48.96亿港元不到8个月用罄，7月配售的313.75亿港元仅50天即动用109.55亿港元（日均吞吐约2.2亿港元），迫使公司在9月再度融资约50亿美元。上市公司尚未脱离依赖外部股权与可转债“输血”的发展模式。
+        </p>
+      </div>
+
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          3. 关联生态与人才激励是抵御行业洗牌的“稳定器”
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          面对字节、阿里、腾讯及DeepSeek等巨头的开源与价格挤压，智谱凭借“Z基金+中科加禾+无问芯穹”构建了十万卡级国产芯片低成本推理体系，将单位Token推理成本压低80%；同时依托刘德兵/唐杰等一致行动架构与4,458万股额度的十年期股份激励计划，稳固了清华系顶尖研发团队的凝聚力，这是其作为独立大模型厂商穿越周期的核心底牌。
+        </p>
+      </div>
+
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          4. 四大核心风险提示
+        </h3>
+        <div class="space-y-4">
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>2027年1月天量解禁冲击：</strong>2027年1月8日，涉及创始团队、员工持股平台及早期VC/PE的约1.78亿股（占IPO时股本约39.99%）即将解禁，在股价距峰值已回撤逾84%且部分早期财务资方有基金存续期退出压力下，流动性承接将面临严峻大考。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>“Touch High”豪赌与亏损剪刀差：</strong>唐杰宣布未来两年“不追求短期应用变现”并押注GLM-6.0完全自训练体系，叠加OpenRouter上9%的调用份额仍落后于DeepSeek、Google和OpenAI，高企的算力折旧与研发费用可能进一步推迟盈亏平衡点。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>科创板“回A”进程与关联交易审核考验：</strong>尽管公司已完成科创板辅导验收并追认了2026年前三季度1.76亿元关联采购，但面对年亏超40亿元的报表体量，A股正式受理、问询及最终150亿元募资能否顺利落袋仍存不确定性。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>可转债刚性偿付及代码安全合规风险：</strong>2026年9月发行的30亿美元零息可转债初始转股价达892.50港元（现价471.00港元），若到期前股价无法重返转股价上方，公司将面临巨大的现金赎回压力；此外，ZCode近期经历的数据留存争议亦凸显AI编程产品在企业数据隐私合规上的敏感性。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="trending-up" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          一句话总结：智谱在上市首年完成了从“项目制政企模型”向“高增长云端API底座”的惊险换道，也经历了从1.3万亿港元稀缺泡沫向2,300亿港元基本面锚定的残酷洗礼；2027年1月解禁大考之后，其“Touch High”技术上界能否真正跑赢日均数亿级的算力烧钱速度，将是决定这家全球大模型第一股长期价值的分水岭。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+<div class="max-w-5xl mx-auto px-6">
+<div class="grid md:grid-cols-3 gap-8">
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本页面</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页综合北京智谱华章科技股份有限公司（02513.HK）招股说明书、2025年年度报告、2026年中期报告及截至2026年12月27日的港交所公开披露，系统梳理其管理层演进、股本与股权变化、生态关联关系与员工激励机制。
+</p>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">研究范围</h3>
+<ul class="space-y-2 text-sm text-gray-400">
+<li>• 清华系创始团队与管理哲学</li>
+<li>• IPO、配售、可转债及股本演进</li>
+<li>• 一致行动人架构与控制权稳定性</li>
+<li>• Z基金、子公司与关联交易网络</li>
+<li>• 员工持股平台与十年股权激励</li>
+</ul>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+<p class="text-sm text-gray-400 leading-relaxed">
+本页面仅供学术研究、公司治理分析与信息参考，不构成任何证券买卖或投资建议。财务与股权数据基于公开披露整理，请以港交所披露易及上交所正式公告为准。
+</p>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+<p>© 2026 智谱体系全景研究（2026-12-27）。保留所有权利。</p>
+</div>
+</div>
+</footer>
+
+<!-- Scripts -->
+<script>
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+
+  if (!menu) return;
+
+  const isOpen = menu.classList.toggle('mobile-menu-open');
+
+  menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+
+  if (button) {
+    button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  if (icon) {
+    icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+    lucide.createIcons();
+  }
+}
+
+function closeMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+
+  if (!menu) return;
+
+  menu.classList.remove('mobile-menu-open');
+  menu.setAttribute('aria-hidden', 'true');
+
+  if (button) {
+    button.setAttribute('aria-expanded', 'false');
+  }
+
+  if (icon) {
+    icon.setAttribute('data-lucide', 'menu');
+    lucide.createIcons();
+  }
+}
+
+// Progress Bar
+window.addEventListener('scroll', () => {
+const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+const scrolled = (winScroll / height) * 100;
+document.getElementById('progressBar').style.width = scrolled + '%';
+});
+
+// Initialize AOS & Lucide
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  AOS.init({ duration: 800, once: true });
+
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => {
+      closeMobileMenu();
+    });
+  });
+
+  // Citation System
+  let i = 1, map = new Map();
+  document.querySelectorAll('[data-ref]').forEach(el => {
+    if (el.dataset.citationProcessed) return;
+    const raw = (el.getAttribute('data-ref')||'').trim();
+    if (!raw) return;
+    const parts = raw.split('|');
+    const url = parts[0].trim();
+    const idx = (parts[1]||'').trim() || map.get(raw) || (map.set(raw, String(i)), String(i++));
+    if (!el.textContent || !el.textContent.trim()) { el.dataset.citationProcessed = 'true'; return; }
+    const btn = document.createElement('sup'); btn.textContent = String(idx);
+    Object.assign(btn.style, { fontSize:'8px', color:'#fff', cursor:'pointer', top: '1px', fontWeight:'bold', backgroundColor:'#0284c7', borderRadius:'50%', transition:'all .15s', userSelect:'none', minWidth:'19px', height:'19px', marginLeft:'6px', display:'inline-flex', alignItems:'center', justifyContent:'center', boxShadow:'0 1px 3px rgba(0,0,0,.2)', lineHeight:'1'});
+    btn.addEventListener('mouseenter', ()=> Object.assign(btn.style, { backgroundColor:'#0369a1', transform:'scale(1.12)' }));
+    btn.addEventListener('mouseleave', ()=> Object.assign(btn.style, { backgroundColor:'#0284c7', transform:'scale(1)' }));
+    btn.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation(); window.open(url, '_blank'); });
+    el.appendChild(btn); el.dataset.citationProcessed = 'true';
+  });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
