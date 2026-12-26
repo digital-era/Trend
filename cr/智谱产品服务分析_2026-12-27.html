@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="智谱（02513.HK）产品服务深度研究：GLM-5.4 Loop Transformer架构、BOM与算力成本结构、国产芯片供应链、演进路标、竞争力及近30日动态分析">
+<title>智谱（02513）产品服务分析_2026-12-27</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: {
+    colors: {
+      primary: {
+        50:'hsl(20,90%,96%)',100:'hsl(20,90%,90%)',
+        200:'hsl(20,90%,80%)',300:'hsl(20,90%,65%)',
+        400:'hsl(20,90%,55%)',500:'hsl(20,90%,45%)',
+        600:'hsl(20,90%,38%)',700:'hsl(20,90%,30%)',
+        800:'hsl(20,90%,22%)',900:'hsl(20,90%,15%)'
+      },
+      accent: {
+        50:'hsl(30,85%,96%)',100:'hsl(30,85%,90%)',
+        200:'hsl(30,85%,80%)',300:'hsl(30,85%,65%)',
+        400:'hsl(30,85%,55%)',500:'hsl(30,85%,45%)',
+        600:'hsl(30,85%,38%)',700:'hsl(30,85%,30%)',
+        800:'hsl(30,85%,22%)',900:'hsl(30,85%,15%)'
+      }
+    }
+  }}
+};
+</script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+#progressBar{transition:width .1s ease-out}
+.card-interactive{transition:all .3s cubic-bezier(.4,0,.2,1)}
+.card-interactive:hover{transform:translateY(-4px);box-shadow:0 20px 25px -5px rgb(0 0 0/.1),0 8px 10px -6px rgb(0 0 0/.1)}
+.dark .card-interactive:hover{box-shadow:0 20px 25px -5px rgb(0 0 0/.4)}
+.impact-bar{height:8px;border-radius:5px;background:linear-gradient(90deg,#f97316,#ea580c)}
+.bar-blue{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.bar-green{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.bar-purple{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.dark .border-gray-200{border-color:#374151}
+.dark table{color:#e5e7eb}
+.dark th,.dark td{border-color:#4b5563}
+.dark .text-gray-600{color:#cbd5e1}
+.dark .text-gray-500{color:#aebaca}
+.dark .text-gray-700{color:#e2e8f0}
+.dark .bg-gray-50{background-color:#111827}
+.dark .bg-white{background-color:#1f2937}
+.badge-major-positive{background:#15803d;color:white}
+.badge-mild-positive{background:#16a34a;color:white}
+.badge-neutral{background:#64748b;color:white}
+.badge-short-pressure{background:#d97706;color:white}
+.badge-major-negative{background:#dc2626;color:white}
+.section-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ea580c;font-weight:700}
+.architecture-node{border:1px solid #d1d5db;border-radius:10px;padding:13px;text-align:center;background:#fff}
+.dark .architecture-node{background:#1f2937;border-color:#4b5563}
+.architecture-arrow{text-align:center;color:#f97316;font-size:22px;font-weight:bold}
+.source-link{color:#ea580c;text-decoration:underline;text-underline-offset:3px}
+.source-link:hover{color:#c2410c}
+table th{white-space:nowrap}
+table td{vertical-align:top;line-height:1.65}
+.timeline-line{border-left:2px solid #f97316;padding-left:22px}
+.timeline-dot{width:12px;height:12px;background:#f97316;border-radius:50%;position:absolute;left:-7px;top:5px}
+@media print{
+ nav,#progressBar,#mobileMenuBtn,.no-print{display:none!important}
+ main{padding-top:0!important}
+ .card-interactive{break-inside:avoid}
+}
+</style>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+<div id="progressBar" class="fixed top-0 left-0 h-1 bg-primary-500 z-50" style="width:0%"></div>
+
+<nav class="fixed top-0 left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 z-40">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center gap-2">
+<div class="bg-primary-600 text-white rounded-lg px-2.5 py-1.5 font-black text-sm">Z.AI</div>
+<span class="font-bold text-base md:text-lg">智谱 <span class="text-primary-500">02513.HK</span></span>
+</div>
+<div class="hidden xl:flex items-center space-x-5 text-sm font-medium">
+<a href="#overview" class="hover:text-primary-500">总览</a>
+<a href="#architecture" class="hover:text-primary-500">系统架构</a>
+<a href="#bom" class="hover:text-primary-500">BOM与成本</a>
+<a href="#supplychain" class="hover:text-primary-500">供应链</a>
+<a href="#roadmap" class="hover:text-primary-500">演进路标</a>
+<a href="#competitiveness" class="hover:text-primary-500">竞争力</a>
+<a href="#latest" class="hover:text-primary-500">最新动态</a>
+</div>
+<div class="flex items-center gap-2">
+<button onclick="toggleDarkMode()" aria-label="切换暗色模式" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+<i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+<i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+</button>
+<button id="mobileMenuBtn" aria-label="打开导航菜单" class="xl:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+<i data-lucide="menu" class="w-5 h-5"></i>
+</button>
+</div>
+</div>
+</div>
+<div id="mobileMenu" class="hidden xl:hidden border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
+<div class="px-4 py-3 grid grid-cols-2 gap-3 text-sm">
+<a href="#overview">总览</a>
+<a href="#architecture">系统架构</a>
+<a href="#bom">BOM与成本</a>
+<a href="#supplychain">供应链</a>
+<a href="#roadmap">演进路标</a>
+<a href="#competitiveness">竞争力</a>
+<a href="#latest">最新动态</a>
+</div>
+</div>
+</nav>
+
+<main class="pt-24 pb-16">
+
+<!-- HERO -->
+<section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="flex flex-wrap gap-2 items-center mb-5">
+<span class="px-3 py-1 rounded-full bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-200 text-xs font-bold">HKEX: 02513.HK</span>
+<span class="px-3 py-1 rounded-full bg-accent-100 text-accent-800 dark:bg-accent-900 dark:text-accent-200 text-xs font-semibold">通用大模型 · MaaS · Agentic Coding</span>
+<span class="px-3 py-1 rounded-full bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs">近30日 · 截至 2026-12-27</span>
+</div>
+
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
+智谱华章 <span class="text-primary-600 dark:text-primary-400">Z.AI (02513.HK)</span>
+</h1>
+
+<p class="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-5">
+从政企本地化部署全面跃迁至“GLM-5.4 泛Coding + 百万级MaaS调用 + 国产算力生态”一体化AI基座平台
+</p>
+
+<p class="text-base md:text-lg text-gray-600 dark:text-gray-300 leading-8 max-w-5xl mb-8">
+智谱主打产品并非单一聊天机器人，而是由自研GLM基座大模型、开放平台MaaS API、Coding Plan编程智能体（ZCode/AutoClaw）及政企本地化部署组成的全栈AI智能基础设施。依托Loop Transformer循环推理架构与十万卡国产芯片推理跑通，公司2026年上半年云端API营收占比已跃升至86.5%，正处于高斜率商业化扩张与技术深水区攻坚并行的成长期。
+</p>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="activity" class="w-4 h-4"></i>产品生命周期
+</div>
+<div class="text-2xl font-bold text-primary-600 dark:text-primary-400">成长期</div>
+<p class="text-xs text-gray-500 mt-2">云端API同比+2,735.7%接棒主力，GLM-5.4切入泛Coding新蓝海</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="shield-check" class="w-4 h-4"></i>核心技术壁垒
+</div>
+<div class="text-2xl font-bold text-green-600">高</div>
+<p class="text-xs text-gray-500 mt-2">自研GLM及Loop架构、86项授权专利与百万级开发者工程飞轮</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="network" class="w-4 h-4"></i>供应链自主可控
+</div>
+<div class="text-2xl font-bold text-amber-600">中</div>
+<p class="text-xs text-gray-500 mt-2">算法全栈自研且跑通十万卡国产推理，但前沿预训练仍受海外算力管制约束</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="trending-up" class="w-4 h-4"></i>近30日消息基调
+</div>
+<div class="text-2xl font-bold text-green-600">中性偏多</div>
+<p class="text-xs text-gray-500 mt-2">GLM-5.4 API与权重顺利开源并中标1.5亿大单，但GLM-5.5算力传闻仍存压制</p>
+</div>
+</div>
+
+<div class="grid md:grid-cols-3 gap-4">
+<div class="bg-primary-900 text-white rounded-xl p-5">
+<div class="text-xs text-orange-200 mb-2">2026 H1 · 中报数据（2026-08-31）</div>
+<div class="text-3xl font-extrabold">¥8.25亿</div>
+<div class="text-sm text-orange-100 mt-2">开放平台及API收入，同比+2,735.7%（占总营收86.5%）</div>
+</div>
+<div class="bg-gray-900 text-white rounded-xl p-5">
+<div class="text-xs text-gray-300 mb-2">2026-08-31 · 中期业绩公告口径</div>
+<div class="text-3xl font-extrabold">$1.60B</div>
+<div class="text-sm text-gray-300 mt-2">2026年8月末月度年化ARR · MaaS注册用户超740万</div>
+</div>
+<div class="bg-primary-600 text-white rounded-xl p-5">
+<div class="text-xs text-orange-100 mb-2">2026-12-23 · GLM-5.4权重开源</div>
+<div class="text-3xl font-extrabold">754B / 1M</div>
+<div class="text-sm text-orange-100 mt-2">Loop Transformer循环架构（等效106层深度）与百万上下文</div>
+</div>
+</div>
+
+<p class="text-xs text-gray-500 mt-4">
+数据来源：智谱 2025年报（2026-04）、2026年中期业绩公告（2026-08-31）、GLM-5.4官方技术发布（2026-11-23 / 12-02 / 12-23）。
+<a class="source-link" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000018_c.pdf" target="_blank">港交所招股书</a> ·
+<a class="source-link" href="https://www.zhipuai.cn" target="_blank">智谱AI官方</a>
+</p>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="mb-6">
+<div class="section-label mb-2">01 / SYSTEM ARCHITECTURE</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3">
+<i data-lucide="layers" class="w-7 h-7 text-primary-500"></i>
+一、系统架构深度解析
+</h2>
+<p class="text-sm text-gray-500 mt-2">核心技术流：多模态输入（1M上下文） → Loop Transformer基座推理 → 工具/智能体编排 → 国产异构集群加速 → 数据日志反哺Slime强化学习</p>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-5">智谱全栈大模型与MaaS产品生态系统架构</h3>
+
+<div class="grid md:grid-cols-3 gap-3">
+<div class="architecture-node">
+<i data-lucide="terminal" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>开发者与Coding订阅端</strong>
+<p class="text-xs text-gray-500 mt-2">ZCode桌面端（百万用户）、GLM Coding Plan、AutoClaw（澳龙）、Claude Code/Cline插件</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="cloud" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>MaaS开放平台与云分销</strong>
+<p class="text-xs text-gray-500 mt-2">BigModel / Z.AI API、阿里云百炼、火山方舟、七牛云、Mistral Cloud欧洲节点</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="building-2" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>政企与垂类行业客户</strong>
+<p class="text-xs text-gray-500 mt-2">金融/政务/网安私有化部署、武清“词元工厂”、绿盟科技AI-PTS2.0等ISV伙伴</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="rounded-xl bg-gray-900 text-white p-5 text-center border border-primary-500/40">
+<div class="text-xs tracking-widest text-orange-300 mb-2">CORE MODEL &amp; MAAS LAYER</div>
+<div class="text-xl font-bold">GLM-5 系列基座与一体化 MaaS 推理调度中枢</div>
+<p class="text-sm text-gray-300 mt-2">GLM-5.4（754B Loop Transformer · 等效106层深度） / GLM-5.3（743B MoE）/ GLM-5.3-Flash（320B-A18B 混合稀疏-线性注意力）</p>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="grid md:grid-cols-4 gap-3">
+<div class="architecture-node">
+<i data-lucide="cpu" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>核心基座架构</strong>
+<p class="text-xs text-gray-500 mt-2">自回归填空GLM、28层权重循环复用、混合KV Cache共享 <span class="text-green-600 font-semibold">[全自研]</span></p>
+</div>
+<div class="architecture-node">
+<i data-lucide="brain-circuit" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>后训练与RL框架</strong>
+<p class="text-xs text-gray-500 mt-2">Slime异步RL框架、IndexShare、SAO长程任务环境 <span class="text-green-600 font-semibold">[全自研]</span></p>
+</div>
+<div class="architecture-node">
+<i data-lucide="server" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>异构算力与编译层</strong>
+<p class="text-xs text-gray-500 mt-2">中科加禾（60%并表）、10万卡国产芯片（昇腾/沐曦/摩尔/平头哥） <span class="text-amber-600 font-semibold">[并购+合作]</span></p>
+</div>
+<div class="architecture-node">
+<i data-lucide="shield-check" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>协议接口与安全护栏</strong>
+<p class="text-xs text-gray-500 mt-2">兼容OpenAI/Anthropic消息协议、前缀Cache缓存、安全加固 <span class="text-green-600 font-semibold">[自研]</span></p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="grid md:grid-cols-3 gap-3">
+<div class="architecture-node">
+<strong class="text-primary-600">泛Coding 跨软件执行</strong>
+<p class="text-xs text-gray-500 mt-2">软件工程、Code to 3D/Video/Game，联动FreeCAD/Blender自动迭代</p>
+</div>
+<div class="architecture-node">
+<strong class="text-primary-600">企业智能体与自动化</strong>
+<p class="text-xs text-gray-500 mt-2">AutoGLM设备操作、OpenClaw基座（GLM-5-Turbo）、CyberGym白盒代码漏洞挖掘</p>
+</div>
+<div class="architecture-node">
+<strong class="text-primary-600">高频低成本推理工厂</strong>
+<p class="text-xs text-gray-500 mt-2">Prefill/Decode分离资源池（50+ TPS/卡，KV Cache命中率&gt;90%），峰谷分级计费</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-xl p-4 text-center">
+<strong class="text-green-800 dark:text-green-300">技术-商业正循环：多模态泛Coding触发高频Token调用 → 80%+缓存复用压低推理单位成本 → 真实工程日志反哺下一代RSI自训练</strong>
+<p class="text-xs text-gray-600 dark:text-gray-300 mt-2">架构创新直接决定盈利拐点：2026H1单位Token推理成本较年初下降80%，推动云端API毛利率由-0.4%转正至24.6%。</p>
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-3 flex items-center gap-2"><i data-lucide="cpu" class="text-primary-500"></i>核心模块拆解与性能指标</h3>
+<div class="space-y-4 text-sm">
+<div>
+<div class="flex justify-between font-semibold"><span>Loop Transformer 旗舰基座（GLM-5.4）</span><span class="text-green-600">100% 自研</span></div>
+<p class="text-gray-500 mt-1">总参754B（单Token激活约32B），存盘78层将中间28层共享权重循环执行两遍，等效106层推理深度，智能水平对标2T-3T参数模型；支持1M上下文、128K输出，非高峰推理速度达200 tokens/s。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>极致能效多模态模型（GLM-5.3-Flash）</span><span class="text-green-600">100% 自研</span></div>
+<p class="text-gray-500 mt-1">320B总参/18B激活、45层架构，首创稀疏+线性混合注意力与流形约束超连接（mHC）；较GLM-5.3注意力计算量降3.01倍、KV Cache降4.44倍，AA智能指数达57分（持平Claude Opus 4.8）。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>Slime 强化学习与安全涌现体系</span><span class="text-green-600">100% 自研</span></div>
+<p class="text-gray-500 mt-1">依托长程异步RL在同基座上实现智能跃迁：GLM-5.3 Terminal-Bench 3.0由4.6分跃升至28.3分，CyberGym漏洞挖掘达84.5%（开源第一，压过GPT-5.6 Sol的83.6%）。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>异构算力编译器与推理调度层</span><span class="text-amber-600">并购控股 + 合作</span></div>
+<p class="text-gray-500 mt-1">2026年6月斥资2.92亿元收购中科加禾60%股权掌控底层编译器，联合无问芯穹、摩尔线程、沐曦、昇腾实现Prefill/Decode分离部署与Day-0适配。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-3 flex items-center gap-2"><i data-lucide="workflow" class="text-primary-500"></i>技术路径差异化与扩展性</h3>
+<div class="space-y-3 text-sm">
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>① 以“计算深度循环”换“参数体积膨胀”</strong>
+<p class="text-gray-500 mt-1">在海外高端GPU受限背景下，Loop Transformer绕开单纯堆显存存参数的死胡同，配合混合KV Cache与稀疏索引复用，以780GB（MXFP8）体积实现近3T模型智力。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>② 从文本Coding扩展至“泛Coding”多模态闭环</strong>
+<p class="text-gray-500 mt-1">2026年11月GLM-5.4补齐图像、视频输入短板，实现“看懂界面截图/分镜 → 编写代码驱动Blender/FreeCAD → 视觉反馈迭代”的跨模态工作流。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>③ 协议全兼容降低开发者迁移阻力</strong>
+<p class="text-gray-500 mt-1">开放平台同时支持OpenAI Chat Completion、OpenAI Response及Anthropic Message三大协议端点，可无缝嵌入Claude Code、Cline、OpenCode与OpenClaw生态。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>④ 存在的技术瓶颈：长考延迟与高Token消耗</strong>
+<p class="text-gray-500 mt-1">第三方实测显示GLM-5.4部分复杂场景易进入“过度思考”（2026-12-23芯通社/QuantumBit实测），高思考档位下输出Token账单放大及动态循环层数分配仍待优化。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-primary-50 dark:bg-primary-950/30 border border-primary-200 dark:border-primary-800 rounded-xl p-5">
+<h3 class="font-bold text-primary-800 dark:text-primary-300 mb-2">核心架构买方判断</h3>
+<p class="text-sm leading-7">智谱技术架构的最大亮点在于<strong>“用系统工程与循环结构创新，对冲了海外先进制程算力受限”</strong>。通过GLM-5.3-Flash的稀疏线性混合架构和GLM-5.4的Loop Transformer，公司成功把模型推理能力密度推上新台阶并跑通十万卡国产集群，为未来GLM-5.5（2T-3T参数）和端云协同奠定了极佳的可扩展底座。</p>
+</div>
+
+<p class="text-xs text-gray-500 mt-4">来源：智谱AI官方技术博客（2026-08-13 / 08-27 / 11-23 / 12-23）、2026中报业绩公告（2026-08-31）、沐曦及摩尔线程公告（2026-08-26 / 12-06）。</p>
+</section>
+
+<!-- BOM -->
+<section id="bom" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">02 / COST STRUCTURE &amp; BOM</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-3">
+<i data-lucide="package" class="w-7 h-7 text-primary-500"></i>
+二、BOM构成与价值占比
+</h2>
+
+<div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl p-5 mb-6">
+<div class="flex gap-3">
+<i data-lucide="info" class="text-amber-600 flex-shrink-0"></i>
+<div>
+<strong class="text-amber-800 dark:text-amber-300">重要口径说明：智谱属于MaaS云服务与AI软件企业，不适用传统硬件零部件BOM。</strong>
+<p class="text-sm text-gray-700 dark:text-gray-300 mt-2 leading-6">与传统硬件拆解单机零部件不同，大模型产品的真实“双层BOM”由<strong>① 营业成本（COGS：在线推理算力 + 政企交付人工）</strong>与<strong>② 研发开支（R&amp;D：基座预训练/后训练算力服务费 + 算法人才）</strong>共同构成。以下严格依据智谱招股书（2025-12-30）、2025年报及2026年中报（2026-08-31）披露的财务科目计算，并以2026H1总技术与交付成本（¥28.33亿元）及历史明细作为核算基准。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">2026H1 大模型“训推总成本”结构透视（COGS + R&amp;D = ¥28.33亿，占同期营收297%）</h3>
+
+<div class="grid md:grid-cols-2 gap-6">
+<div>
+<div class="text-sm text-gray-500 mb-2">2026H1 训推及交付硬支出合计</div>
+<div class="text-3xl font-extrabold">¥28.33亿元</div>
+<div class="text-xs text-gray-500 mt-1">含营业成本 ¥7.02亿元 + 研发开支 ¥21.31亿元（2026中报，2026-08-31）</div>
+<div class="mt-6 space-y-5">
+<div>
+<div class="flex justify-between text-sm mb-2"><strong>第三方算力服务总成本（研发训练+云推理推算）</strong><strong>约76.0%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:76.0%"></div></div>
+<div class="text-xs text-gray-500 mt-1">约¥21.5亿元（据招股书算力占研发71.8%及COGS云推理占比推算，约占同期营收226%）</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2"><strong>研发团队薪酬、股份支付与数据工程</strong><strong>约18.0%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-blue h-3 rounded-full" style="width:18.0%"></div></div>
+<div class="text-xs text-gray-500 mt-1">约¥5.1亿元（74%员工为研发人员，含RSU股权激励与语料采集）</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2"><strong>政企部署工程人工、外包及折旧摊销</strong><strong>约6.0%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-purple h-3 rounded-full" style="width:6.0%"></div></div>
+<div class="text-xs text-gray-500 mt-1">约¥1.7亿元（随本地化部署收入占比由84.8%降至13.5%而大幅收敛）</div>
+</div>
+</div>
+</div>
+
+<div>
+<div class="text-sm text-gray-500 mb-3">成本占比演进（2026H1训推总投入结构）</div>
+<div class="relative w-full max-w-sm mx-auto">
+<svg viewBox="0 0 300 220" class="w-full">
+<circle cx="150" cy="110" r="77" fill="none" stroke="#374151" stroke-width="27"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#f97316" stroke-width="27" stroke-dasharray="368 484" stroke-dashoffset="0" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#3b82f6" stroke-width="27" stroke-dasharray="87 484" stroke-dashoffset="-368" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#8b5cf6" stroke-width="27" stroke-dasharray="29 484" stroke-dashoffset="-455" transform="rotate(-90 150 110)"/>
+<text x="150" y="103" text-anchor="middle" font-size="12" fill="currentColor" font-weight="bold">2026H1 训推总成本</text>
+<text x="150" y="125" text-anchor="middle" font-size="19" fill="currentColor" font-weight="bold">¥28.33亿</text>
+</svg>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-orange-500 rounded-sm"></span>第三方训练及推理算力采购 ~76.0%（核心成本黑洞）</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-blue-500 rounded-sm"></span>研发算法人才薪酬及数据工程 ~18.0%</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-purple-500 rounded-sm"></span>交付工程人工、外包及设备折旧 ~6.0%</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 mb-6">
+<h3 class="font-bold mb-4">大模型产品“BOM”与核心资源要素拆解表</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">部件/成本模块</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">功能描述</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">估算价值占比（附来源与日期）</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">主要供应商类型</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">可替代性评估</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">模型预训练与RL算力服务费</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">支撑GLM基座预训练与Slime强化学习后训练的GPU集群算力租赁</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-primary-600">占R&amp;D 70.7%–71.8%（2024年15.53亿；2025H1 11.45亿 · 招股书2025-12-30）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内云厂商、算力租赁商及关联方（如无问芯穹）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-semibold">低（预训练高度依赖万卡高带宽互联，国产万卡尚在爬坡）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">在线MaaS推理计算服务费</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">支撑740万+MaaS用户API调用及ZCode实时代码生成的推理显卡开销</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-primary-600">2024年占COGS 22.1%；2026H1随API占86.5%推升COGS至7.02亿（中报2026-08-31）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内（10万卡国产芯片集群+第三方云）+ 海外节点</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">中高（推理端已实现十万卡国产芯片批量替换）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">政企交付工程人工及外包</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">驻场部署调试、私有化微调与政企Agent定制化开发人力成本</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2024年占COGS 54.4%（招股书2025-12-30）；2026H1随本地部署降至13.5%而占比回落</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">自产（内部部署工程师）+ 生态ISV伙伴</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中高（标准化Coding/Agent工具正替代驻场人工）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">顶尖算法人才与RSU股权激励</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">清华大学KEG核心研发班底及系统优化工程师薪酬与股份支付</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">占R&amp;D约20%–25%（参考研发总人员占比74%及算力占比推算 · 招股书/中报）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">自产（全职研发及实习算法专家团队）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-semibold">极低（决定架构创新与后训练上限的核心护城河）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">预训练语料与异构编译工具</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">30T–50T多模态语料采购标注，以及中科加禾国产芯片底层算子编译</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">合计占研发约3%–6%（公开明细未单独拆分）；中科加禾60%股权并购耗资2.92亿元（2026-06-05）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">自产（并表子公司+合成数据）+ 国内合规数据方</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中（RSI自我生成数据正逐步替代外部数据采买）</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="bg-gray-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-3">高价值占比部件对毛利率与议价能力的影响</h3>
+<div class="grid md:grid-cols-3 gap-5 text-sm">
+<div>
+<div class="text-orange-400 font-bold mb-2">01 · 算力占比76%压制综合毛利</div>
+<p class="text-gray-300 leading-6">随着收入由本地化部署（毛利率42.3%）转向云端API，推理算力从客户侧转移至智谱账面COGS，导致综合毛利率由2023年64.6%降至2026H1的26.4%。云端API毛利率虽转正至24.6%，但离Anthropic扣除渠道费后约68%的水平仍有较大差距。</p>
+</div>
+<div>
+<div class="text-blue-400 font-bold mb-2">02 · 上游算力议价权处于弱势</div>
+<p class="text-gray-300 leading-6">不同于自带公有云集群的字节、阿里与腾讯，智谱作为独立模型厂商需外采巨额算力（2024年占研发70.7%，2025H1达71.8%），在算力紧缺期难以摆脱云与芯片上游的刚性报价，直接吞噬利润空间。</p>
+</div>
+<div>
+<div class="text-green-400 font-bold mb-2">03 · Loop架构与国产推理破局</div>
+<p class="text-gray-300 leading-6">智谱应对“算力黑洞”的解法是双管齐下：一端在产品定价上主动提价（2026年初Coding Plan涨价30%+，API均价同比涨约101%），另一端用国产十万卡推理和Loop架构把单位Token推理成本压低80%，逐步重构单位经济模型。</p>
+</div>
+</div>
+<p class="text-xs text-gray-400 mt-5">来源：智谱招股书（2025-12-30）、2025年报、2026中期业绩公告（2026-08-31）、36氪及海豚投研财务拆解（2026-04-13 / 10-27）。</p>
+</div>
+</section>
+
+<!-- SUPPLY CHAIN -->
+<section id="supplychain" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">03 / SUPPLY CHAIN DEPENDENCIES</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="network" class="w-7 h-7 text-primary-500"></i>
+三、供应链依赖分析
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-5">
+智谱的供应链高度集中于“算力底座与云服务”环节。招股书披露，2022年至2025年上半年期间，公司前五大供应商采购额占比维持在约50%以上（部分年份机构统计涵盖云算力集群高达65%–74%，且第一大供应商曾占近半），同时2026年1–9月向关联参股方上海无问芯穹集中采购算力及技术服务达<strong>1.76亿元</strong>（2026-10-29通函）。由于2025年1月被列入美国“实体清单”且2026年11月美国进一步收紧海外远程算力访问，供应链安全已成为影响智谱产品迭代速率的命门。
+</p>
+
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">关键依赖项</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">依赖程度</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">主要供应商 / 地区</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">国产替代与自主化进展</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">风险等级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">AI训练核心算力芯片与超节点</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-bold">高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">海外：英伟达高端GPU算力（受限）<br>国内：华为昇腾、腾讯/阿里/百度云智算中心</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">万卡昇腾950DT训练进展顺利（2026-11-26高管披露预计2027跑通），GLM-5.4已适配昇腾950DT与平头哥真武芯片</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-bold">高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">高并发线上推理算力集群</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-bold">高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内：沐曦股份（曦云C系列）、摩尔线程（MTT S5000）、昆仑芯、无问芯穹（关联采购1.76亿）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">突破显著：已实现10万卡级国产芯片规模化推理，GLM-5.3-Flash线上盲测全量由国产集群承载</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">异构算力调度与AI编译器软件栈</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内：中科加禾（控股60%）、趋境科技（Z基金参股）、基流科技（Z基金持股7.7%）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">2026-06-05斥资2.92亿元控股中科加禾；11-04联合摩尔线程、趋境发布异构Token工厂方案（KV Cache命中率&gt;90%）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-bold">低-中</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">全球API分发与云托管通道</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内：阿里云百炼、火山方舟、七牛云、腾讯云<br>海外：Mistral Cloud（欧洲）、OpenRouter</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">自有BigModel / Z.AI直连平台与ZCode客户端占主导，多云分发分散了单一渠道风险</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">高阶后训练数据与蒸馏边界</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内合规数据库 + 自产Coding用户日志；海外API生态受防蒸馏条款限制</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">推进“Touch High”完全自我训练（RSI）与多模态合成语料（30T Token语料库），逐步脱钩外部参考</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中高</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-4">注：前五大供应商具体商业名称因保密协议在招股书中匿名披露；关联方无问芯穹采购金额源自2026-10-29港交所通函，芯片适配信息源自各厂商及智谱2026年官方新闻稿。</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold flex items-center gap-2 mb-4"><i data-lucide="globe" class="text-primary-500"></i>海外供应链敞口与地缘政治风险</h3>
+<div class="space-y-4 text-sm">
+<div>
+<strong>美国“实体清单”与远程算力禁令（2025-01 / 2026-11-17）</strong>
+<p class="text-gray-500 mt-1">2025年1月智谱被美国商务部列入实体清单；2026年11月17日美国商务部再度发布《限制远程获取先进半导体》临时最终规则，严格限制向新加坡等五国租用海外先进芯片算力，直接推高了下一代超大参数模型（如GLM-5.5）跨国预训练的合规门槛。</p>
+</div>
+<div>
+<strong>海外模型实验室“防蒸馏”封锁（2026-09）</strong>
+<p class="text-gray-500 mt-1">2026年9月Anthropic在报告中公开指称阻断包括智谱在内的中国开发商未经授权的模型蒸馏活动，切断部分海外后训练参考源，客观上倒逼智谱转向自主强化学习与Loop结构创新。</p>
+</div>
+<div>
+<strong>跨国企业合规顾虑与安全审计</strong>
+<p class="text-gray-500 mt-1">海外跨国企业在接入实体清单企业API时存在内部法务审查摩擦，因此智谱通过欧洲Mistral Cloud部署GLM-5.4节点及开源权重形式破冰出海。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold flex items-center gap-2 mb-4"><i data-lucide="shield-check" class="text-primary-500"></i>供应链安全与国产替代成效评估</h3>
+<div class="space-y-3 text-sm">
+<div class="p-3 bg-green-50 dark:bg-green-950/30 rounded-lg">
+<strong class="text-green-700 dark:text-green-300">推理端实现“十万卡级”全国产替代（成效：优）</strong>
+<p class="text-gray-500 mt-1">截至2026年8月末，智谱已打通十万卡国产芯片推理集群，沐曦曦云C系列与昆仑芯256超节点均实现Day-0同步适配；11月4日联合摩尔线程MTT S5000落地的Token工厂实测超50 TPS，彻底破解推理卡脖子隐患。</p>
+</div>
+<div class="p-3 bg-blue-50 dark:bg-blue-950/30 rounded-lg">
+<strong class="text-blue-700 dark:text-blue-300">并购+基金双轮锁死底层基建（成效：良）</strong>
+<p class="text-gray-500 mt-1">2026年6月控股中科加禾（2.92亿元）补齐异构芯片编译器；同时通过Z基金（星连资本，首关15亿元）参股基流科技（7.7%）、无问芯穹、清程极智，以资本纽带锁定国产算力优先调度权。</p>
+</div>
+<div class="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-lg">
+<strong class="text-amber-700 dark:text-amber-300">训练端国产万卡攻坚仍处关键期（成效：待验证）</strong>
+<p class="text-gray-500 mt-1">虽然高管杨昊翊于2026年11月26日表示万卡昇腾950DT训练进展顺利，但在HBM带宽与万卡通信互联效率上，国产集群距离英伟达生态仍有差距，这是2027年GLM-5.5/6.0能否按期交付的核心变量。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-gray-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-2">供应链买方核心判断</h3>
+<p class="text-sm text-gray-300 leading-7">
+在中国所有独立大模型厂中，智谱的国产算力布局起步最早（2022年启动适配）、生态绑得最深（Z基金+并购中科加禾）。目前公司在<strong>“推理侧”已基本脱离对海外GPU的绝对依赖</strong>，但在<strong>“3万亿参数级旗舰模型的超大规模预训练侧”仍存在算力供给瓶颈</strong>。2027年昇腾950DT超节点及国产GPU万卡训练集群的真实线性扩展效率，将直接决定智谱能否在实体清单约束下留在全球前沿第一梯队。
+</p>
+</div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">04 / PRODUCT ROADMAP</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="map" class="w-7 h-7 text-primary-500"></i>
+四、演进路标与技术迭代
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-6">GLM 核心产品体系演进时间轴（2020–2028E）</h3>
+<div class="timeline-line space-y-7 ml-3">
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2020–2023 · 架构原创与开源破冰</div>
+<h4 class="font-bold">GLM-10B → GLM-130B → ChatGLM 与智谱清言</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">2020年启动GLM自回归填空架构；2021年推出MaaS平台；2022年开源千亿模型GLM-130B及编程模型CodeGeeX；2023年推出ChatGLM并上线C端“智谱清言”，奠定清华系基座声誉。（来源：智谱招股书，2025-12-30）</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2024–2025 · 全模态扩张与Agentic雏形</div>
+<h4 class="font-bold">GLM-4 / CogVideoX / AutoGLM → GLM-4.5 / 4.7 与 ZCode</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">2024年发布GLM-4V、视频生成CogVideoX及端到端设备操作模型AutoGLM；2025年7月推出GLM-4.5，12月发布ZCode编程客户端及GLM-4.7（AA智能指数68分，Code Arena超越GPT-5.2）。（来源：国信证券研报及公司公告，2025-12 / 2026-04）</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-01 至 2026-06 · GLM-5爆发与API换道</div>
+<h4 class="font-bold">GLM-5 / GLM-5-Turbo / AutoClaw → GLM-5.2（AA全球第三）</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">2026年1月8日港股上市；推出GLM-5（9家中国十大互联网公司24小时内接入）及744B参数的Agent专用模型GLM-5-Turbo；桌面端AutoClaw上线20天付费订阅破40万；2月起Coding Plan主动涨价30%+；6月发布GLM-5.2跻身AA智能指数全球前三。（来源：智谱2026中报及36氪，2026-04 / 08-31）</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-07-11 · 未来两年战略纲领发布</div>
+<h4 class="font-bold">首席科学家唐杰公布“Touch High（摸高）”四大技术引擎</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">明确2026–2028年不追求短期应用变现，全力攻克① 长程任务（Long Horizon Task）、② 自治智能体系统、③ 完全自我训练（RSI）、④ 极致安全治理。（来源：唐杰《巨浪已来》内部信，2026-07-11）</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-08-13 至 2026-08-27 · 后训练与极限效率双突破</div>
+<h4 class="font-bold">GLM-5.3（743B）及开源原生多模态 GLM-5.3-Flash（320B-A18B）</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">8月13日GLM-5.3凭强化学习后训练在CyberGym拿下84.5%开源第一；8月26日开源匿名测试名“Ox Alpha”的GLM-5.3-Flash，首次融合稀疏+线性注意力与mHC超连接，以1/40的Claude Opus 4.8价格跑出同等57分智能表现，且100%由十万卡国产集群承接。（来源：智谱官方博客，2026-08-13 / 08-27）</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-11-23 至 2026-12-23 · 架构级跃迁与全面开源</div>
+<h4 class="font-bold">GLM-5.4（754B Loop Transformer）上线订阅、开放API并开源权重</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">11月23日率先上线Coding Plan（V2/V3周配额+50%）；12月2日全面上线智谱及第三方云API（8元/28元每百万Token同价提质）；12月23日开放MXFP8（780GB）与BF16权重，社区数小时内量化体积缩小45.5%而HumanEval保持98.78%。（来源：智谱官方及Hugging Face，2026-11-23 / 12-02 / 12-23）</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2027 Q1–2028E · 下一代公开路标</div>
+<h4 class="font-bold">GLM-5.5（2T–3T级）发布 + 科创板120亿大模型底座升级</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">据高盛2026-11-27研报及国联民生纪要，GLM-5.5参数规模约为GLM-5.4的4倍（2–3万亿级，Fable级智能），截至2026年11月末预训练已完成、后训练进入最后阶段，预期2027年Q1前后落地；同步依托科创板拟募投的120亿元底座升级与20亿元MaaS扩容项目，冲刺2028年实现净利润转正（申万宏源预测+1.3亿元）。</p>
+</div>
+
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">未来1–3年产品升级核心方向</h3>
+<div class="space-y-4 text-sm">
+<div>
+<div class="flex justify-between mb-1"><strong>GLM-5.5 及下一代3T+基座（GLM-6.0方向）</strong><span class="text-green-600">最高优先级</span></div>
+<p class="text-gray-500">引入动态循环深度与完全自我训练（RSI），进一步拉高复杂软件工程与长程推理上限，对标海外Claude Fable及GPT-6梯队。</p>
+</div>
+<div>
+<div class="flex justify-between mb-1"><strong>泛Coding多模态生态（ZCode / AutoClaw）</strong><span class="text-green-600">最高优先级</span></div>
+<p class="text-gray-500">从程序员IDE延伸至3D建模、工业CAD、视频剪辑及数字政务，把高客单价企业工程客户转化为高频Token调用订阅。</p>
+</div>
+<div>
+<div class="flex justify-between mb-1"><strong>端云协同与极速低延迟档位（Highspeed系列）</strong><span class="text-amber-600">持续迭代</span></div>
+<p class="text-gray-500">延续GLM-5.1/5.3-Highspeed最高400–490 tokens/s的极速推理能力，抢占高频Agent交互与端侧智能硬件（手机Agent）入口。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">技术路标对核心财务指标的传导</h3>
+<div class="space-y-4 text-sm">
+<div class="p-3 rounded-lg bg-green-50 dark:bg-green-950/30">
+<strong class="text-green-700 dark:text-green-300">市场份额与ARR规模</strong>
+<p class="text-gray-500 mt-1">GLM-5.4以754B体量对标3T智能且“加量不加价”，有望推动全业务ARR向年底30亿美元目标冲刺，并借助“词元工厂”稳固政企与B端市占率。</p>
+</div>
+<div class="p-3 rounded-lg bg-blue-50 dark:bg-blue-950/30">
+<strong class="text-blue-700 dark:text-blue-300">ASP（平均单价）变化</strong>
+<p class="text-gray-500 mt-1">呈现K型分化：Flash系列持续下探普惠市场（0.8元/2.8元），而GLM-5.4及Coding Plan团队版/泛Coding场景通过长思考与多模态工具调用大幅推高单用户Token消耗与ARPU。</p>
+</div>
+<div class="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30">
+<strong class="text-amber-700 dark:text-amber-300">毛利率修复路径</strong>
+<p class="text-gray-500 mt-1">Loop循环架构与KV Cache复用直接降低单位智能的显存与算力开销，叠加国产芯片推理占比提升，是2027年云端毛利率从24.6%向35%+爬坡的关键技术杠杆。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COMPETITIVENESS -->
+<section id="competitiveness" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">05 / COMPETITIVE POSITION</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="trophy" class="w-7 h-7 text-primary-500"></i>
+五、竞争力评估
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">主打产品与主要竞争对手全维度对比</h3>
+<p class="text-sm text-gray-500 mb-4">选取国内独立大模型头部玩家 <strong>MiniMax（00100.HK）</strong> 与 <strong>DeepSeek（深度求索）</strong> 进行直接对比，同时参照字节/阿里等云大厂定位。</p>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">对比维度</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">智谱（02513.HK）</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">竞品A：MiniMax（00100.HK）</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">竞品B：DeepSeek（未上市）</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">优劣势结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">核心技术路线与旗舰架构</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">GLM-5.4（754B Loop Transformer）、GLM-5.3-Flash（320B混合注意力），强泛Coding与安全</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2.74T参数M4旗舰及M3.1-Flash、H3-Image全模态引擎，音视频与对话生成强</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">DeepSeek-V4.1-Flash（2026-12-14发布），英伟达+昇腾950DT联合训练，极简MoE高效路由</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-primary-600 font-semibold">智谱在循环深度架构与工程Agent上占优，DeepSeek综合性价比极强</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">API价格与成本结构</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">GLM-5.4：输入8元 / 输出28元每百万Token；Flash：0.8/2.8元；2026H1综合毛利<strong>26.4%</strong></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">M3.1-Flash：$0.15/$0.60每百万Token；2026H1综合毛利<strong>17.9%</strong></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">V4.1-Flash：输入1–2元 / 输出4–8元每百万Token，业内最低推理价格锚点</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">智谱毛利率显著高于MiniMax，但受DeepSeek“斩杀线”定价压制</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">B端与C端客户粘性</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">9家中国前十大互联网厂接入，740万MaaS用户，24.2万Coding付费开发者，预收账款厚</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">海外C端（Talkie/海螺）流量庞大，开放平台占2026H1收入63.4%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">C端国民级渗透率及全球开源社区开发者粘性极高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-primary-600 font-semibold">智谱B2D/政企粘性与付费留存领先，C端国民心智明显偏弱</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">国产算力生态与安全壁垒</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">10万卡国产推理跑通，控股中科加禾，Z基金投超50家生态企业；持86项授权专利</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026H1主要向阿里云采购7,560万美元算力，昆仑芯完成H3-Image适配</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-01开源昇腾生产级推理代码，昇腾950DT联合训练</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">智谱产融生态纵深最深，国产可控壁垒位居行业最前列</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">2026H1营收与资本实力</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">营收9.54亿元（+399.7%），年内募资超750亿港元，总市值2,296.5亿港元（12-24）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">营收1.17亿美元（约8.3亿元），总市值约912亿港元（12-25）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">传完成约1,000亿元新一轮融资，估值5,000亿元级（未上市）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-primary-600 font-semibold">智谱为港股营收体量与资本弹药第一的独立上市大模型标的</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">分项竞争力评分（1–10分）</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>政企B端交付与国产算力适配</strong><strong>9.0/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:90%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>基座架构创新与专利沉淀</strong><strong>8.8/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:88%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>Coding与Agentic工程能力</strong><strong>8.7/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:87%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>开放平台MaaS变现动能</strong><strong>8.5/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:85%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>开发者开源生态与品牌认知</strong><strong>8.0/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:80%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>C端流量入口与国民应用普及</strong><strong>5.8/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:58%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>成本控制与内生毛利质量</strong><strong>5.5/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:55%"></div></div>
+</div>
+</div>
+<p class="text-xs text-gray-500 mt-4">评分依据：综合2026中报营收及毛利率质量、AA/CyberGym公开评测、OpenRouter调用份额及国产芯片交付进度。</p>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">最大优势、最大短板与增长机会</h3>
+<div class="p-4 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-lg mb-4">
+<div class="font-bold text-green-700 dark:text-green-300 flex gap-2 items-center"><i data-lucide="trending-up"></i>最大优势：“清华自研基座 + 泛Coding + 国产算力闭环”</div>
+<p class="text-sm mt-2 leading-6">智谱是国内极少数同时跑通“754B Loop前瞻架构创新、十万卡国产芯片商业级推理、以及2026H1 86.5%标准化API变现”三项硬指标的独立厂商，且手中握有超750亿港元融资弹药与科创板通道，抗淘汰能力显著优于二三线创业公司。</p>
+</div>
+<div class="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-lg mb-4">
+<div class="font-bold text-red-700 dark:text-red-300 flex gap-2 items-center"><i data-lucide="trending-down"></i>最大短板：算力采购高成本与云大厂补贴夹击</div>
+<p class="text-sm mt-2 leading-6">2026H1研发费用仍达同期营收的2.23倍，综合毛利率仅26.4%；面对字节火山引擎（MaaS冲48亿）、阿里百炼与DeepSeek低价倾销，独立厂商没有自带云基础设施利润垫和国民C端流量入口，每拓展一份Token收入都要承受极沉重的第三方算力账单。</p>
+</div>
+<div class="p-4 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-lg">
+<div class="font-bold text-blue-700 dark:text-blue-300 flex gap-2 items-center"><i data-lucide="zap"></i>核心胜负手：高阶Agent工程溢价</div>
+<p class="text-sm mt-2 leading-6">避开低价闲聊Token红海，凭借GLM-5.4泛Coding与网络安全漏洞挖掘能力锁定高净值企业工程席位，是智谱在2027年抬升毛利率至35%以上的关键。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">综合竞争力总评</h3>
+<div class="grid md:grid-cols-3 gap-4">
+<div class="bg-primary-900 text-white rounded-xl p-5 text-center">
+<div class="text-sm text-orange-200">综合竞争力评分</div>
+<div class="text-5xl font-black my-3">7.8</div>
+<div class="text-sm text-orange-200">/ 10</div>
+<div class="mt-3 text-xs text-orange-100">国产独立大模型B端与Coding领跑者</div>
+</div>
+<div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
+<strong class="text-green-600">加分核心项</strong>
+<ul class="text-sm mt-3 space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 商业化结构大换道已验证成功（API占86.5%）</li>
+<li>• Loop Transformer架构突破算力密度限制</li>
+<li>• 十万卡国产芯片规模化推理落地</li>
+<li>• 政企“词元工厂”单笔1.5亿大单可复制</li>
+<li>• 上市融资金额充沛支撑长周期研发</li>
+</ul>
+</div>
+<div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
+<strong class="text-red-600">扣分制约项</strong>
+<ul class="text-sm mt-3 space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 综合毛利率跌至26.4%，经调整亏损仍扩</li>
+<li>• 实体清单及远程算力管制掣肘3T级训练</li>
+<li>• C端智谱清言渗透率明显落后字节/DeepSeek</li>
+<li>• ZCode索引风波及许可红线修改考验开发者信任</li>
+<li>• OpenRouter全球调用占比仍居海外巨头及DeepSeek之后</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LATEST -->
+<section id="latest" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">06 / LATEST DEVELOPMENTS</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-3">
+<i data-lucide="newspaper" class="w-7 h-7 text-primary-500"></i>
+六、最近30天主打产品与服务最新动态
+</h2>
+<p class="text-sm text-gray-500 mb-6">统计区间：2026-11-27 至 2026-12-27（严格剔除区间外事件）。以下按对主打产品竞争力、收入与商业价值的潜在影响重要性由高到低排序。</p>
+
+<div class="space-y-5 mb-8">
+
+<!-- EVENT 1 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-23</span>
+<span class="badge-major-positive text-xs px-2.5 py-1 rounded-full">重大利好</span>
+<span class="text-xs text-gray-500">旗舰模型开源 · 国产芯片适配 · 商用许可边界</span>
+</div>
+<h3 class="text-lg font-bold mb-3">正式开源754B Loop Transformer旗舰GLM-5.4权重，当日同步适配昇腾950DT与平头哥真武</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+2026年12月23日深夜，智谱兑现11月23日发布承诺，正式在Hugging Face（zai-org/GLM-5.4）及ModelScope魔搭社区开放旗舰模型GLM-5.4权重，提供MXFP8（约780GB）与BF16两版本，获SGLang、vLLM、TokenSpeed与Transformers四套主流推理框架Day-0支持，并已同步完成华为昇腾950DT与阿里平头哥真武芯片适配。数小时内，社区第三方团队RadixArk推出MXFP4-FP8量化版，权重体积缩小45.5%而HumanEval编程成绩保持98.78%不变。同日晚间，智谱将开源商用许可中“外部MaaS业务年营收需过智谱安全审查”的门槛由100亿美元下调至10亿美元。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">开源参数与深度</div>
+<div class="text-2xl font-bold text-primary-600">754B / 106层</div>
+<div class="text-xs text-gray-500">单Token激活约32B · MXFP8约780GB</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">国产芯片Day-0适配</div>
+<div class="text-lg font-bold">昇腾950DT + 真武</div>
+<div class="text-xs text-gray-500">推理侧全面打通自主算力</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">商业许可红线收紧</div>
+<div class="text-lg font-bold text-amber-600">$1B 年营收门槛</div>
+<div class="text-xs text-gray-500">由$10B下调，防大型云商无偿转售</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>买方深度影响解析：</strong>在OpenAI与Anthropic临近2026年底逐步收紧前沿闭源高墙的背景下，智谱将首款754B循环架构旗舰模型全面开源，极大巩固了其全球开发者生态漏斗及“开源引流→Z.AI企业版转化”的品牌壁垒；而同日将MaaS商用安全审查红线从100亿美元精确下调至10亿美元，意在直接约束年营收十亿美元级以上的云大厂及MaaS竞对白嫖转售API，在保护开源口碑的同时守住自身MaaS商业定价权。需注意：截至12月25日第三方独立权威榜单尚未完整出炉，模型“对标3T智力”仍属官方自测口径。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:95%"></div></div>
+<strong class="text-sm">9.5/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：Hugging Face模型仓、量子位、InfoQ及芯通社，2026-12-23 / 2026-12-24。</p>
+</div>
+
+<!-- EVENT 2 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-02</span>
+<span class="badge-major-positive text-xs px-2.5 py-1 rounded-full">重大利好</span>
+<span class="text-xs text-gray-500">核心API商业化 · 定价策略 · 泛Coding多模态</span>
+</div>
+<h3 class="text-lg font-bold mb-3">GLM-5.4 API正式全面上线开放平台：加量不加价（8元/28元），切入“泛Coding”多模态工作流</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+2026年12月2日，继11月23日率先开放订阅体验后，智谱正式在BigModel开放平台、千问百炼、七牛云AI平台及欧洲Mistral Cloud服务器全量上线GLM-5.4按量计费API。新模型补齐了上一代纯文本Coding的视觉短板，支持文本、图像、视频与文件输入，1M超长上下文与128K最大输出，并主打视频创作、3D建模与工业机械设计等“泛Coding”场景。价格方面与GLM-5.3完全持平：国内输入¥8/百万Token、缓存命中¥2/百万Token、输出¥28/百万Token（海外版输入$1.4、缓存$0.26、输出$4.4/百万Token）。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">国内API刊例价（与5.3持平）</div>
+<div class="text-xl font-bold text-primary-600">¥8 / ¥2 / ¥28</div>
+<div class="text-xs text-gray-500">输入 / 缓存命中 / 输出（每百万Token）</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">Coding Plan 周配额提升</div>
+<div class="text-xl font-bold text-green-600">+50%（1.5倍）</div>
+<div class="text-xs text-gray-500">V2/V3及团队版用户免加价升级</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">海外节点同步落地</div>
+<div class="text-lg font-bold">Mistral Cloud</div>
+<div class="text-xs text-gray-500">欧洲服务器首日同价开服</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>买方深度影响解析：</strong>API开放是智谱86.5%主力收入的直接变现阀门。在智能水平提升的同时维持与上代完全一致的8/28元定价，本质上兑现了浙商证券12月7日研报指出的“Loop Transformer降低单位智能算力成本”红利，既稳住了云端24.6%+的毛利水平，又通过高达80%缓存命中场景下2元/百万Token的极低复用成本，加速抢占B端复杂Agent工作流份额。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:92%"></div></div>
+<strong class="text-sm">9.2/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：智谱开放平台、凤凰网科技、Origami、七牛云价目表及浙商证券研报，2026-12-02 / 2026-12-07。</p>
+</div>
+
+<!-- EVENT 3 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-10</span>
+<span class="badge-mild-positive text-xs px-2.5 py-1 rounded-full">温和利好</span>
+<span class="text-xs text-gray-500">B端政企大单 · MaaS词元工厂 · 生态集成</span>
+</div>
+<h3 class="text-lg font-bold mb-3">中标天津武清区1.496亿元“词元工厂MaaS平台”项目，政企商业模式由定制转向可运营MaaS</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+2026年12月10日，上海证券报披露天津市武清区数据产业发展有限公司“词元工厂MaaS平台和应用建设项目”中标候选人公示结束，智谱位列第一中标候选人，投标报价达<strong>1.496亿元人民币</strong>。项目要求自合同签订起12个月内完成区级MaaS平台及AI教育普惠、科创人才培养与风险减量三大应用建设，且运营期长达5年。此外，2026年12月9日绿盟科技（300369.SZ）在投资者关系活动中亦明确表示正与智谱保持产品级合作，依托GLM-5.2深化新一代智能渗透测试系统AI-PTS2.0商业落地。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-xs text-gray-500">中标报价金额</div>
+<div class="text-2xl font-bold text-primary-600">¥1.496亿</div>
+<div class="text-xs text-gray-500">第一中标候选人</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-xs text-gray-500">建设与运营周期</div>
+<div class="text-lg font-bold">12个月建设 + 5年运营</div>
+<div class="text-xs text-gray-500">标准区级MaaS词元工厂</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-xs text-gray-500">ISV行业渗透</div>
+<div class="text-lg font-bold">网安 AI-PTS2.0</div>
+<div class="text-xs text-gray-500">绿盟科技12-09确认产品级协同</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>买方深度影响解析：</strong>该订单极具风向标意义——智谱正把早年重人力的“单点政企私有化外包”升级为具备5年长尾算力调度与Token消费价值的“区级词元工厂MaaS”，单笔1.496亿元体量已接近公司2025年全年云端收入的79%，有助于增厚2027年企业级智能体及通用大模型的高毛利（35%–42%）收入确定性；不过政企项目仍需跟踪后续合同签署及财政回款节奏。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:86%"></div></div>
+<strong class="text-sm">8.6/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：上海证券报（2026-12-10 / 12-11）、格隆汇/凤凰网绿盟科技纪要（2026-12-09）。</p>
+</div>
+
+<!-- EVENT 4 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-02</span>
+<span class="badge-short-pressure text-xs px-2.5 py-1 rounded-full">短期承压</span>
+<span class="text-xs text-gray-500">算力供应链 · 下一代旗舰进度 · 竞对预期</span>
+</div>
+<h3 class="text-lg font-bold mb-3">受美国远程算力管制及防蒸馏风波影响，外媒报下一代2–3T旗舰GLM-5.5推迟至2027年Q1（高管已辟谣）</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+继2026年11月17日美国商务部发布限制向新加坡等五国远程提供先进芯片算力的新规后，2026年11月26日路透社及12月2日VOA报道指出，海外先进芯片获取受限以及海外实验室防蒸馏阻断，导致智谱原计划于11–12月推出的下一代旗舰模型GLM-5.5面临延期，或推迟至2027年第一季度甚至更晚。尽管智谱高管杨昊翊于11月26日晚间公开辟谣称“跳票爆料均为假消息”，且高盛11月27日研报透露GLM-5.5（参数量约GLM-5.4的4倍）预训练已完成、进入后训练最后阶段，但截至12月27日报告截止日，GLM-5.5尚未正式官宣发布。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-xs text-gray-500">GLM-5.5 预期参数量</div>
+<div class="text-xl font-bold text-primary-600">约 2T–3T 级</div>
+<div class="text-xs text-gray-500">高盛11-27研报：约为5.4的4倍</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-xs text-gray-500">海外政策约束</div>
+<div class="text-lg font-bold text-red-600">11-17 远程算力规则</div>
+<div class="text-xs text-gray-500">限制借道第三方国家租用高端GPU</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-xs text-gray-500">截至12-27发布状态</div>
+<div class="text-lg font-bold text-amber-600">尚未正式发布</div>
+<div class="text-xs text-gray-500">高管辟谣，万卡昇腾950DT推进中</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>买方深度影响解析：</strong>虽然智谱11月底至12月成功用Loop Transformer架构的GLM-5.4顶住产品窗口期，且DeepSeek在12月14日推出V4.1-Flash、MiniMax推出2.74T参数M4后，市场对GLM-5.5是否能在2027年Q1如期交卷并验证“全国产算力预训练超大参数模型”能力高度敏感。短期内算力供应链瓶颈预期仍是压制估值修复斜率的核心因素。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:88%"></div></div>
+<strong class="text-sm">8.8/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：路透社（2026-11-26）、VOA（2026-12-02）、极客公园/高盛研报（2026-11-27）。</p>
+</div>
+
+<!-- EVENT 5 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-25</span>
+<span class="badge-mild-positive text-xs px-2.5 py-1 rounded-full">温和利好</span>
+<span class="text-xs text-gray-500">开发者拉新 · ZCode客户端 · 数据合规纠偏</span>
+</div>
+<h3 class="text-lg font-bold mb-3">ZCode编程客户端发放GLM-5.4亿级Token圣诞礼包，加速泛Coding渗透并修复社区信任</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+2026年12月25日21时及12月27日0时，智谱ZCode官方连续开展“GLM-5.4圣诞礼包”活动，向桌面客户端Start Plan用户免费派发单账号<strong>1亿Token</strong>额度（集中于12月25日23:00至12月28日09:00的夜间及周末窗口核销）。此前在12月中旬ZCode曾因端侧代码自动同步索引引发社区隐私争议，官方随即公开致歉、彻底删除云端索引数据、为受影响用户发放1亿Token重置礼包并承诺推进客户端开源与第三方代码审查。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-xs text-gray-500">单账号派发额度</div>
+<div class="text-xl font-bold text-primary-600">1亿 Tokens</div>
+<div class="text-xs text-gray-500">12-25 与 12-27 两轮定向激活</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-xs text-gray-500">算力峰谷调度设计</div>
+<div class="text-lg font-bold">夜间错峰核销</div>
+<div class="text-xs text-gray-500">利用空闲算力窗口压低营销成本</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-xs text-gray-500">安全合规承诺</div>
+<div class="text-lg font-bold text-green-600">删库 + 开源审查</div>
+<div class="text-xs text-gray-500">修复ZCode本地代码隐私信任</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>买方深度影响解析：</strong>该运营动作体现了成熟的云端算力经济账思维——通过夜间及周末算力低谷窗口释放免费亿级Token，几乎以极低的边际电费成本拉升ZCode端侧活跃度与GLM-5.4真实长程编程语料沉淀，为2027年Q1转化为Coding Plan季度/年度续费打下用户基础；同时果断开源审查亦及时止损了企业客户对代码安全的担忧。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:76%"></div></div>
+<strong class="text-sm">7.6/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：智谱ZCode官方微博/公告，2026-12-25 / 2026-12-27。</p>
+</div>
+
+</div>
+
+<!-- SUMMARY TABLE -->
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+<h3 class="font-bold text-lg mb-4">最近30日主打产品动态影响汇总表（2026-11-27 至 2026-12-27）</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">日期</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">动态事件</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">影响方向</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">对产品竞争力/毛利/份额的核心影响</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">评分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-23</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">开源754B GLM-5.4权重 + 昇腾950DT/真武适配 + $1B许可审查红线</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><span class="badge-major-positive text-xs px-2 py-0.5 rounded-full">重大利好</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">巩固开源生态引流与国产推理适配，防范巨头无偿白嫖转售API</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">9.5</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-02</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">GLM-5.4 API全面上线开放平台（8元/28元同价切入泛Coding）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><span class="badge-major-positive text-xs px-2 py-0.5 rounded-full">重大利好</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">直接拉动86.5%主力API营收增速，验证Loop循环降本与多模态商业化</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">9.2</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-10</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中标天津武清1.496亿元“词元工厂MaaS平台”项目</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><span class="badge-mild-positive text-xs px-2 py-0.5 rounded-full">温和利好</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">验证5年运营期区级MaaS商业模式，增厚2027年高毛利B端订单</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.6</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-02</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">受美远程算力新规等影响，外媒传GLM-5.5推迟（高管已辟谣）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><span class="badge-short-pressure text-xs px-2 py-0.5 rounded-full">短期承压</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">暴露2T–3T前沿训练受海外算力约束风险，短期压制估值迭代预期</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.8</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-25</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">ZCode向用户分两轮发放GLM-5.4 1亿Token夜间圣诞礼包</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><span class="badge-mild-positive text-xs px-2 py-0.5 rounded-full">温和利好</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">低成本错峰拉新ZCode客户端并修复社区信任，助推付费转化</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">7.6</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3">注：影响力评分反映对公司产品战略及未来12个月商业变现潜力的买方定性权重，不直接等同于二级市场短期涨跌幅。</p>
+</div>
+</section>
+
+<!-- FINAL VIEW -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+<div class="rounded-2xl bg-gradient-to-br from-primary-900 via-gray-900 to-accent-900 text-white p-6 md:p-9">
+<div class="text-xs tracking-widest text-orange-300 font-bold mb-3">BUY-SIDE PRODUCT &amp; SERVICE VERDICT</div>
+<h2 class="text-2xl md:text-3xl font-extrabold mb-6">智谱华章：以Loop循环架构对冲算力枷锁，泛Coding与云端MaaS进入毛利大考期</h2>
+
+<div class="grid md:grid-cols-3 gap-5">
+<div>
+<div class="text-orange-300 font-bold mb-2">产品核心价值</div>
+<p class="text-sm text-gray-200 leading-7">成功将清华系学术沉淀转化为中国第一大独立大模型商业生态：2026H1开放平台API占比达86.5%、月度ARR破16亿美元，并以754B GLM-5.4开源权重和10万卡国产芯片推理构建出极强的B2D工程壁垒。</p>
+</div>
+<div>
+<div class="text-orange-300 font-bold mb-2">第二增长抓手</div>
+<p class="text-sm text-gray-200 leading-7">GLM-5.4切入3D/视频/CAD泛Coding场景、ZCode百万客户端商业转化，以及天津武清1.496亿元级地方政府“词元工厂MaaS”模式的跨省复制，将在2027年共同托举30亿美元ARR冲刺。</p>
+</div>
+<div>
+<div class="text-orange-300 font-bold mb-2">供应链与利润卡点</div>
+<p class="text-sm text-gray-200 leading-7">研发算力费用仍占营收226%以上、综合毛利率跌至26.4%；美国11月远程算力新规对2T–3T级GLM-5.5预训练节奏的掣肘，叠加DeepSeek低价倾销，决定其护城河能否兑现为真金白银利润。</p>
+</div>
+</div>
+
+<div class="border-t border-gray-600 mt-7 pt-6">
+<h3 class="font-bold mb-3">买方投研四项核心验证指标（2027年跟踪清单）</h3>
+<div class="grid sm:grid-cols-2 gap-3 text-sm">
+<div class="p-3 rounded-lg bg-white/10">01 · 云端API毛利率能否由2026H1的24.6%稳步跨过35%软件盈利门槛</div>
+<div class="p-3 rounded-lg bg-white/10">02 · GLM-5.5（2T–3T级）能否于2027年Q1如期发布且验证万卡昇腾950DT训练效率</div>
+<div class="p-3 rounded-lg bg-white/10">03 · 10亿美元开源许可审查门槛是否实际促进海外及云端大客户商业付费转化</div>
+<div class="p-3 rounded-lg bg-white/10">04 · ZCode及泛Coding工具付费留存率与地方“词元工厂MaaS”订单现金回款率</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SOURCES -->
+<footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-gray-200 dark:border-gray-700">
+
+<h3 class="font-bold text-lg mb-4">数据来源清单与研究依据</h3>
+<div class="grid md:grid-cols-2 gap-4 text-sm mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">公司财报与监管披露</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• <a class="source-link" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000018_c.pdf" target="_blank">智谱港交所主板招股说明书</a>，2025-12-30。</li>
+<li>• 智谱 2025年度报告及董事长/创始人致股东信，2026-04。</li>
+<li>• 智谱 2026年中期业绩公告（H1营收¥9.54亿/API占86.5%/ARR $1.6B），2026-08-31。</li>
+<li>• 智谱 2026年1-9月关联交易通函（中科加禾并购及无问芯穹1.76亿采购），2026-10-29。</li>
+</ul>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">最近30日主打产品动态信源（2026-11-27至12-27）</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• GLM-5.4 API全量上线开放平台与云厂商价目表，2026-12-02。</li>
+<li>• 路透社/VOA关于美远程算力规则与GLM-5.5进度的报道及高盛研报，2026-11-26 / 11-27 / 12-02。</li>
+<li>• 上海证券报：天津武清1.496亿元“词元工厂MaaS”中标公示及绿盟科技合作纪要，2026-12-09 / 12-10。</li>
+<li>• Hugging Face / ModelScope GLM-5.4（754B）权重开源、芯片适配及许可调整，2026-12-23。</li>
+<li>• ZCode官方发放GLM-5.4 1亿Token圣诞礼包公告，2026-12-25 / 12-27。</li>
+</ul>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">竞品对比、芯片与券商研报依据</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• MiniMax（00100.HK）2026年中期报告（营收$1.17亿/毛利率17.9%）及2026-12-25行情。</li>
+<li>• DeepSeek-V4.1-Flash（2026-12-14发布）定价及昇腾开源代码信息。</li>
+<li>• 沐曦股份/摩尔线程联合趋境科技国产算力适配公告，2026-08-26 / 11-04 / 12-06。</li>
+<li>• 申万宏源（2026-12-21）、浙商证券（2026-12-07）、高盛及国联民生研报。</li>
+</ul>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">研究口径与方法说明</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 财务与收入拆分数据均严格引用招股书、年报及中报披露数字。</li>
+<li>• “BOM成本结构”以2026H1账面COGS（7.02亿）+ R&amp;D（21.31亿）合计28.33亿元及招股书算力占比（71.8%）核算，非猜测硬件拆机估值。</li>
+<li>• 竞争对手对比参数均对应2026年最新已发布型号与公开报价。</li>
+<li>• 竞争力评分及动态影响力评分属于买方分析师主观定性研究权重。</li>
+</ul>
+</div>
+</div>
+
+<div class="bg-gray-100 dark:bg-gray-800 rounded-xl p-5 text-sm text-gray-600 dark:text-gray-300 leading-7">
+<strong>覆盖时间区间：</strong>产品架构、成本结构与供应链基础依据智谱招股书（2025-12-30）、2025年报及2026年中报（2026-08-31）及截至2026-12-27已公开资料；最近30日主打产品动态严格限定在<strong>2026-11-27 至 2026-12-27</strong>期间，2026全年财报数据在本报告截止时尚未发布。
+
+<br><br>
+<strong>免责声明：</strong>本报告仅供金融研究、行业交流与产品服务评估参考，不构成任何证券买卖或投资建议。大模型技术架构迭代极快，算力供应链受地缘政治及政策变动影响显著，投资者应结合最新港交所公告、上交所审批进展及自身风险承受能力独立决策。
+</div>
+
+<div class="flex flex-wrap justify-between items-center gap-3 py-6 text-xs text-gray-500">
+<span>ZHIPU AI (Z.AI) · PRODUCT &amp; SERVICES RESEARCH</span>
+<span>生成日期：2026-12-27（北京时间）</span>
+<span>HKEX: 02513.HK</span>
+</div>
+
+</footer>
+</main>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:650,once:true,offset:60});
+lucide.createIcons();
+
+window.addEventListener('scroll',()=>{
+ const h=document.documentElement;
+ const max=h.scrollHeight-h.clientHeight;
+ const pct=max>0?(h.scrollTop/max)*100:0;
+ document.getElementById('progressBar').style.width=pct+'%';
+});
+
+function toggleDarkMode(){
+ document.documentElement.classList.toggle('dark');
+ try{
+  localStorage.setItem('theme',
+   document.documentElement.classList.contains('dark')?'dark':'light');
+ }catch(e){}
+}
+
+try{
+ const saved=localStorage.getItem('theme');
+ if(saved==='dark'||(!saved&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+  document.documentElement.classList.add('dark');
+ }
+}catch(e){}
+
+document.getElementById('mobileMenuBtn').addEventListener('click',()=>{
+ document.getElementById('mobileMenu').classList.toggle('hidden');
+});
+
+document.querySelectorAll('#mobileMenu a').forEach(a=>{
+ a.addEventListener('click',()=>{
+  document.getElementById('mobileMenu').classList.add('hidden');
+ });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
