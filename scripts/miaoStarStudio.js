@@ -1022,6 +1022,40 @@ function buildVideoSeekableFixScript() {
             + '};'
             + '})();<\/script>';
     }
+
+    function injectDarkScrollbarPatch(htmlStr, format) {
+        let html = String(htmlStr || '');
+        if (!html) return '';
+        const extraLayout = format === 'video'
+            ? 'html,body{box-sizing:border-box;max-width:100%;overflow-x:hidden;}'
+            : 'html,body{box-sizing:border-box;max-width:100%;}';
+        const patch = '<style>'
+            + ':root{color-scheme:dark;}'
+            + extraLayout
+            + '*{scrollbar-width:thin;scrollbar-color:rgba(139,152,165,.30) transparent;}'
+            + '::-webkit-scrollbar{width:5px;height:5px;}'
+            + '::-webkit-scrollbar-track{background:transparent;}'
+            + '::-webkit-scrollbar-thumb{background:rgba(139,152,165,.30);border-radius:999px;}'
+            + '::-webkit-scrollbar-thumb:hover{background:rgba(0,229,255,.55);}'
+            + '</style>';
+        if (/<\/head>/i.test(html)) {
+            html = html.replace(/<\/head>/i, patch + '</head>');
+        } else if (/<body[^>]*>/i.test(html)) {
+            html = html.replace(/<body([^>]*)>/i, patch + '<body$1>');
+        } else {
+            html = patch + html;
+        }
+
+        if (format === 'video') {
+            const videoFix = buildVideoSeekableFixScript();
+            if (/<head[^>]*>/i.test(html)) {
+                html = html.replace(/<head([^>]*)>/i, '<head$1>' + videoFix);
+            } else {
+                html = videoFix + html;
+            }
+        }
+        return html;
+    }
     
     function extractJsonPayload(rawInput) {
         let text = String(rawInput || '').trim();
