@@ -586,7 +586,7 @@ function voiceEntry(id, desc, gender, alias, styles, roles) {
     }
 
 function buildVideoSeekableFixScript() {
-        var MEDIABUNNY_CDN = 'https://cdn.jsdelivr.net/npm/mediabunny@1.66.7/dist/bundles/mediabunny.min.cjs';
+        var MEDIABUNNY_CDN = 'https://cdn.jsdelivr.net/npm/mediabunny@1.66.7/dist/bundles/mediabunny.min.mjs';
         return '<script>(function(){'
             + 'if(window.__msVideoSeekPatch)return;window.__msVideoSeekPatch=true;'
             + 'var OrigMR=window.MediaRecorder;'
@@ -615,13 +615,10 @@ function buildVideoSeekableFixScript() {
             + 'function loadMediabunny(){'
             + '  if(window.Mediabunny)return Promise.resolve(window.Mediabunny);'
             + '  if(mbLoadPromise)return mbLoadPromise;'
-            + '  mbLoadPromise=new Promise(function(resolve,reject){'
-            + '    var s=document.createElement("script");'
-            + '    s.src=MB_CDN;s.async=true;s.crossOrigin="anonymous";'
-            + '    var timer=setTimeout(function(){reject(new Error("Mediabunny CDN 加载超时"));},12000);'
-            + '    s.onload=function(){clearTimeout(timer);window.Mediabunny?resolve(window.Mediabunny):reject(new Error("Mediabunny 全局对象未挂载"));};'
-            + '    s.onerror=function(){clearTimeout(timer);reject(new Error("Mediabunny CDN 加载失败"));};'
-            + '    (document.head||document.documentElement).appendChild(s);'
+            + '  var timeout=new Promise(function(_,rej){setTimeout(function(){rej(new Error("Mediabunny CDN 加载超时"));},12000);});'
+            + '  mbLoadPromise=Promise.race([import(MB_CDN),timeout]).then(function(mod){'
+            + '    if(!mod||!mod.Output)throw new Error("Mediabunny 模块导出异常");'
+            + '    window.Mediabunny=mod;return mod;'
             + '  }).catch(function(err){mbLoadPromise=null;throw err;});'
             + '  return mbLoadPromise;'
             + '}'
