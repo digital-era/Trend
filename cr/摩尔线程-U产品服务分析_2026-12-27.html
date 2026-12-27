@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>摩尔线程-U（688795）产品服务分析_2026-12-27</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+const h=(u,s)=>Object.fromEntries([96,90,80,65,55,45,38,30,22,15].map((l,i)=>[i?i*100:50,`hsl(${u},${s}%,${l}%)`]));
+tailwind.config={darkMode:'class',theme:{extend:{colors:{primary:h(20,90),accent:h(30,85)}}}}
+</script>
+<style type="text/tailwindcss">
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+section{@apply max-w-7xl mx-auto px-4 mb-14}
+h2{@apply text-2xl font-bold mb-4}
+h3{@apply font-bold mb-2}
+.c{@apply bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-xl p-5}
+.card-interactive{@apply transition hover:-translate-y-1 hover:shadow-xl}
+.g{@apply grid gap-4 mb-5}
+.s{@apply text-xs text-gray-500 dark:text-gray-300 mt-2}
+.t{@apply overflow-x-auto c mb-5}
+table{@apply w-full text-sm border-collapse min-w-[640px]}
+th,td{@apply border border-gray-300 dark:border-gray-500 p-2 text-left align-top}
+th{@apply bg-primary-50 dark:bg-gray-700}
+.big{@apply text-2xl font-extrabold text-primary-500}
+.b{@apply text-white text-xs px-2 py-1 rounded-full font-bold}
+.bar{@apply h-2 rounded bg-gray-200 dark:bg-gray-700 my-1}
+.impact-bar{@apply h-2 rounded bg-gradient-to-r from-accent-400 to-primary-600}
+a.l{@apply text-primary-500 underline}
+nav a{@apply hover:text-primary-500}
+</style>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 leading-7">
+<div id="progressBar" class="fixed top-0 left-0 h-1 bg-primary-500 z-50" style="width:0"></div>
+<nav class="fixed top-0 inset-x-0 z-40 bg-white/95 dark:bg-gray-900/95 border-b border-gray-200 dark:border-gray-700 text-sm">
+<div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+<b>摩尔线程-U <span class="text-primary-500">688795</span></b>
+<div id="links" class="hidden lg:flex gap-5"><a href="#overview">总览</a><a href="#architecture">系统架构</a><a href="#bom">BOM</a><a href="#supplychain">供应链</a><a href="#roadmap">路标</a><a href="#competitiveness">竞争力</a><a href="#latest">最新动态</a></div>
+<div class="flex gap-3"><button onclick="toggleDarkMode()" aria-label="暗色模式"><i data-lucide="moon"></i></button><button class="lg:hidden" aria-label="菜单" onclick="mobileMenu.classList.toggle('hidden')"><i data-lucide="menu"></i></button></div>
+</div>
+<div id="mobileMenu" class="hidden lg:hidden grid grid-cols-2 gap-2 p-4" onclick="this.classList.add('hidden')"></div>
+</nav>
+<main class="pt-24">
+
+<section id="overview">
+<p class="s">科创板 · 国产全功能GPU / AI智算 · 近30日（2026-11-27至12-27）</p>
+<h1 class="text-3xl md:text-5xl font-extrabold my-4 leading-tight">集群交付已跑通，利润与现金流还没跟上</h1>
+<p class="max-w-4xl mb-5">摩尔线程以自研MUSA架构全功能GPU为核心，当前收入主体是云端智算板卡、超节点与夸娥（KUAE）集群。壁垒在统一架构与软件生态；公司处于<b>规模放量初期</b>，受实体清单与上游集中度制约。</p>
+<div class="g sm:grid-cols-2 lg:grid-cols-4">
+<div class="c card-interactive">生命周期<div class="big">成长期</div></div>
+<div class="c card-interactive">核心技术壁垒<div class="big">中高</div></div>
+<div class="c card-interactive">供应链自主可控<div class="big">低</div></div>
+<div class="c card-interactive">近30日消息基调<div class="big">中性偏多</div></div>
+</div>
+<div class="g md:grid-cols-4">
+<div class="c">2026年前三季度营收<div class="big">32.89亿元</div><p class="s">同比+319.15%</p></div>
+<div class="c">归母 / 扣非净利润<div class="big">0.38 / -1.31亿</div><p class="s">Q3单季扣非+0.20亿元，首次转正</p></div>
+<div class="c">前三季度毛利率<div class="big">53.71%</div><p class="s">同比-8.16个百分点</p></div>
+<div class="c">经营现金流净额<div class="big">-33.09亿</div><p class="s">9月末备货59.61亿元</p></div>
+</div>
+<p class="s">来源：公司《2026年第三季度报告》(2026-10-28)，转引自<a class="l" href="https://finance.eastmoney.com/a/202612123954192922.html">时代周报(2026-12-12)</a>。评级为研究判断。</p>
+</section>
+
+<section id="architecture" data-aos="fade-up">
+<h2>一、系统架构</h2>
+<div class="g text-center">
+<div class="c"><b>应用层</b>：大模型训练与推理 · 图形渲染 · 物理仿真/科学计算 · 超高清视频</div>
+<div class="c border-primary-500"><b>软件层 MUSA（自研）</b>：驱动、编译器、算子与框架适配；兼容迁移CUDA生态</div>
+<div class="c"><b>芯片层</b>：AI计算、图形、仿真与科学计算、视频编解码四大引擎（架构自研；制造与封测外购）</div>
+<div class="c"><b>系统层</b>：智算板卡 → 一体机/超节点（C128/C256）→ 夸娥万卡/2万卡集群（自研设计+委外生产/外购服务器与网络）</div>
+</div>
+<div class="t"><table><tr><th>模块</th><th>来源</th><th>公开性能 / 差异化</th></tr>
+<tr><td>MTT S5000 集群</td><td>自研GPU+系统集成</td><td>万卡集群10 Exa-Flops；MFU：Dense约60%、MoE约40%；线性扩展效率95%；有效训练时长90%</td></tr>
+<tr><td>花港架构</td><td>自研</td><td>FP4–FP64全精度；公司称算力密度+50%、能效10倍（较上代）</td></tr>
+<tr><td>推理方案</td><td>与趋境科技、智谱合作</td><td>异构推理Token工厂：超50 TPS、KV Cache命中率超90%（2026-11-04）</td></tr>
+<tr><td>生态</td><td>自研+开发者</td><td>开发者超80万（公司口径经媒体转述）</td></tr></table></div>
+<p><b>判断：</b>“一套架构覆盖AI+图形”提供通用性与扩展空间，代价是研发战线长。前三季度研发费用13.40亿元，占营收40.75%。上述性能均非独立第三方测评。</p>
+</section>
+
+<section id="bom" data-aos="fade-up">
+<h2>二、BOM构成与价值占比</h2>
+<p class="c mb-4 border-amber-500"><b>公司未披露单品BOM。</b>下表区间是针对AI加速板卡的研究假设（依据仅为同类GPU板卡的一般结构，<b>置信度低</b>），不含整机与网络，不可当作公司数据。</p>
+<div class="t"><table><tr><th>部件</th><th>功能</th><th>估算占比</th><th>供应类型</th><th>可替代性</th></tr>
+<tr><td>GPU裸片（晶圆代工）</td><td>计算核心</td><td>25–40%</td><td>外购代工，现供应商未披露</td><td>低</td></tr>
+<tr><td>显存（DRAM/高带宽存储）</td><td>容量与带宽</td><td>25–40%</td><td>外购，招股书供应商匿名</td><td>低</td></tr>
+<tr><td>先进封装与测试</td><td>芯粒与显存互联</td><td>10–20%</td><td>委外</td><td>中低</td></tr>
+<tr><td>PCB、供电、散热及组装</td><td>板卡成形</td><td>10–20%</td><td>委外/外购</td><td>中高</td></tr>
+<tr><td>IP/EDA摊销</td><td>设计工具与授权</td><td>未单列</td><td>自研+外购</td><td>低–中</td></tr></table></div>
+<div class="g md:grid-cols-2">
+<div class="c"><h3>可核实的收入结构</h3>2024年AI智算收入3.36亿元，占77.63%（集群42.42%、板卡28.66%）。2025H1 AI智算6.65亿元，占94.85%。2026H1云端产品占97.49%，边缘与终端2.33%。</div>
+<div class="c"><h3>对毛利率的影响</h3>2026H1毛利率56.95%，Q3约50.09%（媒体测算）。原因指向原材料涨价与集群交付结构：外购服务器、网络设备占比越高，系统级订单毛利率越薄，议价力取决于芯片与软件价值占比。</div>
+</div>
+<p class="s">来源：<a class="l" href="https://www.thepaper.cn/newsDetail_forward_31069395">澎湃</a>、<a class="l" href="https://hao.cnyes.com/post/192640">鉅亨（招股书问询材料）</a>、时代周报(2026-12-12)。</p>
+</section>
+
+<section id="supplychain" data-aos="fade-up">
+<h2>三、供应链依赖</h2>
+<div class="g md:grid-cols-2">
+<div class="c"><h3>前五大供应商采购占比</h3>
+<div>2022年 58.00%<div class="bar"><div class="impact-bar" style="width:58%"></div></div></div>
+<div>2023年 48.04%<div class="bar"><div class="impact-bar" style="width:48.04%"></div></div></div>
+<div>2024年 62.63%<div class="bar"><div class="impact-bar" style="width:62.63%"></div></div></div>
+<div>2025H1 52.66%<div class="bar"><div class="impact-bar" style="width:52.66%"></div></div></div></div>
+<div class="c"><h3>2025H1前五大（招股书匿名披露）</h3>S2 资产、原材料 14.05%<br>B1 服务器 11.80%<br>Y 技术服务 10.80%<br>JA 及同一控制主体 EDA 9.11%<br>N DRAM、电子料 6.89%</div>
+</div>
+<div class="t"><table><tr><th>关键依赖</th><th>程度</th><th>供应商/地区</th><th>替代进展</th><th>风险</th></tr>
+<tr><td>先进制程代工</td><td>高</td><td>招股书匿名（2022年供应商L晶圆流片占33.84%）</td><td>产能与良率公开信息未披露</td><td><b>高</b></td></tr>
+<tr><td>显存</td><td>高</td><td>匿名；地区未披露</td><td>备货缓冲，国产替代进度未披露</td><td><b>高</b></td></tr>
+<tr><td>EDA / IP</td><td>高</td><td>匿名JA等</td><td>有自研IP能力，替换成本高</td><td><b>高</b></td></tr>
+<tr><td>封测、板卡加工</td><td>中</td><td>委外厂商</td><td>可多源，先进封装较难</td><td>中</td></tr>
+<tr><td>服务器、网络设备</td><td>中高</td><td>匿名B1等</td><td>供应商相对多</td><td>中</td></tr></table></div>
+<p><b>卡点：</b>2023年10月列入美国“实体清单”，美国原材料、含美技术IP与研发工具获取受限。制裁若加码，先冲击制造与工具链。关税影响公司未量化。关联采购占比2024年36.36%、2025H1为27.51%，需跟踪。存货账面价值2026年6月末35.50亿元，9月末备货59.61亿元：保交付，也带来跌价风险。</p>
+<p class="s">来源：<a class="l" href="https://dataclouds.cninfo.com.cn/shgonggao/2025/2025-11-28/8154dc9dcb8011f086a1fa163e957f7a.pdf">招股说明书(2025-11-28)</a>、<a class="l" href="https://pdf.dfcfw.com/pdf/H2_AN202510301772011235_1.pdf">注册稿(2025-10-30)</a>。</p>
+</section>
+
+<section id="roadmap" data-aos="fade-up">
+<h2>四、演进路标</h2>
+<div class="c mb-5 border-l-4 border-l-primary-500">
+<p><b>2022–2025：</b>苏堤 → 春晓（FP32 14.7 TFLOPS）→ 曲院 → 平湖，约一年一代。</p>
+<p><b>2025-12-20：</b>发布花港架构；华山（训推一体）、庐山（图形）、长江（端侧SoC），华山/庐山原定2026年量产。</p>
+<p><b>2026-09：</b>京东云拟以摩尔线程GPU建十万卡集群（拟建，非已确认订单）。</p>
+<p><b>2026-12-29至30（待发生）：</b>MDC 2026预计发布S6000与庐山等10余款新品；规格、价格、量产节奏待验证。</p></div>
+<div class="t"><table><tr><th>1–3年方向</th><th>公开目标</th><th>份额 / ASP / 毛利率影响（研判）</th></tr>
+<tr><td>S6000与超节点</td><td>支撑十万卡级集群</td><td>份额与单项目金额上行；系统占比高或压毛利</td></tr>
+<tr><td>庐山</td><td>公司称较前代几何16倍、AI 64倍、光追50倍</td><td>打开图形与端侧市场；驱动与游戏适配决定放量</td></tr>
+<tr><td>华山</td><td>公司称多项指标超越英伟达Hopper</td><td>决定高端ASP；缺第三方实测与出货数据</td></tr></table></div>
+<p class="s">招股期预测AI智算毛利率2025–2027年为73%、67%、69%，整体68%、60%、61%（<a class="l" href="https://news.ycwb.com/ikinvkbtkb/content_53656938.htm">羊城晚报网</a>），实际2026年已低于该路径。其他来源：<a class="l" href="https://www.tmtpost.com/7815670.html">钛媒体(2025-12)</a>、<a class="l" href="http://stock.10jqka.com.cn/20261225/c683276209.shtml">同花顺(2026-12-25)</a>。</p>
+</section>
+
+<section id="competitiveness" data-aos="fade-up">
+<h2>五、竞争力评估</h2>
+<div class="t"><table><tr><th>维度（2026前三季度）</th><th>摩尔线程</th><th>寒武纪</th><th>沐曦股份</th><th>结论</th></tr>
+<tr><td>营收</td><td>32.89亿</td><td>95.26亿</td><td>28.24亿</td><td>寒武纪规模约为其2.9倍</td></tr>
+<tr><td>归母 / 扣非</td><td>0.38 / -1.31亿</td><td>37.15 / 35.23亿</td><td>6.39 / 2.59亿</td><td>盈利质量最弱</td></tr>
+<tr><td>毛利率</td><td>53.71%</td><td>56.53%</td><td>54.99%</td><td>略落后</td></tr>
+<tr><td>技术路线</td><td>全功能GPU</td><td>AI专用芯片</td><td>GPU</td><td>通用性占优</td></tr>
+<tr><td>客户与生态</td><td>MUSA+集群交付</td><td>互联网、金融规模商用</td><td>集群交付爬坡</td><td>生态有特色，粘性待验证</td></tr>
+<tr><td>专利 / 品牌</td><td colspan="3">可比专利数本次未核实；摩尔线程具“国产GPU第一股”认知度</td><td>不评分</td></tr></table></div>
+<p class="s mb-4">另有华为昇腾、海光信息及英伟达等强竞争者。2026H1摩尔线程AI加速器出货5.6万颗、份额2.8%（时代周报引述）。来源：<a class="l" href="https://finance.sina.com.cn/tech/roll/2026-10-26/doc-iniwpmtz2393270.shtml">寒武纪三季报报道</a>、<a class="l" href="https://tech.ifeng.com/c/8xeKfuMHG4X">沐曦三季报报道</a>。</p>
+<div class="g md:grid-cols-3">
+<div class="c text-center">综合评分<div class="text-5xl font-black text-primary-500 my-3">6.8/10</div>技术8 · 生态7 · 交付7.5 · 盈利4.5 · 供应链4.5（主观评分，综合含前景判断）</div>
+<div class="c"><h3>最大优势</h3>全功能架构叠加已验证的万卡级工程交付，在国产GPU中较稀缺。</div>
+<div class="c"><h3>最大短板</h3>现金与利润背离、上游受限、客户高度集中：前五大客户占比2025H1达98.29%。</div></div>
+</section>
+
+<section id="latest" data-aos="fade-up">
+<h2>六、最近30天动态</h2>
+<div class="g">
+<div class="c card-interactive"><span class="b bg-green-700">重大利好</span> <b>2026-12-06｜S5000单体集群2万卡交付并点亮</b>
+<p>订单经OEM及经销渠道下达，对应产品已全部交付，客户反馈集群全部点亮，主要用于大模型训练。金额、客户与验收标准未披露。</p>
+<p><b>影响：</b>证明可规模复制，有利份额与生态。交付不等于当期收入；须看确认节奏、回款和系统订单毛利率。</p>
+<div class="bar"><div class="impact-bar" style="width:92%"></div></div>影响力 9.2/10 · <a class="l" href="http://stock.10jqka.com.cn/20261207/c682622197.shtml">公告报道</a></div>
+<div class="c card-interactive"><span class="b bg-green-600">温和利好</span> <b>2026-12-25｜MDC 2026预热S6000与“庐山”</b>
+<p>两张海报分别指向大规模训练与图形渲染/端侧推理，大会定于12月29–30日。</p>
+<p><b>影响：</b>决定下一代ASP与份额预期；发布前无收入与毛利贡献，存在预期落空风险。</p>
+<div class="bar"><div class="impact-bar" style="width:80%"></div></div>影响力 8.0/10 · <a class="l" href="http://stock.10jqka.com.cn/20261225/c683276209.shtml">同花顺</a></div>
+<div class="c card-interactive"><span class="b bg-amber-600">短期承压</span> <b>2026-12-07｜约1.86亿股限售股上市流通</b>
+<p>占总股本39.55%，涉及47名股东。此为资本事件，非产品事件。公司另有5亿–10亿元回购方案（价格上限511元/股），截至11月30日尚未实施。</p>
+<p><b>影响：</b>不改变产品竞争力、收入确认或毛利率，主要影响筹码供给与估值波动。</p>
+<div class="bar"><div class="impact-bar" style="width:55%"></div></div>影响力 5.5/10 · <a class="l" href="https://news.qq.com/rain/a/20261207A0764000">观点网</a> · <a class="l" href="https://www.sohu.com/a/1109543756_122121789">回购进展</a></div>
+</div>
+<div class="t"><table><tr><th>日期</th><th>事件</th><th>方向</th><th>评分</th><th>下一步验证</th></tr>
+<tr><td>12-06</td><td>2万卡交付</td><td>重大利好</td><td>9.2</td><td>收入、回款、毛利率</td></tr>
+<tr><td>12-25</td><td>新品预热</td><td>温和利好</td><td>8.0</td><td>规格、量产日期、客户</td></tr>
+<tr><td>12-07</td><td>限售股解禁</td><td>短期承压</td><td>5.5</td><td>减持公告、回购实施</td></tr></table></div>
+</section>
+</main>
+<footer class="max-w-7xl mx-auto px-4 pb-10 text-sm">
+<div class="c"><h3>来源、区间与免责声明</h3>
+来源：上述各节链接的招股说明书、公告及媒体报道；另参考<a class="l" href="https://www.sse.com.cn/star/market/stocklist/info/overview/index.shtml?COMPANY_CODE=688795">上交所公司公告页</a>。部分财务与公告数据为媒体转引，投资使用前请核对公告原文。<br>覆盖区间：财务至2026-09-30；动态为2026-11-27至2026-12-27。2026年全年数据及MDC 2026发布内容尚未纳入。<br>免责声明：仅供研究参考，不构成投资建议；评分、BOM区间与影响判断均为研究者观点。</div>
+</footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+mobileMenu.innerHTML=links.innerHTML;
+function toggleDarkMode(){const d=document.documentElement.classList.toggle('dark');try{localStorage.theme=d?'dark':'light'}catch(e){}}
+try{if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}
+addEventListener('scroll',()=>{const d=document.documentElement;progressBar.style.width=d.scrollTop/(d.scrollHeight-d.clientHeight||1)*100+'%'});
+window.AOS?AOS.init({once:true}):document.querySelectorAll('[data-aos]').forEach(e=>e.removeAttribute('data-aos'));
+window.lucide&&lucide.createIcons();
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
