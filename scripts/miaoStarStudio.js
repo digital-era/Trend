@@ -705,6 +705,8 @@ function buildVideoSeekableFixScript() {
             + '  var pumpVideo=(async function(){'
             + '    for(var fi=0;fi<totalFrames;fi++){'
             + '      var t=Math.min(totalDur,fi*frameDur);'
+            + '      var renderT=fi<3?posterT:t;'
+            + '      var r0=performance.now();api.renderFrame(renderT);var r1=performance.now();sumRenderMs+=(r1-r0);'
             + '      api.renderFrame(t);'
             + '      await videoSource.add(t,frameDur,{keyFrame:fi%(fps*2)===0});'
             + '      if(fi%5===0||fi===totalFrames-1){'
