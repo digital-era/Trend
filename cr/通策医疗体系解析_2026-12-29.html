@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>通策医疗体系全景解析</title>
+<!-- Essential CDN Libraries -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          50: 'hsl(20, 90%, 95%)',
+          100: 'hsl(20, 90%, 85%)',
+          200: 'hsl(20, 90%, 75%)',
+          300: 'hsl(20, 90%, 65%)',
+          400: 'hsl(20, 90%, 55%)',
+          500: 'hsl(20, 90%, 50%)',
+          600: 'hsl(20, 90%, 45%)',
+          700: 'hsl(20, 90%, 35%)',
+          800: 'hsl(20, 90%, 25%)',
+          900: 'hsl(20, 90%, 15%)'
+        },
+        accent: {
+          50: 'hsl(30, 85%, 95%)',
+          100: 'hsl(30, 85%, 85%)',
+          200: 'hsl(30, 85%, 75%)',
+          300: 'hsl(30, 85%, 65%)',
+          400: 'hsl(30, 85%, 60%)',
+          500: 'hsl(30, 85%, 55%)',
+          600: 'hsl(30, 85%, 50%)',
+          700: 'hsl(30, 85%, 40%)',
+          800: 'hsl(30, 85%, 30%)',
+          900: 'hsl(30, 85%, 20%)'
+        }
+      }
+    }
+  }
+}
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- Micro-interactions & Custom Styles -->
+<style>
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+.btn-interactive {
+  transition: all 0.2s ease-out;
+}
+.btn-interactive:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.btn-interactive:active {
+  transform: scale(0.95);
+}
+.card-interactive {
+  transition: all 0.3s ease-out;
+  border: 1px solid transparent;
+  --border-lightness: 40%;
+}
+.dark .card-interactive {
+  --border-lightness: 60%;
+}
+.card-interactive:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  filter: brightness(0.98);
+}
+.card-interactive[class*="primary"]:hover,
+.card-interactive[class*="white"]:hover,
+.card-interactive[class*="gray-"]:hover {
+  border-color: hsl(20, 90%, var(--border-lightness));
+}
+.card-interactive[class*="accent"]:hover {
+  border-color: hsl(30, 85%, var(--border-lightness));
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid hsl(0, 0%, 90%);
+}
+.dark th, .dark td {
+  border-bottom-color: hsl(0, 0%, 30%);
+}
+.moat-bar-track {
+  width: 100%;
+  height: 0.625rem;
+  background-color: hsl(20, 20%, 90%);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.dark .moat-bar-track {
+  background-color: hsl(220, 15%, 25%);
+}
+.moat-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 1s ease-out;
+}
+/* ===== 移动端导航菜单 ===== */
+#mobileMenu {
+  display: none;
+}
+#mobileMenu.mobile-menu-open {
+  display: block;
+}
+@media (min-width: 768px) {
+  #mobileMenu {
+    display: none !important;
+  }
+}
+@media (max-width: 767px) {
+  header .max-w-7xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  header .flex.items-center.justify-between > h1 {
+    font-size: 1rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    margin-right: 0.5rem;
+  }
+  #mobileMenu {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid rgba(20, 20, 20, 0.12);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dark #mobileMenu {
+    border-top-color: rgba(255, 255, 255, 0.15);
+  }
+  #mobileMenu a {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.5rem;
+    border-radius: 0.5rem;
+  }
+  #mobileMenu a:active {
+    background: rgba(20, 20, 20, 0.06);
+  }
+  .dark #mobileMenu a:active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+@media (min-width: 768px) {
+  header nav[aria-label="桌面端导航"] a {
+    color: #374151;
+  }
+  .dark header nav[aria-label="桌面端导航"] a {
+    color: #e5e7eb;
+  }
+  header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 45%);
+  }
+  .dark header nav[aria-label="桌面端导航"] a:hover {
+    color: hsl(20, 90%, 55%);
+  }
+}
+header {
+  overflow: visible;
+}
+</style>
+<script>
+function toggleDarkMode() {
+  document.documentElement.classList.toggle('dark');
+  document.documentElement.classList.toggle('dark');
+  const isDark = document.documentElement.classList.contains('dark');
+  document.getElementById('sunIcon').style.display = isDark ? 'block' : 'none';
+  document.getElementById('moonIcon').style.display = isDark ? 'none' : 'block';
+}
+</script>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+<!-- Progress Bar -->
+<div class="fixed top-0 left-0 h-1 bg-primary-500 dark:bg-primary-400 z-[60] transition-all duration-300 ease-out" id="progressBar" style="width: 0%;"></div>
+
+<!-- Floating Header -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-gray-50/90 dark:bg-gray-900/90 border-b border-primary-500/20 dark:border-primary-600/20">
+  <div class="max-w-7xl mx-auto px-6 py-4">
+    <div class="flex items-center justify-between">
+      <h1 class="text-xl font-bold text-primary-700 dark:text-primary-300">通策医疗体系全景解析</h1>
+      <!-- 桌面端导航 -->
+      <nav class="hidden md:flex space-x-6 flex-shrink-0" aria-label="桌面端导航">
+        <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+        <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+        <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+        <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+        <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+        <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">激励机制</a>
+        <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+      </nav>
+      <!-- 右侧按钮 -->
+      <div class="flex items-center space-x-2 flex-shrink-0">
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="md:hidden btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+          aria-label="打开或关闭导航菜单"
+          aria-controls="mobileMenu"
+          aria-expanded="false"
+          id="mobileMenuButton"
+        >
+          <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+        </button>
+        <button
+          type="button"
+          onclick="toggleDarkMode()"
+          class="btn-interactive p-2 rounded-lg bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700 transition-all"
+          aria-label="切换暗色模式"
+        >
+          <i data-lucide="sun" id="sunIcon" class="w-5 h-5" style="display: none;"></i>
+          <i data-lucide="moon" id="moonIcon" class="w-5 h-5" style="display: block;"></i>
+        </button>
+      </div>
+    </div>
+    <!-- 移动端导航菜单 -->
+    <div id="mobileMenu" aria-hidden="true">
+      <nav class="flex flex-col space-y-1">
+        <a href="#overview" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总览</a>
+        <a href="#founder" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">管理层</a>
+        <a href="#capital" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股本</a>
+        <a href="#equity" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">股权</a>
+        <a href="#companies" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">关联企业</a>
+        <a href="#employee" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">激励机制</a>
+        <a href="#summary" class="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">总结</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section id="overview" class="py-36 md:py-40 bg-primary-50/50 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="inline-flex items-center px-3 py-1 mb-5 text-xs font-semibold rounded-full bg-primary-100 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">
+      <i data-lucide="activity" class="w-3.5 h-3.5 mr-1.5"></i>
+      600763.SH · 报告更新日期：2026-12-29
+    </div>
+    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-primary-700 dark:text-primary-300">
+      通策医疗体系全景解析
+    </h2>
+    <p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+      本页基于最新定期报告、交易所公告及市场公开数据，系统梳理“牙茅”通策医疗（600763.SH）的核心议题：实控人吕建明退居幕后与管理层交接、“大部制+One-ID”战略重构、股本回购送转与减资历程、控股股东高质押下的控制权结构、2026年“收购存济眼镜+退出和仁科技”的资本大腾挪，以及“蒲公英计划”医生合伙人激励机制，帮助投资者穿透治理迷雾、理解企业全貌。
+    </p>
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="user" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">管理层与转型</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          吕建明卸任、王毅掌舵与吕紫萱入董，全面推行“大部制”与OD改革
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="database" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">股本与股权</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          总股本4.44亿股、市值146.49亿元，宝群实业控盘34.11%与高质押博弈
+        </p>
+      </div>
+      <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-800 rounded-xl shadow-md">
+        <div class="flex items-center space-x-4 mb-4">
+          <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+            <i data-lucide="pie-chart" class="w-6 h-6 text-primary-600 dark:text-primary-400"></i>
+          </div>
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">关联与激励</h3>
+        </div>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          6.00亿收眼视光、4.20亿退和仁科技，蒲公英合伙人制绑定核心名医
+        </p>
+      </div>
+    </div>
+
+    <!-- 核心财务速览条 -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+      <div class="p-4 bg-white/80 dark:bg-gray-800/80 rounded-xl border border-primary-500/10">
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">2025年营收 / 归母净利</p>
+        <p class="text-lg font-bold text-primary-700 dark:text-primary-300">29.13亿 / 5.02亿</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400">同比 +1.37% / +0.19%</p>
+      </div>
+      <div class="p-4 bg-white/80 dark:bg-gray-800/80 rounded-xl border border-primary-500/10">
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">2026Q1–Q3营收 / 归母</p>
+        <p class="text-lg font-bold text-accent-700 dark:text-accent-300">25.01亿 / 6.70亿</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400">扣非5.37亿 (+8.44%)</p>
+      </div>
+      <div class="p-4 bg-white/80 dark:bg-gray-800/80 rounded-xl border border-primary-500/10">
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">最新股价 / 总市值</p>
+        <p class="text-lg font-bold text-primary-700 dark:text-primary-300">32.96元 / 146.49亿</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400">截至2026-12-25收盘</p>
+      </div>
+      <div class="p-4 bg-white/80 dark:bg-gray-800/80 rounded-xl border border-primary-500/10">
+        <p class="text-xs text-gray-500 dark:text-gray-400 mb-1">PE (TTM) / 股息率</p>
+        <p class="text-lg font-bold text-accent-700 dark:text-accent-300">22.49倍 / 1.37%</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400">历史估值1.2%–1.4%分位</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 1: 创始人与核心管理层发展 -->
+<section id="founder" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      创始人吕建明与核心管理层的迭代演进
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        通策医疗的成长史本质上是一部“地产资本跨界改制公立医院—区域集群高速放量—集采冲击与治理阵痛—专业化换届与内部提效”的周期演进史。创始人吕建明（1965年生，杭州大学中文系毕业）于1995年下海创办浙江通策房地产，2003年组建浙江通策控股集团；2006年通过旗下宝群实业以<strong>1.02亿元</strong>竞拍改制中的杭州口腔医院100%股权，并于2007年借壳ST中燕完成上市，铸就A股首家口腔医疗服务上市公司。
+        <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHpKW5E5WjGtEuC11EXbq2MHtG3ZtIVe1ZJvy98DQdLIwgVV-zr5-ANr2jOKeSfM0LNZ3Rsg3N7Ek1okhYOTg4CiCQd7x7VFrzt3krNo5TGKG0LaUNKmM5JkUo=">来源</span>
+      </p>
+
+      <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="info" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          关键转折：2024年4月18日第十届董事会换届，吕建明正式卸任董事长退居幕后；财务总监出身的老臣王毅（1968年生，会计师）出任董事长兼总经理，同时吕建明之女吕紫萱（1993年生，伦敦大学学院经济学学士、计算机科学硕士）首次进入上市公司董事会出任非独立董事，“职业经理人守成+二代接班历练”的治理格局就此确立。
+          <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH1jdiih-qmBoyJZj8e5q0BAjsll1HJnf8NfKAkkFFogaK7BU0_LXO1Ewi781DCF04PJ-E22LZOesbI4pZZMPPj3mQ87A0E1CrzvinAQFybzorRCRlRoMy899QWWHW0P09yMRxCmPy_Fh7pJT4bwZjaKZMDFnsE3Mf983DwnF7YKg==">来源</span>
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">早期（2006–2018）：改制借壳与模式定型</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2006年收购杭州口腔医院并借壳ST中燕，稀缺公立医院改制基因奠定浙内品牌壁垒</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">确立“区域总院+分院”集群化模式，陆续拓展宁波、城西、绍兴及昆明生殖项目</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2017年与浙江大学、浙二医院签署二十年合作协议（至2037年），切入眼科与存济医学院生态</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">转折（2021–2024）：集采冲击与合规阵痛</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2021年6月股价触及约421.99元/股、市值破1,350亿元峰值，随后遭遇种植牙集采重挫</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2022年12月吕建明因“壹号基金”1.43亿元资金往来信披违规被浙江证监局罚款100万元</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2024年5月连续两周收警示函（眼科1.12亿资助款逾期、两家诊所389.59万借款未披露）</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 核心高管与董事会阵容表格 -->
+      <div class="mt-8 bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
+        <div class="px-6 py-4 bg-primary-50/70 dark:bg-gray-900/60 border-b border-gray-200 dark:border-gray-700">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 flex items-center">
+            <i data-lucide="users" class="w-5 h-5 mr-2"></i>
+            第十届董事会核心成员与高管治理画像（2026年最新）
+          </h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="text-sm">
+            <thead class="bg-gray-50 dark:bg-gray-900/50 text-gray-600 dark:text-gray-300">
+              <tr>
+                <th>姓名</th>
+                <th>职务</th>
+                <th>出生/背景</th>
+                <th>体系内履历与关联角色</th>
+                <th>治理定位</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-700 dark:text-gray-300">
+              <tr>
+                <td class="font-semibold">王毅</td>
+                <td>董事长、总经理、法定代表人</td>
+                <td>1968年 / 本科·会计师</td>
+                <td>曾任通策控股财务总监助理、通策房产财务总监、通策医疗副总兼财务总监；年薪51.93万元</td>
+                <td>财会守成派掌舵人，主导精细化降本</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">吕紫萱</td>
+                <td>非独立董事</td>
+                <td>1993年 / 伦敦大学学院硕士</td>
+                <td>实控人吕建明之女；任通策控股集团董事、通策眼科投资管理公司董事</td>
+                <td>90后二代接班代表，链接集团与创新</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">黄浴华</td>
+                <td>非独立董事</td>
+                <td>1976年 / 华中科大法学学士</td>
+                <td>律师出身，曾任通策医疗董秘；现任通策控股副总、和仁科技董事</td>
+                <td>法律合规与资本运作核心操盘手</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">王维倩</td>
+                <td>非独立董事</td>
+                <td>1971年 / 硕士·主任医师</td>
+                <td>从事口腔医学工作逾32年，杭州口腔医院集团副院长</td>
+                <td>医疗临床质量与学科建设压舱石</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">张华 / 徐国喜</td>
+                <td>董秘 / 财务总监</td>
+                <td>1965年 / 资深财务高管</td>
+                <td>张华年薪31.93万元，徐国喜长期担任财务负责人</td>
+                <td>信息披露与集团资金管控枢纽</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 管理哲学演变卡片 -->
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          2025–2026年管理哲学转向：从“粗放开店”到“释放生产力”
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          面对种植牙集采价格锚点下移（单颗服务调控价降至约4,500元，降幅约55%）及消费分级压力，通策医疗在2026年4月发布的《2026年度“提质增效重回报”行动方案》中明确提出六大管理变革支柱，核心逻辑从“资本驱动外延扩张”切换为“总部赋能平台+最小单元精益核算”。
+          <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEoiCuJ_upRbOzGI1szWDlSeNkCtPdQdhL9-0Us9TyCQxANlfQmD_bSFzN-4ABJ2ikK-jErGIhAstO5DwgUnGtyP7NuUChaK0sce41KBocDoRvc1lwgipQqZSzQCbc2z4J5qikmC0N-NxryBeocxN50h3mSNeIa_8gsirpGu6uheaK8qxjlf0Ff5JYJcmTTeRttnTcg5A==">来源</span>
+        </p>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h4 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">六大改革抓手重构组织效率</h4>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>大部制改革：</strong>打破医生与院区绑定，建立“医生唯一ID、AI派单、全省流动”垂直体系；医院推行“院长+运营院长+医疗院长+PFC”治理，总部从管控中心转型为赋能平台。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>One-ID数字底座：</strong>打通客户、医生、牙椅身份标识，实现初诊分配、智能质检与绩效结算全流程线上可追溯，减少人为干预。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>网格化营销与分层定价：</strong>截至2026年10月已覆盖67家院区，考核从“留资率”转向“社区关系活跃度+活动转化率”；推行“种牙自由计划”“隐秀正畸下沉”等双轨定价产品。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>OD（运营总监）核算单元与蒲公英提质：</strong>OD对坪效、椅均产出和利润负全责；蒲公英“百家百亿”由数量扩张转向质量盈利考核，目前73%分院已实现盈利。
+              <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHgE9eZnVW9grzLGNoT_lr_Q1biBkMA_H4vMRa0nQK1E2GougKaeF6SA10X3RrvTZ1Ua4AHouyb6bEgElQZgpvM9blKwyq-35z3Ny9k9CF0fl7rPm-8gv0qdRPWl6Wkbn0SiqFjc_VZTuJ6o_zl07gJbVq_YkLEuxgHrGBF_vI=">来源</span></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: 股本数量变化 -->
+<section id="capital" class="py-20 bg-primary-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      股本数量变化：从转增扩张到回购注销
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        与多数依赖频繁定增扩张的连锁医疗企业不同，通策医疗借壳上市近二十年来极少进行稀释性股权再融资，股本变动主要体现为<strong>两次大比例送转股</strong>（2015年10转10、2024年10送4）以及近年熊市周期下的<strong>两次减资回购注销</strong>（2024年与2026年），整体呈现出鲜明的“低稀释、小盘高弹性”特征。截至2026年12月25日，公司总股本为<strong>44,445.60万股</strong>（444,455,953股），100%为无限售流通A股。
+        <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH-7IcvdBbyJ6OJQylYhGFzC8cgJGM-NGOGVCd82E8od_H8-D-ob4Cq8TAgIlL3jIfuvc7zX1me-S6yXDtY-K2PMzK6CEF1zCDEWu0Xwex43sUH9CBUruk30xByMULHhAJNJPeaJjkOe-dLtvXgzasdUoXqhUN5R_m2rDXwrUQiT2h6Ucbi4fP-joIR6-tHvA==">来源</span>
+      </p>
+
+      <!-- 股本关键节点时间表 -->
+      <div class="bg-white dark:bg-gray-900 rounded-xl shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
+        <div class="px-6 py-4 bg-primary-50/70 dark:bg-gray-800/80 border-b border-gray-200 dark:border-gray-700">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 flex items-center">
+            <i data-lucide="history" class="w-5 h-5 mr-2"></i>
+            通策医疗历次核心股本变动节点
+          </h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="text-sm">
+            <thead class="bg-gray-50 dark:bg-gray-800/60 text-gray-600 dark:text-gray-300">
+              <tr>
+                <th>时间节点</th>
+                <th>变动事件类型</th>
+                <th>股本增减（万股）</th>
+                <th>变动后总股本（万股）</th>
+                <th>关键说明</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-700 dark:text-gray-300">
+              <tr>
+                <td class="whitespace-nowrap">1996年10月</td>
+                <td>IPO上市（中燕纺织）</td>
+                <td>首次公开发行</td>
+                <td>约16,032.00（1997转增后）</td>
+                <td>前身北京中燕纺织在上交所主板挂牌</td>
+              </tr>
+              <tr>
+                <td class="whitespace-nowrap">2006–2007年</td>
+                <td>借壳重组/股改</td>
+                <td>存量重整</td>
+                <td>16,032.00</td>
+                <td>宝群实业注入杭州口腔医院，转型口腔连锁</td>
+              </tr>
+              <tr>
+                <td class="whitespace-nowrap">2015年12月</td>
+                <td>资本公积转增股本</td>
+                <td>+16,032.00</td>
+                <td>32,064.00</td>
+                <td>每10股转增10股，股本翻倍并维持逾8年半</td>
+              </tr>
+              <tr>
+                <td class="whitespace-nowrap">2024年6月</td>
+                <td>回购股份注销减资</td>
+                <td>-128.35</td>
+                <td>31,935.65</td>
+                <td>原激励用途80.86万股+减资回购47.49万股注销</td>
+              </tr>
+              <tr>
+                <td class="whitespace-nowrap">2024年7月</td>
+                <td>2023年度送红股</td>
+                <td>+12,793.26</td>
+                <td>44,728.91</td>
+                <td>每股送0.400595股并派现金0.43565元</td>
+              </tr>
+              <tr>
+                <td class="whitespace-nowrap">2026年9月</td>
+                <td>回购股份注销减资</td>
+                <td>-283.32</td>
+                <td class="font-semibold text-primary-700 dark:text-primary-300">44,445.60</td>
+                <td>5,000万–1亿元减资回购方案落地注销</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">当前市值与估值坐标</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">最新收盘价（2026-12-25）</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">32.96元/股</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">当前总股本 / 流通股本</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">4.44亿股（全流通）</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">总市值 / 52周区间</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">146.49亿元 / 32.01–52.22元</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm text-gray-700 dark:text-gray-300">最新股东户数（2026-09-30）</span>
+              <span class="text-base font-semibold text-primary-600 dark:text-primary-400">93,332户</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">2026年回购、增减持与分红动向</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>减资回购：</strong>2026年6月推出5,000万–1亿元回购（上限60.12元/股），9月注销283.32万股，宝群实业被动增持0.22pct。
+              <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEM6ufUBF1JGzxeMQGWUSDJsTo0m3GivjnpI-EKKQUfvRpgyc_zCdtxHvmXLMnUPVfVloX4Z1P4JJeYw6b__w7CBWN1CnHCWchHKPX4Pxp1FgFdYqfwLEIkjqOho8k2M7YnphPiyngDNGoUJkXUx_k0h3dJ3geJb5P4B70Wj3rL00BSBZJ2RbNQ4G4Rr2t9WZMHoTXp4g==">来源</span></span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>高管增持：</strong>2026年6月董事长王毅以均价33.36元增持1.50万股，董事黄浴华同步小额增持；控股股东与董监高承诺未来6个月无减持。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>三季报补分红：</strong>2025年报未派现，2026Q3推出每10股派4.50元（含税），合计派现约2.00亿元（占前三季度归母净利29.85%）。
+              <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEQAP-TPcF13-DUBuoUteyS9KgNr_PN4AISfCcuWJVxyCQF0Xf1o8RSBu4_omsq8DLTOFvKaDmqvd-MretYE16tiDSeumhkH0t8s2EFuj1kgbnp5EQ-LXgNWcFty4-00mQ5MgS0nGvDSO8qeq1-E8njpWulDob0Tblb1NKPQVNAemXDnDhkDPNDHncnzTtFyM15EPp2JGs=">来源</span></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+          <i data-lucide="alert-triangle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          股本特征解读：与2021年高点约1,350亿元市值相比，当前通策医疗总市值回落约89%，但期间未出现大比例折价增发或大股东高位大规模减持套现。公司选择“回购直接注销”而非再做员工持股池，对中小股东每股收益形成实质保护，但现金分红节奏的波动（2025年报零分红后2026Q3突击派现2亿元）也凸显资金调度受收购与体外需求的牵引。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: 股权结构变化 -->
+<section id="equity" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      股权结构与控制权：单一核心控盘与高质押警示
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        不同于海底捞依托离岸家族信托（BVI+瑞银信托）隔离资产，通策医疗采用典型的境内金字塔控股平台架构：<strong>吕建明 → 浙江通策控股集团有限公司 → 杭州宝群实业集团有限公司（注册资本1.00亿元）→ 通策医疗</strong>。截至2026年11月，宝群实业直接持有通策医疗<strong>15,158.92万股（占比34.11%）</strong>，一致行动人吕建明个人直接持有<strong>209.11万股（占比0.47%）</strong>，双方合计控制表决权比例达<strong>34.58%</strong>（穿透后实控人权益比例约27.09%）。
+        <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_lH8FK2pCc79kgu-XUByz_IgF7orbPgoT3D0sOehEFdGcp5E9Y6Sfn4th2sQJJvxdX9GNFwdzhhLAXW63OJ6hywmWBrkeSWHcT_2FkLYOpNaf-klpZkpLaIM9i7a6byIHf-FHJHGniS7ezwTujUz7EXblj74=">来源</span>
+      </p>
+
+      <!-- 控制架构图式卡片 -->
+      <div class="grid md:grid-cols-3 gap-4 mt-6">
+        <div class="card-interactive p-5 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md text-center">
+          <p class="text-xs text-accent-600 dark:text-accent-400 font-semibold mb-1">第1层 · 最终实控人</p>
+          <p class="text-lg font-bold text-gray-900 dark:text-gray-100">吕建明</p>
+          <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">直接持股 0.47%（无质押）<br>穿透权益约 27.09%</p>
+        </div>
+        <div class="card-interactive p-5 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md text-center">
+          <p class="text-xs text-primary-600 dark:text-primary-400 font-semibold mb-1">第2层 · 境内控股平台</p>
+          <p class="text-lg font-bold text-gray-900 dark:text-gray-100">通策控股 → 宝群实业</p>
+          <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">直接持股 34.11%<br>合计表决权 34.58%</p>
+        </div>
+        <div class="card-interactive p-5 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md text-center">
+          <p class="text-xs text-accent-600 dark:text-accent-400 font-semibold mb-1">第3层 · 质押敞口警示</p>
+          <p class="text-lg font-bold text-red-600 dark:text-red-400">66.42%</p>
+          <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">宝群质押 10,068.67万股<br>占总股本 22.65%</p>
+        </div>
+      </div>
+
+      <!-- 2026Q3前十大流通股东表 -->
+      <div class="mt-8 bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
+        <div class="px-6 py-4 bg-accent-50/60 dark:bg-gray-900/60 border-b border-gray-200 dark:border-gray-700">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 flex items-center">
+            <i data-lucide="shield" class="w-5 h-5 mr-2"></i>
+            2026年三季度末前十大流通股东结构（截至2026-09-30）
+          </h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="text-sm">
+            <thead class="bg-gray-50 dark:bg-gray-900/50 text-gray-600 dark:text-gray-300">
+              <tr>
+                <th>排名</th>
+                <th>股东名称</th>
+                <th>持股数（万股）</th>
+                <th>占比（%）</th>
+                <th>较上期变化</th>
+                <th>股东性质</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-700 dark:text-gray-300">
+              <tr>
+                <td>1</td>
+                <td class="font-semibold">杭州宝群实业集团有限公司</td>
+                <td>15,158.92</td>
+                <td class="font-semibold">34.11%</td>
+                <td>不变</td>
+                <td>控股股东（一致行动）</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>华宝中证医疗ETF</td>
+                <td>933.41</td>
+                <td>2.10%</td>
+                <td>-138.92万股</td>
+                <td>被动指数基金</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>鲍正梁</td>
+                <td>653.19</td>
+                <td>1.47%</td>
+                <td>-27.25万股</td>
+                <td>长期自然人股东</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>香港中央结算有限公司（北向资金）</td>
+                <td>499.33</td>
+                <td>1.12%</td>
+                <td>+160.65万股</td>
+                <td>境外资金通道</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>浙江存济医疗教育基金会</td>
+                <td>401.66</td>
+                <td>0.90%</td>
+                <td>不变</td>
+                <td>公益基金会（关联背景）</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>吕建明</td>
+                <td>209.11</td>
+                <td>0.47%</td>
+                <td>不变</td>
+                <td>实控人（一致行动）</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>广发聚瑞混合型证券投资基金</td>
+                <td>200.33</td>
+                <td>0.45%</td>
+                <td>-76.10万股</td>
+                <td>公募主动基金</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>中国人寿保险－传统普通保险产品</td>
+                <td>167.02</td>
+                <td>0.38%</td>
+                <td>新进</td>
+                <td>险资长线配置</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td>社保基金一五零二组合</td>
+                <td>166.79</td>
+                <td>0.38%</td>
+                <td>新进</td>
+                <td>社保长线资金</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td>中国人寿保险－分红个人分红</td>
+                <td>147.97</td>
+                <td>0.33%</td>
+                <td>新进</td>
+                <td>险资长线配置</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-6 py-3 bg-gray-50 dark:bg-gray-900/40 text-xs text-gray-500 dark:text-gray-400">
+          注：前十大流通股东合计持股18,537.73万股，占总股本41.71%。值得关注的是，2026Q3险资与社保基金合计新进481.78万股，体现机构在历史低估值分位下的防御性建仓特征。
+          <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEhpYSoq3_VoAU_n9zZQI1H0GgDATHanxsMkdy751T8kKDZjkAomfwZ5tWeUi_8frFHbviRtpEraRaDn-DiSEjfMkEusclnMhw0MNueK_0W7OvOT_ZUQ6DVXvaQRwmccCMxQW0=">来源</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">控制权稳定性演进</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">第一大股东持股（34.11%）远超第二大股东（2.10%），股权结构极度单极化，无敌意举牌风险。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">2023年公募基金“抱团”瓦解（如中欧医疗健康逐步退出前十），2026年逐步切换为险资+社保+ETF组合。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300">浙江存济医疗教育基金会长期稳定持股401.66万股（0.90%），具有潜在一致支持效应。</span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">高比例股权质押结构（2026年11月）</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>质押率高企：</strong>宝群实业累计质押10,068.67万股，占自身持股66.42%（一致行动人合计65.52%），占总股本22.65%。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>滚续融资特征：</strong>2026年11月连续完成2,166万股及686万股“一解一押”等额置换，资金用途明确指向“体系外医疗项目需要”。</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>到期压力：</strong>未来半年到期1,768.52万股（占其持股11.67%），未来一年到期5,811.82万股（占38.34%），需警惕股价持续下行触发补仓。
+              <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPFeg6dM-aczRP1V9Uhca7QeqzljhF8hyt5jw0mdRi9EQPAvpInhOtggAX_T_oGjKioC_i0e1HRvsmChUEKhFKEXfvNCBKfd7F46L_pWTUAOlIdCk5JicNb1-drMTDMIY=">来源</span></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 4: 关联上市公司与企业关系 -->
+<section id="companies" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      关联企业矩阵：6亿收眼视光、4.2亿退和仁科技
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        与海底捞分拆出颐海国际、特海国际不同，通策医疗并无分拆上市子公司，但围绕实控人吕建明的“大医疗生态”形成了高度复杂的关联网络。<strong>2026年是通策医疗资本版图剧烈重塑的一年</strong>：上半年耗资6.00亿元向实控人收购4家眼视光公司（高溢价引发监管问询），下半年果断以4.20亿元让出和仁科技第一大股东席位，宣告跨界医疗信息化“第二平台”暂告收场。
+      </p>
+
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="cpu" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">和仁科技 (300550.SZ)</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">医疗信息化参股平台（已退居次位）</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>2023年4月以5.01亿元受让19.01%股权</li>
+            <li>2023–2025年1.20亿对赌仅超额117万元</li>
+            <li>2026Q1–Q3营收2.17亿元，净利<strong>-0.63亿元</strong></li>
+            <li>2026年11月拟以<strong>4.20亿元</strong>转让14.00%，余5.01%</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-accent-100 dark:bg-accent-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="eye" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300">四家眼视光公司（新并表）</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">杭州存济眼镜 + 三家广济眼视光/眼镜</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>2026年4月完成同一控制收购，作价<strong>6.00亿元</strong></li>
+            <li>核心存济眼镜评估溢价率高达<strong>1,282.14%</strong></li>
+            <li>2026H1存济眼镜营收0.74亿、净利0.35亿</li>
+            <li>业绩承诺：2026–2030累计利润≥3.00亿元</li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-100 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
+              <i data-lucide="building-2" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300">体外关联医疗生态</h3>
+          </div>
+          <p class="text-sm text-gray-700 dark:text-gray-300 mb-2">眼科、妇幼基金、存济医院体系</p>
+          <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>浙江通策眼科医院投资（浙二托管至2037年）</li>
+            <li>通策壹号基金（含上海/西安存济妇幼）</li>
+            <li>诸暨通策口腔基金（2025关联销售508.43万元）</li>
+            <li>杭州宏美实业（2025关联销售4,772.59万元）</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2026核心关联与资本交易对比表 -->
+      <div class="mt-8 bg-white dark:bg-gray-900 rounded-xl shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
+        <div class="px-6 py-4 bg-accent-50/60 dark:bg-gray-800/80 border-b border-gray-200 dark:border-gray-700">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 flex items-center">
+            <i data-lucide="git-compare" class="w-5 h-5 mr-2"></i>
+            2025–2026年重大关联交易与资产进退拆解
+          </h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="text-sm">
+            <thead class="bg-gray-50 dark:bg-gray-800/60 text-gray-600 dark:text-gray-300">
+              <tr>
+                <th>事项</th>
+                <th>交易对手方/属性</th>
+                <th>金额与估值</th>
+                <th>核心风险与治理信号</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-700 dark:text-gray-300">
+              <tr>
+                <td class="font-semibold">收购存济眼镜等4家眼视光公司（2026.04）</td>
+                <td>实控人吕建明控制企业（同一控制关联交易）</td>
+                <td>自有资金<strong>6.00亿元</strong><br>评估值7.03亿，存济眼镜净资产0.51亿</td>
+                <td>上交所下发监管工作函（0544号）；临时股东会反对票高达19.43%；40%客源依赖浙二广济眼科且无偿用关联物业</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">转让和仁科技14.00%股权（2026.11）</td>
+                <td>深圳宏旺微电子（非关联方）</td>
+                <td>11.43元/股，作价<strong>4.20亿元</strong><br>预计增利0.43亿元</td>
+                <td>持股由19.01%降至5.01%，退出第一大股东并不再提名董事；有效回笼现金缓解收购后的资金压力</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">收购上海存济医院口腔门诊部（2025.08）</td>
+                <td>实控人关联企业（同一控制）</td>
+                <td>100%股权并表重述</td>
+                <td>持续将体外培育或关联口腔资产装入上市公司，但频繁触发追溯调整降低报表可比性</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">日常关联交易（2025年执行）</td>
+                <td>宏美实业、诸暨口腔基金、一牙数字口腔等</td>
+                <td>宏美4,772.59万、诸暨508.43万、一牙361.40万</td>
+                <td>日常销售/劳务整体可控，但董事会关联董事王毅、黄浴华、吕紫萱均需回避表决（4票同意通过）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 space-y-4">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300">
+          关联交易核心审视：现金腾挪与独立性考验
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          两笔重磅交易前后呼应，揭示了上市公司的现实现金流考量。2026年上半年支付6.00亿元眼视光收购款后，截至2026年6月末通策医疗账面货币资金降至<strong>3.67亿元</strong>（较年初骤降47.37%），短期借款从1.00亿元飙升至<strong>3.50亿元</strong>（三季度末短期借款较年初大增350.04%）。由此观之，2026年11月折价市价约20%（协议转让价11.43元为前日收盘价80.1%，但较账面成本溢价13.64%）出售和仁科技回笼4.20亿元现金，既是战略止损，也是对资产负债表的重要补血。
+          <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE-sCxdhB-sIQFzgrr8fXAA-aGjWWvdRPHCy20jslBhoEH9CPoWH8JMoQPfXcP8TbO3XtGP8BJUSJ_irfxpih_h298QfGeRSp0xX1wKFhzpFyFLvg7GN8SxqLqVvLJ94Y9aeDfa2HIMQpq">来源</span>
+          同时，针对收购存济眼镜的高溢价及合作医院续约风险（2037年5月到期），公司通过签署补充协议约定：若浙二《合作协议》提前解除产生实质重大影响，出让方须按6.00亿元本金回购兜底，一定程度上回应了中小股东关切。
+          <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGk22S0NgQ6FKHki8Cj-2LAH730lETjmArMhY6CvJh546zpoo01cqvjkxyuBVrsw0WpauqpHaUthoL-tztfEaBCimX9J1_Nb_BEMsRO9XTbbYeoAxxtzmuPsV4pPCoQhWn6G3U-AtK2UOLaZOQJESnG8Eqf2nSFxVxd9FcTD6DiYyzoKI8ahKcapOXdQ7WAHcDJntWBKg==">来源</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: 员工持股与激励机制 -->
+<section id="employee" class="py-20 bg-white/80 dark:bg-gray-900" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-primary-700 dark:text-primary-300">
+      员工持股与激励机制：院区合伙人制替代股权激励
+    </h2>
+    <div class="space-y-6">
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        作为典型的人力资本密集型医疗服务机构，医生稳定性直接决定营收天花板。与互联网或消费制造企业普遍推行上市公司层面期权/限制性股票不同，通策医疗<strong>目前并无正在实施的上市公司股权激励或员工持股计划</strong>（2024年已将原拟用于激励的80.86万股回购股份变更注销），而是独创了<strong>“子公司层面的蒲公英医生合伙人股权绑定 + 临床产出绩效与OD最小单元激励”</strong>双轮机制，实现核心医疗人才深度捆绑。
+        <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFb6-LTN4JaQ5GSD4kG0azi1MboDk6bKE8LRhu-q3lyPIJXeyP4MFrord2tw73JnoUazBTvsBMAUyobbNJ7XHrxmgrasZs3jQ_N__DMQUMc3RjiYYNGOy5BLqR95M0pbIu-dt6jowRWtZS8eNnzSSP-n4S4OaLe7CmoR2a3uyflylaQpxm7oY8b9MboFEp_EVlsBt9DuA2Lz308Qm6pzg==">来源</span>
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-8">
+        <div class="card-interactive p-6 bg-primary-50/50 dark:bg-primary-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 mb-4">核心医生层：“蒲公英计划”合伙股权</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>三级股权架构：</strong>杭口集团控股≥51% + 蒲公英员工/医生合伙企业持股9%–20% + 当地核心医生团队持股30%–40%</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>超额利润分享：</strong>把基层名医从“拿薪水打工”转化为“院区小股东”，自负盈亏共担开业培育风险</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>盈利兑现验证：</strong>截至2026年10月调研披露，73%的蒲公英分院已实现盈利，形成正向造血循环
+              <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGNx-UIf7AV0xvxoNCw7KiVoC2yX3O7cJtByc1LAx8GTbsxvJQOSHxSVOqj6Ry5v2faI_m2IHeku-f42hMHK1oQ0QX_bnowSTcvus64_x1gDlWYIvZN4Gl-cbtu7Q==">来源</span></span>
+            </li>
+          </ul>
+        </div>
+        <div class="card-interactive p-6 bg-accent-50/50 dark:bg-accent-900/20 rounded-xl shadow-md">
+          <h3 class="text-lg font-semibold text-accent-700 dark:text-accent-300 mb-4">运营与总部层：2026年绩效重构</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>医生集团与总院长考核：</strong>薪酬转向产出挂钩机制，总院长考核聚焦“医生收入增长+年轻医生培养”</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>OD最小经营单元：</strong>运营总监对坪效、椅均产出与利润负全责，按周/月评选“金牌运营总监”市场化优胜劣汰</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check" class="w-5 h-5 text-accent-600 dark:text-accent-400 flex-shrink-0 mt-0.5"></i>
+              <span class="text-sm text-gray-700 dark:text-gray-300"><strong>总部平台化考核：</strong>职能整合为平台运营部、HR委员会、财务委员会，实行“基本薪酬+项目绩效”</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 激励层级对比表 -->
+      <div class="mt-8 bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
+        <div class="px-6 py-4 bg-primary-50/70 dark:bg-gray-900/60 border-b border-gray-200 dark:border-gray-700">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 flex items-center">
+            <i data-lucide="award" class="w-5 h-5 mr-2"></i>
+            通策医疗多层次组织激励与权益保障对比
+          </h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="text-sm">
+            <thead class="bg-gray-50 dark:bg-gray-900/50 text-gray-600 dark:text-gray-300">
+              <tr>
+                <th>人才层级</th>
+                <th>核心激励工具</th>
+                <th>考核与绑定逻辑</th>
+                <th>潜在张力与矛盾</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-700 dark:text-gray-300">
+              <tr>
+                <td class="font-semibold">上市公司董监高</td>
+                <td>固定低薪（董事长51.93万元、董秘31.93万元）+ 少量二级市场增持</td>
+                <td>多身兼通策控股/集团职务，长期利益与大股东高度绑定</td>
+                <td>账面薪酬缺乏市场化透明度，不利于外部顶尖职业经理人吸引</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">区域名医 / 院区合伙人</td>
+                <td>“蒲公英计划”分院少数股权（30%–40%当地团队 + 9%–20%合伙平台）</td>
+                <td>院区独立核算、利润分红，解决县域扩张的“冷启动”难题</td>
+                <td>大部制“全省流动、AI派单”或削弱原有院区合伙人话语权</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">专科临床医生（2,100+人）</td>
+                <td>基本工资 + 诊疗提成 + 导师带教激励 + 梅奥式团队医疗协作</td>
+                <td>高价值种植/正畸初诊优先匹配核心医生，降低个人获客负担</td>
+                <td>集采降价后单客产值下行，若收入增速放缓易引发骨干外流</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">护理/网格营销/职能人员</td>
+                <td>计件/工分绩效 + 社区活动转化提成 + 5S标准化技能晋升</td>
+                <td>总员工6,224人（含医护4,452名），强调低成本自有流量与合规院感</td>
+                <td>网格化考核压力增大，基层人员流动与执行疲劳风险</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-4">
+          “师徒带教”与“高校平台”构建人才护城河
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          类似海底捞依赖内部师徒制复制店长，通策医疗依托<strong>浙江大学、杭州医学院、中国科学院大学存济医学院</strong>等产学研合作平台，结合“首席专家+青年医师导师制”，持续向旗下89家医疗机构输送标准化医生梯队。但需清醒看到：2026年“大部制”将患者分配权收归平台与AI系统，有助于防止“名医挟患者自立门户”，却也在某种程度上触碰了既往分院合伙人的领地利益。如何在“平台集中管控”与“医生自主积极性”之间平衡，是王毅团队面临的深层治理考题。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: 综合研判与关键结论 -->
+<section id="summary" class="py-20 bg-accent-50/50 dark:bg-gray-800" data-aos="fade-up">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-8 text-accent-700 dark:text-accent-300">
+      综合研判、护城河评分与关键结论
+    </h2>
+    <div class="space-y-6">
+      <!-- Moat-Bar 综合能力评估 -->
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-primary-700 dark:text-primary-300 mb-6 flex items-center">
+          <i data-lucide="bar-chart-3" class="w-5 h-5 mr-2"></i>
+          通策医疗治理与护城河五维评估（满分10分）
+        </h3>
+        <div class="space-y-5">
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span class="font-medium text-gray-700 dark:text-gray-300">区域品牌壁垒与医疗质控（浙内绝对龙头、5S管理、低获客费率）</span>
+              <span class="font-bold text-primary-600 dark:text-primary-400">8.6 / 10</span>
+            </div>
+            <div class="moat-bar-track">
+              <div class="moat-bar-fill bg-primary-500" style="width: 86%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span class="font-medium text-gray-700 dark:text-gray-300">盈利质量与现金流韧性（2026Q1–Q3毛利率43.47%、经营现金流7.86亿）</span>
+              <span class="font-bold text-primary-600 dark:text-primary-400">7.8 / 10</span>
+            </div>
+            <div class="moat-bar-track">
+              <div class="moat-bar-fill bg-primary-500" style="width: 78%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span class="font-medium text-gray-700 dark:text-gray-300">组织激励与人才供给（蒲公英合伙制、73%盈利面、高校医教研联动）</span>
+              <span class="font-bold text-accent-600 dark:text-accent-400">7.4 / 10</span>
+            </div>
+            <div class="moat-bar-track">
+              <div class="moat-bar-fill bg-accent-500" style="width: 74%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span class="font-medium text-gray-700 dark:text-gray-300">全国化扩张与新曲线兑现（省外占比偏低、和仁退出、眼视光协同待验证）</span>
+              <span class="font-bold text-accent-600 dark:text-accent-400">5.2 / 10</span>
+            </div>
+            <div class="moat-bar-track">
+              <div class="moat-bar-fill bg-accent-500" style="width: 52%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span class="font-medium text-gray-700 dark:text-gray-300">公司治理与关联交易透明度（高质押率66.42%、高溢价收购引问询、历史罚单）</span>
+              <span class="font-bold text-red-600 dark:text-red-400">4.8 / 10</span>
+            </div>
+            <div class="moat-bar-track">
+              <div class="moat-bar-fill bg-red-500" style="width: 48%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 核心业绩拆解表 -->
+      <div class="bg-white dark:bg-gray-900 rounded-xl shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
+        <div class="px-6 py-4 bg-primary-50/70 dark:bg-gray-800/80 border-b border-gray-200 dark:border-gray-700">
+          <h3 class="text-lg font-semibold text-primary-700 dark:text-primary-300 flex items-center">
+            <i data-lucide="file-spreadsheet" class="w-5 h-5 mr-2"></i>
+            财务核心矛盾透视：表观净利高增 vs. 扣非温和修复
+          </h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="text-sm">
+            <thead class="bg-gray-50 dark:bg-gray-800/60 text-gray-600 dark:text-gray-300">
+              <tr>
+                <th>核心指标（单位：亿元）</th>
+                <th>2025年全年（未重述）</th>
+                <th>2026年上半年（重述后）</th>
+                <th>2026年前三季度（重述后）</th>
+                <th>趋势信号</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-700 dark:text-gray-300">
+              <tr>
+                <td class="font-semibold">营业总收入</td>
+                <td>29.13（+1.37%）</td>
+                <td>15.86（+4.10%）</td>
+                <td>25.01（+3.67%）</td>
+                <td>低个位数温和增长</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">归母净利润</td>
+                <td>5.02（+0.19%）</td>
+                <td>4.58（+32.70%）</td>
+                <td>6.70（+21.72%）</td>
+                <td>含非经常性损益显著增厚</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">扣非归母净利润</td>
+                <td>4.96（-0.04%）</td>
+                <td>3.25（+5.74%）</td>
+                <td>5.37（+8.44%）</td>
+                <td>Q3单季扣非+12.86%见企稳</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">毛利率 / 净资产收益率</td>
+                <td>— / —</td>
+                <td>42.95% / 11.08%</td>
+                <td>43.47% / 15.69%</td>
+                <td>大部制降本推动毛利率修复</td>
+              </tr>
+              <tr>
+                <td class="font-semibold">经营活动现金流净额</td>
+                <td>—</td>
+                <td>—</td>
+                <td>7.86（+5.59%）</td>
+                <td>主业造血依然健康充沛</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-6 py-3 bg-gray-50 dark:bg-gray-900/40 text-xs text-gray-500 dark:text-gray-400">
+          注：2026年中报归母与扣非差额1.33亿元，主要来源于1.18亿元“其他符合非经常性损益定义的损益项目”及同一控制合并眼视光标的产生的1,265.64万元期初至合并日损益；剔除后主业复苏节奏温和。
+          <span data-ref="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGcHggGdAigHJ4vBv6NUDO5q0JphZUzEF_Oy9UvU7K6uo58AadCKVzGbEpNBpqDRlUMgt6xqsuZ16krBO11p3kpIR6WeU4Qp49MMs31BGu9X7K7UoW5CG1Qs4zwWac-pch10MVDRrDGChBMMPuTI9IGuTNySRqV2EXQjvPWQKwV1nfRtUhCE_gZob0cQJdcx9eTZ-TJXw==">来源</span>
+        </div>
+      </div>
+
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          1. 组织与战略进入“存量精耕”新周期
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          通策医疗已彻底告别2018–2021年依靠消费升级高溢价享受70倍以上PE估值的“牙茅神话”阶段，迈入集采常态化与人口结构变化下的“存量精耕时代”。2026年“大部制+One-ID+OD制度”全面铺开，叠加退出和仁科技聚焦医疗本业，表明管理层已正视增长中枢下移的现实，转而向内部效率与成本结构要利润。
+        </p>
+      </div>
+
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          2. 关联布局与激励体系的双重“稳定器”作用
+        </h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          一方面，杭口及蒲公英分院的医生合伙制构建了浙江省内极高的临床护城河与获客成本优势（73%蒲公英分院已跨过盈亏平衡线）；另一方面，并表眼视光虽引发治理争议，但存济眼镜上半年0.35亿元净利直接增厚合并利润表，且2026Q3险资与社保新进、PE(TTM)处于近十年1.2%–1.4%历史分位，估值底部的安全边际较此前大幅改善。
+        </p>
+      </div>
+
+      <div class="card-interactive p-8 bg-white/90 backdrop-blur-sm dark:bg-gray-900 rounded-xl shadow-md">
+        <h3 class="text-xl font-semibold text-accent-700 dark:text-accent-300 mb-4">
+          3. 核心风险提示
+        </h3>
+        <div class="space-y-4">
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>治理折价与高质押风险：</strong>实控人历史曾有占资罚款及警示函记录，宝群实业66.42%的股票质押率叠加2026年6.00亿元高溢价关联收购，使得市场长期对公司给予“治理折价”。若后续体外资产持续高溢价注入或质押滚续承压，将压制估值修复空间。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>集采扩围与消费分层风险：</strong>种植牙“以价换量”虽已现企稳（2026H1种植收入+4.16%），但儿科仍微降（-0.59%），若正畸集采全面深化或医保控费加码，高毛利科室盈利弹性仍面临考验。
+            </p>
+          </div>
+          <div class="pl-4 pr-3 py-3 border-l-4 border-accent-500 bg-accent-50/40 dark:bg-accent-900/30 rounded-r-lg">
+            <p class="text-sm font-medium text-accent-900 dark:text-accent-100 leading-relaxed">
+              <i data-lucide="alert-circle" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+              <strong>“明眸皓齿”协同与合作医院依赖风险：</strong>眼视光与口腔在供应链及专业团队上差异显著，叠加40%客源依赖浙二托管的广济眼科医院（合作期至2037年5月），新曲线能否兑现3.00亿元五年业绩承诺仍需持续验证。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pl-4 pr-3 py-4 border-l-4 border-primary-500 bg-primary-50/40 dark:bg-primary-900/30 rounded-r-lg">
+        <p class="text-sm font-medium text-primary-900 dark:text-primary-100 leading-relaxed">
+          <i data-lucide="trending-up" class="inline-block w-4 h-4 mr-1.5 -mt-0.5"></i>
+          <strong>一句话总结：</strong>褪去“千亿牙茅”光环后的通策医疗，基本面依然是浙江省内护城河深厚、现金流稳健的专科医疗现金牛，但其能否从“22倍PE价值股”重获成长溢价，取决于<strong>治理透明度的实质改善</strong>与<strong>“大部制+眼视光”能否跑出真实扣非业绩增长</strong>。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-primary-900 dark:bg-gray-950 text-gray-300 py-12">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">关于本页面</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          本页综合通策医疗（600763.SH）2025年年报、2026年中报/三季报、上交所监管公告及公开市场数据，系统梳理公司管理层演变、股本变动、股权结构、关联交易与员工激励机制。
+        </p>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">研究范围</h3>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li>• 创始人与管理层战略演进</li>
+          <li>• 股本数量变化与回购分红</li>
+          <li>• 股权结构、控制权与质押</li>
+          <li>• 关联交易与资产进退矩阵</li>
+          <li>• 医生合伙制与内部激励</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold text-primary-300 dark:text-primary-400 mb-4">免责声明</h3>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          本页面仅供研究学习与信息参考，不构成任何证券投资建议。财务数字保留两位小数，股价与估值时效性较强，请以公司官方公告及最新行情为准。
+        </p>
+      </div>
+    </div>
+    <div class="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-500">
+      <p>© 2026 通策医疗体系全景研究 · 更新日期：2026-12-29。保留所有权利。</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script>
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+  if (!menu) return;
+  const isOpen = menu.classList.toggle('mobile-menu-open');
+  menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+  if (button) button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  if (icon) {
+    icon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+    lucide.createIcons();
+  }
+}
+
+function closeMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const button = document.getElementById('mobileMenuButton');
+  const icon = document.getElementById('mobileMenuIcon');
+  if (!menu) return;
+  menu.classList.remove('mobile-menu-open');
+  menu.setAttribute('aria-hidden', 'true');
+  if (button) button.setAttribute('aria-expanded', 'false');
+  if (icon) {
+    icon.setAttribute('data-lucide', 'menu');
+    lucide.createIcons();
+  }
+}
+
+// Progress Bar
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+  document.getElementById('progressBar').style.width = scrolled + '%';
+});
+
+// Initialize AOS, Lucide & Citations
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  AOS.init({ duration: 800, once: true });
+
+  document.querySelectorAll('#mobileMenu a').forEach(link => {
+    link.addEventListener('click', () => closeMobileMenu());
+  });
+
+  // Citation System
+  let i = 1, map = new Map();
+  document.querySelectorAll('[data-ref]').forEach(el => {
+    if (el.dataset.citationProcessed) return;
+    const raw = (el.getAttribute('data-ref') || '').trim();
+    if (!raw) return;
+    const parts = raw.split('|');
+    const url = parts[0].trim();
+    const idx = (parts[1] || '').trim() || map.get(raw) || (map.set(raw, String(i)), String(i++));
+    const btn = document.createElement('sup');
+    btn.textContent = String(idx);
+    btn.title = '查看信息来源';
+    Object.assign(btn.style, {
+      fontSize: '8px', color: '#fff', cursor: 'pointer', top: '-2px', fontWeight: 'bold',
+      backgroundColor: '#0284c7', borderRadius: '50%', transition: 'all .15s', userSelect: 'none',
+      minWidth: '17px', height: '17px', marginLeft: '4px', display: 'inline-flex',
+      alignItems: 'center', justifyContent: 'center', boxShadow: '0 1px 3px rgba(0,0,0,.2)', lineHeight: '1'
+    });
+    btn.addEventListener('mouseenter', () => Object.assign(btn.style, { backgroundColor: '#0369a1', transform: 'scale(1.12)' }));
+    btn.addEventListener('mouseleave', () => Object.assign(btn.style, { backgroundColor: '#0284c7', transform: 'scale(1)' }));
+    btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); window.open(url, '_blank', 'noopener,noreferrer'); });
+    el.textContent = '';
+    el.appendChild(btn);
+    el.dataset.citationProcessed = 'true';
+  });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
