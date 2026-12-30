@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="双宝口腔产品服务深度研究：数字化种植牙、隐形正畸、美学修复、二级医院系统架构、成本BOM、供应链依赖及最新30日动态分析">
+<title>双宝口腔产品服务分析_2026-12-30</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: {
+    colors: {
+      primary: {
+        50:'hsl(20,90%,96%)',100:'hsl(20,90%,90%)',
+        200:'hsl(20,90%,80%)',300:'hsl(20,90%,65%)',
+        400:'hsl(20,90%,55%)',500:'hsl(20,90%,45%)',
+        600:'hsl(20,90%,38%)',700:'hsl(20,90%,30%)',
+        800:'hsl(20,90%,22%)',900:'hsl(20,90%,15%)'
+      },
+      accent: {
+        50:'hsl(30,85%,96%)',100:'hsl(30,85%,90%)',
+        200:'hsl(30,85%,80%)',300:'hsl(30,85%,65%)',
+        400:'hsl(30,85%,55%)',500:'hsl(30,85%,45%)',
+        600:'hsl(30,85%,38%)',700:'hsl(30,85%,30%)',
+        800:'hsl(30,85%,22%)',900:'hsl(30,85%,15%)'
+      }
+    }
+  }}
+};
+</script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+#progressBar{transition:width .1s ease-out}
+.card-interactive{transition:all .3s cubic-bezier(.4,0,.2,1)}
+.card-interactive:hover{transform:translateY(-4px);box-shadow:0 20px 25px -5px rgb(0 0 0/.1),0 8px 10px -6px rgb(0 0 0/.1)}
+.dark .card-interactive:hover{box-shadow:0 20px 25px -5px rgb(0 0 0/.4)}
+.impact-bar{height:8px;border-radius:5px;background:linear-gradient(90deg,#f97316,#ea580c)}
+.bar-blue{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.bar-green{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.bar-purple{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.dark .border-gray-200{border-color:#374151}
+.dark table{color:#e5e7eb}
+.dark th,.dark td{border-color:#4b5563}
+.dark .text-gray-600{color:#cbd5e1}
+.dark .text-gray-500{color:#aebaca}
+.dark .text-gray-700{color:#e2e8f0}
+.dark .bg-gray-50{background-color:#111827}
+.dark .bg-white{background-color:#1f2937}
+.badge-major-positive{background:#15803d;color:white}
+.badge-mild-positive{background:#16a34a;color:white}
+.badge-neutral{background:#64748b;color:white}
+.badge-short-pressure{background:#d97706;color:white}
+.badge-major-negative{background:#dc2626;color:white}
+.section-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ea580c;font-weight:700}
+.architecture-node{border:1px solid #d1d5db;border-radius:10px;padding:13px;text-align:center;background:#fff}
+.dark .architecture-node{background:#1f2937;border-color:#4b5563}
+.architecture-arrow{text-align:center;color:#f97316;font-size:22px;font-weight:bold}
+.source-link{color:#ea580c;text-decoration:underline;text-underline-offset:3px}
+.source-link:hover{color:#c2410c}
+table th{white-space:nowrap}
+table td{vertical-align:top;line-height:1.65}
+.timeline-line{border-left:2px solid #f97316;padding-left:22px}
+.timeline-dot{width:12px;height:12px;background:#f97316;border-radius:50%;position:absolute;left:-7px;top:5px}
+@media print{
+ nav,#progressBar,#mobileMenuBtn,.no-print{display:none!important}
+ main{padding-top:0!important}
+ .card-interactive{break-inside:avoid}
+}
+</style>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+<div id="progressBar" class="fixed top-0 left-0 h-1 bg-primary-500 z-50" style="width:0%"></div>
+
+<nav class="fixed top-0 left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 z-40">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center gap-2">
+<div class="bg-primary-600 text-white rounded-lg p-2 font-black text-sm">双宝</div>
+<span class="font-bold text-base md:text-lg">双宝口腔 <span class="text-primary-500 text-sm font-semibold">产品服务分析</span></span>
+</div>
+<div class="hidden xl:flex items-center space-x-5 text-sm font-medium">
+<a href="#overview" class="hover:text-primary-500">总览</a>
+<a href="#architecture" class="hover:text-primary-500">系统架构</a>
+<a href="#bom" class="hover:text-primary-500">BOM与成本</a>
+<a href="#supplychain" class="hover:text-primary-500">供应链</a>
+<a href="#roadmap" class="hover:text-primary-500">演进路标</a>
+<a href="#competitiveness" class="hover:text-primary-500">竞争力</a>
+<a href="#latest" class="hover:text-primary-500">最新动态</a>
+</div>
+<div class="flex items-center gap-2">
+<button onclick="toggleDarkMode()" aria-label="切换暗色模式" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+<i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+<i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+</button>
+<button id="mobileMenuBtn" class="xl:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+<i data-lucide="menu" class="w-5 h-5"></i>
+</button>
+</div>
+</div>
+</div>
+<div id="mobileMenu" class="hidden xl:hidden border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
+<div class="px-4 py-3 grid grid-cols-2 gap-3 text-sm">
+<a href="#overview">总览</a>
+<a href="#architecture">系统架构</a>
+<a href="#bom">BOM与成本</a>
+<a href="#supplychain">供应链</a>
+<a href="#roadmap">演进路标</a>
+<a href="#competitiveness">竞争力</a>
+<a href="#latest">最新动态</a>
+</div>
+</div>
+</nav>
+
+<main class="pt-24 pb-16">
+
+<!-- HERO -->
+<section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="flex flex-wrap gap-2 items-center mb-5">
+<span class="px-3 py-1 rounded-full bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-200 text-xs font-bold">非上市实体 · 远大—团圆画美体系</span>
+<span class="px-3 py-1 rounded-full bg-accent-100 text-accent-800 dark:bg-accent-900 dark:text-accent-200 text-xs font-semibold">二级口腔专科医疗服务</span>
+<span class="px-3 py-1 rounded-full bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs">近30日 · 截至 2026-12-30</span>
+</div>
+
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
+双宝口腔 <span class="text-primary-600 dark:text-primary-400">Shuangbao Dental</span>
+</h1>
+
+<p class="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-5">
+“万平二级专科航母”载体下的数字化种植牙、DSD正畸与全科口腔服务生态
+</p>
+
+<p class="text-base md:text-lg text-gray-600 dark:text-gray-300 leading-8 max-w-5xl mb-8">
+双宝口腔主打“集采平价引流+高阶修复转化”的全科口腔医疗服务，核心拳头产品为数字化微创种植（单颗及All-on-4/6半全口即刻负重）与1:1定制数字化正畸，辅以美学全瓷修复与医保基础诊疗。其壁垒来自二级医院重装硬件与“团圆—画美”跨界流量中台协同，当前正处于三四线城市快速复制与迎战“集采2.0”的关键成长期。
+</p>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="activity" class="w-4 h-4"></i>产品生命周期
+</div>
+<div class="text-2xl font-bold text-primary-600 dark:text-primary-400">成长期</div>
+<p class="text-xs text-gray-500 mt-2">2024-12品牌升级后，2025–2026年加速向十余座地级市下沉铺店</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="shield-check" class="w-4 h-4"></i>核心技术壁垒
+</div>
+<div class="text-2xl font-bold text-amber-600">中低</div>
+<p class="text-xs text-gray-500 mt-2">属临床服务集成商，数字化流程与外科交付能力尚可但无上游核心专利</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="network" class="w-4 h-4"></i>供应链自主可控
+</div>
+<div class="text-2xl font-bold text-amber-600">中</div>
+<p class="text-xs text-gray-500 mt-2">多厂商集采降低单一品牌绑架，但高端植体、CBCT及正畸软件仍依赖外部</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="trending-up" class="w-4 h-4"></i>近30日消息基调
+</div>
+<div class="text-2xl font-bold text-amber-600">中性偏多</div>
+<p class="text-xs text-gray-500 mt-2">12月赣州、盘锦新院项目连续公示扩张，但全国接续集采与监管收紧构成制约</p>
+</div>
+</div>
+
+<div class="grid md:grid-cols-3 gap-4">
+<div class="bg-primary-900 text-white rounded-xl p-5">
+<div class="text-xs text-primary-200 mb-2">2026-12-30 · 赣州市自然资源局批前公示</div>
+<div class="text-3xl font-extrabold">5,433.12㎡</div>
+<div class="text-sm text-primary-100 mt-2">赣州双宝口腔医院既有建筑功能转换改造面积</div>
+</div>
+<div class="bg-gray-900 text-white rounded-xl p-5">
+<div class="text-xs text-gray-300 mb-2">2026-11-21至12月 · 国家医保局接续集采</div>
+<div class="text-3xl font-extrabold">101家</div>
+<div class="text-sm text-gray-300 mt-2">全国种植体接续采购申报企业数（较首轮+91%）</div>
+</div>
+<div class="bg-accent-700 text-white rounded-xl p-5">
+<div class="text-xs text-orange-100 mb-2">2025年可比同业年报 · 真实成本锚</div>
+<div class="text-3xl font-extrabold">23.85% / 27.21%</div>
+<div class="text-sm text-orange-100 mt-2">通策医疗材料成本占总成本比 / 牙博士营销费用率</div>
+</div>
+</div>
+
+<p class="text-xs text-gray-500 mt-4">
+数据来源：赣州市自然资源局批前公示（2026-12-30）、国家医疗保障局接续采购通知（2026-11-21）、西安雁塔双宝口腔医院官方资质公示（2026-08-14）、通策医疗与牙博士2025年报。
+</p>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="mb-6">
+<div class="section-label mb-2">01 / SYSTEM ARCHITECTURE</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3">
+<i data-lucide="layers" class="w-7 h-7 text-primary-500"></i>
+一、系统架构深度解析
+</h2>
+<p class="text-sm text-gray-500 mt-2">核心服务闭环：精准获客触达 → 数字化检查建档 → 分级手术/矫治交付 → 感控安全保障 → 家庭全科复购</p>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-5">双宝口腔“万平二级专科”产品与服务交付架构</h3>
+
+<div class="grid md:grid-cols-3 gap-3">
+<div class="architecture-node">
+<i data-lucide="user-round" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>缺牙中老年刚需客群</strong>
+<p class="text-xs text-gray-500 mt-2">单颗缺牙、多颗缺损、半口/全口无牙颌（All-on-4/6重点转化群）</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="smile" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>正畸与美学修复客群</strong>
+<p class="text-xs text-gray-500 mt-2">青少年错颌畸形、成人隐形矫治、前牙瓷贴面及全瓷冠美学修复</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="stethoscope" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>家庭全科与医保基础客群</strong>
+<p class="text-xs text-gray-500 mt-2">儿童早矫涂氟、显微根管治疗、牙周刮治及阻生智齿拔除（省市医保覆盖）</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="rounded-xl bg-primary-900 text-white p-5 text-center">
+<div class="text-xs tracking-widest text-primary-200 mb-2">FRONT-END TRAFFIC &amp; DIGITAL DIAGNOSIS PLATFORM</div>
+<div class="text-xl font-bold">双宝“流量咨询中台 + 数字化影像与感控底座”</div>
+<p class="text-sm text-primary-100 mt-2">短视频/网电/地推义诊导流 → 德国卡瓦CBCT + iTero数字化口扫 + DSD微笑设计 + 独立消毒供应中心（三次预真空高温灭菌）</p>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="grid md:grid-cols-4 gap-3">
+<div class="architecture-node">
+<i data-lucide="scan" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>数字化种植中心</strong>
+<p class="text-xs text-gray-500 mt-2">3D打印导板、“MIS极速种”、即刻负重、穿颧穿翼</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="cpu" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>数字化正畸中心</strong>
+<p class="text-xs text-gray-500 mt-2">1:1定制设计、隐适美/时代天使、金属自锁、儿牙早矫</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="shield-check" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>美学与舒适化修复</strong>
+<p class="text-xs text-gray-500 mt-2">显微根管、激光牙周、爱尔创/威兰德全瓷义齿修复</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="database" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>万级层流与感控系统</strong>
+<p class="text-xs text-gray-500 mt-2">独立万级层流无菌手术室、器械独立封装“一人一用一灭菌”</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="grid md:grid-cols-3 gap-3">
+<div class="architecture-node">
+<strong class="text-primary-600">种植体品牌分层包</strong>
+<p class="text-xs text-gray-500 mt-2">集采韩系（登腾/奥齿泰2,000–3,580元）至高端欧美（士卓曼ITI/诺贝尔5,780–9,600元）</p>
+</div>
+<div class="architecture-node">
+<strong class="text-primary-600">高阶联合方案</strong>
+<p class="text-xs text-gray-500 mt-2">上下半口即刻负重（1.68万–10万元+）、正畸—美学联合定制</p>
+</div>
+<div class="architecture-node">
+<strong class="text-primary-600">医保+普惠基础项</strong>
+<p class="text-xs text-gray-500 mt-2">洁牙/补牙/拔牙/根管低门槛触达，沉淀家庭电子口腔档案</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-xl p-4 text-center">
+<strong class="text-green-800 dark:text-green-300">价值交付闭环：集采低价获客 → 可视化三维面诊 → 复杂种植/正畸升单变现 → 跨院专家协同</strong>
+<p class="text-xs text-gray-600 dark:text-gray-300 mt-2">通过二级专科医院物理空间（15间以上独立诊室+独栋分区）建立超越小诊所的安全信任，借助标准化咨询转化体系将前端低毛利初诊客流转为高毛利复建病例。</p>
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-3 flex items-center gap-2"><i data-lucide="cpu" class="text-primary-500"></i>核心模块拆解与技术来源</h3>
+<div class="space-y-4 text-sm">
+<div>
+<div class="flex justify-between font-semibold"><span>数字化导板与即刻种植模块</span><span class="text-amber-600">外购硬件 + 自研临床SOP</span></div>
+<p class="text-gray-500 mt-1">依托德国卡瓦CBCT获取颌骨三维神经血管数据，结合3D打印种植导板开展“MIS极速种”及All-on-4/6即刻负重，宣称单颗植入速度压缩至3–10分钟、全口当天戴牙饮食，是各院区核心流量与营收主力（2026-03/07公开资料）。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>可视化口扫与DSD微笑设计</span><span class="text-amber-600">外购硬件/软件 + 合作加工</span></div>
+<p class="text-gray-500 mt-1">引入iTero等口内扫描设备取代传统硅橡胶取模，数分钟生成3D牙颌模型并联动时代天使、隐适美软件进行正畸矫治路径1:1预览（2026-12-04盐城院区披露）。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>感控与万级层流手术中心</span><span class="text-green-600">自建空间与流程管控</span></div>
+<p class="text-gray-500 mt-1">如西安雁塔双宝配置15间独立诊室、万级层流无菌手术室及独立消毒供应中心，执行“三次预真空高温灭菌、独立封装当场拆封”（2026-11-05实地观察报告）。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>全域获客与网电咨询中台</span><span class="text-green-600">集团自营（团圆—画美协同）</span></div>
+<p class="text-gray-500 mt-1">整合抖音/百度竞价、线下义诊地推、专车接送及CRM回访团队，配合“免费拍片+专家出方案”形成高度标准化的漏斗转化机制。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-3 flex items-center gap-2"><i data-lucide="workflow" class="text-primary-500"></i>架构如何支撑竞争力与扩展性</h3>
+<div class="space-y-3 text-sm">
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>① 二级医院硬件“降维打击”三四线诊所</strong>
+<p class="text-gray-500 mt-1">在周口（14,000㎡）、连云港（10,000㎡）、商丘（8,000㎡）等地级市，万平级独栋规模与多专科分区（种植/正畸/儿牙/影像）对本地个体牙科构成显著的视觉与信任壁垒。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>② 集团专家池支撑新院“冷启动”</strong>
+<p class="text-gray-500 mt-1">遇到骨量严重不足、穿颧穿翼等高难度病例时，可通过集团内部调配第四军医大学、交大口腔背景特邀专家异地会诊，弥补三四线新院本地资深医师匮乏的短板。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>③ 架构短板：重资产刚性与技术非独家</strong>
+<p class="text-gray-500 mt-1">独栋物业与万级层流改造导致单院启动资本高、盈亏平衡点高；同时CBCT、口扫与植体均为行业通用外购设备，竞争对手只要资金到位即可复制同等硬件架构。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-primary-50 dark:bg-primary-950/30 border border-primary-200 dark:border-primary-800 rounded-xl p-5">
+<h3 class="font-bold text-primary-800 dark:text-primary-300 mb-2">核心架构判断</h3>
+<p class="text-sm leading-7">双宝口腔的产品架构并非依托自主医疗器械研发，而是<strong>“标准化二级医院物理底座 + 数字化通用设备集成 + 跨区域强营销中台”</strong>的商业集成系统。其可扩展性极强（已快速复制至十余城），但系统稳定性高度依赖线下医疗团队对术前评估与病历合规的执行纪律。</p>
+</div>
+
+<p class="text-xs text-gray-500 mt-4">来源：西安雁塔双宝口腔医院资质公示（2026-08-14）、衡阳新闻网实地感控观察（2026-11-05）、咸宁名医正畸技术对比（2026-12-04）、周口/宜宾双宝开诊信息（2026-03/04）。</p>
+</section>
+
+<!-- BOM -->
+<section id="bom" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">02 / SERVICE BOM &amp; COST STRUCTURE</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-3">
+<i data-lucide="package" class="w-7 h-7 text-primary-500"></i>
+二、BOM构成与价值占比
+</h2>
+
+<div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl p-5 mb-6">
+<div class="flex gap-3">
+<i data-lucide="info" class="text-amber-600 flex-shrink-0"></i>
+<div>
+<strong class="text-amber-800 dark:text-amber-300">重要口径说明：双宝口腔为非上市医疗服务企业，不适用单一硬件BOM，且各独立法人院区未公开经审计财务报表。</strong>
+<p class="text-sm text-gray-700 dark:text-gray-300 mt-2 leading-6">为还原真实成本与价值分配，本节从两个可验证维度拆解：① 基于<strong>国家集采定价规则及双宝公开价目表</strong>拆解拳头产品“单颗种植牙”的服务BOM构成；② 引用<strong>通策医疗2025年报（纯医疗服务成本结构）与牙博士2025安永审计年报（重营销民营口腔费用结构）</strong>作为行业精准替代基准。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">行业可比成本与费用结构基准（2025年报实证）</h3>
+
+<div class="grid md:grid-cols-2 gap-6">
+<div>
+<div class="text-sm text-gray-500 mb-2">通策医疗2025年医疗服务主营成本构成（17.86亿元成本口径）</div>
+<div class="text-3xl font-extrabold text-primary-600">55.32% <span class="text-base font-normal text-gray-500">人力为核心</span></div>
+<div class="text-xs text-gray-500 mt-1">来源：通策医疗2025年报（2026-04-18披露）</div>
+<div class="mt-6 space-y-5">
+<div>
+<div class="flex justify-between text-sm mb-2"><strong>医护人力成本（医生/护士绩效底薪）</strong><strong>55.32%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:55.32%"></div></div>
+<div class="text-xs text-gray-500 mt-1">9.88亿元（较上年增长2.08%）</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2"><strong>医疗材料成本（植体/牙冠/正畸耗材）</strong><strong>23.85%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-blue h-3 rounded-full" style="width:23.85%"></div></div>
+<div class="text-xs text-gray-500 mt-1">4.26亿元（集采后材料成本率趋稳）</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2"><strong>物业租赁、装修及设备折旧（含其他）</strong><strong>20.83%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-purple h-3 rounded-full" style="width:20.83%"></div></div>
+<div class="text-xs text-gray-500 mt-1">租赁物业6.24% + 装修3.45% + 折旧2.85% + 其他8.29%</div>
+</div>
+</div>
+</div>
+
+<div>
+<div class="text-sm text-gray-500 mb-3">重营销民营口腔营收流向对比（牙博士2025安永审计年报：营收17.67亿元）</div>
+<div class="relative w-full max-w-sm mx-auto">
+<svg viewBox="0 0 300 220" class="w-full">
+<circle cx="150" cy="110" r="77" fill="none" stroke="#374151" stroke-width="27"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#f97316" stroke-width="27" stroke-dasharray="207 484" stroke-dashoffset="0" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#3b82f6" stroke-width="27" stroke-dasharray="132 484" stroke-dashoffset="-207" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#8b5cf6" stroke-width="27" stroke-dasharray="79 484" stroke-dashoffset="-339" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#10b981" stroke-width="27" stroke-dasharray="66 484" stroke-dashoffset="-418" transform="rotate(-90 150 110)"/>
+<text x="150" y="103" text-anchor="middle" font-size="13" fill="currentColor" font-weight="bold">重营销模型</text>
+<text x="150" y="125" text-anchor="middle" font-size="17" fill="currentColor" font-weight="bold">销售费率 27.2%</text>
+</svg>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-orange-500 rounded-sm"></span>职工总薪酬 42.78%（7.56亿元，含营销人员1.65亿元）</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-blue-500 rounded-sm"></span>广宣推广与营销投入 27.21%（销售费用4.81亿元，其中纯广宣2.98亿元）</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-purple-500 rounded-sm"></span>医疗耗材支出 16.24%（2.87亿元，低于买流量支出）</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-emerald-500 rounded-sm"></span>物业折旧管理及净利润 13.77%（归母净利1.37亿元，净利率7.75%）</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 mb-6">
+<h3 class="font-bold mb-4">主打产品BOM拆解：单颗常规种植牙（终端集采/分级收费 2,000–9,600元/颗）</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">部件/服务模块</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">功能描述与典型品牌</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">估算价值/成本占比</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">主要供应商类型</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">可替代性评估</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">种植体系统（植体+基台+配件）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">植入颌骨承担咬合力学；双宝覆盖韩系（登腾/奥齿泰）、德国ABT/费亚丹、瑞士士卓曼ITI、瑞典诺贝尔</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-primary-600">15%–30%<br><span class="text-xs font-normal text-gray-500">（集采中选价548–1,855元/套）</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">海外为主（欧/美/韩）+国产补充</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">高（101家企业参与接续集采，规格高度通用）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">全瓷/烤瓷牙冠修复体</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">上部美学与咀嚼恢复；常用国产爱尔创全瓷冠（约880–1,000元）、德国威兰德全瓷冠（约1,800–2,800元）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">10%–18%<br><span class="text-xs font-normal text-gray-500">（省际竞价挂网价约150–600元）</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国产主力（爱尔创等）+海外高端</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">极高（国产氧化锆性能成熟且加工厂众多）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">外科手术与临床医疗服务</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">CBCT诊断、数字化导板设计、麻醉、种植植入、术后复查（集采后公立医疗服务调控上限多约4,500元）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-green-600">35%–45%<br><span class="text-xs font-normal text-gray-500">（含医师高比例手术提成）</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">院内自产（全职+特邀专家团队）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中低（常规种可替代，穿颧/即刻负重稀缺）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">骨粉、骨膜等再生辅助耗材</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">针对牙槽骨萎缩患者的植骨增量手术（未纳入首轮核心集采，复杂病例单加）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">0%–20%<br><span class="text-xs font-normal text-gray-500">（仅骨量不足病例计入BOM）</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">海外（盖氏）+国产（奥精医疗等）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中（进口认可度高，国产价格竞争加剧）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">获客投放与二级院区摊销</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">线上信息流/搜索竞价、地推礼品接送及万平独栋物业、层流手术室折旧</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-amber-600">25%–40%<br><span class="text-xs font-normal text-gray-500">（参照牙博士营销+物业占比测算）</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">内部投放团队+外部流量平台+物业</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">低（流量采买成本刚性上行，难压缩）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：国家医保局首轮种植牙调控口径、西安/盐城/葫芦岛双宝公开价目表（2026-01/03/12）、奥精医疗2026半年报问询及通策/牙博士2025年报。</p>
+</div>
+
+<div class="bg-gray-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-3">高价值占比部件对毛利率与议价能力的影响</h3>
+<div class="grid md:grid-cols-3 gap-5 text-sm">
+<div>
+<div class="text-orange-400 font-bold mb-2">01 · “耗技分离”压缩材料差价</div>
+<p class="text-gray-300 leading-6">集采后植体及牙冠透明化（如盐城双宝2026新版韩系登腾含基台冠低至2,200元起），单颗引流方案毛利极薄，机构必须依靠“多颗/半全口套餐”及非集采高端欧系植体拉升毛利率。</p>
+</div>
+<div>
+<div class="text-blue-400 font-bold mb-2">02 · “买流量”超越“买耗材”</div>
+<p class="text-gray-300 leading-6">如牙博士年报实证，重营销连锁将27.21%的收入用于买流量和养咨询团队（远超16.24%的耗材支出）。双宝虽有低线城市租金红利，但高频投放和地推仍大幅吞噬表面高毛利。</p>
+</div>
+<div>
+<div class="text-green-400 font-bold mb-2">03 · 临床医生高提成的双面性</div>
+<p class="text-gray-300 leading-6">医师人力成本占口腔服务总成本55%以上（如商丘双宝种植医生月薪50K–100K）。高业绩提成虽驱动单椅高产值，但也导致服务费用刚性，且易诱发“过度升单”合规风险。</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SUPPLY CHAIN -->
+<section id="supplychain" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">03 / SUPPLY CHAIN DEPENDENCIES</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="network" class="w-7 h-7 text-primary-500"></i>
+三、供应链依赖分析
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-5">
+作为中游口腔医疗服务机构，双宝口腔的供应链涵盖<strong>“上游高值医用耗材与器械（国内外厂商）”、“核心医疗人力资源（高年资种植/正畸医生）”</strong>以及<strong>“公域流量采购渠道”</strong>三大链条。集团依托“远大—团圆画美”数十家机构联合采购提升议价权，但关键高端耗材、数字化硬件与医生供给仍存在结构性瓶颈。
+</p>
+
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">关键依赖项</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">依赖程度</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">主要供应商 / 地区敞口</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">国产替代与自主可控进展</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">风险等级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">种植体及基台系统</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">海外（瑞士士卓曼ITI、瑞典诺贝尔、德国ABT、韩国奥齿泰/登腾、以色列植体）+ 国产</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">集采走量向韩系及国产（百康特等）倾斜；2026接续集采申报企业增至101家，供给极充足</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">隐形正畸与托槽耗材</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国产（时代天使、正雅）+ 海外（美国爱齐科技隐适美）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国产替代已成绝对主流（首轮正畸集采爱齐7款未入围、时代天使3款中选；2026-12正雅冲刺创业板IPO）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">CBCT与数字化口扫设备</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">海外主导（德国卡瓦、西诺德、美国iTero）+ 国产（美亚光电、朗视等）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">大型影像核心球管/传感器仍多进口，但国产CBCT性价比提升，新开院区替代率逐步上升</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">全瓷牙冠与义齿加工</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内主导（国瓷材料/爱尔创、清皓普众等）+ 德国威兰德</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国产高性能氧化锆已全面实现量产与海外出口，供应链完全自主可控</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-bold">低</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">骨修复与植骨再生材料</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">海外（瑞士盖氏Bio-Oss）+ 国产（奥精医疗、正海生物）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">高龄多牙种植依赖骨粉骨膜；受终端降本传导，国产骨修复材料竞争与替代提速</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">资深种植/正畸执业医师</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">极高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内（军医大/交大/华西等三甲出身及民营高年资主治/副主任医师）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12七部门“十五五”规划明确口腔为基层紧缺人才；双宝跨省连开10+院区引发核心医生稀释压力</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-bold">高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">公域线上获客平台</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">极高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内数字平台（抖音、百度、美团/大众点评等）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">尝试通过社区义诊、老带新口碑降低公域竞价依赖，但新院冷启动仍高度依赖付费投流</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-bold">高</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-4">说明：双宝口腔体系未披露具体单一供应商采购占比；以上品牌系根据各双宝院区公开价目表及项目介绍（2025–2026）交叉核验整理。</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold flex items-center gap-2 mb-4"><i data-lucide="globe" class="text-primary-500"></i>海外敞口与国产替代格局</h3>
+<div class="space-y-4 text-sm">
+<div>
+<strong>海外高端植体/设备仍有敞口，但已非“卡脖子”致命项</strong>
+<p class="text-gray-500 mt-1">虽高端患者仍偏爱瑞士士卓曼、瑞典诺贝尔及德国卡瓦CBCT，受国际汇率与关税波动有一定影响，但全国集采已迫使海外植体大幅降价并入围，且韩系及国产替代梯队完备，不存在断供停摆风险。</p>
+</div>
+<div>
+<strong>正畸与修复赛道国产替代显著增厚边际收益</strong>
+<p class="text-gray-500 mt-1">以时代天使、正雅（2026年12月申报创业板IPO）及爱尔创、清皓普众为代表的国产链条已全面成熟，降低了机构对欧美高价正畸与瓷块的采购依赖。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold flex items-center gap-2 mb-4"><i data-lucide="shield-alert" class="text-primary-500"></i>供应链真实卡点：人、流量与合规</h3>
+<div class="space-y-3 text-sm">
+<div class="p-3 bg-red-50 dark:bg-red-950/30 rounded-lg">
+<strong class="text-red-700 dark:text-red-300">高质量医师供给瓶颈</strong>
+<p class="text-gray-500 mt-1">2025–2026年密集在十余座三四线城市开出二级医院，优质种植/正畸医生不愿长期下沉，依赖“巡诊飞刀”或外聘专家易诱发执业注册与宣传错位风险（2026-03大河报曝光案例）。</p>
+</div>
+<div class="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-lg">
+<strong class="text-amber-700 dark:text-amber-300">公域流量通胀与广告合规</strong>
+<p class="text-gray-500 mt-1">低价种牙竞价词推高CPC成本，同时市医广审查与《广告法》对“最低价、最佳专家、免费礼品诱客”的打击力度持续升级。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-gray-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-2">供应链核心判断</h3>
+<p class="text-sm text-gray-300 leading-7">
+与芯片或高端制造不同，双宝口腔的耗材硬件供应链受益于国家集采与国产替代，议价能力正在增强、断供风险极低；其真正的“供应链卡脖子环节”在于<strong>具备多点合法执业资质的高年资临床医生梯队</strong>，以及<strong>能承受严监管的合规低成本获客渠道</strong>。
+</p>
+</div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">04 / PRODUCT &amp; EXPANSION ROADMAP</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="map" class="w-7 h-7 text-primary-500"></i>
+四、演进路标与技术迭代
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-6">产品形态与服务版图演进时间轴</h3>
+<div class="timeline-line space-y-7 ml-3">
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2023-11-29 至 2024-04-03 · 旗舰底座搭建</div>
+<h4 class="font-bold">西安雁塔双宝主体设立与二级专科执业获批</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">注册西安雁塔双宝口腔医院有限公司（1,000万元），2024年4月获二级口腔专科医院执业许可，打造超10,000㎡独栋三层院区、15间独立诊室及万级层流手术室，完成省市医保定点对接。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2024-12-15 · 品牌与服务矩阵升级</div>
+<h4 class="font-bold">由“团圆口腔”正式升级为“双宝口腔”全科体系</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">在西安召开品牌升级发布会，产品定位从单一种植牙专科拓宽至“数字化种植+1:1定制正畸+美学修复+儿牙早矫+综合全科”，并启动全国地级市二级医院输出。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2025-06 至 2026-04 · 标准化“口腔航母”全国放量</div>
+<h4 class="font-bold">盐城、宜宾、周口等十余城市二级医院密集投运</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">2025年6–9月集中注册连云港、宿州、宜宾、商丘、常德双宝主体；2026年3月23日宜宾双宝（近10,000㎡）开诊，4月26日周口双宝（约14,000㎡）开诊，6月连云港双宝获执业登记公示，全面铺开3D导板与All-on-4/6业务。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-09 至 2026-12-30 · 网格下沉与新省域拓展</div>
+<h4 class="font-bold">县区级卫星门诊落地 + 盘锦/保山/赣州新院接力推进</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">2026-09-07盐城双宝控股90%设立盐城大丰双宝口腔门诊部，探索“二级总院+卫星门诊”模型；2026-09-17成立保山双宝；2026-12-07盘锦双宝建设项目推进；2026-12-30赣州双宝5,433.12㎡既有建筑改造实施方案批前公示。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2027–2028（未来1–3年演进路标） · 集采2.0与AI合规重构</div>
+<h4 class="font-bold">全口基台/正畸托槽接续适配 + AI辅诊与高龄风控升级</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">应对2026年底全国种植体及正畸托槽接续采购落地（2027年执行），产品结构将加速向“数字化美学修复+儿童早矫+AI三维牙周/龋病筛查（国内首款口腔AI三类证已获批）”迁移，同时收紧高龄多颗即刻拔种风控门槛。</p>
+</div>
+
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">未来1–3年三大产品迭代重点</h3>
+<div class="space-y-4 text-sm">
+<div>
+<div class="flex justify-between mb-1"><strong>“二级总院 + 卫星门诊”分级诊疗网</strong><span class="text-green-600">高优先级</span></div>
+<p class="text-gray-500">以盐城→大丰模式为样板，由万平二级中心院承接复杂手术与影像，县区轻量化门诊（100万元级注册资本）承接洗牙、补牙、复诊与初筛转诊，摊薄获客成本。</p>
+</div>
+<div>
+<div class="flex justify-between mb-1"><strong>儿牙早期矫治与隐形正畸扩容</strong><span class="text-green-600">高优先级</span></div>
+<p class="text-gray-500">参考行业趋势及常德/盐城双宝12月推广重心，在种植单价见顶背景下，重点发力1:1定制DSD正畸与儿童早期干预（周期长、复购稳定、合规风险低于高龄种牙）。</p>
+</div>
+<div>
+<div class="flex justify-between mb-1"><strong>数字化感控追溯与AI临床辅助</strong><span class="text-amber-600">持续推进</span></div>
+<p class="text-gray-500">响应国家智能监管与患者安全诉求，推进“一人一机一灭菌”可视化流程、电子病历规范化及AI影像筛查工具，修复医疗公信力。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">演进路标对商业指标的传导</h3>
+<div class="space-y-4 text-sm">
+<div class="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30">
+<strong class="text-amber-700 dark:text-amber-300">ASP（单病例客单价）</strong>
+<p class="text-gray-500 mt-1">集采2.0纳入多牙基台与正畸托槽后，单颗及常规矫治ASP继续承压下行；必须依靠全口数字化修复与家庭年卡套系对冲。</p>
+</div>
+<div class="p-3 rounded-lg bg-blue-50 dark:bg-blue-950/30">
+<strong class="text-blue-700 dark:text-blue-300">市场份额与网点密度</strong>
+<p class="text-gray-500 mt-1">2027年赣州、盘锦、保山等新院投产后，双宝在三四线城市二级专科赛道份额将继续扩大，加速挤压本地无牌/低配诊所。</p>
+</div>
+<div class="p-3 rounded-lg bg-green-50 dark:bg-green-950/30">
+<strong class="text-green-700 dark:text-green-300">单院毛利率与净利率</strong>
+<p class="text-gray-500 mt-1">轻量化“卫星门诊”与儿牙/全科自然复诊占比若能提升，有望逐步摊薄当前高达20%–30%的公域获客费用率，改善稳态净利率。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-primary-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-2">路标判断：从“开大院冲种牙量”转向“网格全科与合规留存”</h3>
+<p class="text-sm text-primary-100 leading-7">
+双宝口腔2024–2026年完成了第一阶段“万平二级专科跑马圈地”；2027–2028年迎来集采2.0和强监管双重大考，其产品路标必须从“唯种植牙流量论”转向“二级中心院+县区卫星门诊+全生命周期儿牙正畸/牙周维护”，唯有提高自然复购率，才能摆脱对高成本公域投放的持续依赖。
+</p>
+</div>
+</section>
+
+<!-- COMPETITIVENESS -->
+<section id="competitiveness" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">05 / COMPETITIVE POSITION</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="trophy" class="w-7 h-7 text-primary-500"></i>
+五、竞争力评估
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">核心竞争对手产品与服务能力对比</h3>
+<p class="text-sm text-gray-500 mb-4">对比标的：通策医疗（全国口腔医疗服务龙头）、牙博士（强营销型民营连锁代表）及中诺口腔（全国主打“立得用”种植牙专科连锁代表）。</p>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">比较维度</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">双宝口腔</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">通策医疗 (600763.SH)</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">牙博士（华东重营销连锁）</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">中诺口腔（种植专科连锁）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">核心产品定位</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">万平二级医院+数字化种植/正畸全科</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">“区域总院+蒲公英分院”全科均衡</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">种植/正畸双轮驱动（偏消费美学）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">高度聚焦“立得用”半全口种植</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">重点城市层级</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">二三四线地级市错位下沉</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">浙江全省绝对统治+省外扩张</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">苏浙经济强市密集布点</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">省会及一二线重点城市</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">获客与销售费用率</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600">强公域投放+地推（高获客依赖）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">极低（2025年报仅1.18%）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600">极高（2025年报达27.21%）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600">高投放+高龄公益补贴引流</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">数字化与硬件标准</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">强（新院标配CBCT+口扫+万级层流）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">极强（自建MindHub临床中台+3D打印）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">强（数字化种植与隐形正畸中心）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">强（3D数字化种植专科配置）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">医师与学术壁垒</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中等（依赖外聘/特邀三甲专家）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">极强（2,500+分级认证医生+教研一体）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">较强（4,410员工含2,735医疗人员）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中等（专注种植临床团队）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">品牌公信与合规记录</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600">2026西安医疗纠纷与行政处罚承压</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">强（三甲级区域口碑护城河）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中等（曾因合规/财务规范度受关注）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中等（面临低价营销监管压力）</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">双宝口腔产品服务竞争力分项评分</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>二级专科硬件规模与下沉卡位</strong><strong>8.2/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:82%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>全渠道获客与集采价格竞争力</strong><strong>8.5/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:85%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>多品牌集采供应链成本控制</strong><strong>7.5/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:75%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>数字化种植/正畸流程集成度</strong><strong>7.2/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:72%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>全职医生梯队与医疗质控稳定性</strong><strong>5.5/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:55%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>全国自发口碑与合规记录</strong><strong>5.0/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:50%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>患者转换成本与自然复诊黏性</strong><strong>4.5/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:45%"></div></div>
+</div>
+</div>
+<p class="text-xs text-gray-500 mt-4">以上为基于公开硬件配置、价目表、监管处罚与同业财报对比的研究主观评分。</p>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">最大优势与最大短板</h3>
+<div class="p-4 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-lg mb-4">
+<div class="font-bold text-green-700 dark:text-green-300 flex gap-2 items-center"><i data-lucide="trending-up"></i>最大优势：下沉市场“万平大医院”心智与流量转化率</div>
+<p class="text-sm mt-2 leading-6">在三四线城市公立口腔科排长队、社区诊所简陋的痛点下，双宝口腔以二级专科资质、万平空间与2,000元级集采种植引流迅速形成压倒性第一印象，冷启动爬坡速度远超传统诊所。</p>
+</div>
+<div class="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-lg mb-4">
+<div class="font-bold text-red-700 dark:text-red-300 flex gap-2 items-center"><i data-lucide="trending-down"></i>最大短板：高营销依赖与医疗质控红线失守风险</div>
+<p class="text-sm mt-2 leading-6">如通策医疗销售费率仅1.18%靠老患者自然复诊，而重营销连锁费率常逾25%；当高业绩提成倒逼一线激进接诊高龄基础病患者时，极易引发致命医疗纠纷及合规处罚（2026年西安事件即为例证）。</p>
+</div>
+<div class="p-4 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-lg">
+<div class="font-bold text-blue-700 dark:text-blue-300 flex gap-2 items-center"><i data-lucide="zap"></i>核心破局点：向高复购儿牙与正畸全科留存转型</div>
+<p class="text-sm mt-2 leading-6">通过“二级总院+卫星门诊”及儿童早矫/家庭年卡锁住本地居民长期口腔档案，把一次性种植手术流量沉淀为持续低获客成本的全家复诊客流。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">竞争力综合评分</h3>
+<div class="grid md:grid-cols-3 gap-4">
+<div class="bg-primary-900 text-white rounded-xl p-5 text-center">
+<div class="text-sm text-primary-200">综合竞争力</div>
+<div class="text-5xl font-black my-3">6.3</div>
+<div class="text-sm text-primary-200">/ 10</div>
+<div class="mt-3 text-xs text-primary-100">强执行下沉突击手 · 窄护城河</div>
+</div>
+<div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
+<strong class="text-green-600">核心加分项</strong>
+<ul class="text-sm mt-3 space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 精准卡位三四线二级专科缺口</li>
+<li>• 团圆—画美体系化投放与咨询SOP</li>
+<li>• 多院联合采购压低韩系/国产耗材成本</li>
+<li>• 标配CBCT/口扫/层流手术室硬件体验</li>
+</ul>
+</div>
+<div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
+<strong class="text-red-600">核心扣分项</strong>
+<ul class="text-sm mt-3 space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 缺乏上游专利技术与高转换壁垒</li>
+<li>• 2026西安医疗安全及病历影像处罚污点</li>
+<li>• 高营销费率与万平物业固定折旧压力</li>
+<li>• 跨省快速扩店引发高年资医生稀释</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="bg-gray-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-3">买方研究结论</h3>
+<p class="text-sm text-gray-300 leading-7">
+双宝口腔在产品端最大的竞争力不是“不可替代的独门牙科技术”，而是<strong>“将一线高配数字化硬件与消费医美级获客体系，精准降维复制到三四线刚需市场”</strong>的商业组织力。但买方视角必须清醒看到：在通策医疗凭1.18%销售费率实现17%–31%净利率的对照组面前，依赖高投放与手术高提成的模型在集采2.0时代极其脆弱，必须以“医疗零重大事故”为底线完成向口碑复诊的惊险一跃。
+</p>
+</div>
+
+</section>
+
+<!-- LATEST -->
+<section id="latest" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">06 / LATEST DEVELOPMENTS</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-3">
+<i data-lucide="newspaper" class="w-7 h-7 text-primary-500"></i>
+六、最近30天主打产品与服务最新动态
+</h2>
+<p class="text-sm text-gray-500 mb-6">统计区间：2026-11-30 至 2026-12-30。按对双宝口腔主打产品（种植牙、正畸、全科诊疗）竞争力与商业价值的潜在影响由高到低排序。</p>
+
+<div class="space-y-5 mb-8">
+
+<!-- EVENT 1 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-16（报量冲刺收官）</span>
+<span class="badge-short-pressure text-xs px-2 py-1 rounded-full">短期承压</span>
+<span class="text-xs text-gray-500">宏观政策 · 种植体与正畸双集采2.0</span>
+</div>
+<h3 class="text-lg font-bold mb-3">全国口腔种植体与正畸托槽接续集采进入冲刺收官：首次纳入多牙基台与扫描杆</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+继2026年11月21日国家医保局印发《关于开展口腔种植体系统全国联盟接续采购需求量填报工作的通知》及《口腔正畸托槽医用耗材全国联盟接续采购需求量填报工作的通知》后，由四川、陕西牵头的全国31省（区、市）接续采购在2026年12月中旬进入报量冲刺收官阶段。本轮接续申报企业由首轮53家暴增至101家（+91%），产品部件数达1,008个（+158%），首次将钛锆合金、多牙种植基台及扫描杆纳入集采范围。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">覆盖范围</div>
+<div class="text-2xl font-bold text-primary-600">31省区市</div>
+<div class="text-xs text-gray-500">国家医保局统筹全国联盟</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">申报企业数</div>
+<div class="text-2xl font-bold text-accent-600">101家</div>
+<div class="text-xs text-gray-500">较首轮53家增长91%</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">核心扩围品类</div>
+<div class="text-lg font-bold">多牙基台 + 托槽</div>
+<div class="text-xs text-gray-500">直击高阶修复与正畸</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>商业影响：</strong>这是近30天对双宝口腔核心产品盈利模型冲击最大的事件。首轮集采后，包括双宝在内的民营连锁普遍采取“单颗集采低价引流、靠半全口多牙复合基台及正畸托槽维持毛利”的策略；2026年12月接续采购将多牙基台与正畸托槽一并锁入集采价格体系，将倒逼双宝2027年进一步压缩采购中间价差，并加速向儿童早矫、数字化高端美学修复转型以保住综合毛利率。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:93%"></div></div>
+<strong class="text-sm">9.3/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：国家医疗保障局通知（2026-11-21）、看牙记《口腔行业早报》（2026-12-16 / 2026-12-21）。</p>
+</div>
+
+<!-- EVENT 2 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-11-30 至 2026-12-18</span>
+<span class="badge-short-pressure text-xs px-2 py-1 rounded-full">短期承压</span>
+<span class="text-xs text-gray-500">行业监管 · 过度医疗提示与医保智能监管升级</span>
+</div>
+<h3 class="text-lg font-bold mb-3">中消协口腔风险提示持续发酵，医保局发布智能监管“两库”与江西首例口腔骗保通报</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+11月下旬中消协联合中国市场监督管理学会发布口腔风险提示（点名陕西宝鸡某民营口腔医院为63岁心梗老人拔除12颗牙并种植10颗牙）在12月1日至11日全行业早报及媒体中持续发酵，直指“低价引流、项目加码、过度医疗”三大痛点；随后12月14日国家医保局发布第二十四批智能监管“两库”规则，12月18日媒体曝光江西首例以“免费治疗”为噱头的民营口腔医院骗保案进展。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<strong>消协三大点名</strong>
+<p class="text-xs text-gray-500 mt-1">夸大病情制造焦虑、低价引流现场加码、未充分评估过度拔种。</p>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<strong>智能医保监管</strong>
+<p class="text-xs text-gray-500 mt-1">2026-12-14国家医保局第二十四批规则落地，严控基础治疗医保套刷。</p>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<strong>关联声誉牵连</strong>
+<p class="text-xs text-gray-500 mt-1">涉事“宝鸡大团圆口腔”与西安双宝同属美圆满盈参股关联医管体系。</p>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>商业影响：</strong>“低价引流+高龄多颗拔种+免费检查补贴”正是双宝等重营销口腔连锁最核心的获客转化路径。监管部门对“免费/低价噱头”及术前禁忌症评估的高压核查，叠加关联院区舆论警示，将在短期内抬高双宝前端地推转化难度与合规审核成本，迫使各院区收紧高龄风险病例准入标准。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:88%"></div></div>
+<strong class="text-sm">8.8/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：中消协/中国青年报（2026-11-24）、口腔内参第297期（2026-12-01）、国家医保局（2026-12-14）、看牙记（2026-12-18）。</p>
+</div>
+
+<!-- EVENT 3 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-30</span>
+<span class="badge-mild-positive text-xs px-2 py-1 rounded-full">温和利好</span>
+<span class="text-xs text-gray-500">产能扩张 · 华东/华南交界二级新院落地</span>
+</div>
+<h3 class="text-lg font-bold mb-3">赣州双宝口腔医院5,433.12平方米既有建筑功能转换实施方案批前公示</h3>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-7 mb-4">
+2026年12月30日，赣州市自然资源局章贡分局正式发布《赣州双宝口腔医院既有建筑功能转换实施方案批前公示》（公示期2026-12-30至2027-01-08），拟将江西应用技术职业学院章贡校区（红旗大道27号）1栋8层办公楼改造为二级口腔医院，改造面积达5,433.12平方米。
+</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-2xl font-bold text-primary-600">5,433.12㎡</div>
+<div class="text-xs text-gray-500">获批公示改造面积</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-2xl font-bold text-primary-600">8层独栋</div>
+<div class="text-xs text-gray-500">主城区核心校区物业</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-lg font-bold">二级口腔医院</div>
+<div class="text-xs text-gray-500">全科+种植资质定位</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<div class="text-lg font-bold">赣南首站</div>
+<div class="text-xs text-gray-500">打通江西区域新市场</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>商业影响：</strong>验证双宝口腔“盘活存量高校/商业物业改建二级医院”的扩张模型持续跑通。赣州作为江西人口大市及赣粤闽湘四省通衢区域中心，5,433㎡院区投运后将直接为体系新增种植牙与高校周边正畸/美学修复增量营收，但同时需关注2027年装修CapEx现金支出及与当地强监管环境的磨合。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:86%"></div></div>
+<strong class="text-sm">8.6/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：赣州市自然资源局章贡分局官网批前公示，2026-12-30。</p>
+</div>
+
+<!-- EVENT 4 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-03 至 2026-12-28</span>
+<span class="badge-mild-positive text-xs px-2 py-1 rounded-full">温和利好</span>
+<span class="text-xs text-gray-500">产能扩张 · 东北新院环评审批与客服预招</span>
+</div>
+<h3 class="text-lg font-bold mb-3">盘锦双宝口腔医院建设项目审批公示落地，同步启动前置网电客服招募</h3>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-7 mb-4">
+继2026年6月29日完成工商注册（兴隆台区泰山路168号，注册资本500–3,000万元）及10月装修工程备案后，辽宁省招投标与审批平台于2026年12月3日至12月7日连续公示“盘锦双宝口腔医院建设项目”（含医疗污水环保处置审批）；12月28日招聘平台显示该院已同步开展网络客服等前端团队招募。
+</p>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>商业影响：</strong>结合此前吉林松原、辽宁葫芦岛布局，双宝口腔在东北地级市已形成多点协同态势。装修审批推进与前端网电客服前置招聘表明新院已接近开业筹备尾声，将进一步提升“团圆—双宝”体系在东北老龄化高缺牙率市场（种植牙高潜区域）的规模效应。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:81%"></div></div>
+<strong class="text-sm">8.1/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：辽宁招标网/招标网项目审批公示（2026-12-03/07）、BOSS直聘（2026-12-28）。</p>
+</div>
+
+<!-- EVENT 5 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-04 至 2026-12-22</span>
+<span class="badge-neutral text-xs px-2 py-1 rounded-full">中性</span>
+<span class="text-xs text-gray-500">产品营销 · 数字化正畸与透明化科普转型</span>
+</div>
+<h3 class="text-lg font-bold mb-3">盐城、周口双宝密集强化数字化口扫正畸与“面诊透明报价+适用边界”科普</h3>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-7 mb-4">
+2026年12月4日盐城双宝重点推介独立正畸科配备的“可视化口扫+DSD数字化微笑设计+1:1定制正畸及儿童早期干预”；12月8日至22日周口双宝（河南总院，14,000㎡）连续发布多篇就诊指南，明确披露二级医院与门诊部科室及感控差异，并罕见提示“隐形矫正不是人人适用”“资质达标不等于方案适合自己”，引导患者面诊前将植体品牌、预算与质保条款落到纸面。
+</p>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>商业影响：</strong>反映双宝口腔在运营端正主动弱化单一“超低价噱头”宣传，尝试用数字化工具可视化体验和“协议透明+风险告知”承接中青年正畸与儿牙客群，以平衡当前强监管周期的合规压力并提升高阶项目转化质量。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:74%"></div></div>
+<strong class="text-sm">7.4/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：咸宁名医（2026-12-04）、周口双宝口腔医院搜狐官方主页（2026-12-08 至 2026-12-22）。</p>
+</div>
+
+</div>
+
+<!-- SUMMARY TABLE -->
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+<h3 class="font-bold text-lg mb-4">最近30日产品与服务动态影响汇总表（2026-11-30 至 2026-12-30）</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">日期</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">动态事件</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">影响方向</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">对主打产品与商业价值的核心影响</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">评分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">12-16</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">种植体与正畸接续集采冲刺收官</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-semibold">短期承压</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">多牙基台与托槽纳入联采，进一步挤压高毛利交叉补贴空间</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">9.3</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">11-30~12-18</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">消协过度医疗提示发酵与医保智能监管</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-semibold">短期承压</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">压制“低价引流+高龄多颗拔种”模式，抬升合规及风控成本</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.8</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">12-30</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">赣州双宝5,433.12㎡改建批前公示</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">温和利好</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">二级医院标准化产能向赣南延伸，打开华东/华南交界新增量</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.6</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">12-03~12-28</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">盘锦双宝建设审批推进及客服招聘</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">温和利好</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">加速东北高老龄化区域种植牙网络成型，建院SOP再验证</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.1</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">12-04~12-22</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">盐城/周口推进DSD正畸与透明化科普</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-gray-600 font-semibold">中性</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">以数字化体验与书面知情科普对冲监管压力，优化客源结构</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">7.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3">影响力评分为研究团队对事件商业传导强度的主观评估，不代表短期财务兑现幅度。</p>
+</div>
+</section>
+
+<!-- FINAL VIEW -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+<div class="rounded-2xl bg-gradient-to-br from-primary-900 via-gray-900 to-accent-900 text-white p-6 md:p-9">
+<div class="text-xs tracking-widest text-orange-300 font-bold mb-3">FINAL BUY-SIDE PRODUCT VERDICT</div>
+<h2 class="text-2xl md:text-3xl font-extrabold mb-6">双宝口腔：以“万平二级专科+流量中台”抢占下沉增量，下半场胜负手在合规留存</h2>
+
+<div class="grid md:grid-cols-3 gap-5">
+<div>
+<div class="text-orange-300 font-bold mb-2">核心产品力</div>
+<p class="text-sm text-gray-200 leading-7">将数字化CBCT/口扫、万级层流硬件与集采分层种植/正畸方案打包，以超越地级市小诊所的“大医院”体量建立首诊信任，冷启动效率高。</p>
+</div>
+<div>
+<div class="text-orange-300 font-bold mb-2">结构性扩张</div>
+<p class="text-sm text-gray-200 leading-7">2026年12月赣州、盘锦新院连续推进，叠加“二级总院+县区卫星门诊”分级模型与国产正畸/瓷块替代，持续收割下沉老龄化缺牙红利。</p>
+</div>
+<div>
+<div class="text-orange-300 font-bold mb-2">核心约束</div>
+<p class="text-sm text-gray-200 leading-7">耗材集采2.0压缩多牙基台与正畸利润；高达20%–30%行业特征的获客费率与医疗安全合规红线，要求其必须控制扩张节奏与过度营销冲动。</p>
+</div>
+</div>
+
+<div class="border-t border-gray-600 mt-7 pt-6">
+<h3 class="font-bold mb-3">未来12–24个月产品线四大跟踪验证指标</h3>
+<div class="grid sm:grid-cols-2 gap-3 text-sm">
+<div class="p-3 rounded-lg bg-white/10">01 · 集采2.0执行后，半口/全口及正畸综合毛利率能否守住40%以上</div>
+<div class="p-3 rounded-lg bg-white/10">02 · 儿牙早矫与全科老患者自然复诊占比能否提升、压降公域投放占比</div>
+<div class="p-3 rounded-lg bg-white/10">03 · 赣州/盘锦/周口等新院能否在12–18个月内实现单院现金流打平</div>
+<div class="p-3 rounded-lg bg-white/10">04 · 全职执业医师稳定性与高龄多颗拔种/广告合规零重大罚单</div>
+</div>
+<p class="text-sm text-orange-200 mt-6 leading-7">
+买方终局判断：双宝口腔当前的产品竞争力建立在“重装规模优势+集采引流+高转化咨询”之上，护城河偏窄但商业进攻性极强；能否由“网红式跑马圈地连锁”蜕变为真正具长期复利价值的区域口腔基础设施，取决于其2027年能否在集采2.0压力下实现“医疗安全优先、口碑自然复购”的实质性切换。
+</p>
+</div>
+</div>
+</section>
+
+<!-- SOURCES -->
+<footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-gray-200 dark:border-gray-700">
+
+<h3 class="font-bold text-lg mb-4">数据来源与研究依据</h3>
+<div class="grid md:grid-cols-2 gap-4 text-sm mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">官方规划、资质与监管披露</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 赣州市自然资源局章贡分局《赣州双宝口腔医院既有建筑功能转换实施方案批前公示》，2026-12-30。</li>
+<li>• 国家医疗保障局《口腔种植体系统及正畸托槽全国联盟接续采购通知》，2026-11-21。</li>
+<li>• 国家医保局第二十四批智能监管“两库”规则，2026-12-14。</li>
+<li>• 西安雁塔双宝口腔医院官方执业资质公示（MAD6R9UU461011317A5112），2026-08-14。</li>
+</ul>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">最近30日项目与临床服务动态</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 盘锦双宝口腔医院建设项目审批与装修公示（2026-12-03/07）及客服预招（2026-12-28）。</li>
+<li>• 盐城双宝DSD数字化正畸与口扫应用披露（咸宁名医，2026-12-04）。</li>
+<li>• 周口双宝二级口腔透明面诊与适用边界科普（2026-12-08 至 2026-12-22）。</li>
+<li>• 中消协风险提示（2026-11-24）及《看牙记》早报（2026-12-16/18/21）。</li>
+</ul>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">同业财报与成本BOM基准</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 通策医疗（600763.SH）2025年年度报告（2026-04-18）及2026年三季报。</li>
+<li>• 牙博士医疗控股2025年度安永审计年报（销售费用率27.21%及材料占比）。</li>
+<li>• 奥精医疗2026半年报问询及正雅齿科创业板IPO招股动态（2026-12）。</li>
+<li>• 衡阳新闻网对双宝口腔灭菌感控及诊室配置实地报道（2026-11-05）。</li>
+</ul>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">数据口径使用说明</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 双宝口腔系非上市实体，未公开单院经审计财务报表。</li>
+<li>• 成本BOM结构引用通策医疗与牙博士2025年报数据及集采中选价推算。</li>
+<li>• 临床硬件及品牌清单依据双宝各院区2025–2026公开信息交叉校验。</li>
+<li>• 竞争力评分及动态影响力评分属于买方研究主观评估。</li>
+</ul>
+</div>
+</div>
+
+<div class="bg-gray-100 dark:bg-gray-800 rounded-xl p-5 text-sm text-gray-600 dark:text-gray-300 leading-7">
+<strong>覆盖时间区间：</strong>产品服务架构与行业基准数据覆盖2023—2026年12月30日公开可查信息；最近30日动态严格统计2026-11-30至2026-12-30期间发生或持续发酵的核心产品、产能与政策事件。
+
+<br><br>
+<strong>免责声明：</strong>本报告仅供商业研究与金融分析参考，不构成任何股权投资、证券交易或医疗就诊建议。双宝口腔各地项目公司均为独立法人机构，实际服务定价、硬件配置及财务盈亏状况请以官方工商、卫健披露及实地核验为准。
+</div>
+
+<div class="flex flex-wrap justify-between items-center gap-3 py-6 text-xs text-gray-500">
+<span>SHUANGBAO DENTAL · PRODUCT &amp; SERVICES RESEARCH</span>
+<span>生成日期：2026-12-30（北京时间）</span>
+<span>非上市连锁 · 远大—团圆画美体系</span>
+</div>
+
+</footer>
+</main>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:650,once:true,offset:60});
+lucide.createIcons();
+
+window.addEventListener('scroll',()=>{
+ const h=document.documentElement;
+ const max=h.scrollHeight-h.clientHeight;
+ const pct=max>0?(h.scrollTop/max)*100:0;
+ document.getElementById('progressBar').style.width=pct+'%';
+});
+
+function toggleDarkMode(){
+ document.documentElement.classList.toggle('dark');
+ try{
+  localStorage.setItem('theme',
+   document.documentElement.classList.contains('dark')?'dark':'light');
+ }catch(e){}
+}
+
+try{
+ const saved=localStorage.getItem('theme');
+ if(saved==='dark'||(!saved&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+  document.documentElement.classList.add('dark');
+ }
+}catch(e){}
+
+document.getElementById('mobileMenuBtn').addEventListener('click',()=>{
+ document.getElementById('mobileMenu').classList.toggle('hidden');
+});
+
+document.querySelectorAll('#mobileMenu a').forEach(a=>{
+ a.addEventListener('click',()=>{
+  document.getElementById('mobileMenu').classList.add('hidden');
+ });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
