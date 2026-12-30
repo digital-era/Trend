@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="三花智控 002050 产品服务深度研究：制冷空调控制元器件、汽车热管理集成组件、AIDC液冷、仿生机器人机电执行器系统架构、BOM成本结构、供应链与竞争力分析">
+<title>三花智控（002050）产品服务分析_2026-12-30</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: {
+    colors: {
+      primary: {
+        50:'hsl(20,90%,96%)',100:'hsl(20,90%,90%)',
+        200:'hsl(20,90%,80%)',300:'hsl(20,90%,65%)',
+        400:'hsl(20,90%,55%)',500:'hsl(20,90%,45%)',
+        600:'hsl(20,90%,38%)',700:'hsl(20,90%,30%)',
+        800:'hsl(20,90%,22%)',900:'hsl(20,90%,15%)'
+      },
+      accent: {
+        50:'hsl(30,85%,96%)',100:'hsl(30,85%,90%)',
+        200:'hsl(30,85%,80%)',300:'hsl(30,85%,65%)',
+        400:'hsl(30,85%,55%)',500:'hsl(30,85%,45%)',
+        600:'hsl(30,85%,38%)',700:'hsl(30,85%,30%)',
+        800:'hsl(30,85%,22%)',900:'hsl(30,85%,15%)'
+      }
+    }
+  }}
+};
+</script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+#progressBar{transition:width .1s ease-out}
+.card-interactive{transition:all .3s cubic-bezier(.4,0,.2,1)}
+.card-interactive:hover{transform:translateY(-4px);box-shadow:0 20px 25px -5px rgb(0 0 0/.1),0 8px 10px -6px rgb(0 0 0/.1)}
+.dark .card-interactive:hover{box-shadow:0 20px 25px -5px rgb(0 0 0/.4)}
+.impact-bar{height:8px;border-radius:5px;background:linear-gradient(90deg,#f97316,#ea580c)}
+.bar-blue{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.bar-green{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.bar-purple{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.bar-amber{background:linear-gradient(90deg,#d97706,#fbbf24)}
+.dark .border-gray-200{border-color:#374151}
+.dark table{color:#e5e7eb}
+.dark th,.dark td{border-color:#4b5563}
+.dark .text-gray-600{color:#cbd5e1}
+.dark .text-gray-500{color:#aebaca}
+.dark .text-gray-700{color:#e2e8f0}
+.dark .bg-gray-50{background-color:#111827}
+.dark .bg-white{background-color:#1f2937}
+.badge-major-positive{background:#15803d;color:white}
+.badge-mild-positive{background:#16a34a;color:white}
+.badge-neutral{background:#64748b;color:white}
+.badge-short-pressure{background:#d97706;color:white}
+.badge-major-negative{background:#dc2626;color:white}
+.section-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ea580c;font-weight:700}
+.architecture-node{border:1px solid #d1d5db;border-radius:10px;padding:13px;text-align:center;background:#fff}
+.dark .architecture-node{background:#1f2937;border-color:#4b5563}
+.architecture-arrow{text-align:center;color:#f97316;font-size:22px;font-weight:bold}
+.source-link{color:#ea580c;text-decoration:underline;text-underline-offset:3px}
+.source-link:hover{color:#c2410c}
+table th{white-space:nowrap}
+table td{vertical-align:top;line-height:1.65}
+.timeline-line{border-left:2px solid #f97316;padding-left:22px}
+.timeline-dot{width:12px;height:12px;background:#f97316;border-radius:50%;position:absolute;left:-7px;top:5px}
+@media print{
+ nav,#progressBar,#mobileMenuBtn,.no-print{display:none!important}
+ main{padding-top:0!important}
+ .card-interactive{break-inside:avoid}
+}
+</style>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+<div id="progressBar" class="fixed top-0 left-0 h-1 bg-primary-500 z-50" style="width:0%"></div>
+
+<nav class="fixed top-0 left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 z-40">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center gap-2">
+<div class="bg-primary-600 text-white rounded-lg p-2 font-black text-sm">SHC</div>
+<span class="font-bold text-base md:text-lg">三花智控 <span class="text-primary-500">002050</span></span>
+</div>
+<div class="hidden xl:flex items-center space-x-5 text-sm font-medium">
+<a href="#overview" class="hover:text-primary-500">总览</a>
+<a href="#architecture" class="hover:text-primary-500">系统架构</a>
+<a href="#bom" class="hover:text-primary-500">BOM构成</a>
+<a href="#supplychain" class="hover:text-primary-500">供应链</a>
+<a href="#roadmap" class="hover:text-primary-500">演进路标</a>
+<a href="#competitiveness" class="hover:text-primary-500">竞争力</a>
+<a href="#latest" class="hover:text-primary-500">最新动态</a>
+</div>
+<div class="flex items-center gap-2">
+<button onclick="toggleDarkMode()" aria-label="切换暗色模式" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+<i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+<i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+</button>
+<button id="mobileMenuBtn" class="xl:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+<i data-lucide="menu" class="w-5 h-5"></i>
+</button>
+</div>
+</div>
+</div>
+<div id="mobileMenu" class="hidden xl:hidden border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
+<div class="px-4 py-3 grid grid-cols-2 gap-3 text-sm">
+<a href="#overview">总览</a>
+<a href="#architecture">系统架构</a>
+<a href="#bom">BOM构成</a>
+<a href="#supplychain">供应链</a>
+<a href="#roadmap">演进路标</a>
+<a href="#competitiveness">竞争力</a>
+<a href="#latest">最新动态</a>
+</div>
+</div>
+</nav>
+
+<main class="pt-24 pb-16">
+
+<!-- HERO -->
+<section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="flex flex-wrap gap-2 items-center mb-5">
+<span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200 text-xs font-bold">SZSE: 002050 · HKEX: 02050</span>
+<span class="px-3 py-1 rounded-full bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-200 text-xs">通用设备制造 / 汽车热管理及制冷控制元器件</span>
+<span class="px-3 py-1 rounded-full bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs">近30日 · 截至 2026-12-30</span>
+</div>
+
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
+三花智控 <span class="text-primary-600 dark:text-primary-400">Sanhua Intelligent Controls</span>
+</h1>
+
+<p class="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-5">
+以精密流体控制与热泵集成技术为锚，从全球阀件龙头迈向AIDC液冷与具身智能执行器平台
+</p>
+
+<p class="text-base md:text-lg text-gray-600 dark:text-gray-300 leading-8 max-w-5xl mb-8">
+三花智控主打制冷空调精密控制元器件（电子膨胀阀、四通换向阀、微通道换热器）及新能源汽车热管理集成组件，凭“精密机电一体化+大规模精益制造+铜铝材料替代”构筑高毛利壁垒。当前传统制冷与汽零主业处于成熟稳健期，AIDC液冷二次侧及仿生机器人机电执行器处于成长期爬坡阶段。
+</p>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="activity" class="w-4 h-4"></i>产品生命周期
+</div>
+<div class="text-2xl font-bold text-blue-600 dark:text-blue-400">成熟期 / 成长期并行</div>
+<p class="text-xs text-gray-500 mt-2">传统制冷与汽零核心件处成熟期；AIDC液冷与机器人执行器处导入向成长期过渡</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="shield-check" class="w-4 h-4"></i>核心技术壁垒
+</div>
+<div class="text-2xl font-bold text-green-600">高</div>
+<p class="text-xs text-gray-500 mt-2">4,680项授权专利（含2,560项发明专利），电子膨胀阀与四通阀市占率超50%</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="network" class="w-4 h-4"></i>供应链自主可控
+</div>
+<div class="text-2xl font-bold text-green-600">高</div>
+<p class="text-xs text-gray-500 mt-2">前五大供应商仅占14.24%，核心阀体/电机/PCBA自制，全球五大区域基地配套</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="trending-up" class="w-4 h-4"></i>近30日消息基调
+</div>
+<div class="text-2xl font-bold text-green-600">中性偏多</div>
+<p class="text-xs text-gray-500 mt-2">智能驱动未来产业中心募投项目结项、热管理集成新专利及液冷高景气印证</p>
+</div>
+</div>
+
+<div class="grid md:grid-cols-3 gap-4">
+<div class="bg-slate-900 text-white rounded-xl p-5">
+<div class="text-xs text-slate-300 mb-2">2025全年 · 年报经审计数据</div>
+<div class="text-3xl font-extrabold">310.12 亿元</div>
+<div class="text-sm text-slate-200 mt-2">营业收入（+10.97%），制冷185.85亿 / 汽零124.27亿</div>
+</div>
+<div class="bg-primary-700 text-white rounded-xl p-5">
+<div class="text-xs text-orange-100 mb-2">2026 Q1–Q3 · 三季报披露</div>
+<div class="text-3xl font-extrabold">252.74 亿元</div>
+<div class="text-sm text-orange-100 mt-2">营收同比+5.18%，综合毛利率28.34%（Q3单季28.89%）</div>
+</div>
+<div class="bg-gray-900 text-white rounded-xl p-5">
+<div class="text-xs text-gray-300 mb-2">2025全年 · 市场份额（弗若斯特沙利文）</div>
+<div class="text-3xl font-extrabold">45.5% / 4.1%</div>
+<div class="text-sm text-gray-300 mt-2">全球制冷控制元器件第1（45.5%）/ 全球汽车热管理第5（4.1%）</div>
+</div>
+</div>
+
+<p class="text-xs text-gray-500 mt-4">
+数据来源：三花智控《2025年年度报告》（2026-03-24）、《2026年第三季度报告》（2026-10-29）、H股全球发售招股说明书（2025-06-13）。
+<a class="source-link" href="https://www.cninfo.com.cn" target="_blank">巨潮资讯网</a> ·
+<a class="source-link" href="https://www.hkexnews.hk" target="_blank">香港联交所披露易</a>
+</p>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="mb-6">
+<div class="section-label mb-2">01 / SYSTEM ARCHITECTURE</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3">
+<i data-lucide="layers" class="w-7 h-7 text-primary-500"></i>
+一、系统架构深度解析
+</h2>
+<p class="text-sm text-gray-500 mt-2">核心技术逻辑：高精度流体控制 + 高效微通道换热 + 机电软一体化集成 → 跨场景平滑复用</p>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-5">三花智控热管理及机电一体化产品系统架构</h3>
+
+<div class="grid md:grid-cols-3 gap-3">
+<div class="architecture-node">
+<i data-lucide="snowflake" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>制冷空调与AIDC一次侧</strong>
+<p class="text-xs text-gray-500 mt-2">家用/商用空调、热泵采暖、冷链及数据中心冷水机组</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="car-front" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>新能源汽车热管理与二次侧液冷</strong>
+<p class="text-xs text-gray-500 mt-2">800V乘用车/商用车热泵系统、储能温控、AIDC CDU及服务器液冷</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="bot" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>具身智能 / 仿生机器人</strong>
+<p class="text-xs text-gray-500 mt-2">人形机器人旋转/线性关节执行器总成与关节微通道液冷散热</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="rounded-xl bg-slate-900 text-white p-5 text-center">
+<div class="text-xs tracking-widest text-orange-300 mb-2">CORE SYSTEM INTEGRATION PLATFORM</div>
+<div class="text-xl font-bold">“剂侧 + 水侧 + 电控” 高度集成热管理组件 &amp; 精密机电执行总成</div>
+<p class="text-sm text-slate-200 mt-2">流道集成件（减少接头与管路）+ 多阀联动集中控制（LIN/CAN总线）+ 紧凑型电机与减速传动同源平台</p>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="grid md:grid-cols-4 gap-3">
+<div class="architecture-node">
+<i data-lucide="git-commit-horizontal" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>精密流体控制阀系</strong>
+<p class="text-xs text-gray-500 mt-2">电子膨胀阀(EXV)、四通换向阀、电动球阀、电磁阀、电子水阀</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="waves" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>高效换热与液冷模组</strong>
+<p class="text-xs text-gray-500 mt-2">微通道换热器、电池冷却器(Chiller)、板式换热器、水冷板、UQD快接头</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="gauge" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>动力循环泵与执行器</strong>
+<p class="text-xs text-gray-500 mt-2">车用电子水泵/油泵、Omega泵、机器人旋转与线性机电执行器</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="cpu" class="w-6 h-6 mx-auto text-primary-600 mb-2"></i>
+<strong>智能电控与感知层</strong>
+<p class="text-xs text-gray-500 mt-2">先途电子PCBA驱动板、温度/压力传感器、热管理算法与控制软件</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-xl p-4 text-center">
+<strong class="text-green-800 dark:text-green-300">底层能力复用：核心零部件全部自制 → 集成化总成提高单机价值量 → 跨行业降维复制</strong>
+<p class="text-xs text-gray-600 dark:text-gray-300 mt-2">电子膨胀阀（电机+减速机构+阀针）的微米级闭环控制与批量制造经验，直接向车用集成阀岛、AIDC液冷CDU阀泵及机器人机电执行器迁移。</p>
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-3 flex items-center gap-2"><i data-lucide="cpu" class="text-primary-500"></i>核心模块技术来源与性能拆解</h3>
+<div class="space-y-4 text-sm">
+<div>
+<div class="flex justify-between font-semibold"><span>车用/制冷精密阀系（EXV、四通阀、球阀）</span><span class="text-green-600">全栈自研自制</span></div>
+<p class="text-gray-500 mt-1">核心阀体精密加工、步进电机绕制及焊接工艺全部自产；空调及车用电子膨胀阀全球份额均超50%，控制误差与内漏率达车规级严苛标准。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>热管理集成组件（冷媒侧/水侧多通集成模块）</span><span class="text-green-600">自研集成总成</span></div>
+<p class="text-gray-500 mt-1">集成阀、Chiller、板换、流道集成件及传感器，核心零部件全部自制匹配；2026-12-08披露的新专利通过流道集成件替代传统回油组件，进一步缩减体积与外漏风险。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>微通道与液冷换热模块（Chiller、冷板、UQD）</span><span class="text-green-600">自研+材料替代</span></div>
+<p class="text-gray-500 mt-1">依托2015年并购整合的微通道技术平台，实现“铝代铜/不锈钢代铜”工艺升级，适配极低温工况与高热流密度AIDC液冷（一次侧批供，二次侧CDU及冷板适配）。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>电控PCBA与传感器（先途电子）</span><span class="text-amber-600">自研设计+外购IC</span></div>
+<p class="text-gray-500 mt-1">自主完成嵌入式控制软件、驱动电路与传感器封装（如PT传感器、PCBA集成化BLDC泵），核心MCU/驱动芯片从外部半导体原厂采购。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>仿生机器人机电执行器（浙江三花智能驱动）</span><span class="text-amber-600">自研总成+产业协同</span></div>
+<p class="text-gray-500 mt-1">集成伺服电机、减速机构（与谐波减速器厂商协同）、编码器及微通道关节液冷散热；由全资子公司浙江三花智能驱动承接研发与产线爬坡。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-3 flex items-center gap-2"><i data-lucide="workflow" class="text-primary-500"></i>技术路径与架构差异化</h3>
+<div class="space-y-3 text-sm">
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>① 从“单品卖阀”走向“系统总成集成”</strong>
+<p class="text-gray-500 mt-1">新能源车热管理单车价值量从燃油车约2,000元提升至集成热泵系统约6,000元，且集成组件中所有核心阀、泵、换热器自制，避免了单纯组装厂的低毛利陷阱。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>② 底层物理同源的跨赛道迁移能力</strong>
+<p class="text-gray-500 mt-1">电子膨胀阀本质即“微电机+减速机构+阀针”，与机器人机电执行器（电机+减速器+丝杠）在电磁设计、精密加工、一致性控制上高度同源。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>③ 环保冷媒（R290/CO2）与高能效迭代</strong>
+<p class="text-gray-500 mt-1">2026-11-17中国冷博会现场推出《CO₂ CDU系统解决方案》，结合R290自然工质高压耐受阀件，提前卡位欧美环保法规迭代周期。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>④ 工艺+材料重构筑牢成本护城河</strong>
+<p class="text-gray-500 mt-1">通过不锈钢与全铝微通道焊接工艺替代高价铜管，在提升耐压耐腐蚀性的同时平抑原材料周期波动。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-xl p-5">
+<h3 class="font-bold text-blue-800 dark:text-blue-300 mb-2">核心架构判断</h3>
+<p class="text-sm leading-7">三花智控的核心竞争力在于<strong>“核心子部件100%自制下的总成集成能力”</strong>。与多数汽车集成商需外购电子膨胀阀或压缩机不同，三花掌控了热管理回路中最核心、精度要求最高的阀与换热器环节，使其能在单车/单机集成度提升的同时将毛利率锁定在<strong>28%–29%</strong>的高位区间（高出国内集成同行逾10个百分点）。</p>
+</div>
+
+<p class="text-xs text-gray-500 mt-4">来源：三花智控《2025年年度报告》（2026-03-24）、《2026年半年度报告》（2026-08-27）、三花汽零及三花商用官网产品技术资料。</p>
+</section>
+
+<!-- BOM -->
+<section id="bom" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">02 / BOM &amp; COST STRUCTURE</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-3">
+<i data-lucide="package" class="w-7 h-7 text-primary-500"></i>
+二、BOM构成与价值占比
+</h2>
+
+<div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl p-5 mb-6">
+<div class="flex gap-3">
+<i data-lucide="info" class="text-amber-600 flex-shrink-0"></i>
+<div>
+<strong class="text-amber-800 dark:text-amber-300">数据口径说明：总成本结构采用经审计年报数据；细分物料占比按公开披露定性标注。</strong>
+<p class="text-sm text-gray-700 dark:text-gray-300 mt-2 leading-6">三花智控2025年年报披露了通用设备制造业的完整营业成本构成（其中直接材料占比高达74.64%），但未单独拆解单款集成组件或电子膨胀阀内部铜材、铝材、MCU芯片的精确采购百分比。本节第一部分严格采用2025年经审计年报数据，第二部分基于年报物料披露、投资者关系记录及行业特征进行BOM结构拆解与定性评估，对未公开精确数值均明确标示“公开信息未披露具体占比”。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">2025年经审计营业成本结构（通用设备制造业）</h3>
+
+<div class="grid md:grid-cols-2 gap-6">
+<div>
+<div class="text-sm text-gray-500 mb-2">2025全年总营业成本（对应营收310.12亿元，毛利率28.78%）</div>
+<div class="text-3xl font-extrabold">220.87 亿元</div>
+<div class="text-xs text-gray-500 mt-1">精确值：22,087,497,052.41 元（同比+8.97%）</div>
+<div class="mt-6 space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>直接材料（铜、铝、不锈钢、芯片、漆包线等）</strong><strong>74.64%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:74.64%"></div></div>
+<div class="text-xs text-gray-500 mt-1">164.86 亿元（2024年占比 73.90%，同比+10.05%）</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>直接人工</strong><strong>12.86%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-blue h-3 rounded-full" style="width:12.86%"></div></div>
+<div class="text-xs text-gray-500 mt-1">28.39 亿元（2024年占比 13.87%，同比+0.96%，自动化降本见效）</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>折旧费用</strong><strong>4.61%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-purple h-3 rounded-full" style="width:4.61%"></div></div>
+<div class="text-xs text-gray-500 mt-1">10.18 亿元（同比+30.38%，反映海内外新产线转固投产）</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>能源 / 运费 / 其他制造费用合计</strong><strong>7.89%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-green h-3 rounded-full" style="width:7.89%"></div></div>
+<div class="text-xs text-gray-500 mt-1">能源 6.33亿(2.87%) · 运费 6.29亿(2.85%) · 其他 4.82亿(2.17%)</div>
+</div>
+</div>
+</div>
+
+<div>
+<div class="text-sm text-gray-500 mb-3">营业成本构成占比（2025年报）</div>
+<div class="relative w-full max-w-sm mx-auto">
+<svg viewBox="0 0 300 220" class="w-full">
+<circle cx="150" cy="110" r="77" fill="none" stroke="#374151" stroke-width="27"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#f97316" stroke-width="27" stroke-dasharray="361.2 484" stroke-dashoffset="0" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#3b82f6" stroke-width="27" stroke-dasharray="62.2 484" stroke-dashoffset="-361.2" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#8b5cf6" stroke-width="27" stroke-dasharray="22.3 484" stroke-dashoffset="-423.4" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#16a34a" stroke-width="27" stroke-dasharray="38.2 484" stroke-dashoffset="-445.7" transform="rotate(-90 150 110)"/>
+<text x="150" y="103" text-anchor="middle" font-size="13" fill="currentColor" font-weight="bold">2025营业成本</text>
+<text x="150" y="125" text-anchor="middle" font-size="18" fill="currentColor" font-weight="bold">220.87亿</text>
+</svg>
+</div>
+<div class="grid grid-cols-2 gap-2 text-xs mt-2">
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-orange-500 rounded-sm"></span>直接材料 74.64%</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-blue-500 rounded-sm"></span>直接人工 12.86%</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-purple-500 rounded-sm"></span>折旧费用 4.61%</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-green-600 rounded-sm"></span>能源/运费/其他 7.89%</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 mb-6">
+<h3 class="font-bold mb-4">主打产品BOM关键部件拆解（热管理集成组件 &amp; 精密控制阀）</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">部件/物料名称</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">功能描述</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">估算价值/成本占比</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">主要供应商类型</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">可替代性评估</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">大宗有色金属基材（铜、铝、不锈钢）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">阀体坯料、微通道铝扁管/翅片、不锈钢接管与流道集成块，承担承压与高效导热</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-primary-600">直接材料核心构成（直接材料占总成本74.64%，单品金属占比公开未单列）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内大型冶炼/加工厂采购原料 + 自产压铸/钎焊成型</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">高（已规模化推进铝代铜、不锈钢代铜）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">精密机加工及密封件（阀针、阀座、齿轮传动）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">微米级流量调节执行机构、耐磨减摩组件与耐高低温O型圈/阀口密封</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">公开信息未披露单品占比（精密工艺决定产品良率与溢价）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">核心高精加工自产 + 少量特种高分子密封件外购（国内/海外）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">低至中（自制核心机加工艺具备高壁垒）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">驱动电机与磁性组件（步进/BLDC定转子、永磁体）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">为电子膨胀阀、水阀、电子水泵及机器人执行器提供精确扭矩与角位移输出</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">公开信息未披露单品占比（漆包线与磁材为核心物料）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">电机自制绕线组装 + 国内稀土磁材与漆包线供应商</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中（国内磁材供应链完备，线圈自产率高）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">电子控制与传感芯片（车规MCU、驱动IC、传感器、PCBA）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">执行LIN/CAN总线指令、驱动电机闭环控制及采集温度/压力信号</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">集成组件与电控泵阀中占比显著提升（公开未单列精确比例）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">自研PCBA集成（先途电子）+ 海外半导体原厂（芯片）及国产替代导入</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中低（车规级芯片认证周期长，逐步导入国产MCU）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">换热器核心件与标准连接件（板换芯片、接插件、支架）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">水/冷媒热交换核心板片、高压线束接口、防震支架及UQD液冷快接头</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">公开信息未披露单品占比</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">换热器及快接头核心自产 + 标准接插件国内/海外外购</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">高（标准化程度较高，自制率持续提升）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3">注：人形机器人机电执行器（非当前主营收板块）行业BOM结构通常由丝杠/减速器/电机/传感器构成，三花智控当前仍处于批量交付早期爬坡阶段，年报尚未单列机器人业务收入与成本。</p>
+</div>
+
+<div class="bg-gray-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-3">高占比BOM部件对毛利率与议价能力的影响</h3>
+<div class="grid md:grid-cols-3 gap-5 text-sm">
+<div>
+<div class="text-orange-400 font-bold mb-2">01 · “铜价联动+期货套保”锁定毛利</div>
+<p class="text-gray-300 leading-6">直接材料占营业成本74.64%。针对铜等核心原材料，三花对主要客户实行产品售价与铜价联动调整机制，并对非联动敞口开展大宗商品期货套保，使公司在2025年及2026Q1–Q3铜价高位期毛利率依然稳定在28.3%–28.9%。</p>
+</div>
+<div>
+<div class="text-blue-400 font-bold mb-2">02 · “铝代铜/不锈钢代铜”反哺利润率</div>
+<p class="text-gray-300 leading-6">2026年5月投资者关系记录及中金公司2026年10月研报指出，铜价上行加速了客户对铝代铜、不锈钢代铜方案的接受度。由于不锈钢/铝替代产品不仅降低BOM成本，部分性能（如耐压与耐腐蚀）更优，直接推动2026Q3毛利率同比提升0.87个百分点至28.89%。</p>
+</div>
+<div>
+<div class="text-green-400 font-bold mb-2">03 · 集成化与人工降本对冲车企“年降”</div>
+<p class="text-gray-300 leading-6">2025年折旧占比升至4.61%（+0.76pct）的同时，直接人工占比从13.87%降至12.86%（-1.01pct），体现自动化产线改造红利。核心部件全自制赋予三花在面对主机厂5%–10%年降压力时更强的成本兜底与议价底气。</p>
+</div>
+</div>
+<p class="text-xs text-gray-400 mt-5">来源：三花智控《2025年年度报告》（2026-03-24）、2026-05-26投资者关系活动记录表、《2026年第三季度报告》（2026-10-29）。</p>
+</div>
+</section>
+
+<!-- SUPPLY CHAIN -->
+<section id="supplychain" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">03 / SUPPLY CHAIN DEPENDENCIES</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="network" class="w-7 h-7 text-primary-500"></i>
+三、供应链依赖分析
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<div class="grid md:grid-cols-3 gap-4 mb-5">
+<div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<div class="text-xs text-gray-500">2025年前五大供应商采购占比</div>
+<div class="text-2xl font-extrabold text-green-600 mt-1">14.24%</div>
+<div class="text-xs text-gray-500 mt-1">合计26.06亿元；第1名仅占3.60%，关联方采购0%</div>
+</div>
+<div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<div class="text-xs text-gray-500">2025年前五大客户销售占比</div>
+<div class="text-2xl font-extrabold text-blue-600 mt-1">32.14%</div>
+<div class="text-xs text-gray-500 mt-1">合计99.72亿元；较2021年34.98%稳步分散</div>
+</div>
+<div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<div class="text-xs text-gray-500">2025年境外销售占比与毛利率</div>
+<div class="text-2xl font-extrabold text-primary-600 mt-1">42.96%</div>
+<div class="text-xs text-gray-500 mt-1">海外营收133.23亿元，毛利率31.19%（高于境内4.23pct）</div>
+</div>
+</div>
+
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">关键依赖项</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">依赖程度</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">主要供应商/来源及地区</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">自主替代与风险对冲进展</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">风险等级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">有色金属大宗商品（铜材、铝材、不锈钢）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-red-600">高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内大型铜铝加工及钢材供应链（高度市场化，无独家绑定）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">建立价格联动定价、期货套期保值及铝/不锈钢替代铜工艺</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">车规级MCU、电机驱动IC与传感芯片</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-amber-600">中高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">海外芯片原厂（欧/美/日系车规MCU与驱动IC）及国产芯片导入（具体供应商份额年报未披露）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">PCBA控制板（先途电子）自研自制，同步验证导入国内车规级MCU方案</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">精密数控加工设备与自动化装配检测线</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内智能装备厂（如猎奇智能等招股书披露合作）+ 日欧高精度专机</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">产线自动化自主集成能力强，柔性化数字产线国产化率持续提升</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-bold">中低</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">稀土永磁与伺服执行器传动配套</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内稀土磁材与精密丝杠/谐波减速器产业链（中国本土具备全球供给优势）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">深度协同国内精密传动伙伴，浙江三花智能驱动强化核心自研</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-bold">低</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">海外产能本地化与跨国贸易关税通道</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-red-600">高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">覆盖中国、墨西哥、波兰、越南、泰国及美国基地的全球生产网络</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">就近配套欧美及东南亚客户，通过关税分摊谈判与海外扩产分散地缘冲击</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中高</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-4">来源：三花智控《2025年年度报告》（2026-03-24）、2026-05-26投资者关系活动记录表及供应链公开披露。</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold flex items-center gap-2 mb-4"><i data-lucide="globe" class="text-primary-500"></i>国内与海外供应链敞口及地缘风险</h3>
+<div class="space-y-4 text-sm">
+<div>
+<strong>海外销售占比高带来的关税与本地化博弈</strong>
+<p class="text-gray-500 mt-1">2025年境外销售达133.23亿元（占比42.96%）。面对美国对华关税政策与《美墨加协定》原产地审查趋严，公司依托墨西哥（2016年投产）、波兰、越南（2018年投产）及泰国（2023年起建设）四大海外制造群实现“区域内闭环交付”，2025H1还通过关税分摊谈判有效稳住制冷外销毛利。</p>
+</div>
+<div>
+<strong>海外基地爬坡阶段的折旧与供应链本地采购挑战</strong>
+<p class="text-gray-500 mt-1">海外工厂在本地二级供应商培育（如压铸、电镀、机加工件）和熟练技工培养上周期较长，2025年折旧费用同比大增30.38%至10.18亿元，海外运营成本高于国内。</p>
+</div>
+<div>
+<strong>人民币汇率双向波动敞口</strong>
+<p class="text-gray-500 mt-1">由于出口收汇体量大，2026年人民币阶段性升值导致1–9月产生<strong>3.83亿元汇兑损失</strong>（2025年同期仅0.69亿元），推动财务费用由0.20亿元飙升至2.87亿元，成为拖累2026前三季度表观净利的主因。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold flex items-center gap-2 mb-4"><i data-lucide="shield-alert" class="text-primary-500"></i>供应链安全与国产替代成效评估</h3>
+<div class="space-y-3 text-sm">
+<div class="p-3 bg-green-50 dark:bg-green-950/30 rounded-lg">
+<strong class="text-green-700 dark:text-green-300">低供应商集中度+核心环节垂直整合</strong>
+<p class="text-gray-500 mt-1">前五大供应商占比仅14.24%，叠加核心阀件、微通道换热器与电控板全栈自制，三花几乎不存在单一上游供应商断供风险。</p>
+</div>
+<div class="p-3 bg-blue-50 dark:bg-blue-950/30 rounded-lg">
+<strong class="text-blue-700 dark:text-blue-300">材料工艺替代打造“二次安全垫”</strong>
+<p class="text-gray-500 mt-1">从高价铜材向国内富余且性价比更高的铝、不锈钢体系切换，既摆脱铜矿资源外部依赖，又拓展了产品在高压CO2/AIDC液冷中的性能边界。</p>
+</div>
+<div class="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-lg">
+<strong class="text-amber-700 dark:text-amber-300">车规电子芯片国产化仍需持续验证</strong>
+<p class="text-gray-500 mt-1">集成组件中的车规级MCU和驱动IC仍部分依赖外资半导体大厂，在欧美整车厂严格功能安全认证体系下，国产替代推进节奏受制于客户认证周期。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-gray-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-2">供应链核心判断</h3>
+<p class="text-sm text-gray-300 leading-7">
+三花智控拥有国内汽车与家电零部件企业中<strong>最成熟的“中-墨-欧-东南亚”跨国分布式供应链体系</strong>，材料端“铜价联动+替代材料”和低供应商集中度让其供应链抗冲击能力处于行业第一梯队。未来3年供应链真正需要紧盯的风险并非“缺芯断料”，而是<strong>汇率套保覆盖率不足对净利润的侵蚀</strong>，以及海外工厂本土供应链配套成熟度对单厂ROE的考验。
+</p>
+</div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">04 / PRODUCT ROADMAP</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="map" class="w-7 h-7 text-primary-500"></i>
+四、演进路标与技术迭代
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-6">主打产品历史演进与近期关键里程碑</h3>
+<div class="timeline-line space-y-7 ml-3">
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">1987—2015 · 制冷阀件与微通道全球龙头奠基</div>
+<h4 class="font-bold">电磁阀 → 四通换向阀 → 电子膨胀阀 → 微通道换热器</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">1987年量产二位三通电磁阀、1995年研发四通阀、2005年深交所上市(002050)；2008年反向并购英国兰柯四通阀业务，2014年电子膨胀阀全面成熟，2015年收购杭州微通道100%股权，确立全球制冷控制元器件绝对龙头地位。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2017—2024 · 切入新能源车热管理并跃升系统级集成</div>
+<h4 class="font-bold">并表三花汽零 → 车用EXV全球第一 → 热泵集成组件放量</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">2017年完成浙江三花汽车零部件重组并表，深度切入特斯拉、比亚迪、宝马、奔驰等供应链；2022–2024年由单阀件向水侧/冷媒侧高度集成组件跃迁，并前瞻立项储能热管理、AIDC液冷与仿生机器人机电执行器。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2025-06-23 · 资本与全球化双平台升级</div>
+<h4 class="font-bold">香港联交所主板上市（02050.HK），募资净额约105.82亿港元</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">募资约30%投向全球产品研发创新、30%用于中国扩建与自动化升级、25%用于海外产能扩张；2025全年营收首破310.12亿元，年内完成第四代电池冷却器、M平台标准电子水泵、T13型电子膨胀阀及PCBA集成化BLDC Omega泵等新品研发量产。</p>
+<p class="text-xs text-gray-500 mt-1">来源：《2025年半年度报告》（2025-08-29）、《2025年年度报告》（2026-03-24）。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-06 / 2026-08 · 液冷二次侧突破与机器人执行器交付爬坡</div>
+<h4 class="font-bold">AIDC液冷上半年实现约8–10亿营收（同比+50%+）；执行器进入批量交付阶段</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">2026-06-29年度股东会及2026半年报披露：数据中心液冷一次侧已批量供货，二次侧泵、阀、冷板、传感器与国外知名集成商及头部CDU厂进入送样验证与小批量适配；仿生机器人机电执行器核心产品稳步推进批量交付与产线爬坡。</p>
+<p class="text-xs text-gray-500 mt-1">来源：《2026年半年度报告》（2026-08-27）、招银国际研报（2026-11-02）。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-11-17 / 2026-12-08 · 绿色冷媒系统与集成流道技术迭代</div>
+<h4 class="font-bold">推出《CO₂ CDU系统解决方案》及热管理集成组件新专利</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">2026-11-17中国冷博会发布CO₂环保制冷CDU方案；2026-12-08公开“热管理集成组件”专利，通过多流道集成件进一步集成阀、传感器与换热器，缩减总成体积与管路成本。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-12-29 · 机器人核心基建正式收官</div>
+<h4 class="font-bold">“浙江三花智能驱动未来产业中心建设项目”正式结项</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">全资子公司浙江三花智能驱动有限公司实施的7亿元级智能驱动产业中心项目按2026年12月节点正式结项（截至2026-11-30已投入募资2.78亿元），节余募资1,933.57万元永久补流，为2027年执行器规模化工程落地筑牢产能底座。</p>
+<p class="text-xs text-gray-500 mt-1">来源：三花智控《2026-078号公告》（2026-12-29/30）。</p>
+</div>
+
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">未来1—3年（2027—2029）演进路标</h3>
+<div class="space-y-4 text-sm">
+<div>
+<div class="flex justify-between mb-1"><strong>仿生机器人机电执行器量产放量</strong><span class="text-green-600">核心期权</span></div>
+<p class="text-gray-500">依托已结项的浙江三花智能驱动未来产业中心及泰国/墨西哥海外规划，推进旋转/线性执行器及关节液冷降本与规模量产；招银国际（2026-11-02）预测2027年机电执行器收入有望达28.0亿元（需紧密跟踪下游整机厂量产兑现度）。</p>
+</div>
+<div>
+<div class="flex justify-between mb-1"><strong>AIDC液冷全链条（一次侧→二次侧CDU与冷板）</strong><span class="text-green-600">高确定性</span></div>
+<p class="text-gray-500">从制冷级一次侧冷机微通道向高价值量的二次侧CDU阀泵、UQD快接头及服务器冷板延伸，管理层预计2026年液冷+储能收入达30亿元（+50%+），招银国际预计2027–2028年AIDC液冷营收增至32.5亿/37.0亿元。</p>
+</div>
+<div>
+<div class="flex justify-between mb-1"><strong>800V高压热管理与混动热泵渗透</strong><span class="text-blue-600">稳步推进</span></div>
+<p class="text-gray-500">完成新一代轻量化冷媒阀与四代车用油泵量产，抓住混动车型热泵渗透率提升与海外车企电动化平台导入机遇，巩固全球集成模块份额。</p>
+</div>
+<div>
+<div class="flex justify-between mb-1"><strong>制冷高能效与环保冷媒（R290/CO₂）切换</strong><span class="text-amber-600">稳健升级</span></div>
+<p class="text-gray-500">把握欧美能效标准升级与国内一级能效换新趋势，扩大方形大容量四通阀、横插翅片微通道及商用大冷量阀件渗透。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">技术路标对财务指标的潜在影响</h3>
+<div class="space-y-4 text-sm">
+<div class="p-3 rounded-lg bg-green-50 dark:bg-green-950/30">
+<strong class="text-green-700 dark:text-green-300">单车 / 单机ASP跃迁</strong>
+<p class="text-gray-500 mt-1">汽零热管理由单阀向大集成组件切换（价值量数倍提升）；AIDC液冷切入二次侧使单GWh价值量实现数倍放大；机器人单台执行器总成潜在价值量远高于传统单阀件。</p>
+</div>
+<div class="p-3 rounded-lg bg-blue-50 dark:bg-blue-950/30">
+<strong class="text-blue-700 dark:text-blue-300">营收增速修复动能</strong>
+<p class="text-gray-500 mt-1">2026Q1–Q3公司营收增速放缓至5.18%，市场一致预期（19家机构均值，2026-12）2026/2027/2028年营收分别为342.73亿/387.51亿/+，随着2027年液冷二次侧及执行器放量，营收增速有望重返双位数。</p>
+</div>
+<div class="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30">
+<strong class="text-amber-700 dark:text-amber-300">毛利率与费用率博弈</strong>
+<p class="text-gray-500 mt-1">材料替代与高壁垒新品有望维持28%+毛利率，但早期研发投入（2026Q1–Q3研发费用率升至4.77%）及新建产能转固折旧将阶段性考验净利率弹性。</p>
+</div>
+<div class="p-3 rounded-lg bg-purple-50 dark:bg-purple-950/30">
+<strong class="text-purple-700 dark:text-purple-300">市场份额与客户结构</strong>
+<p class="text-gray-500 mt-1">汽零业务正降低对单一北美客户波动的敏感度，扩大国内头部自主、新势力及欧洲豪华车企集成项目份额。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-slate-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-2">路标判断：跨越“叙事验证期”的最后一步</h3>
+<p class="text-sm text-slate-200 leading-7">
+2026年三花智控面临的最大估值分歧在于：资本市场曾按远期机器人百万台放量定价，而2026年前三季度归母净利润同比微降5.40%让市场重新审视兑现节奏。随着2026年12月29日<strong>浙江三花智能驱动未来产业中心结项</strong>，硬件产能已准备就绪，2027年的核心买方跟踪指标将是<strong>“液冷二次侧真实订单占比”与“机器人执行器在定期报告中何时独立跨过显著营收门槛”</strong>。
+</p>
+</div>
+</section>
+
+<!-- COMPETITIVENESS -->
+<section id="competitiveness" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">05 / COMPETITIVE POSITION</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="trophy" class="w-7 h-7 text-primary-500"></i>
+五、竞争力评估
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">国内外核心竞争对手多维对比（基于2025年报及2026三季报真实数据）</h3>
+<p class="text-sm text-gray-500 mb-4">对比标的选取国内三大直接可比龙头：拓普集团（汽零平台+热管理+机器人执行器）、银轮股份（汽车热交换+AIDC液冷）、盾安环境（制冷阀件+汽车热管理+数据中心温控），并在结论中对标电装、翰昂、法雷奥等国际Tier 1。</p>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">对比维度</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">三花智控 (002050)</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">拓普集团 (601689)</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">银轮股份 (002126)</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">盾安环境 (002011)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">主打产品定位</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">制冷阀件与换热器(60%)+汽车热管理集成(40%)+液冷/执行器</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">内饰/底盘/减震为主，热管理占比约7.1%，拓展机器人执行器</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">油水气热交换器(93%)、乘用车/商用车热管理、数字能源板换</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">制冷配件及设备为主，延伸新能源车热管理(9.5%)及数据中心冷机</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">2026Q1–Q3营收与增速</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">252.74亿 (+5.18%)</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">226.15亿 (+8.06%)</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">139.56亿 (+26.21%)</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">107.67亿 (+10.74%)</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">综合毛利率（2026Q1–Q3）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-extrabold">28.34%（Q3达28.89%）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">18.55%（热管理16.08%）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">17.95%（同比-1.35pct）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">17.19%（同比-0.72pct）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">核心阀/泵/换热自制深度</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">极强（阀/泵/微通道全自制）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中等（强在压铸与总成，2026年11月投资爱卫蓝补齐压缩机）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">较强（强在热交换器，阀类与电控集成深度略弱于三花）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">制冷阀强（全球前二），车端体量尚小（2025年12.34亿）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">AIDC液冷与机器人布局</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">液冷一次侧批供+二次侧适配（26H1约8–10亿）；执行器批产爬坡</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">执行器26H1收入1,405万；液冷累计订单17.5亿元</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">1.5万台大型板换产线2026年12月投产；具身智能26Q1–Q3收入3,000万</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">26Q1–Q3数据中心收入超7亿，12月1日交付北美1.6MW超大换热器</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">专利与海外产能壁垒</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">4,680项专利；墨/波/越/泰基地+A/H双平台</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">墨/波/泰/美基地，资产负债率43.09%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">墨西哥等海外工厂扩张，但负债率达62.27%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">制造基地以国内及泰国等地为主，海外体量弱于三花</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3">优劣势结论：对比国际巨头（电装、法雷奥、翰昂），三花智控目前全球汽车热管理总份额（4.1%）尚有提升空间，但响应速度与毛利率控制明显更优；对比国内同行，三花毛利率高出同行逾10个百分点，但在2026年收入增速（+5.18%）与周转效率上短期跑输银轮股份（+26.21%）。</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">多维度竞争壁垒评分（研究者主观评估）</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>精密阀件技术与专利壁垒</strong><strong>9.4/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:94%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>成本结构与材料替代能力</strong><strong>9.2/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:92%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>全球头部客户绑定与品牌认知</strong><strong>9.0/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:90%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>跨国本地化制造与交付网络</strong><strong>8.8/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:88%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>跨赛道生态复用（AIDC液冷/机器人）</strong><strong>8.3/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:83%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>汽车热管理总成整体市占率</strong><strong>7.5/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:75%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>短期营收增速与营运周转</strong><strong>7.2/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:72%"></div></div>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">犀利洞察：当前最大优势与最大短板</h3>
+<div class="p-4 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-lg mb-4">
+<div class="font-bold text-green-700 dark:text-green-300 flex gap-2 items-center"><i data-lucide="trending-up"></i>最大优势：全自制阀件底座 + 28.8%的定价权护城河</div>
+<p class="text-sm mt-2 leading-6">当拓普（热管理毛利率16.08%）、银轮（17.95%）、盾安（17.19%）在乘用车年降与原材料涨价双重夹击下毛利率承压时，三花智控依托“核心阀件全自制+铝/不锈钢代铜+价格联动”，2026Q3毛利率逆势升至28.89%，展现出罕见的底层定价权。</p>
+</div>
+<div class="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-lg mb-4">
+<div class="font-bold text-red-700 dark:text-red-300 flex gap-2 items-center"><i data-lucide="trending-down"></i>最大短板：主业增速趋缓期遇上“新业务业绩空窗期”</div>
+<p class="text-sm mt-2 leading-6">2026Q1–Q3营收仅微增5.18%，汽车热管理因2025年产能利用率仅约七成及国内补贴退坡拉动减弱；而高估值的机器人执行器尚未在定期报告中贡献显著营收与利润，同时3.83亿汇兑损失与2.12亿投资浮亏暴露财务对冲短板。</p>
+</div>
+<div class="p-4 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-lg">
+<div class="font-bold text-blue-700 dark:text-blue-300 flex gap-2 items-center"><i data-lucide="zap"></i>核心胜负手：AIDC二次侧与2027执行器放量节奏</div>
+<p class="text-sm mt-2 leading-6">若AIDC二次侧CDU阀泵与服务器冷板在2027年快速放量（延续2026H1逾50%增速），并叠加智驾芯片冷板及机器人执行器爬坡，公司将有望完成从“周期制造估值”向“高成长平台估值”的二次重估。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">竞争力综合评分</h3>
+<div class="grid md:grid-cols-3 gap-4">
+<div class="bg-slate-900 text-white rounded-xl p-5 text-center">
+<div class="text-sm text-slate-300">综合竞争力</div>
+<div class="text-5xl font-black my-3 text-primary-400">8.6</div>
+<div class="text-sm text-slate-300">/ 10</div>
+<div class="mt-3 text-xs text-slate-200">全球热管理精密制造绝对龙头</div>
+</div>
+<div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
+<strong class="text-green-600">加分支撑项</strong>
+<ul class="text-sm mt-3 space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 制冷与车用阀件全球份额超50%，现金牛稳固</li>
+<li>• 28.3%–28.9%毛利率遥遥领先同行</li>
+<li>• 4,680项专利及跨国多基地（A+H平台）</li>
+<li>• 零并购顺滑切入AIDC液冷与机器人执行器</li>
+</ul>
+</div>
+<div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
+<strong class="text-red-600">扣分风险项</strong>
+<ul class="text-sm mt-3 space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 2026Q1–Q3营收增5.18%、净利降5.40%，主业承压</li>
+<li>• 机器人执行器尚处早期，对利润贡献未兑现</li>
+<li>• 外汇套保不充分导致2026Q1–Q3汇兑损3.83亿</li>
+<li>• 存货57.69亿及应收体量较高，周转略逊盾安</li>
+</ul>
+</div>
+</div>
+</div>
+
+</section>
+
+<!-- LATEST -->
+<section id="latest" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">06 / LATEST DEVELOPMENTS</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-3">
+<i data-lucide="newspaper" class="w-7 h-7 text-primary-500"></i>
+六、最近30天主打产品与服务最新动态
+</h2>
+<p class="text-sm text-gray-500 mb-6">统计区间：2026-11-30 至 2026-12-30（北京时间）。以下按对产品竞争力、产能兑现与商业价值的潜在影响由高到低排序。</p>
+
+<div class="space-y-5 mb-8">
+
+<!-- EVENT 1 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-29（12-30披露）</span>
+<span class="badge-major-positive text-xs px-2 py-1 rounded-full">重大利好</span>
+<span class="text-xs text-gray-500">仿生机器人执行器核心产能基建收官</span>
+</div>
+<h3 class="text-lg font-bold mb-3">“浙江三花智能驱动未来产业中心建设项目”正式结项，7亿级第三曲线底座完工</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+2026年12月29日，三花智控召开第八届董事会第二十五次临时会议，审议通过《关于募投项目结项并将节余募集资金永久补充流动资金的议案》（公告编号：2026-078），同意由全资子公司<strong>浙江三花智能驱动有限公司</strong>实施的“浙江三花智能驱动未来产业中心建设项目”正式结项，并将节余募集资金1,933.57万元永久补充流动资金。该项目总投资70,000万元（拟使用可转债募资29,572.79万元），截至2026年11月30日已累计投入27,840.21万元，按2026年12月预期如期达到预定可使用状态。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">项目总投资规模</div>
+<div class="text-2xl font-bold text-primary-600">7.00 亿元</div>
+<div class="text-xs text-gray-500">实施主体：浙江三花智能驱动</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">截至2026-11-30募资投入</div>
+<div class="text-2xl font-bold">2.78 亿元</div>
+<div class="text-xs text-gray-500">占拟用募资2.96亿元的94.1%</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">工程状态</div>
+<div class="text-lg font-bold text-green-600">按期结项验收</div>
+<div class="text-xs text-gray-500">2026年6月曾延期至12月，现已兑现</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>深度影响解析：</strong>浙江三花智能驱动有限公司是三花智控承接仿生机器人机电执行器研发、试制及产业化的核心平台。该项目在2026年末顺利结项，意味着公司面向2027年机器人执行器工程化放量的核心厂房与基础设施硬约束正式解除。需要保持买方审慎的是，基建完工不等于立刻满产放量，2027年该基地产能利用率与实际毛利率仍高度取决于下游人形机器人整机客户（如特斯拉Optimus及国内整机厂）的量产交付节奏。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:88%"></div></div>
+<strong class="text-sm">8.8/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：三花智控公告（2026-075、2026-078），2026-12-29/12-30证券时报及巨潮资讯网。</p>
+</div>
+
+<!-- EVENT 2 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-01 至 2026-12-24</span>
+<span class="badge-mild-positive text-xs px-2 py-1 rounded-full">温和利好（赛道验证+竞争警示）</span>
+<span class="text-xs text-gray-500">AIDC液冷产业链竞品落地与行业共振</span>
+</div>
+<h3 class="text-lg font-bold mb-3">竞品北美1.6MW数据中心换热器千万级订单交付与大型板换产线投产，印证AIDC液冷加速兑现</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+2026年12月，AIDC液冷散热板块出现密集产业实锤：12月1日，直接竞争对手盾安环境宣布其与北美领先数据中心设备制造商联合开发的干冷器用超大型不锈钢换热器（单台换热量1.6MW）完成首批千万级订单交付；12月2日媒体披露，银轮股份首条年产1.5万台数据中心大型板式换热器产线已进入12月正式投产调试。同时，机构及媒体（12月9日、12月15日、12月24日）密集指出，三花智控AIDC液冷已切入国内外头部CDU及云厂商供应链，2026H1收入约8–10亿元（同比+50%+），并加速从一次侧向二次侧（CDU内阀、泵、冷板及UQD快接头）迁移。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<strong>赛道需求实锤</strong>
+<p class="text-xs text-gray-500 mt-1">北美1.6MW级液冷换热器千万级交付，验证高密算力散热刚性扩产。</p>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<strong>三花卡位差异</strong>
+<p class="text-xs text-gray-500 mt-1">一次侧批供打底，正向高毛利二次侧CDU精密阀/泵/UQD迁移。</p>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<strong>竞争压力信号</strong>
+<p class="text-xs text-gray-500 mt-1">银轮、盾安、拓普同步重兵卡位板换与冷板，一次侧壁垒或被追近。</p>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>深度影响解析：</strong>这一系列12月行业动态对三花智控而言具有“双刃剑”启示：一方面证实AIDC液冷需求已进入北美及国内大厂实际交付期，支撑三花“2026年液冷+储能冲刺30亿元、2027年延续高增”的业务弹性；另一方面，国内热管理同行在大型板换与干冷器领域快速追赶，倒逼三花必须在<strong>二次侧精密控制阀、电子泵、快接头以及墨/泰海外交付速度</strong>上拉开产品代差，避免陷入普通换热器的价格战。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:83%"></div></div>
+<strong class="text-sm">8.3/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：盾安环境公开交付报道（2026-12-01/12-15）、行业产线报道（2026-12-02）、招银国际研报及市场资讯（2026-11-02/12-24）。</p>
+</div>
+
+<!-- EVENT 3 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-08</span>
+<span class="badge-mild-positive text-xs px-2 py-1 rounded-full">温和利好</span>
+<span class="text-xs text-gray-500">汽车热管理集成技术迭代</span>
+</div>
+<h3 class="text-lg font-bold mb-3">公布“热管理集成组件”新专利，优化多流道结构以缩减体积并降本</h3>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-7 mb-4">
+2026年12月8日公开专利信息显示，三花智控申请了一种新型“热管理集成组件”专利。该组件由热管理部件（包含阀、传感器和换热器中的至少一者）与具备至少两条流道的流道集成件构成；相较于传统包含独立回油组件的热管理结构，该方案进一步提升了集成度，显著缩减组件整体占用体积，简化整车热管理布置并降低制造成本与外漏风险。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<strong>结构精简</strong>
+<p class="text-xs text-gray-500 mt-1">多流道集成件替代传统分散回油管路。</p>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<strong>核心价值</strong>
+<p class="text-xs text-gray-500 mt-1">缩减体积与重量，降低外漏风险与装配工时。</p>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg">
+<strong>商业指向</strong>
+<p class="text-xs text-gray-500 mt-1">强化新能源车热管理集成组件单车价值与粘性。</p>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>深度影响解析：</strong>2026年国内汽车零部件“增配降价”年降压力持续向上游传导（行业普降5%–10%）。三花通过专利级的流道架构精简，直接减少接头、管路和支架BOM耗材，既帮整车厂节省空间与装配成本，又在单价下调压力下守护自身28.8%的汽车热管理高毛利率。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:81%"></div></div>
+<strong class="text-sm">8.1/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：国家知识产权局专利公布及搜狐财经报道，2026-12-08。</p>
+</div>
+
+<!-- EVENT 4 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-29（12-30披露）</span>
+<span class="badge-neutral text-xs px-2 py-1 rounded-full">中性</span>
+<span class="text-xs text-gray-500">供应链配套与子公司资金调剂</span>
+</div>
+<h3 class="text-lg font-bold mb-3">签署2027年日常关联交易框架协议（预计3.21亿元）及1.39亿元子公司担保额度调剂</h3>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-7 mb-4">
+2026年12月29日董事会审议通过《关于2027年度日常关联交易预计的公告》（公告编号：2026-076）及《关于在子公司之间调剂担保额度的公告》（公告编号：2026-077），并与三花控股集团重续2027年产品供应、物料采购及短期物业租赁框架协议。2027年预计日常关联交易总额32,090万元（其中采购货物14,700万元，主要向三花控股旗下企业及浙江灏源科技等采购；销售货物3,110万元；租赁、水电及软件服务支出8,180万元）；同时在资产负债率70%以上控股子公司间调剂担保额度13,927.06万元。
+</p>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>深度影响解析：</strong>3.21亿元关联交易总额占公司超310亿元年营收及约180亿元年采购额的比例均约1%左右，显示三花主业供应链仍保持高度市场化与独立性；对高负债率控股子公司调剂1.39亿元担保额度，侧面反映公司部分处于海外扩产或新业务爬坡期的子公司仍需母公司信用支持以保障日常周转。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:74%"></div></div>
+<strong class="text-sm">7.4/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：三花智控公告（2026-076、2026-077）及H股框架协议公告，2026-12-29/12-30。</p>
+</div>
+
+<!-- EVENT 5 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-02 &amp; 2026-12-12</span>
+<span class="badge-mild-positive text-xs px-2 py-1 rounded-full">温和利好</span>
+<span class="text-xs text-gray-500">A股股份回购推进与股权激励退回注销</span>
+</div>
+<h3 class="text-lg font-bold mb-3">累计回购A股耗资约2.48亿元用于团队激励，并完成64.85万股限制性股票注销</h3>
+<p class="text-sm text-gray-600 dark:text-gray-300 leading-7 mb-4">
+根据2026年12月2日披露的回购进展公告，截至2026年11月30日，公司已通过集中竞价累计回购A股699.33万股（占总股本0.1662%，成交价31.42–37.00元/股，耗资约2.48亿元，回购方案上限4亿元），拟全部用于后续股权激励或员工持股计划。此外，2026年12月10日至12月12日，公司以10.88元/股回购注销2024年限制性股票激励计划部分股份64.85万股（涉资705.57万元），总股本微降至约42.07亿股。
+</p>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>深度影响解析：</strong>该举措虽不直接作用于产品交付与毛利率，但在2026年公司股价自年初高点大幅回撤的背景下，持续推进回购有助于为AIDC液冷与机器人核心研发骨干储备长效激励工具，强化核心技术团队（3,671名研发人员）留存稳定性。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:72%"></div></div>
+<strong class="text-sm">7.2/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：三花智控《关于回购公司A股股份的进展公告》（2026-12-02）、《关于部分限制性股票回购注销完成的公告》（2026-12-12）及港交所翌日披露报表（2026-12-11）。</p>
+</div>
+
+</div>
+
+<!-- SUMMARY TABLE -->
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+<h3 class="font-bold text-lg mb-4">最近30日产品与服务动态影响汇总表（2026-11-30 至 2026-12-30）</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">日期</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">动态事件</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">影响方向</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">核心商业影响</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">评分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-29</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">浙江三花智能驱动未来产业中心建设项目结项</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">重大利好</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">7亿级机器人执行器工程基地完工，扫除2027量产硬件瓶颈</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.8</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-01~24</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">竞品北美1.6MW数据中心订单交付及大型板换投产</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">温和利好</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">验证AIDC液冷资本开支高景气，倒逼三花加速二次侧阀泵卡位</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.3</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-08</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">“热管理集成组件”多流道核心专利公布</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">温和利好</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">精简结构、减重降本，稳固车端热管理集成28.8%高毛利</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.1</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-29</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2027年日常关联交易预计及子公司担保额度调剂</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-gray-600 dark:text-gray-300 font-semibold">中性</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">关联配套占比极低（~1%），反映供应链独立及新设子公司周转需求</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">7.4</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-02/12</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">累计回购A股2.48亿元 &amp; 注销64.85万股限制性股票</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">温和利好</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">夯实核心研发激励池，传递管理层对长期价值的态度</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">7.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3">注：影响力评分基于公开事件对产品壁垒、产能转化与盈利预期的影响评估，不构成二级市场股价预测。</p>
+</div>
+</section>
+
+<!-- FINAL VIEW -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+<div class="rounded-2xl bg-gradient-to-br from-slate-900 via-gray-900 to-primary-900 text-white p-6 md:p-9">
+<div class="text-xs tracking-widest text-orange-300 font-bold mb-3">BUY-SIDE RESEARCH CONCLUSION</div>
+<h2 class="text-2xl md:text-3xl font-extrabold mb-6">三花智控：精密阀件“隐形印钞机”，正站在AIDC液冷与执行器放量门槛上</h2>
+
+<div class="grid md:grid-cols-3 gap-5">
+<div>
+<div class="text-orange-300 font-bold mb-2">核心护城河</div>
+<p class="text-sm text-gray-200 leading-7">不是简单的车企/空调组装厂，而是掌控全自制阀件、微通道换热器与电控集成的精密平台，从而实现高于国内同行逾10pct的28.3%–28.9%毛利率与50.91亿年经营现金流。</p>
+</div>
+<div>
+<div class="text-orange-300 font-bold mb-2">2027增长抓手</div>
+<p class="text-sm text-gray-200 leading-7">AIDC液冷二次侧CDU阀泵/冷板放量（26H1已实现50%+增速），叠加浙江三花智能驱动未来产业中心结项后的机器人机电执行器工程化爬坡。</p>
+</div>
+<div>
+<div class="text-orange-300 font-bold mb-2">核心风险提示</div>
+<p class="text-sm text-gray-200 leading-7">主业营收增速放缓期（26Q1–Q3仅+5.18%）下的估值消化压力、人民币汇率波动造成的汇兑损失（26Q1–Q3达3.83亿）、以及机器人大客户量产推迟风险。</p>
+</div>
+</div>
+
+<div class="border-t border-gray-600 mt-7 pt-6">
+<h3 class="font-bold mb-3">买方后续重点验证的四大指标</h3>
+<div class="grid sm:grid-cols-2 gap-3 text-sm">
+<div class="p-3 rounded-lg bg-white/10">01 · 单季综合毛利率能否继续守住 28%–29% 区间（材料替代对冲年降）</div>
+<div class="p-3 rounded-lg bg-white/10">02 · AIDC液冷二次侧（CDU阀/泵/冷板）海外大客户批量订单兑现度</div>
+<div class="p-3 rounded-lg bg-white/10">03 · 汽车热管理单季营收增速能否随着新平台导入重回 10%+</div>
+<div class="p-3 rounded-lg bg-white/10">04 · 浙江三花智能驱动投产后的固定资产周转率及执行器营收独立披露节点</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SOURCES -->
+<footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-gray-200 dark:border-gray-700">
+
+<h3 class="font-bold text-lg mb-4">数据来源清单与研究依据</h3>
+<div class="grid md:grid-cols-2 gap-4 text-sm mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">法定信息披露与招股文件</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 三花智控《2025年年度报告》，2026-03-24（巨潮资讯网）。</li>
+<li>• 三花智控《2026年半年度报告》，2026-08-27（巨潮资讯网）。</li>
+<li>• 三花智控《2026年第三季度报告》，2026-10-29（巨潮资讯网）。</li>
+<li>• 三花智控H股全球发售招股说明书（含弗若斯特沙利文市占率数据），2025-06-13（港交所披露易）。</li>
+<li>• 投资者关系活动记录表（含铜价联动、铝/不锈钢替代），2026-05-26。</li>
+</ul>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">近30日公告、专利与同行可比数据</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 公告2026-075至2026-078（智能驱动未来产业中心结项、2027日常关联交易、担保调剂），2026-12-29/12-30。</li>
+<li>• A股股份回购进展公告（2026-12-02）及限制性股票回购注销公告（2026-12-12）。</li>
+<li>• 国家知识产权局“热管理集成组件”公开专利及媒体报道，2026-12-08。</li>
+<li>• 竞品三季报及12月动态：拓普集团、银轮股份、盾安环境2026Q3报告（2026-10）及12月液冷交付新闻（2026-12-01/12-02）。</li>
+</ul>
+</div>
+</div>
+
+<div class="bg-gray-100 dark:bg-gray-800 rounded-xl p-5 text-sm text-gray-600 dark:text-gray-300 leading-7">
+<strong>覆盖时间区间：</strong>财务与运营基础数据以截至2026年10月29日披露的2025年报及2026三季报为准；最近30日主打产品及服务动态覆盖 <strong>2026-11-30 至 2026-12-30</strong>（北京时间）。2026全年经审计财务数据截至报告生成日尚未披露。
+<br><br>
+<strong>免责声明：</strong>本报告仅供买方研究参考，不构成任何证券买卖或投资建议。所有企业财务数字、份额与公告信息均源自公开法定披露及权威媒体；BOM细分物料中未在年报公开披露单品占比的项目已明确注明“公开信息未披露”，竞争力评分与影响力评分为研究员独立主观判断。市场有风险，决策须审慎。
+</div>
+
+<div class="flex flex-wrap justify-between items-center gap-3 py-6 text-xs text-gray-500">
+<span>SANHUA INTELLIGENT CONTROLS · PRODUCT &amp; SERVICES RESEARCH</span>
+<span>生成日期：2026-12-30（北京时间）</span>
+<span>SZSE: 002050 · HKEX: 02050</span>
+</div>
+
+</footer>
+</main>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:650,once:true,offset:60});
+lucide.createIcons();
+
+window.addEventListener('scroll',()=>{
+ const h=document.documentElement;
+ const max=h.scrollHeight-h.clientHeight;
+ const pct=max>0?(h.scrollTop/max)*100:0;
+ document.getElementById('progressBar').style.width=pct+'%';
+});
+
+function toggleDarkMode(){
+ document.documentElement.classList.toggle('dark');
+ try{
+  localStorage.setItem('theme',
+   document.documentElement.classList.contains('dark')?'dark':'light');
+ }catch(e){}
+}
+
+try{
+ const saved=localStorage.getItem('theme');
+ if(saved==='dark'||(!saved&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+  document.documentElement.classList.add('dark');
+ }
+}catch(e){}
+
+document.getElementById('mobileMenuBtn').addEventListener('click',()=>{
+ document.getElementById('mobileMenu').classList.toggle('hidden');
+});
+
+document.querySelectorAll('#mobileMenu a').forEach(a=>{
+ a.addEventListener('click',()=>{
+  document.getElementById('mobileMenu').classList.add('hidden');
+ });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
