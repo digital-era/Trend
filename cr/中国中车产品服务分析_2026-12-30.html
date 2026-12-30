@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="中国中车 601766 产品服务深度研究：高速动车组CR400/CR450、造修一体系统架构、BOM构成、供应链国产替代、演进路标、全球竞争力及近30日动态分析">
+<title>中国中车（601766）产品服务分析_2026-12-30</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: {
+    colors: {
+      primary: {
+        50:'hsl(20,90%,96%)',100:'hsl(20,90%,90%)',
+        200:'hsl(20,90%,80%)',300:'hsl(20,90%,65%)',
+        400:'hsl(20,90%,55%)',500:'hsl(20,90%,45%)',
+        600:'hsl(20,90%,38%)',700:'hsl(20,90%,30%)',
+        800:'hsl(20,90%,22%)',900:'hsl(20,90%,15%)'
+      },
+      accent: {
+        50:'hsl(30,85%,96%)',100:'hsl(30,85%,90%)',
+        200:'hsl(30,85%,80%)',300:'hsl(30,85%,65%)',
+        400:'hsl(30,85%,55%)',500:'hsl(30,85%,45%)',
+        600:'hsl(30,85%,38%)',700:'hsl(30,85%,30%)',
+        800:'hsl(30,85%,22%)',900:'hsl(30,85%,15%)'
+      }
+    }
+  }}
+};
+</script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+#progressBar{transition:width .1s ease-out}
+.card-interactive{transition:all .3s cubic-bezier(.4,0,.2,1)}
+.card-interactive:hover{transform:translateY(-4px);box-shadow:0 20px 25px -5px rgb(0 0 0/.1),0 8px 10px -6px rgb(0 0 0/.1)}
+.dark .card-interactive:hover{box-shadow:0 20px 25px -5px rgb(0 0 0/.4)}
+.impact-bar{height:8px;border-radius:5px;background:linear-gradient(90deg,#f97316,#ea580c)}
+.bar-blue{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.bar-green{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.bar-purple{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.bar-teal{background:linear-gradient(90deg,#0d9488,#2dd4bf)}
+.dark .border-gray-200{border-color:#374151}
+.dark table{color:#e5e7eb}
+.dark th,.dark td{border-color:#4b5563}
+.dark .text-gray-600{color:#cbd5e1}
+.dark .text-gray-500{color:#aebaca}
+.dark .text-gray-700{color:#e2e8f0}
+.dark .bg-gray-50{background-color:#111827}
+.dark .bg-white{background-color:#1f2937}
+.badge-major-positive{background:#15803d;color:white}
+.badge-mild-positive{background:#16a34a;color:white}
+.badge-neutral{background:#64748b;color:white}
+.badge-short-pressure{background:#d97706;color:white}
+.badge-major-negative{background:#dc2626;color:white}
+.section-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ea580c;font-weight:700}
+.architecture-node{border:1px solid #d1d5db;border-radius:10px;padding:13px;text-align:center;background:#fff}
+.dark .architecture-node{background:#1f2937;border-color:#4b5563}
+.architecture-arrow{text-align:center;color:#f97316;font-size:22px;font-weight:bold}
+.source-link{color:#ea580c;text-decoration:underline;text-underline-offset:3px}
+.source-link:hover{color:#c2410c}
+table th{white-space:nowrap}
+table td{vertical-align:top;line-height:1.65}
+.timeline-line{border-left:2px solid #f97316;padding-left:22px}
+.timeline-dot{width:12px;height:12px;background:#f97316;border-radius:50%;position:absolute;left:-7px;top:5px}
+@media print{
+ nav,#progressBar,#mobileMenuBtn,.no-print{display:none!important}
+ main{padding-top:0!important}
+ .card-interactive{break-inside:avoid}
+}
+</style>
+<style>
+                section[id],article[id],div[id^="card-"]{scroll-margin-top:80px;}
+                html,body{scrollbar-width:thin;scrollbar-color:#38444d #0f1419;}
+                ::-webkit-scrollbar{width:5px !important;height:5px !important;}
+                ::-webkit-scrollbar-track{background:#0f1419 !important;}
+                ::-webkit-scrollbar-thumb{background:#38444d !important;border-radius:3px !important;}
+                ::-webkit-scrollbar-thumb:hover{background:#536471 !important;}
+            </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+<div id="progressBar" class="fixed top-0 left-0 h-1 bg-primary-500 z-50" style="width:0%"></div>
+
+<nav class="fixed top-0 left-0 right-0 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 z-40">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<div class="flex items-center gap-2">
+<div class="bg-red-700 text-white rounded-lg p-2 font-black text-sm">CRRC</div>
+<span class="font-bold text-base md:text-lg">中国中车 <span class="text-primary-500">601766</span></span>
+</div>
+<div class="hidden xl:flex items-center space-x-5 text-sm font-medium">
+<a href="#overview" class="hover:text-primary-500">总览</a>
+<a href="#architecture" class="hover:text-primary-500">系统架构</a>
+<a href="#bom" class="hover:text-primary-500">BOM构成</a>
+<a href="#supplychain" class="hover:text-primary-500">供应链</a>
+<a href="#roadmap" class="hover:text-primary-500">演进路标</a>
+<a href="#competitiveness" class="hover:text-primary-500">竞争力</a>
+<a href="#latest" class="hover:text-primary-500">最新动态</a>
+</div>
+<div class="flex items-center gap-2">
+<button onclick="toggleDarkMode()" aria-label="切换暗色模式" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+<i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+<i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+</button>
+<button id="mobileMenuBtn" class="xl:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+<i data-lucide="menu" class="w-5 h-5"></i>
+</button>
+</div>
+</div>
+</div>
+<div id="mobileMenu" class="hidden xl:hidden border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
+<div class="px-4 py-3 grid grid-cols-2 gap-3 text-sm">
+<a href="#overview">总览</a>
+<a href="#architecture">系统架构</a>
+<a href="#bom">BOM构成</a>
+<a href="#supplychain">供应链</a>
+<a href="#roadmap">演进路标</a>
+<a href="#competitiveness">竞争力</a>
+<a href="#latest">最新动态</a>
+</div>
+</div>
+</nav>
+
+<main class="pt-24 pb-16">
+
+<!-- HERO -->
+<section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="flex flex-wrap gap-2 items-center mb-5">
+<span class="px-3 py-1 rounded-full bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200 text-xs font-bold">SH: 601766 · HK: 01766</span>
+<span class="px-3 py-1 rounded-full bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-200 text-xs">高端装备 · 轨道交通与清洁能源双赛道</span>
+<span class="px-3 py-1 rounded-full bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs">近30日 · 截至 2026-12-30</span>
+</div>
+
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
+中国中车 <span class="text-red-700 dark:text-red-400">CRRC Corporation</span>
+</h1>
+
+<p class="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-5">
+以高速动车组“造修一体”为压舱石，迈向时速400公里代际跃迁与清洁能源技术平移
+</p>
+
+<p class="text-base md:text-lg text-gray-600 dark:text-gray-300 leading-8 max-w-5xl mb-8">
+中国中车主打产品是以CR400/CR450高速动车组、机车及城轨车辆为核心的轨道交通装备及全生命周期维保服务，并依托牵引变流与功率器件技术衍生出风电、储能、电驱等“新产业”集群。凭借整车集成、核心芯片及中国标准体系构建极高壁垒，当前正处于成熟产品高级修放量与新一代CR450定型量产切换期。
+</p>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="activity" class="w-4 h-4"></i>产品生命周期阶段
+</div>
+<div class="text-2xl font-bold text-blue-600 dark:text-blue-400">成熟期（代际切换）</div>
+<p class="text-xs text-gray-500 mt-2">CR400步入后市场高级修高峰，CR450完成定型迈向导入量产，新产业处于成长期</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="shield-check" class="w-4 h-4"></i>核心技术壁垒评级
+</div>
+<div class="text-2xl font-bold text-green-600">高</div>
+<p class="text-xs text-gray-500 mt-2">整车系统集成、永磁牵引、IGBT/SiC芯片及UIC全部13项高铁系统级国际标准主导权</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="network" class="w-4 h-4"></i>供应链自主可控程度
+</div>
+<div class="text-2xl font-bold text-amber-600">中（偏高）</div>
+<p class="text-xs text-gray-500 mt-2">整车、牵引变流及功率器件自主，但时速160km以上轴箱轴承仍待国产CRCC取证替代</p>
+</div>
+
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
+<div class="flex items-center gap-2 text-sm text-gray-500 mb-3">
+<i data-lucide="trending-up" class="w-4 h-4"></i>近30日消息面基调
+</div>
+<div class="text-2xl font-bold text-green-600">偏多</div>
+<p class="text-xs text-gray-500 mt-2">CR450完成设计定型、69.77亿功率器件扩产、印尼复购列车及小米智造入股中车电驱</p>
+</div>
+</div>
+
+<div class="grid md:grid-cols-3 gap-4">
+<div class="bg-slate-900 text-white rounded-xl p-5">
+<div class="text-xs text-slate-300 mb-2">2025全年 · 经审计年报</div>
+<div class="text-3xl font-extrabold">¥2,730.63亿</div>
+<div class="text-sm text-slate-200 mt-2">营业收入（+10.79% YoY），动车组业务收入684.23亿元</div>
+</div>
+<div class="bg-red-900 text-white rounded-xl p-5">
+<div class="text-xs text-red-200 mb-2">2025年末 · 年报披露订单</div>
+<div class="text-3xl font-extrabold">¥3,571亿</div>
+<div class="text-sm text-red-100 mt-2">期末在手订单；2025全年新签3,461亿，国际新签650亿</div>
+</div>
+<div class="bg-primary-700 text-white rounded-xl p-5">
+<div class="text-xs text-orange-100 mb-2">2026年前三季度 · 最新季报</div>
+<div class="text-3xl font-extrabold">¥1,946.85亿</div>
+<div class="text-sm text-orange-100 mt-2">营收同比+5.88%；其中铁路装备941.46亿（+7.33%）</div>
+</div>
+</div>
+
+<p class="text-xs text-gray-500 mt-4">
+数据来源：中国中车2025年年度报告（2026-03-27）、2026年第三季度报告（2026-10-30）。
+<a class="source-link" href="https://www.sse.com.cn" target="_blank">上交所披露公告</a> ·
+<a class="source-link" href="https://www.crrcgc.cc" target="_blank">中国中车官网</a>
+</p>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="mb-6">
+<div class="section-label mb-2">01 / SYSTEM ARCHITECTURE</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3">
+<i data-lucide="layers" class="w-7 h-7 text-primary-500"></i>
+一、系统架构深度解析
+</h2>
+<p class="text-sm text-gray-500 mt-2">核心逻辑：路网与能源场景需求 → 整车总成与系统集成 → 关键核心子系统自供 → 造修一体全寿命周期变现 → 技术向清洁能源平移</p>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-5">中国中车主打产品系统架构与“双赛道”技术复用闭环</h3>
+
+<div class="grid md:grid-cols-3 gap-3">
+<div class="architecture-node">
+<i data-lucide="train-front" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>干线高铁与铁路客货</strong>
+<p class="text-xs text-gray-500 mt-2">CR400复兴号、CR450新一代平台、动力集中动车组、大功率电力/新能源机车、货车</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="tram-front" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>城轨地铁与市域快轨</strong>
+<p class="text-xs text-gray-500 mt-2">时速200km中国标准智能市域列车、全自动无人驾驶地铁、氢能文旅列车“氢春号”</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="wind" class="w-7 h-7 text-primary-500 mx-auto mb-2"></i>
+<strong>清洁能源“新产业”集群</strong>
+<p class="text-xs text-gray-500 mt-2">“启航号/凌风号”风电整机、大型集中式储能系统、光伏逆变器、新能源汽车电驱</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="rounded-xl bg-slate-900 text-white p-5 text-center">
+<div class="text-xs tracking-widest text-orange-300 mb-2">CORE INTEGRATION PLATFORM</div>
+<div class="text-xl font-bold">整车系统总成与“造修一体化”工程平台</div>
+<p class="text-sm text-slate-200 mt-2">中车四方、中车长客、中车唐山、中车株机等主机厂统筹动力学仿真、气动外形、轻量化车体及全系统联调</p>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="grid md:grid-cols-4 gap-3">
+<div class="architecture-node">
+<i data-lucide="zap" class="w-6 h-6 mx-auto text-blue-600 mb-2"></i>
+<strong>牵引与高压系统</strong>
+<p class="text-xs text-gray-500 mt-2">主变压器、IGBT/SiC牵引变流器、永磁/异步牵引电机（株洲所/时代电气自研）</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="cog" class="w-6 h-6 mx-auto text-blue-600 mb-2"></i>
+<strong>走行与转向架系统</strong>
+<p class="text-xs text-gray-500 mt-2">无摇枕H形构架、轮对轴箱、齿轮传动箱、抗蛇行与空气悬挂（主机厂自研+进口轴承）</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="octagon-pause" class="w-6 h-6 mx-auto text-blue-600 mb-2"></i>
+<strong>制动与安全系统</strong>
+<p class="text-xs text-gray-500 mt-2">直通电空制动控制(BCU)、碳陶/锻钢制动盘、防滑控制（纵横机电/中车制动/克诺尔）</p>
+</div>
+<div class="architecture-node">
+<i data-lucide="cpu" class="w-6 h-6 mx-auto text-blue-600 mb-2"></i>
+<strong>列车网络与智能诊断</strong>
+<p class="text-xs text-gray-500 mt-2">TCMS/TSN时间敏感网络、5G与北斗、4000+状态监测点实现自感知自诊断</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="grid md:grid-cols-3 gap-3">
+<div class="architecture-node">
+<strong class="text-primary-600">全寿命周期运维服务</strong>
+<p class="text-xs text-gray-500 mt-2">三级(120万km)/四级(240万km)/五级(480万km)高级修与备件统型（2025年修理改装456.94亿）</p>
+</div>
+<div class="architecture-node">
+<strong class="text-primary-600">功率半导体IDM底座</strong>
+<p class="text-xs text-gray-500 mt-2">6英寸/8英寸IGBT与SiC产线（750V-6500V全覆盖），反哺电网、光伏与汽车电驱</p>
+</div>
+<div class="architecture-node">
+<strong class="text-primary-600">DLS国际系统输出</strong>
+<p class="text-xs text-gray-500 mt-2">从单一卖车升级为“车辆+信号+运维+全链标准”出海（雅万高铁、中老铁路、迪拜蓝线）</p>
+</div>
+</div>
+
+<div class="architecture-arrow">↓</div>
+
+<div class="bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-xl p-4 text-center">
+<strong class="text-green-800 dark:text-green-300">价值闭环：新车交付收入 + 30年维保高级修复购 + 轨交变流/芯片技术向风光储车跨界变现</strong>
+<p class="text-xs text-gray-600 dark:text-gray-300 mt-2">动车组十大系统86项关键部件统型大幅降低备件库存，而高铁级变流控制与高压半导体技术跨界迁移，使新产业收入占比在2025年升至37.76%。</p>
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-3 flex items-center gap-2"><i data-lucide="cpu" class="text-primary-500"></i>核心模块技术来源与关键指标</h3>
+<div class="space-y-4 text-sm">
+<div>
+<div class="flex justify-between font-semibold"><span>动车组总成与车体轻量化</span><span class="text-green-600">核心自研</span></div>
+<p class="text-gray-500 mt-1">四方、长客、唐山三大主机厂主导。CR450采用大断面铝合金+T700碳纤维复合材料设备舱（设备舱减重21%/约1.9吨），整车满载约460吨，较CR400减重10%（约50吨）；车头加长至15米、车高降200mm及转向架全包覆，整车运行阻力降22%。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>大功率永磁牵引与SiC系统</span><span class="text-green-600">核心自研（株洲所/时代电气）</span></div>
+<p class="text-gray-500 mt-1">CR450首次批量采用自主大功率永磁牵引电机，转换效率较CR400异步电机提升3%以上；首创“三相主动短路防护技术”，0.2秒内切断短路风险。8M8T长编组CR450AF-A装机总功率达24,000kW。同时SiC碳化硅器件已在高铁与城轨辅助变流器规模应用。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>高速转向架与轮轨动力学</span><span class="text-amber-600">构架自研 + 核心轴承外购</span></div>
+<p class="text-gray-500 mt-1">采用H形无摇枕轻量化构架与双抗蛇行减振器。CR400轮周牵引功率达9,750–10,140kW（8编组），SWM-450/SWT-450新一代转向架最高试验时速达453km/h。但高速轴箱轴承目前仍主要外购自欧洲、日本龙头。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>高速制动系统</span><span class="text-amber-600">自研+铁科院+外资协同</span></div>
+<p class="text-gray-500 mt-1">采用直通式电空复合制动与碳陶制动盘（耐受700℃高温不衰减）。实现从时速400km/h紧急制动至0的距离≤6,500米，与CR400在350km/h下的制动距离相当，解决“跑得快更要停得稳”的安全约束。</p>
+</div>
+<div>
+<div class="flex justify-between font-semibold"><span>列车网络控制系统（TCMS/TSN）</span><span class="text-green-600">核心自研</span></div>
+<p class="text-gray-500 mt-1">CR400全列设2,500余项监测点；CR450升级应用时间敏感网络（TSN），实时传输性能提升10倍，监测点增至4,000余个，线束数量减少10%（减重约8吨），融合5G、北斗与AI故障预测。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-3 flex items-center gap-2"><i data-lucide="workflow" class="text-primary-500"></i>技术路径差异化与架构扩展性</h3>
+<div class="space-y-3 text-sm">
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>① 动力分散 + 84%中国标准统型</strong>
+<p class="text-gray-500 mt-1">相比欧洲早期动力集中方案（如法国TGV），复兴号采用4动4拖（4M4T）动力分散架构，粘着利用与加减速性能更优，且86项主要部件实现跨主机厂互换，大幅压缩国铁备件与检修成本。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>② 30年设计寿命下的“造修一体”锁客</strong>
+<p class="text-gray-500 mt-1">复兴号设计寿命由和谐号20年延至30年，按4000km一级修至480万km五级修递增。原厂深度掌握车载网络与核心部件数据接口，使中车天然绑定后续数十年高毛利维修现金流。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>③ 能源同源：“高铁级技术”向风光氢储平移</strong>
+<p class="text-gray-500 mt-1">高铁大功率变流器、电驱控制、高分子减振及功率半导体IDM能力可直接降维复用至12.5MW“凌风号”风电机组、2000V“赤霄”光伏逆变器、集中式储能PCS及新能源汽车电驱。</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
+<strong>④ 兼顾严苛工况的模块化衍生能力</strong>
+<p class="text-gray-500 mt-1">同一标准平台可灵活配置高寒防冻（-40℃）、抗风沙、高海拔及双源动力，满足京沪干线、川藏高原乃至印尼雅万热带高湿等全球多域运营需求。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-xl p-5">
+<h3 class="font-bold text-blue-800 dark:text-blue-300 mb-2">核心架构买方判断</h3>
+<p class="text-sm leading-7">中国中车的壁垒不在于单一金属加工，而在于<strong>“整车集成定义权 + 核心牵引/芯片垂直自给 + 30年造修一体闭环”</strong>。这种架构使中车在高铁新建投资进入平台期后，依然能通过五级修后周期释放、CR450高单价产品迭代，以及变流与半导体技术向清洁能源赛道溢出，维持稳健的盈利底盘。</p>
+</div>
+
+<p class="text-xs text-gray-500 mt-4">来源：中国中车2025年报（2026-03-27）、新华网/科技日报CR450报道（2025-07-21、2026-12-05）、《Engineering》复兴号技术论文、中车团队碳纤维研究（2026-04）。</p>
+</section>
+
+<!-- BOM -->
+<section id="bom" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">02 / BOM & COST STRUCTURE</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-3">
+<i data-lucide="package" class="w-7 h-7 text-primary-500"></i>
+二、BOM构成与价值占比
+</h2>
+
+<div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl p-5 mb-6">
+<div class="flex gap-3">
+<i data-lucide="info" class="text-amber-600 flex-shrink-0"></i>
+<div>
+<strong class="text-amber-800 dark:text-amber-300">口径说明：动车组单列精确采购BOM属商业机密，本节采用行业权威统计比例与上市公司财务成本结构交叉印证。</strong>
+<p class="text-sm text-gray-700 dark:text-gray-300 mt-2 leading-6">高速动车组单列采购价通常在1.5亿–1.8亿元人民币量级（CR400标准编组，公开招标中标价测算）。子系统价值占比引用交通运输部/智研咨询动车组成本构成统计（2022-07）及2026年中国高铁行业研究报告；直接材料占比参考核心部件子公司时代电气2025年报披露（直接材料占营业成本<strong>83.13%</strong>、制造费用13.76%、直接人工3.11%）。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">高速动车组核心子系统价值（成本）占比拆解</h3>
+
+<div class="grid md:grid-cols-2 gap-6 items-center">
+<div>
+<div class="text-sm text-gray-500 mb-1">2025年铁路装备业务营业成本（年报实数）</div>
+<div class="text-3xl font-extrabold">¥918.49亿 <span class="text-base font-normal text-green-600">（板块毛利率 25.69%）</span></div>
+<div class="text-xs text-gray-500 mt-1">注：全集团2025年营业成本2,146.84亿元，综合毛利率21.38%；2026前三季综合毛利率21.79%</div>
+<div class="mt-6 space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>牵引传动系统（变流器/电机/变压器/芯片）</strong><strong>20%–25%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:22.5%"></div></div>
+<div class="text-xs text-gray-500 mt-1">单列价值量最高子系统（智研咨询口径20%，2026行研口径20%-25%）</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>转向架系统（构架/轮对/齿轮箱/轴箱轴承）</strong><strong>13%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-blue h-3 rounded-full" style="width:13%"></div></div>
+<div class="text-xs text-gray-500 mt-1">走行核心，含高频磨损轮对与进口高精轴承</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>车体结构（铝合金/不锈钢/碳纤维设备舱）</strong><strong>9%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-green h-3 rounded-full" style="width:9%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>制动系统（电空控制BCU/制动盘/闸片）</strong><strong>9%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-purple h-3 rounded-full" style="width:9%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>辅助供电(7%) + 网络控制(5%) + 空调(4%)</strong><strong>16%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bar-teal h-3 rounded-full" style="width:16%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>其他车内设施/车门/钩缓/受电弓及总装调试</strong><strong>~28%–33%</strong></div>
+<div class="w-full h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="bg-gray-400 h-3 rounded-full" style="width:30%"></div></div>
+</div>
+</div>
+</div>
+
+<div>
+<div class="text-sm text-gray-500 mb-3 text-center">动车组BOM核心模块占比示意（智研咨询/行业统计基准）</div>
+<div class="relative w-full max-w-sm mx-auto">
+<svg viewBox="0 0 300 220" class="w-full">
+<circle cx="150" cy="110" r="77" fill="none" stroke="#4b5563" stroke-width="27"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#f97316" stroke-width="27" stroke-dasharray="106.5 484" stroke-dashoffset="0" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#3b82f6" stroke-width="27" stroke-dasharray="62.9 484" stroke-dashoffset="-106.5" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#22c55e" stroke-width="27" stroke-dasharray="43.6 484" stroke-dashoffset="-169.4" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#8b5cf6" stroke-width="27" stroke-dasharray="43.6 484" stroke-dashoffset="-213" transform="rotate(-90 150 110)"/>
+<circle cx="150" cy="110" r="77" fill="none" stroke="#14b8a6" stroke-width="27" stroke-dasharray="77.4 484" stroke-dashoffset="-256.6" transform="rotate(-90 150 110)"/>
+<text x="150" y="103" text-anchor="middle" font-size="12" fill="currentColor" font-weight="bold">核心五大系统</text>
+<text x="150" y="125" text-anchor="middle" font-size="18" fill="currentColor" font-weight="bold">~67%–72%</text>
+</svg>
+</div>
+<div class="grid grid-cols-2 gap-2 text-xs mt-2">
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-orange-500 rounded-sm"></span>牵引系统 20%–25%</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-blue-500 rounded-sm"></span>转向架系统 13%</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-green-500 rounded-sm"></span>车体结构 9%</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-purple-500 rounded-sm"></span>制动系统 9%</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-teal-500 rounded-sm"></span>供电/网络/空调 16%</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-gray-500 rounded-sm"></span>内装/配套/总装 ~28%–33%</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 mb-6">
+<h3 class="font-bold mb-4">主打产品（高速动车组）核心BOM构成明细表</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">部件名称</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">功能描述与关键物料</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">估算价值占比</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">主要供应商类型</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">可替代性评估</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">牵引传动系统</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">牵引变压器、主变流器、永磁/异步牵引电机、IGBT/SiC功率模块</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-primary-600">20%–25%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">高度自产（中车株洲所/时代电气、中车永济电机）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-semibold">自主可控高，外部替代门槛极高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">转向架与走行部</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">焊接构架、车轮/车轴、齿轮箱、一系/二系悬挂、轴箱轴承</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">13%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">构架自产 + 国内轮轴(太原重工/马钢) + 海外轴承(SKF/舍弗勒/NTN)</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-semibold">构架自制；高速轴箱轴承短期可替代性低</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">车体与轻量化结构</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">大断面中空挤压铝合金型材、车头、T700碳纤维设备舱（CR450）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">9%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内材料采购（忠旺、南山铝业等）+ 主机厂焊接成型</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">较高（国内铝型材及碳纤维产能充足）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">制动系统</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">电空制动控制单元(BCU)、碳陶/锻钢制动盘、粉末冶金闸片、防滑器</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">9%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">自产+国内+外资（中车制动、铁科院纵横机电、德国克诺尔）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中高（闸片与电空控制已高度国产化）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">辅助供电系统</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">辅助变流器（含SiC高频方案）、充电机、蓄电池组</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">7%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">内部自产为主（时代电气、四方所等）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">网络与控制系统</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">TCMS/TSN网络交换机、列车控制单元、数千路传感器与诊断软件</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">5%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">内部自研为主（株洲所、四方所、长客）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">高（软件与协议自主定义）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">空调及车内配套</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">变频空调(4%)、自动门系统、座椅内装、集便器、钩缓、受电弓、线束</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">~32%–37%（空调4%，其余含总装及辅材）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内民企配套为主（康尼机电、今创集团、威奥股份、华丰科技、时代新材）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">高（中车掌握合格供应商准入权，议价极强）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：智研咨询/交通运输部动车组成本结构统计（2022-07）、2026年高铁装备行研报告；供应商信息来自中国中车/时代电气/威奥股份/今创集团/华丰科技2025年报。</p>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 mb-6">
+<h3 class="font-bold mb-4">分业务收入与盈利能力结构对比（2025年报 vs 2026前三季度）</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">业务板块</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">2025年收入（亿元）</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">2025年毛利率</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">2026年1–9月收入（亿元）</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">2026年1–9月占比及同比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">铁路装备（含动车组/机车/客货车/高级修）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">1,236.08（动车组684.23）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-green-600">25.69%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">941.46（动车组470.05）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">48.36% · +7.33%</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">新产业（风电/储能/功率半导体/汽车部件）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">1,031.21</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-semibold">16.46%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">692.34</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">35.56% · +4.75%</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">城轨与城市基础设施</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">420.90</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">19.81%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">288.38</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">14.81% · +5.68%</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">现代服务</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">42.45</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-blue-600">30.96%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">24.66</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">1.27% · -10.96%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="bg-gray-900 text-white rounded-xl p-6">
+<h3 class="font-bold text-lg mb-3">高价值部件对毛利率与议价能力的影响</h3>
+<div class="grid md:grid-cols-3 gap-5 text-sm">
+<div>
+<div class="text-orange-400 font-bold mb-2">01 · 核心高毛利环节内部消化</div>
+<p class="text-gray-300 leading-6">牵引、辅助供电与网络控制合计占整车成本约32%–37%，且基本由株洲所、时代电气等内部体系统筹自供，把原属于外部Tier 1的利润截留在上市公司合并报表内，这是铁路装备毛利率高达25.69%的核心原因。</p>
+</div>
+<div>
+<div class="text-blue-400 font-bold mb-2">02 · 稀缺进口件与下游价格传导</div>
+<p class="text-gray-300 leading-6">虽然国内中小配套商（内装、门窗、连接器）对中车议价能力极弱，但进口高速轴承仍存在供应链溢价。同时，下游国铁集团单一客户采购占43.64%，限制了整车无上限提价空间。</p>
+</div>
+<div>
+<div class="text-green-400 font-bold mb-2">03 · 新产业拉低综合毛利率结构</div>
+<p class="text-gray-300 leading-6">风电与储能整机市场竞争激烈，2025年新产业毛利率16.46%（同比降1.06pct），拉低了集团综合毛利率（21.38%）。未来需依靠时代半导体SiC及高毛利海风/海外风电改善盈利结构。</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SUPPLY CHAIN -->
+<section id="supplychain" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">03 / SUPPLY CHAIN DEPENDENCIES</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="network" class="w-7 h-7 text-primary-500"></i>
+三、供应链依赖分析
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-5">
+中国中车已建成全球最完备的轨道交通本土化供应链体系，复兴号260项重要标准中84%为中国标准。但在超精密加工材料、部分国外垄断件以及海外合规敞口方面，仍存在结构性脆弱点。
+</p>
+
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">关键依赖项</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">依赖程度</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">主要供应商 / 地区</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">国产替代进展</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">风险等级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">时速160km/h以上高铁轴箱/齿轮箱轴承</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-red-600">高（当前100%进口）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">瑞典SKF、德国舍弗勒(Schaeffler)、日本NTN/NSK</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">洛轴股份350km/h轴箱轴承已完成120万km台架试验，截至2026年8月正开展现役列车60万km/12个月装车路试，尚未获CRCC正式批产认证；轴承钢氧含量国产≤8ppm vs 国际≤5ppm</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-bold">高</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">高压IGBT与SiC功率半导体器件</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中（器件级基本自主）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中车时代半导体（自产），部分晶圆制造设备/SiC衬底外购</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">已建成6寸/8寸IGBT及6寸SiC线并批量供货；2026-12-17追加株洲中低压功率器件投资至69.77亿元（含18万片外延自制）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中（设备受美欧管制约束）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">高速制动盘/闸片与高端减振件</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中车制动、纵横机电、天宜上佳、德国克诺尔(Knorr-Bremse)</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">城轨及高铁制动国产份额持续提升，CR450样车已搭载自主研发的碳陶制动盘</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-amber-600 font-bold">中低</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">大断面铝合金与T700碳纤维</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">低（完全本土化）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中国国内铝材与复材供应链（忠旺、南山铝业、时代新材等）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">CR450碳纤维设备舱已通过热压罐及真空辅助压缩模塑工艺验证，进入工程化批量可控阶段</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-green-600 font-bold">低</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">需求侧与海外市场准入敞口</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-red-600">极高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">国内国铁集团（2025年占营收43.64%）；海外主攻东南亚、中亚、拉美、非洲</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">受欧盟FSR法案及美国限制冲击，2026年4月被迫退出里斯本地铁项目；海外重心加速向印尼、中亚及非洲转移</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-bold">高</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-4">来源：洛轴股份招股书（2026-08）、凤凰网高铁轴承报道（2026-07-29/09-02）、中诚信国际2026年度跟踪评级报告（2026-06-18）、欧盟委员会新闻稿IP/26/853（2026-04-21）。</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold flex items-center gap-2 mb-4"><i data-lucide="globe" class="text-primary-500"></i>地缘政治与贸易壁垒风险</h3>
+<div class="space-y-4 text-sm">
+<div>
+<strong>欧盟《外国补贴条例》（FSR）常态化封锁</strong>
+<p class="text-gray-500 mt-1">继2024年被迫退出保加利亚招标后，2026年4月21日欧委会裁定葡萄牙里斯本地铁“紫线”联合体须剔除中车唐山（改由波兰PESA供货），系FSR在公共采购领域的首例终局决定；2026年12月9日欧盟普通法院维持FSR调查权限判决（Case T-284/24），显示欧洲高毛利市场准入门槛极高。</p>
+</div>
+<div>
+<strong>北美与欧洲半导体设备管制余波</strong>
+<p class="text-gray-500 mt-1">中车时代半导体虽具备IDM芯片设计与制造能力，但部分前道光刻、离子注入及外延设备仍需遵循出口合规审查，且需持续投入巨额资本开支实现晶圆与外延环节去美化。</p>
+</div>
+<div>
+<strong>汇率波动与境外项目履约风险</strong>
+<p class="text-gray-500 mt-1">2026年前三季度公司财务费用升至10.68亿元（上年同期为-1.27亿元），主要源于汇率波动导致汇兑收益转为汇兑损失，考验海外长周期项目回款与套保管理。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold flex items-center gap-2 mb-4"><i data-lucide="shield-alert" class="text-primary-500"></i>国产替代布局与关键卡点</h3>
+<div class="space-y-3 text-sm">
+<div class="p-3 bg-green-50 dark:bg-green-950/30 rounded-lg">
+<strong class="text-green-700 dark:text-green-300">功率器件：从“卡脖子”到反向输出</strong>
+<p class="text-gray-500 mt-1">时代电气通过收购英国Dynex并持续扩建株洲/宜兴8英寸产线，实现750V-6500V高铁/电网/车规IGBT与SiC全面自主，反哺新能源汽车主驱（NE时代2026H1数据中车半导体位居国内SiC模块装机前列）。</p>
+</div>
+<div class="p-3 bg-red-50 dark:bg-red-950/30 rounded-lg">
+<strong class="text-red-700 dark:text-red-300">高速轴承：技术突破但卡在认证与钢材一致性</strong>
+<p class="text-gray-500 mt-1">虽然洛轴、瓦轴已完成台架验证，但国产高端轴承钢L10疲劳寿命较SKF/舍弗勒低20%-30%，且铁路安全法规强制要求跑满60万km+12个月拆检获CRCC认证，预计批量替代仍需数年窗口。</p>
+</div>
+<div class="p-3 bg-blue-50 dark:bg-blue-950/30 rounded-lg">
+<strong class="text-blue-700 dark:text-blue-300">国内单一客户集中度与应收占用</strong>
+<p class="text-gray-500 mt-1">2026Q3末应收账款达1,194.94亿元、存货1,065.26亿元，前三季经营现金流净流出107.64亿元（季节性年末集中回款），对营运资金管理要求高。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">04 / PRODUCT ROADMAP</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="map" class="w-7 h-7 text-primary-500"></i>
+四、演进路标与技术迭代
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-6">主力产品与“双赛道”演进时间轴</h3>
+<div class="timeline-line space-y-7 ml-3">
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2004–2016 · 引进吸收期（CRH“和谐号”）</div>
+<h4 class="font-bold">CRH1/2/3/5多平台消化与CRH380高速升级</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">基于庞巴迪、川崎、西门子、阿尔斯通原型技术建立国内制造产能，最高运营时速达350km/h，但早期平台间不互联互通、备件制式分散。2014–2016年集中投运的CRH系列已于2026年前后进入首次五级修周期。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2017-06-26 · 正向自主期（CR400“复兴号”）</div>
+<h4 class="font-bold">中国标准动车组CR400AF/BF京沪首发</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">实现九大关键技术自主可控，84%采用中国标准，设计寿命从20年延至30年，十大系统86项部件统型。截至2025年末全国300-350km/h动车组增至3,149标准组，支撑2025年动车组收入创684.23亿元新高。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2024-12-29 至 2026-08 · CR450样车发布与60万公里考核</div>
+<h4 class="font-bold">CR450AF/BF样车下线，创单列453km/h、交会896km/h世界纪录</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">2024年底两列样车在北京发布；2025–2026年在国铁试验中心及渝黔、武宜、沈白、雄商等高铁跨四季完成60万公里运用考核与70项整车型式试验，2026年11月16编组CR450AF-A下线。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-09-28 · 既有平台重大迭代</div>
+<h4 class="font-bold">国铁343亿元招标186组复兴号，“智能迭代升级版”首次亮相</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">国铁2026年第二批350km/h复兴号招标中，131组为“智能迭代升级版”（四方/长客/唐山/四方阿尔斯通中标），系复兴号问世十年来最大规模系统性升级，部分CR450经验证新材料与智能化成果向CR400系列下放应用。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2026-12-05 · 里程碑跃迁（近30日核心节点）</div>
+<h4 class="font-bold">CR450动车组圆满完成设计定型，迈入取证与量产准备期</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">经院士专家全面评审正式定型，率先在全球构建时速400公里高速列车技术体系。国铁集团已配套于2026年10月新增X字头车次号段（X1–X9998），为时速350公里以上新产品铺路。</p>
+<p class="text-xs text-gray-500 mt-1">来源：新华社/国铁集团 2026-12-05；新华网 2026-10-16。</p>
+</div>
+
+<div class="relative">
+<div class="timeline-dot"></div>
+<div class="text-xs font-bold text-primary-600 mb-1">2027–2029（未来1–3年路标规划）</div>
+<h4 class="font-bold">CR450量产商用、五级修高峰与新能源产能释放</h4>
+<p class="text-sm text-gray-500 mt-2 leading-6">
+<strong>1）CR450商业落地：</strong>取型号合格证与制造许可证后进入批量生产，2027年初拟在成渝中线高铁开展车-线匹配测试，争取率先在预留400km/h条件的成渝中线等干线商业载客；<br>
+<strong>2）后市场维保高峰：</strong>据券商及行业测算，“十五五”期间国内动车组年均高级修整体市场规模有望突破500亿元，2027年起早期和谐号进入设计寿命换新替换窗口；<br>
+<strong>3）新产业产能与产品：</strong>株洲69.77亿元中低压功率器件项目（建设期48个月，达产年产36万片8寸基材）、VELSTAR海外风电平台及600km/h高速磁浮/氢能市域车推进。</p>
+</div>
+
+</div>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">未来1–3年产品路标对财务指标的传导</h3>
+<div class="space-y-4 text-sm">
+<div class="p-3 rounded-lg bg-green-50 dark:bg-green-950/30">
+<strong class="text-green-700 dark:text-green-300">ASP（单列价值量）提升预期</strong>
+<p class="text-gray-500 mt-1">CR450引入永磁牵引、碳纤维设备舱、碳陶制动盘及TSN智能网络，单列制造成本与定价中枢预计显著高于现役CR400；“智能迭代升级版”复兴号亦有助于维持新车单价韧性。</p>
+</div>
+<div class="p-3 rounded-lg bg-blue-50 dark:bg-blue-950/30">
+<strong class="text-blue-700 dark:text-blue-300">收入结构抗周期平滑</strong>
+<p class="text-gray-500 mt-1">2026年6–10月单期动车组新造及高级修合同达429.7亿元（2025年修理改装收入已占铁路装备的37%）。高级修与和谐号换新将对冲全国铁路固投平台期波动。</p>
+</div>
+<div class="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30">
+<strong class="text-amber-700 dark:text-amber-300">毛利率与资本开支博弈</strong>
+<p class="text-gray-500 mt-1">CR450量产初期存在工艺爬坡成本，新产业（风电/储能/功率半导体扩产）亦需持续资本开支（如株洲项目69.77亿自筹），短期对自由现金流与折旧形成一定压力。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-slate-900 text-white rounded-xl p-6 flex flex-col justify-between">
+<div>
+<h3 class="font-bold text-lg text-orange-300 mb-3">路标核心洞察：关注“定型到商业放量”的时间差</h3>
+<p class="text-sm text-slate-200 leading-7 mb-4">
+需客观提示买方预期差：2025年7月世界高铁大会时市场曾预期CR450“最快2026年底投入商用”，而截至2026年12月5日官方表述已稳步调整为“完成设计定型，争取早日商业运营”。因设计定型后仍需履行型号合格证/制造许可证审查、成渝中线车地匹配及路局采购招标，预计<strong>CR450真正贡献规模化财务收入的窗口将落在2027年下半年至2028年</strong>。
+</p>
+</div>
+<div class="p-4 rounded-lg bg-white/10 text-xs text-slate-200">
+2026–2027年过渡期主要业绩支撑仍来自：CR400智能迭代版交付（343亿大标段） + 动车组四/五级修放量 + 机车老旧淘汰更新。
+</div>
+</div>
+</div>
+</section>
+
+<!-- COMPETITIVENESS -->
+<section id="competitiveness" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">05 / COMPETITIVE POSITION</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-6">
+<i data-lucide="trophy" class="w-7 h-7 text-primary-500"></i>
+五、竞争力评估
+</h2>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
+<h3 class="font-bold mb-4">全球轨道交通装备三巨头多维对比</h3>
+<p class="text-sm text-gray-500 mb-4">对比标的选取全球轨交前三甲：中国中车（CRRC）、法国阿尔斯通（Alstom，含原庞巴迪运输）与德国西门子交通（Siemens Mobility）。注：中车含约38%非轨交新产业，西门子交通与阿尔斯通含高比例信号系统及维保服务。</p>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">对比维度</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">中国中车（601766.SH）</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">阿尔斯通（Alstom）</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">西门子交通（Siemens Mobility）</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">优劣势结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">营收规模与全球份额</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-green-600">2025年营收2,730.63亿元（约350亿欧元，其中轨交主导）；SCI Verkehr口径占全球轨交市场份额约53%</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">FY2025/26（至2026-03）营收191.71亿欧元（+3.7%），在手订单1,044亿欧元</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">FY2026（至2026-09）营收130亿欧元（+4%），订单飙升至266亿欧元（+56%），积压订单约650亿欧元</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中车体量稳居全球绝对第一（新造车辆约占全球半壁江山）</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">盈利能力（利润率）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2025综合毛利率21.38%（铁路装备25.69%），归母净利率4.83%（2026H1为6.07%）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">FY2025/26调整后EBIT率6.1%，受部分车辆项目延期拖累，归母净利3.24亿欧元</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-green-600">FY2026分部利润11.1亿欧元（利润率约8.5%），盈利质量与现金流居欧洲同行之首</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中车优于深陷交付泥潭的阿尔斯通，但净利率低于高信号/服务占比的西门子</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">高速列车技术水平</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-green-600">CR400成熟运营350km/h；CR450完成定型迈向400km/h商业运营，全线领跑</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">Avelia Horizon新一代TGV（320km/h级）处于最终认证阶段</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">Velaro平台（300-320km/h级）欧洲及埃及等干线订单强劲</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中车在最高速度等级、极端气候适应性及运营里程验证上领先半代以上</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">信号与数字化生态</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">聚焦车辆及车载TCMS/TSN，国内轨旁信号主要由中国通号承担，中车以DLS模式补齐出海能力</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">具备完整ETCS/CBTC信号与车辆交钥匙方案（Signalling单季创6亿欧元级收入）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-green-600">全球铁路信号龙头（2025市占超18.5%），数字联锁与全生命周期软件溢价极强</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中车在轨旁信号系统商业化及高毛利软件生态上弱于西门子</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">成本结构与交付响应</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-green-600">国内完备供应链+功率器件自给+规模化制造，交付周期短（2026-12印尼复购明确认可中车交付速度）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">多国工厂整合负担重，供应链与人工成本高，部分大单交付推迟</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">制造外包与本地化组装结合，高端定制价格高</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中车全链成本控制与快速交付能力具备碾压级优势</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-semibold">海外高端市场准入</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 text-red-600 font-semibold">受欧盟FSR及美欧安全壁垒严重制约，主战场集中亚非拉及“一带一路”</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">深耕欧洲、北美及印度市场，本土化根基深厚</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold text-green-600">欧美中东自由准入（2026获丹麦、瑞士、英国及印度千台机车大单）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">中车最大外部短板：无法在西方核心发达市场公平参与竞标</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：中国中车2025年报、阿尔斯通FY2025/26年报（2026-05-13）、西门子FY2026业绩及Mobility Makers数据（2026-11）、SCI Verkehr《2025全球机车车辆制造商市场报告》。</p>
+</div>
+
+<div class="grid md:grid-cols-2 gap-5 mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">分维度竞争力评分（主观买方评估）</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>高铁整车技术与运营里程验证</strong><strong>9.6/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:96%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>垂直产业链与成本交付优势</strong><strong>9.4/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:94%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>国内客户绑定与后市场“造修一体”</strong><strong>9.2/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:92%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>功率半导体与电驱技术迁移能力</strong><strong>8.5/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:85%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>国际标准话语权与品牌认知</strong><strong>8.4/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:84%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>轨旁信号与纯软件数字化溢价</strong><strong>7.2/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:72%"></div></div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1"><strong>欧美高端市场自由准入度</strong><strong>5.5/10</strong></div>
+<div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full"><div class="impact-bar" style="width:55%"></div></div>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+<h3 class="font-bold mb-4">最大优势、最大短板与破局点</h3>
+<div class="p-4 bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-lg mb-4">
+<div class="font-bold text-green-700 dark:text-green-300 flex gap-2 items-center"><i data-lucide="trending-up"></i>最大优势：超大规模国内存量与全产业链垂直闭环</div>
+<p class="text-sm mt-2 leading-6">背靠全球最大高铁网（超5万公里、占世界70%以上）与超过4,500标准组动车组保有量，中车独享庞大且可预测的新造迭代及五级高级修现金流，并将核心变流与芯片能力低成本复制到风电、储能、汽车电驱赛道。</p>
+</div>
+<div class="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-lg mb-4">
+<div class="font-bold text-red-700 dark:text-red-300 flex gap-2 items-center"><i data-lucide="trending-down"></i>最大短板：客户高度集中、欧美受阻与新产业内卷</div>
+<p class="text-sm mt-2 leading-6">单一客户国铁占43.64%收入导致议价与交付节奏高度受制于铁路投资周期；欧盟FSR法案实质切断欧洲主线大单通道；新产业风电/储能受国内价格战影响毛利率仅16.46%，且高速轴承尚未完成批产替代。</p>
+</div>
+<div class="p-4 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-lg">
+<div class="font-bold text-blue-700 dark:text-blue-300 flex gap-2 items-center"><i data-lucide="zap"></i>核心破局点：CR450+五级修双轮 + 半导体/电驱外溢</div>
+<p class="text-sm mt-2 leading-6">以CR450引领高附加值替换周期，同步承接和谐号五级修浪潮，并借助时代半导体69.77亿扩产与中车电驱引入产业资本，提升高毛利核心部件的外部商业变现。</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+<h3 class="font-bold mb-4">综合竞争力评分</h3>
+<div class="grid md:grid-cols-3 gap-4">
+<div class="bg-slate-900 text-white rounded-xl p-5 text-center">
+<div class="text-sm text-slate-300">综合竞争力评级</div>
+<div class="text-5xl font-black my-3 text-primary-400">8.6</div>
+<div class="text-sm text-slate-300">/ 10</div>
+<div class="mt-3 text-xs text-slate-200">全球轨交硬件霸主 · 技术与成本优势显著</div>
+</div>
+<div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
+<strong class="text-green-600">核心加分项</strong>
+<ul class="text-sm mt-3 space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 全球市场份额约53%绝对领先</li>
+<li>• CR450确立400km/h代际技术代差</li>
+<li>• 牵引变流与IGBT/SiC高度垂直整合</li>
+<li>• 30年造修一体提供高确定性维保流</li>
+<li>• 现金储备充沛与50%分红率红利属性</li>
+</ul>
+</div>
+<div class="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
+<strong class="text-red-600">核心扣分项</strong>
+<ul class="text-sm mt-3 space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 欧美高端轨交市场地缘与FSR准入受阻</li>
+<li>• 高速动车组轴箱轴承仍待国产批产认证</li>
+<li>• 国内城轨与风电储能面临需求放缓或价格内卷</li>
+<li>• 应收账款（1195亿）与存货占用营运资金较大</li>
+<li>• 2026Q3单季利润-13.97%反映交付节奏波动</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LATEST -->
+<section id="latest" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+
+<div class="section-label mb-2">06 / LATEST DEVELOPMENTS</div>
+<h2 class="text-2xl md:text-3xl font-bold flex items-center gap-3 mb-3">
+<i data-lucide="newspaper" class="w-7 h-7 text-primary-500"></i>
+六、最近30天主打产品与服务最新动态
+</h2>
+<p class="text-sm text-gray-500 mb-6">统计区间：2026-11-30 至 2026-12-30。按对中国中车核心产品竞争力、收入前景及供应链壁垒的影响重要性由高到低排序。</p>
+
+<div class="space-y-5 mb-8">
+
+<!-- EVENT 1 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-05</span>
+<span class="badge-major-positive text-xs px-2 py-1 rounded-full">重大利好</span>
+<span class="text-xs text-gray-500">主打高速动车组代际突破</span>
+</div>
+<h3 class="text-lg font-bold mb-3">CR450动车组圆满完成设计定型：世界最快高铁迈入取证与批量化生产前夜</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+据新华社及央视网12月5日报道，国铁集团承担的国家“十四五”重大工程CR450动车组经院士专家全面评审，正式完成设计定型，取得型号合格证和制造许可证后将进入批量化生产阶段。此前两列样车（中车四方CR450AF、中车长客CR450BF）已完成70项整车型式试验与60万公里运用考核，并创下单列时速453公里、相对交会时速896公里的新纪录。此外，12月25日披露的工程细节显示其T700碳纤维复合材料设备舱实现减重约1.9吨（减重21%）。国铁集团同步于12月9日宣布12月28日起实施2027年一季度新运行图，G字头时速350公里复兴号达1,358列，配合此前新增X字头车次，为后续更高时速列车投运铺平道路。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">商业运营目标时速</div>
+<div class="text-2xl font-bold text-primary-600">400 km/h</div>
+<div class="text-xs text-gray-500">试验最高453 km/h</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">全要素轻量化与减阻</div>
+<div class="text-lg font-bold">-10%车重 / -22%阻力</div>
+<div class="text-xs text-gray-500">400km/h能耗与350km/h相当</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">后续关键节点</div>
+<div class="text-lg font-bold">2027成渝中线测试</div>
+<div class="text-xs text-gray-500">取证后启动批量生产</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>商业影响深度解析：</strong>设计定型标志着CR450跨过从“研发试制”到“工业化量产”的决定性闸门。这不仅巩固了中车在全球高铁技术绝对领跑地位（拉大与西门子/阿尔斯通320km/h平台的代差），而且CR450搭载永磁牵引、TSN网络、碳纤维设备舱及碳陶制动盘，预计将显著拉动中车单列动车组ASP与高附加值内部子系统配套毛利率，并在2027–2028年开启新一轮高端动车组招标周期。但需注意“定型”不等于即刻确认2026年业绩，量产交付仍取决于2027年取证与国铁招标落地节奏。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:98%"></div></div>
+<strong class="text-sm">9.8/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：新华社/央视网（2026-12-05）、中国经济网（2026-12-09）、腾讯新闻工程细节报道（2026-12-25）。</p>
+</div>
+
+<!-- EVENT 2 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-17</span>
+<span class="badge-major-positive text-xs px-2 py-1 rounded-full">重大利好</span>
+<span class="text-xs text-gray-500">核心功率芯片BOM自主与新产业扩产</span>
+</div>
+<h3 class="text-lg font-bold mb-3">董事会批准株洲中低压功率器件项目调增投资16.84亿元至69.77亿元，新增外延自制产线</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+中国中车于2026年12月17日发布公告（临2026-037），经第四届董事会第九次会议审议，同意控股子公司株洲中车时代电气下属中车时代半导体对“中低压功率器件产业化（株洲）项目”进行优化调整：总投资额由原52.93亿元调增16.84亿元至<strong>69.77亿元</strong>（企业自筹），建设周期48个月；在原有达产后年产36万片8英寸中低压组件基材的基础上，进一步补充建设外延产线（达产年产18万片8英寸外延片），并提升新能源车等关键芯片自主制造能力。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">项目总投资调增至</div>
+<div class="text-2xl font-bold text-primary-600">69.77亿元</div>
+<div class="text-xs text-gray-500">较原规划+16.84亿元</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">规划年产能</div>
+<div class="text-lg font-bold">36万片8寸+18万片外延</div>
+<div class="text-xs text-gray-500">建设期48个月</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">覆盖场景</div>
+<div class="text-lg font-bold">新能源车/光伏/储能</div>
+<div class="text-xs text-gray-500">强化全链芯片自主可控</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>商业影响深度解析：</strong>该追加投资精准补齐了功率半导体“外延片”这一关键上游材料短板，进一步提升“双赛道”核心器件的供应链自主率与毛利率护城河。相比毛利率承压的下游风电整机组装，高壁垒、高景气的8英寸IGBT与外延自给不仅服务轨交，更直接切入新能源车、光伏及储能功率器件增量市场，成为改善中车“新产业”板块长期毛利率结构的核心抓手。短期需留意项目48个月建设期带来的资本开支及后期折旧爬坡。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:90%"></div></div>
+<strong class="text-sm">9.0/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：中国中车第四届董事会第九次会议决议公告（临2026-037，2026-12-17）、时代电气公告（2026-045）。<a class="source-link" href="https://www.sse.com.cn" target="_blank">上交所公告</a></p>
+</div>
+
+<!-- EVENT 3 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-08</span>
+<span class="badge-mild-positive text-xs px-2 py-1 rounded-full">温和利好</span>
+<span class="text-xs text-gray-500">海外市场复购与交付能力验证</span>
+</div>
+<h3 class="text-lg font-bold mb-3">印尼国家铁路（KAI）向中车四方增购8组通勤电力动车组，并同步深化非洲机车货车交付</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+据印尼商报及财新网报道，印尼国家铁路公司（PT KAI）与中车青岛四方机车车辆股份有限公司于12月8日在雅加达签署新购8组（96辆）电力动车组（KRL）采购协议，用于大雅加达地区通勤网络扩能，首批列车拟于2027年7月交付、2028年2月前全部运抵（合同金额未公开）。此前中车四方于2024年1月斩获的11组KRL订单已于2025年底前全数交付运营。此外，12月4日中国中车出口莫桑比克的2台内燃机车及350节货车在马普托举行上线仪式，进一步巩固东南亚与非洲“一带一路”存量续单与增量出海势能。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">印尼KAI本次增购</div>
+<div class="text-2xl font-bold text-primary-600">8组（96辆）</div>
+<div class="text-xs text-gray-500">继2024年11组后的连续复购</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">交付周期</div>
+<div class="text-lg font-bold">2027-07 至 2028-02</div>
+<div class="text-xs text-gray-500">中车四方快速履约响应</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">同期非洲交付（12-04）</div>
+<div class="text-lg font-bold">2台机车+350节货车</div>
+<div class="text-xs text-gray-500">莫桑比克矿产物流线正式上线</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>商业影响深度解析：</strong>在欧洲市场受阻背景下，东南亚成为中车高确定性的海外业绩增量池。印尼KAI直言再次选择中车系看重“在既定时限内的快速生产交付能力与既有车辆运营可靠性”。复购不仅验证了中车产品在热带高湿高客流环境下的口碑，更为后续雅万高铁延伸线或印尼全维保服务合作奠定基础，预计稳固2027年国际业务收入维持20%左右高增速。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:83%"></div></div>
+<strong class="text-sm">8.3/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：财新网（2026-12-11）、印尼商报（2026-12-09）、新华社莫桑比克交付报道（2026-12-04）。</p>
+</div>
+
+<!-- EVENT 4 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-28</span>
+<span class="badge-mild-positive text-xs px-2 py-1 rounded-full">温和利好</span>
+<span class="text-xs text-gray-500">新产业：乘用车电驱生态协同</span>
+</div>
+<h3 class="text-lg font-bold mb-3">时代电气联手小米智造向中车电驱增资11亿元，加速高铁电驱向新能源汽车渗透</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+据证券日报及时代电气港交所公告，2026年12月28日时代电气与株洲中车时代电驱科技有限公司（中车电驱）及战略投资者北京小米智造股权投资基金签署增资协议：时代电气与小米智造分别现金出资8亿元及3亿元认购中车电驱新增注册资本，中车电驱整体估值约20亿元（增资后时代电气持股81.77%，小米智造持股9.68%）。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">本次联合增资额</div>
+<div class="text-2xl font-bold text-primary-600">11亿元</div>
+<div class="text-xs text-gray-500">时代电气8亿 + 小米智造3亿</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">引入战略产业方</div>
+<div class="text-lg font-bold">小米智造（持股9.68%）</div>
+<div class="text-xs text-gray-500">投前估值约20亿元</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">核心协同方向</div>
+<div class="text-lg font-bold">800V SiC乘用车电驱</div>
+<div class="text-xs text-gray-500">打通车规器件与整车厂导入</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>商业影响深度解析：</strong>中车电驱长期脱胎于株洲所高铁变流控制技术，此前虽进入合众、一汽、长安等供应链，但市场化客户拓展仍有提升空间。此次引入头部智能电动整车产业资本小米智造，具备显著的“客户导入+芯片/电驱捆绑降本”示范效应，有助于消化前述株洲69.77亿功率半导体项目未来释放的汽车芯片与外延产能，打造主业之外更具高成长弹性的汽车电驱板块。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:81%"></div></div>
+<strong class="text-sm">8.1/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：证券日报、时代电气公告（2026-12-28）。<a class="source-link" href="https://www.hkexnews.hk" target="_blank">港交所披露易</a></p>
+</div>
+
+<!-- EVENT 5 -->
+<div class="card-interactive bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 md:p-6">
+<div class="flex flex-wrap gap-2 items-center mb-3">
+<span class="text-sm font-bold">2026-12-17（关联12-09判例）</span>
+<span class="badge-short-pressure text-xs px-2 py-1 rounded-full">短期承压</span>
+<span class="text-xs text-gray-500">海外合规壁垒与投资风控趋严</span>
+</div>
+<h3 class="text-lg font-bold mb-3">欧盟FSR执法司法刚性确认，公司同步修订《境外投资管理规定》收紧出海风控</h3>
+<p class="text-sm leading-7 text-gray-600 dark:text-gray-300 mb-3">
+2026年12月9日，欧盟普通法院驳回中企针对欧盟委员会依据《外国补贴条例》（FSR）开展突击检查的诉请（Case T-284/24），在司法层面正式确立了欧委会广泛的FSR域外调查与干预权限。叠加2026年4月欧委会曾强制中车唐山退出里斯本地铁“紫线”项目，欧洲轨交公共采购合规壁垒已成长期刚性约束。在此背景下，中国中车于12月17日董事会正式修订了《境外投资管理规定》与《境内投资管理规定》，进一步抬高境内外资本项目的合规审批与风险审查阈值。
+</p>
+<div class="grid md:grid-cols-3 gap-3 mb-4">
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">欧盟司法动态（12-09）</div>
+<div class="text-lg font-bold text-red-600">Case T-284/24驳回</div>
+<div class="text-xs text-gray-500">FSR域外执法权限获法院背书</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">公司治理应对（12-17）</div>
+<div class="text-lg font-bold">修订境内外投资规定</div>
+<div class="text-xs text-gray-500">强化海外投资与投标风险隔离</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+<div class="text-xs text-gray-500">市场结构影响</div>
+<div class="text-lg font-bold text-amber-600">欧洲高毛利单受阻</div>
+<div class="text-xs text-gray-500">海外增量持续向亚非拉倾斜</div>
+</div>
+</div>
+<p class="text-sm text-gray-700 dark:text-gray-300 leading-7">
+<strong>商业影响深度解析：</strong>该监管环境确认意味着短期内中国中车难以通过直接参标在欧盟本土获取大型轨交车辆合同，高毛利的发达国家高端订单天花板受限，且在合规审计、汇率套保及海外本地化设厂方面的管理费用存在上行压力。公司果断修订投资管理制度系防御性风控之举，中长期海外扩张需更依赖亚非拉市场及非欧盟区域DLS项目填补。
+</p>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs text-gray-500">影响力</span>
+<div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"><div class="impact-bar" style="width:74%"></div></div>
+<strong class="text-sm">7.4/10</strong>
+</div>
+<p class="text-xs text-gray-500 mt-3">来源：欧盟普通法院判决公告（Case T-284/24，2026-12-09）、中国中车公告（临2026-037，2026-12-17）。</p>
+</div>
+
+</div>
+
+<!-- SUMMARY TABLE -->
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+<h3 class="font-bold text-lg mb-4">最近30日主打产品与服务动态影响汇总表（2026-11-30 至 2026-12-30）</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-700">
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">日期</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">核心事件</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">影响方向</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">核心商业影响</th>
+<th class="border border-gray-200 dark:border-gray-600 p-3 text-left">评分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-05</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">CR450动车组完成设计定型（配合12-09调图）</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><span class="badge-major-positive text-xs px-2 py-0.5 rounded-full">重大利好</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">确立时速400km全球技术代差，打开2027-2028高ASP替换周期</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">9.8</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-17</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">株洲功率器件项目投资调增至69.77亿元</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><span class="badge-major-positive text-xs px-2 py-0.5 rounded-full">重大利好</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">补齐8寸外延片自制，强化核心BOM自主与新产业毛利率引擎</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">9.0</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-08</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">印尼KAI向中车四方增购8组电力动车组</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><span class="badge-mild-positive text-xs px-2 py-0.5 rounded-full">温和利好</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">海外大客户连续复购验证交付与品质优势，夯实东南亚增长</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.3</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-28</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">时代电气与小米智造向中车电驱增资11亿元</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><span class="badge-mild-positive text-xs px-2 py-0.5 rounded-full">温和利好</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">绑定头部车企产业资本，加速高铁级电驱向乘用车放量转化</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">8.1</td>
+</tr>
+<tr>
+<td class="border border-gray-200 dark:border-gray-600 p-3">2026-12-17</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">欧盟FSR判例强化，公司收紧境内外投资风控</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3"><span class="badge-short-pressure text-xs px-2 py-0.5 rounded-full">短期承压</span></td>
+<td class="border border-gray-200 dark:border-gray-600 p-3">欧洲公共采购壁垒固化，限制高毛利发达市场空间并推升合规成本</td>
+<td class="border border-gray-200 dark:border-gray-600 p-3 font-bold">7.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-xs text-gray-500 mt-3">注：影响力评分为买方研究主观评估，聚焦长期产品壁垒与商业变现潜力，不代表短期股价波动幅度。</p>
+</div>
+</section>
+
+<!-- FINAL VIEW -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16" data-aos="fade-up">
+<div class="rounded-2xl bg-gradient-to-br from-slate-900 via-gray-900 to-primary-900 text-white p-6 md:p-9">
+<div class="text-xs tracking-widest text-orange-300 font-bold mb-3">FINAL INVESTMENT RESEARCH VIEW</div>
+<h2 class="text-2xl md:text-3xl font-extrabold mb-6">中国中车：压舱石在“造修一体”高铁现金牛，弹性在CR450迭代与半导体/电驱外溢</h2>
+
+<div class="grid md:grid-cols-3 gap-5">
+<div>
+<div class="text-orange-300 font-bold mb-2">核心价值壁垒</div>
+<p class="text-sm text-gray-200 leading-7">掌握全球最大规模高铁整车总成、30年造修一体锁客生态及UIC国际标准体系，并将占比逾两成的核心牵引与芯片利润留存在合并报表内。</p>
+</div>
+<div>
+<div class="text-orange-300 font-bold mb-2">中期核心引擎</div>
+<p class="text-sm text-gray-200 leading-7">2027年CR450取证商用与“智能迭代版”CR400接力，叠加存量车队五级修爆发；时代半导体69.77亿外延/芯片扩产与中车电驱引入小米智造打开第二曲线。</p>
+</div>
+<div>
+<div class="text-orange-300 font-bold mb-2">关键跟踪风险</div>
+<p class="text-sm text-gray-200 leading-7">国铁年度资本开支节奏、进口高速轴箱轴承替代进展、风电储能新产业毛利率修复，以及欧盟FSR地缘壁垒与Q3显现的汇兑损益压力。</p>
+</div>
+</div>
+
+<div class="border-t border-gray-600 mt-7 pt-6">
+<h3 class="font-bold mb-3">未来四个季度的买方关键验证指标</h3>
+<div class="grid sm:grid-cols-2 gap-3 text-sm">
+<div class="p-3 rounded-lg bg-white/10">01 · CR450成渝中线匹配测试进度及2027年首批型号/制造许可证获取</div>
+<div class="p-3 rounded-lg bg-white/10">02 · 铁路装备修理改装收入（高级修）占动车组板块比例是否突破40%</div>
+<div class="p-3 rounded-lg bg-white/10">03 · 新产业毛利率能否受功率半导体与电驱放量带动走出16.46%低谷</div>
+<div class="p-3 rounded-lg bg-white/10">04 · 国产350km/h轴箱轴承60万km装车考核拆检及CRCC取证进展</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SOURCES -->
+<footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-gray-200 dark:border-gray-700">
+
+<h3 class="font-bold text-lg mb-4">数据来源与研究依据</h3>
+<div class="grid md:grid-cols-2 gap-4 text-sm mb-6">
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">上市公司及监管披露</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• <a class="source-link" href="https://www.sse.com.cn" target="_blank">中国中车2025年年度报告</a>（2026-03-27）。</li>
+<li>• <a class="source-link" href="https://www.sse.com.cn" target="_blank">中国中车2026年第三季度报告及重大合同公告</a>（2026-10-30）。</li>
+<li>• <a class="source-link" href="https://www.sse.com.cn" target="_blank">中国中车临2026-037董事会决议公告（半导体项目调增与投资规定修订）</a>（2026-12-17）。</li>
+<li>• <a class="source-link" href="https://www.hkexnews.hk" target="_blank">时代电气2025年报及中车电驱增资公告</a>（2026-03-27、2026-12-28）。</li>
+<li>• 洛轴股份IPO招股说明书（高铁轴承台架及路试进展，2026-08）；中诚信国际2026年度跟踪评级报告（2026-06-18）。</li>
+</ul>
+</div>
+
+<div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+<strong class="block mb-3">近30日动态、行业报告与竞品资料</strong>
+<ul class="space-y-2 text-gray-600 dark:text-gray-300">
+<li>• 新华社/央视网CR450完成设计定型报道（2026-12-05）；中国经济网2027Q1运行图报道（2026-12-09）。</li>
+<li>• 财新网/印尼商报印尼KAI增购8组列车报道（2026-12-08/12-11）；新华社莫桑比克上线报道（2026-12-04）。</li>
+<li>• 欧盟委员会新闻稿<a class="source-link" href="https://ec.europa.eu/commission/presscorner/detail/en/ip_26_853" target="_blank">IP/26/853</a>（2026-04-21）及欧盟普通法院Case T-284/24判例（2026-12-09）。</li>
+<li>• 交通运输部/智研咨询动车组成本构成统计（2022-07）；SCI Verkehr《2025全球机车车辆制造商报告》。</li>
+<li>• <a class="source-link" href="https://www.alstom.com" target="_blank">Alstom FY2025/26 Annual Report</a>（2026-05-13）；<a class="source-link" href="https://www.siemens.com/mobility" target="_blank">Siemens Mobility FY2026 Results</a>（2026-11）。</li>
+</ul>
+</div>
+</div>
+
+<div class="bg-gray-100 dark:bg-gray-800 rounded-xl p-5 text-sm text-gray-600 dark:text-gray-300 leading-7">
+<strong>覆盖时间区间：</strong>财务基本面与供应链分析截至2026年12月30日已公开之2025年报、2026三季报及评级披露；最近30日主打产品动态严格覆盖<strong>2026-11-30 至 2026-12-30</strong>。动车组子系统BOM占比基于行业公开权威统计与子公司时代电气财务结构交叉整理，不代表单一车型商业机密精确采购底价。
+<br><br>
+<strong>免责声明：</strong>本报告仅供机构金融研究与信息整理参考，不构成任何证券买卖投资建议或盈利预测保证。核心竞争力评分、影响力评分及市场节奏推演均包含买方分析师主观专业判断，投资者应结合最新交易所正式公告、宏观铁路固投政策与估值水平独立审慎决策。
+</div>
+
+<div class="flex flex-wrap justify-between items-center gap-3 py-6 text-xs text-gray-500">
+<span>CRRC CORPORATION · PRODUCT &amp; SERVICES RESEARCH</span>
+<span>生成日期：2026-12-30（北京时间）</span>
+<span>601766.SH / 01766.HK</span>
+</div>
+
+</footer>
+</main>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:650,once:true,offset:60});
+lucide.createIcons();
+
+window.addEventListener('scroll',()=>{
+ const h=document.documentElement;
+ const max=h.scrollHeight-h.clientHeight;
+ const pct=max>0?(h.scrollTop/max)*100:0;
+ document.getElementById('progressBar').style.width=pct+'%';
+});
+
+function toggleDarkMode(){
+ document.documentElement.classList.toggle('dark');
+ try{
+  localStorage.setItem('theme',
+   document.documentElement.classList.contains('dark')?'dark':'light');
+ }catch(e){}
+}
+
+try{
+ const saved=localStorage.getItem('theme');
+ if(saved==='dark'||(!saved&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+  document.documentElement.classList.add('dark');
+ }
+}catch(e){}
+
+document.getElementById('mobileMenuBtn').addEventListener('click',()=>{
+ document.getElementById('mobileMenu').classList.toggle('hidden');
+});
+
+document.querySelectorAll('#mobileMenu a').forEach(a=>{
+ a.addEventListener('click',()=>{
+  document.getElementById('mobileMenu').classList.add('hidden');
+ });
+});
+</script>
+<script>(function(){
+                if(window.self!==window.top){
+                    document.documentElement.classList.add('dark');
+                    var s=document.getElementById('sunIcon'),m=document.getElementById('moonIcon');
+                    if(s)s.style.display='block';
+                    if(m)m.style.display='none';
+                }
+                document.addEventListener('click',function(e){
+                    var a=e.target&&e.target.closest?e.target.closest('a'):null;
+                    if(!a)return;
+                    var href=(a.getAttribute('href')||'').trim();
+                    if(!href||href==='#'||/^javascript:/i.test(href))return;
+                    if(href.charAt(0)==='#'){
+                        var el=document.getElementById(href.slice(1));
+                        if(el){
+                            e.preventDefault();
+                            el.scrollIntoView({behavior:'smooth',block:'start'});
+                        }
+                        return;
+                    }
+                    if(/^(https?:)?\/\//i.test(href)){
+                        e.preventDefault();
+                        var fullUrl=href.indexOf('//')===0?('https:'+href):href;
+                        var w=window.open(fullUrl,'_blank','noopener,noreferrer');
+                        if(!w&&window.parent){
+                            window.parent.postMessage({type:'QGR_OPEN_EXTERNAL_URL',url:fullUrl},'*');
+                        }
+                    }
+                },true);
+            })();</script>
+</body>
+</html>
